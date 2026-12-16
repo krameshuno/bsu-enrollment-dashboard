@@ -45,5 +45,5 @@ jobs:
 
       - name: Visit the dashboard
         env:
-          APP_URL: https://bowie-state-business-enrollment.streamlit.app
+          APP_URL: https://bsu-enrollment-dashboard.streamlit.app
         run: python keep_awake.py

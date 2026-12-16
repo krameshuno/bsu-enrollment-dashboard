@@ -2,7 +2,7 @@
 
 Enrollment for Bowie State AFISE courses.
 
-Live dashboard: https://bowie-state-business-enrollment.streamlit.app
+Live dashboard: https://bsu-enrollment-dashboard.streamlit.app
 
 Every morning a GitHub Actions run reads Bowie State's public class search
 (pcs.bowiestate.edu) for Accounting (ACCT), Business Information Systems (BUIS),

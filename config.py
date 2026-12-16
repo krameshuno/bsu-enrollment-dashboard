@@ -16,7 +16,7 @@ DEBUG_DIR = ROOT / "debug"                # screenshots when the collector gets 
 SEARCH_URL = ("https://pcs.bowiestate.edu/psc/csprdpubsrch/EMPLOYEE/SA/c/"
               "BW_CUSTOM_SR.BW_SSR_CLSRCH_FL.GBL")
 
-APP_URL = os.environ.get("APP_URL", "https://bowie-state-business-enrollment.streamlit.app")
+APP_URL = os.environ.get("APP_URL", "https://bsu-enrollment-dashboard.streamlit.app")
 
 # Subjects tracked, in the order the dashboard shows them.
 SUBJECTS = {
