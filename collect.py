@@ -190,7 +190,7 @@ def search_subject(page: Page, subject: str) -> list[str]:
             ids: [...document.querySelectorAll("tr[id*='_row_']")].map(r => r.id).slice(-6),
             more: [...document.querySelectorAll("a[id^='PTS_SEEMORE']")].map(a => a.id + ':' + (a.offsetParent !== null)),
             pager: [...document.querySelectorAll("a,button,span[onclick],div[onclick]")].filter(e =>
-                /next|prev|page|ptpg|nav/i.test((e.id||'') + (e.title||'') + (e.getAttribute('aria-label')||'') + (e.className||'')))
+                !/DRILLOUT/.test(e.id||'') && /next|prev|page|ptpg|nav|more|last|first/i.test((e.id||'') + (e.title||'') + (e.getAttribute('aria-label')||'') + (e.className||'')))
                 .map(e => `${e.tagName}#${e.id} t=${e.title||e.getAttribute('aria-label')||''} h=${(e.getAttribute('href')||e.getAttribute('onclick')||'').slice(0,90)}`).slice(0, 25),
             tail: document.body.innerText.slice(-400)})""")
         print(f"  debug: {info}")
@@ -282,7 +282,9 @@ def main(argv: list[str]) -> int:
     failures = []
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=not os.environ.get("HEADFUL"))
-        page = browser.new_page(viewport={"width": 1280, "height": 1000})
+        page = browser.new_page(viewport={"width": 1440, "height": 1000}, user_agent=(
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"))
         page.set_default_timeout(30_000)
         page.goto(config.SEARCH_URL, wait_until="domcontentloaded", timeout=90_000)
         settle(page, 1500)
