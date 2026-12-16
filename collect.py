@@ -1,0 +1,287 @@
+"""Collect sections and enrollment from Bowie State's public class search.
+
+The class search is a PeopleSoft page that keeps its state on the server, so a headless
+browser (Playwright) walks it the way a person would: pick a term, pick a subject,
+search, then open each class and read Enrolled/Limit on its Availability tab.
+
+    python collect.py                 every tracked term that is still running or upcoming
+    python collect.py "Spring 2027"   one term only
+    HEADFUL=1 python collect.py       watch the browser
+
+Writes data/terms/<year>-<season>.csv (one row per section per day) and data/terms.json.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+import time
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
+
+from playwright.sync_api import Page, sync_playwright
+
+import config
+import enrollment as en
+
+TODAY = datetime.now(ZoneInfo("America/New_York")).date()
+NO_CLASSES = re.compile(r"no classes available for selected term", re.I)
+
+
+# ---------------------------------------------------------------------------
+# Page helpers
+# ---------------------------------------------------------------------------
+def settle(page: Page, extra_ms: int = 400) -> None:
+    """Wait for PeopleSoft's request to finish (it posts in the background)."""
+    try:
+        page.wait_for_load_state("networkidle", timeout=30_000)
+    except Exception:
+        pass
+    page.wait_for_timeout(extra_ms)
+
+
+def snap(page: Page, name: str) -> None:
+    config.DEBUG_DIR.mkdir(exist_ok=True)
+    try:
+        page.screenshot(path=str(config.DEBUG_DIR / f"{name}.png"), full_page=True)
+        (config.DEBUG_DIR / f"{name}.txt").write_text(page.inner_text("body"))
+    except Exception as exc:                     # a screenshot must never stop the run
+        print(f"  (could not save {name}: {exc})")
+
+
+def submit(ctx, action: str) -> None:
+    """Press a PeopleSoft control by its action name, in the page or a modal frame."""
+    ctx.evaluate("a => submitAction_win0(document.win0, a)", action)
+
+
+def dismiss_message(page: Page) -> bool:
+    """Close a PeopleSoft message box (for example "no classes for this term")."""
+    ok = page.locator("a[id='#ICOK']")
+    if ok.count() and ok.first.is_visible():
+        ok.first.click()
+        settle(page)
+        return True
+    return False
+
+
+def modal_frame(page: Page, must_have: str, timeout_s: int = 25):
+    """The frame of an open modal whose text contains must_have."""
+    end = time.time() + timeout_s
+    while time.time() < end:
+        for f in page.frames:
+            if f == page.main_frame:
+                continue
+            try:
+                if must_have in f.inner_text("body"):
+                    return f
+            except Exception:
+                pass
+        page.wait_for_timeout(300)
+    return None
+
+
+def term_frame(page: Page):
+    """The term list: in the Change Term modal, or on the page itself on a first visit."""
+    for f in page.frames:                        # already open
+        try:
+            if f.locator("a[id^='SSR_CSTRM']").count():
+                return f
+        except Exception:
+            pass
+    if page.locator("#DERIVED_SSR_FL_SSR_CHANGE_BTN").count():
+        submit(page, "DERIVED_SSR_FL_SSR_CHANGE_BTN")
+        settle(page)
+    end = time.time() + 25
+    while time.time() < end:
+        for f in page.frames:
+            try:
+                if f.locator("a[id^='SSR_CSTRM']").count():
+                    return f
+            except Exception:
+                pass
+        page.wait_for_timeout(300)
+    return None
+
+
+def list_terms(page: Page) -> list[tuple[str, str]]:
+    """(term name, control id) for every term in the picker."""
+    f = term_frame(page)
+    if f is None:
+        snap(page, "no-term-list")
+        raise RuntimeError("Could not find the term list on the class search page.")
+    return f.evaluate("""() => [...document.querySelectorAll("a[id^='SSR_CSTRM']")]
+        .map(a => [a.innerText.trim(), a.id]).filter(t => /\\d{4}$/.test(t[0]))""")
+
+
+def choose_term(page: Page, term: str) -> bool:
+    """Switch the search to a term. False when the term has no classes posted yet."""
+    f = term_frame(page)
+    ids = dict(f.evaluate("""() => [...document.querySelectorAll("a[id^='SSR_CSTRM']")]
+        .map(a => [a.innerText.trim(), a.id])"""))
+    if term not in ids:
+        raise RuntimeError(f"{term} is not in the term list.")
+    submit(f, ids[term])
+    settle(page, 1200)
+    if NO_CLASSES.search(page.inner_text("body")):
+        dismiss_message(page)
+        return False
+    return True
+
+
+def search_subject(page: Page, subject: str) -> list[str]:
+    """Search one subject in the chosen term; returns each result row's text."""
+    page.evaluate("""s => {
+        const sel = document.getElementById('BW_CLSRCH_WRK2_SUBJECT');
+        if (![...sel.options].some(o => o.value === s)) sel.add(new Option(s, s));
+        sel.value = s; addchg_win0(sel);
+        submitAction_win0(document.win0, 'BW_CLSRCH_WRK_SSR_PB_SEARCH');
+    }""", subject)
+    settle(page, 1200)
+    body = page.inner_text("body")
+    if dismiss_message(page) or "No classes found" in body:
+        return []
+    expected = en.parse_count(body)
+    rows = page.locator("tr[id^='DESCR100$0_row_']")
+    for _ in range(15):                          # long lists load more rows as they scroll
+        if rows.count() >= expected:
+            break
+        page.mouse.wheel(0, 5000)
+        settle(page, 600)
+    if rows.count() < expected:
+        print(f"  {subject}: page says {expected} results but shows {rows.count()}")
+    return [rows.nth(i).inner_text() for i in range(rows.count())]
+
+
+def read_enrollment(page: Page, index: int, class_nbr: str) -> dict:
+    """Open a class's details and read Enrolled/Limit from its Availability tab."""
+    submit(page, f"BW_RSLT_NAV_WK_PTPG_NUI_DRILLOUT${index}")
+    frame = modal_frame(page, "Class Information")
+    if frame is None:
+        snap(page, f"no-detail-{class_nbr}")
+        return {}
+    try:
+        frame.locator("label", has_text=re.compile(r"^\s*Availability\s*$")).first.click(timeout=10_000)
+    except Exception:
+        frame.get_by_text("Availability", exact=True).first.click(timeout=10_000)
+    text = ""
+    for _ in range(40):
+        page.wait_for_timeout(300)
+        try:
+            text = frame.inner_text("body")
+        except Exception:
+            frame = modal_frame(page, "Enrolled/Limit", 5) or frame
+            continue
+        if "Enrolled/Limit" in text and re.search(r"\d+\s*/\s*\d+", text.split("Enrolled/Limit", 1)[1]):
+            break
+    info = en.parse_availability(text, class_nbr)
+    try:
+        frame.evaluate("() => document.getElementById('#ICCancel').click()")
+    except Exception:
+        page.keyboard.press("Escape")
+    for _ in range(30):                          # wait for the modal to close
+        if not any("Class Information" in _safe_text(f) for f in page.frames if f != page.main_frame):
+            break
+        page.wait_for_timeout(300)
+    settle(page, 200)
+    return info
+
+
+def _safe_text(frame) -> str:
+    try:
+        return frame.inner_text("body")
+    except Exception:
+        return ""
+
+
+# ---------------------------------------------------------------------------
+# One run
+# ---------------------------------------------------------------------------
+def collect_term(page: Page, term: str) -> list[dict] | None:
+    if not choose_term(page, term):
+        print(f"{term}: no classes posted yet.")
+        return None
+    sections = []
+    for subject in config.SUBJECTS:
+        rows = search_subject(page, subject)
+        print(f"{term} {subject}: {len(rows)} sections")
+        for i, text in enumerate(rows):
+            row = en.parse_result_row(text)
+            if row is None:
+                print(f"  could not read row {i}: {text[:80]!r}")
+                continue
+            if row["subject"] != subject:        # a search can match cross-listed classes
+                continue
+            info = {}
+            for attempt in range(2):
+                try:
+                    info = read_enrollment(page, i, row["class_nbr"])
+                    if info.get("enrolled") is not None:
+                        break
+                except Exception as exc:
+                    print(f"  {row['course']}-{row['section']}: retry after {exc}")
+                    dismiss_message(page)
+            if info.get("enrolled") is None:
+                print(f"  {row['course']}-{row['section']} ({row['class_nbr']}): enrollment not read")
+            row.update({k: v for k, v in info.items() if v is not None})
+            sections.append(row)
+    return sections
+
+
+def main(argv: list[str]) -> int:
+    only = argv[1] if len(argv) > 1 else None
+    terms = en.load_terms()
+    failures = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=not os.environ.get("HEADFUL"))
+        page = browser.new_page(viewport={"width": 1280, "height": 1000})
+        page.set_default_timeout(30_000)
+        page.goto(config.SEARCH_URL, wait_until="domcontentloaded", timeout=90_000)
+        settle(page, 1500)
+        dismiss_message(page)
+        listed = [name for name, _ in list_terms(page)]
+        print("Terms in the class search:", ", ".join(listed))
+        for name in listed:
+            if en.tracked(name):
+                terms.setdefault(name, {"available": False, "first_seen": TODAY.isoformat()})
+        targets = [t for t in listed if (t == only if only else en.should_collect(t, terms, TODAY))]
+        for term in sorted(targets, key=en.term_key):
+            try:
+                sections = collect_term(page, term)
+            except Exception as exc:
+                failures.append(term)
+                print(f"{term}: failed: {exc}")
+                snap(page, f"failed-{en.term_slug(term)}")
+                page.goto(config.SEARCH_URL, wait_until="domcontentloaded", timeout=90_000)
+                settle(page, 1500)
+                dismiss_message(page)
+                continue
+            info = terms[term]
+            info["last_checked"] = TODAY.isoformat()
+            if not sections:
+                continue
+            if not info.get("available"):
+                info["available"] = True
+                info["classes_posted"] = TODAY.isoformat()
+            hist = en.save_snapshot(term, TODAY.isoformat(), sections)
+            today = en.snapshot(hist)
+            ends = [e for e in today["end"].dropna() if e]
+            starts = [s for s in today["start"].dropna() if s]
+            info["first_class_day"] = min(starts) if starts else None
+            info["last_class_day"] = max(ends) if ends else None
+            t = en.totals(today)
+            info.update({"sections": t["sections"], "enrolled": t["enrolled"],
+                         "capacity": t["capacity"], "last_snapshot": TODAY.isoformat()})
+            missing = int(today["enrolled"].isna().sum())
+            print(f"{term}: {t['sections']} sections, {t['enrolled']} enrolled of {t['capacity']}"
+                  + (f" ({missing} sections without enrollment)" if missing else ""))
+        browser.close()
+    en.save_terms(terms)
+    config.LAST_RUN_FILE.write_text(json.dumps({
+        "date": TODAY.isoformat(), "collected": targets, "failed": failures}, indent=2) + "\n")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

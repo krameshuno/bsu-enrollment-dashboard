@@ -1,0 +1,16 @@
+[theme]
+base = "dark"
+primaryColor = "#648FFF"
+backgroundColor = "#161616"
+secondaryBackgroundColor = "#262626"
+textColor = "#F4F4F4"
+blueColor = "#648FFF"
+blueTextColor = "#9DB7FF"
+orangeColor = "#FE6100"
+orangeTextColor = "#FF9A5C"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false

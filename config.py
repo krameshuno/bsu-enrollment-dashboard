@@ -1,0 +1,43 @@
+"""Settings for the Bowie State business course enrollment dashboard."""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+DATA_DIR = Path(os.environ.get("ENROLLMENT_DATA_DIR", ROOT / "data"))
+TERMS_DIR = DATA_DIR / "terms"            # one CSV per term: a row per section per day
+TERMS_FILE = DATA_DIR / "terms.json"      # every term seen, and whether it has classes yet
+LAST_RUN_FILE = DATA_DIR / "last_run.json"
+DEBUG_DIR = ROOT / "debug"                # screenshots when the collector gets stuck
+
+# Bowie State's public class search (PeopleSoft Campus Solutions, no sign-in needed).
+SEARCH_URL = ("https://pcs.bowiestate.edu/psc/csprdpubsrch/EMPLOYEE/SA/c/"
+              "BW_CUSTOM_SR.BW_SSR_CLSRCH_FL.GBL")
+
+APP_URL = os.environ.get("APP_URL", "https://bsu-business-enrollment.streamlit.app")
+
+# Subjects tracked, in the order the dashboard shows them.
+SUBJECTS = {
+    "ACCT": "Accounting",
+    "BUIS": "Business Information Systems",
+    "ECON": "Economics",
+    "FINA": "Finance",
+    "INSS": "Information Systems (graduate)",
+}
+
+# Terms tracked. Winter terms are skipped.
+SEASONS = ("Spring", "Summer", "Fall")
+SEASON_ORDER = {"Winter": 0, "Spring": 1, "Summer": 2, "Fall": 3}
+
+# A term stops being collected once its last class ended this many days ago; its
+# history stays on file and in the dashboard's term menu.
+STOP_AFTER_END_DAYS = 14
+
+# Columns of a term's history file.
+COLUMNS = [
+    "date", "term", "subject", "catalog", "course", "title", "component", "units",
+    "section", "class_nbr", "session", "status", "meetings", "start", "end",
+    "instructor", "enrolled", "capacity", "waitlist", "waitlist_capacity",
+]

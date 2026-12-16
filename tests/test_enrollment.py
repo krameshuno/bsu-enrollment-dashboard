@@ -1,0 +1,140 @@
+"""Parsers, history files, and change detection (no network, no browser)."""
+
+import json
+import shutil
+from datetime import date
+
+import pandas as pd
+import pytest
+
+import config
+import enrollment as en
+import notify
+
+ROW = """BUIS 260: Computer App In Business
+Lecture (3.00 units) Open
+Section 001 / Class Nbr 2143 / 15 Week Regular
+Mon Wed Fri : 9:00 AM-9:50 AM
+01/25/2027 - 05/10/2027
+\t
+H Haughton"""
+
+AVAIL = """Processing Please wait
+Class Information
+Details
+Availability
+BUIS (Business Information Syst) 305: Fundamentals of Programming and Application Development for Business
+Spring 2027
+Enrollment Capacity
+Class (Class Nbr)
+\t
+Description
+\t
+Status
+\t
+Enrolled/Limit
+
+
+BUIS 305 (2146)
+\t
+Fund of Programming & App Dev
+\t
+Open
+\t
+5/25
+"""
+
+
+def test_parse_result_row():
+    r = en.parse_result_row(ROW)
+    assert r["course"] == "BUIS 260" and r["title"] == "Computer App In Business"
+    assert r["component"] == "Lecture" and r["units"] == 3.0 and r["status"] == "Open"
+    assert (r["section"], r["class_nbr"], r["session"]) == ("001", "2143", "15 Week Regular")
+    assert r["meetings"] == "Mon Wed Fri : 9:00 AM-9:50 AM"
+    assert (r["start"], r["end"]) == ("2027-01-25", "2027-05-10")
+    assert r["instructor"] == "H Haughton"
+
+
+def test_parse_wait_list_status_and_count():
+    r = en.parse_result_row(ROW.replace(" Open", " Wait List"))
+    assert r["status"] == "Wait List"
+    assert en.parse_count("Search\n13 results\nBUIS 260") == 13
+
+
+def test_parse_availability():
+    a = en.parse_availability(AVAIL, "2146")
+    assert (a["enrolled"], a["capacity"], a["status"]) == (5, 25, "Open")
+
+
+def test_combined_section_picks_own_row():
+    text = AVAIL.replace("BUIS 305 (2146)", "INSS 505 (3001)\nGrad\nOpen\n12/20\nBUIS 305 (2146)")
+    assert en.parse_availability(text, "2146")["enrolled"] == 5
+    assert en.parse_availability(text, "3001")["enrolled"] == 12
+
+
+def test_terms():
+    assert en.tracked("Spring 2027") and not en.tracked("Winter 2027")
+    assert sorted(["Fall 2027", "Spring 2027", "Summer 2027", "Fall 2026"], key=en.term_key) == \
+        ["Fall 2026", "Spring 2027", "Summer 2027", "Fall 2027"]
+    terms = {"Fall 2026": {"available": True, "last_class_day": "2026-12-12"},
+             "Spring 2027": {"available": True}, "Fall 2027": {"available": False}}
+    assert en.default_term(terms) == "Spring 2027"
+    assert en.should_collect("Fall 2026", terms, date(2026, 12, 20))
+    assert not en.should_collect("Fall 2026", terms, date(2027, 1, 5))
+
+
+def sec(nbr, course, enrolled, cap=25, status="Open", section="001"):
+    subj, cat = course.split()
+    return {"subject": subj, "catalog": cat, "course": course, "title": f"{course} title",
+            "section": section, "class_nbr": nbr, "status": status, "enrolled": enrolled,
+            "capacity": cap, "start": "2027-01-25", "end": "2027-05-10", "meetings": "MW",
+            "instructor": "Staff"}
+
+
+@pytest.fixture()
+def data(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(config, "TERMS_DIR", tmp_path / "terms")
+    monkeypatch.setattr(config, "TERMS_FILE", tmp_path / "terms.json")
+    monkeypatch.setattr(config, "LAST_RUN_FILE", tmp_path / "last_run.json")
+    monkeypatch.setattr(notify, "BEFORE_FILE", tmp_path / "before.json")
+    return tmp_path
+
+
+def test_history_and_changes(data):
+    en.save_snapshot("Spring 2027", "2026-12-15",
+                     [sec("1", "BUIS 260", 10), sec("2", "ACCT 211", 20), sec("3", "ECON 211", 5)])
+    en.save_snapshot("Spring 2027", "2026-12-16",
+                     [sec("1", "BUIS 260", 14), sec("2", "ACCT 211", 25, status="Closed"),
+                      sec("4", "FINA 331", 3)])
+    en.save_snapshot("Spring 2027", "2026-12-16",          # a second run the same day replaces it
+                     [sec("1", "BUIS 260", 15), sec("2", "ACCT 211", 25, status="Closed"),
+                      sec("4", "FINA 331", 3)])
+    hist = en.load_history("Spring 2027")
+    assert sorted(hist["date"].unique()) == ["2026-12-15", "2026-12-16"]
+    before, after = en.snapshot(hist, "2026-12-15"), en.snapshot(hist)
+    assert en.totals(after)["enrolled"] == 43
+    ch = en.section_changes(before, after)
+    moved = {r["class_nbr"]: r for r in ch["changed"]}
+    assert set(moved) == {"1", "2"}
+    assert moved["1"]["change"] == 5 and moved["2"]["change"] == 5
+    assert moved["2"]["status"] == ("Open", "Closed")
+    assert [r["class_nbr"] for r in ch["added"]] == ["4"]
+    assert [r["class_nbr"] for r in ch["removed"]] == ["3"]
+    cc = en.course_changes(before, after).set_index("course")
+    assert cc.loc["BUIS 260", "change"] == 5 and cc.loc["FINA 331", "change"] == 3
+
+
+def test_report(data):
+    en.save_snapshot("Spring 2027", "2026-12-15", [sec("1", "BUIS 260", 10)])
+    en.save_terms({"Spring 2027": {"available": True, "last_snapshot": "2026-12-15"}})
+    notify.take_snapshot()
+    en.save_snapshot("Spring 2027", "2026-12-16", [sec("1", "BUIS 260", 12), sec("9", "INSS 538", 7)])
+    en.save_terms({"Spring 2027": {"available": True, "last_snapshot": "2026-12-16"},
+                   "Summer 2027": {"available": True, "last_snapshot": None}})
+    config.LAST_RUN_FILE.write_text(json.dumps({"date": "2026-12-16", "failed": []}))
+    subject, body, n = notify.build_report(json.loads(notify.BEFORE_FILE.read_text()))
+    assert n == 3                                          # one up, one new section, one new term
+    assert "BUIS 260-001" in body and "10 -> 12 (+2)" in body
+    assert "INSS 538-001" in body and "New semester posted: Summer 2027" in body
+    assert "Total enrolled: 19" in body and "Change since 2026-12-15: +9" in body

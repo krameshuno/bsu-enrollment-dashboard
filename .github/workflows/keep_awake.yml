@@ -1,0 +1,49 @@
+name: Keep the dashboard awake
+
+# Streamlit Community Cloud puts an app to sleep after 12 hours without a visitor, and
+# the data commits do not count. This opens the dashboard in a headless browser, which
+# counts as a visit, and presses the wake-up button if the app is asleep.
+# An outside timer (cron-job.org) starts it every 4 hours; the GitHub schedule below is
+# a backup, since GitHub can start scheduled runs hours late.
+
+on:
+  schedule:
+    - cron: "23 */4 * * *"
+  workflow_dispatch:
+    inputs:
+      trigger:
+        description: "Who started the run (the outside timer sends outside-timer)"
+        type: string
+        default: manual
+
+run-name: ${{ inputs.trigger == 'outside-timer' && 'Keep awake (outside timer)' || github.workflow }}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: keep-awake
+  cancel-in-progress: true
+
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install a headless browser
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+
+      - name: Visit the dashboard
+        env:
+          APP_URL: https://buffett-value-check.streamlit.app
+        run: python keep_awake.py

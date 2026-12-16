@@ -1,0 +1,281 @@
+"""Parsing, storage, and comparison of class enrollment snapshots (no browser here).
+
+The collector (collect.py) reads Bowie State's class search and hands the page text to
+the parsers below. Each day's sections are appended to the term's history file, so the
+dashboard and the email can compare any two days.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from datetime import date, datetime
+from pathlib import Path
+
+import pandas as pd
+
+import config
+
+# ---------------------------------------------------------------------------
+# Terms
+# ---------------------------------------------------------------------------
+TERM_RE = re.compile(r"^(Winter|Spring|Summer|Fall)\s+(\d{4})$")
+
+
+def parse_term(name: str) -> tuple[str, int] | None:
+    m = TERM_RE.match(name.strip())
+    return (m.group(1), int(m.group(2))) if m else None
+
+
+def term_key(name: str) -> tuple[int, int]:
+    """Sort key: year, then season within the year."""
+    p = parse_term(name)
+    return (p[1], config.SEASON_ORDER[p[0]]) if p else (0, 0)
+
+
+def term_slug(name: str) -> str:
+    season, year = parse_term(name)
+    return f"{year}-{season.lower()}"
+
+
+def tracked(name: str) -> bool:
+    p = parse_term(name)
+    return bool(p) and p[0] in config.SEASONS
+
+
+def load_terms() -> dict:
+    if config.TERMS_FILE.exists():
+        return json.loads(config.TERMS_FILE.read_text())
+    return {}
+
+
+def save_terms(terms: dict) -> None:
+    config.TERMS_FILE.parent.mkdir(parents=True, exist_ok=True)
+    ordered = dict(sorted(terms.items(), key=lambda kv: term_key(kv[0])))
+    config.TERMS_FILE.write_text(json.dumps(ordered, indent=2) + "\n")
+
+
+def should_collect(name: str, terms: dict, today: date) -> bool:
+    """Collect a tracked term until two weeks after its last class ends."""
+    if not tracked(name):
+        return False
+    info = terms.get(name, {})
+    last_day = info.get("last_class_day")
+    if last_day:
+        ended = (today - date.fromisoformat(last_day)).days
+        return ended <= config.STOP_AFTER_END_DAYS
+    return True
+
+
+def default_term(terms: dict) -> str | None:
+    """The newest term that has classes posted: the dashboard opens on it, so it moves
+    to the next semester as soon as that semester's classes appear."""
+    available = [t for t, info in terms.items() if info.get("available")]
+    return max(available, key=term_key) if available else None
+
+
+# ---------------------------------------------------------------------------
+# Parsing the class search pages
+# ---------------------------------------------------------------------------
+HEAD_RE = re.compile(r"^([A-Z]{2,5})\s+(\S+?):\s*(.*)$")
+COMP_RE = re.compile(r"^(.*?)\s*\(([\d.]+)\s+units?\)\s*(Open|Closed|Wait List)?\s*$", re.I)
+SECT_RE = re.compile(r"Section\s+(\S+)\s*/\s*Class Nbr\s+(\d+)\s*(?:/\s*(.*))?$", re.I)
+DATES_RE = re.compile(r"(\d{2}/\d{2}/\d{4})\s*-\s*(\d{2}/\d{2}/\d{4})")
+COUNT_RE = re.compile(r"(\d+)\s+results?\b", re.I)
+
+
+def _iso(us_date: str) -> str:
+    return datetime.strptime(us_date, "%m/%d/%Y").date().isoformat()
+
+
+def parse_count(page_text: str) -> int:
+    m = COUNT_RE.search(page_text)
+    return int(m.group(1)) if m else 0
+
+
+def parse_result_row(text: str) -> dict | None:
+    """One row of the search results, for example:
+
+        BUIS 260: Computer App In Business
+        Lecture (3.00 units) Open
+        Section 001 / Class Nbr 2143 / 15 Week Regular
+        Mon Wed Fri : 9:00 AM-9:50 AM
+        01/25/2027 - 05/10/2027
+        H Haughton
+    """
+    lines = [l.strip() for l in text.replace("\t", "\n").splitlines() if l.strip()]
+    if not lines:
+        return None
+    head = HEAD_RE.match(lines[0])
+    if not head:
+        return None
+    row = {"subject": head.group(1), "catalog": head.group(2),
+           "course": f"{head.group(1)} {head.group(2)}", "title": head.group(3).strip(),
+           "component": "", "units": None, "status": "", "section": "", "class_nbr": "",
+           "session": "", "meetings": "", "start": "", "end": "", "instructor": ""}
+    meetings, rest = [], []
+    for line in lines[1:]:
+        if (m := COMP_RE.match(line)) and not row["component"]:
+            row["component"] = m.group(1).strip()
+            row["units"] = float(m.group(2))
+            row["status"] = (m.group(3) or "").title().replace("Wait list", "Wait List")
+        elif (m := SECT_RE.search(line)) and not row["class_nbr"]:
+            row["section"], row["class_nbr"] = m.group(1), m.group(2)
+            row["session"] = (m.group(3) or "").strip()
+        elif (m := DATES_RE.search(line)) and not row["start"]:
+            row["start"], row["end"] = _iso(m.group(1)), _iso(m.group(2))
+        elif row["class_nbr"] and not row["start"]:
+            meetings.append(line)               # days and times sit between section and dates
+        else:
+            rest.append(line)
+    row["meetings"] = "; ".join(meetings)
+    row["instructor"] = rest[-1] if rest else ""
+    return row
+
+
+AVAIL_ROW_RE = re.compile(
+    r"([A-Z]{2,5}\s+\S+)\s*\((\d+)\)\s+(.*?)\s+(Open|Closed|Wait List)\s+(\d+)\s*/\s*(\d+)",
+    re.I | re.S)
+WAIT_RE = re.compile(r"Wait\s*List\s*(?:Capacity|Total)?.*?(\d+)\s*/\s*(\d+)", re.I | re.S)
+
+
+def parse_availability(text: str, class_nbr: str) -> dict:
+    """The Availability tab of a class: enrolled and limit for this class number.
+
+    Combined sections list each member class; the row for this class number wins.
+    """
+    flat = re.sub(r"\s+", " ", text)
+    part = flat.split("Enrolled/Limit", 1)[1] if "Enrolled/Limit" in flat else flat
+    rows = AVAIL_ROW_RE.findall(part)
+    pick = next((r for r in rows if r[1] == str(class_nbr)), rows[0] if rows else None)
+    out = {"enrolled": None, "capacity": None, "waitlist": None, "waitlist_capacity": None}
+    if pick:
+        out["enrolled"], out["capacity"] = int(pick[4]), int(pick[5])
+        if not out.get("status"):
+            out["status"] = pick[3].title().replace("Wait list", "Wait List")
+    if "Wait List" in part:
+        tail = part.split("Wait List Capacity", 1)[1] if "Wait List Capacity" in part else ""
+        if tail and (m := re.search(r"(\d+)\s*/\s*(\d+)", tail)):
+            out["waitlist"], out["waitlist_capacity"] = int(m.group(1)), int(m.group(2))
+    return out
+
+
+# ---------------------------------------------------------------------------
+# History files
+# ---------------------------------------------------------------------------
+def history_path(term: str) -> Path:
+    return config.TERMS_DIR / f"{term_slug(term)}.csv"
+
+
+def load_history(term: str) -> pd.DataFrame:
+    path = history_path(term)
+    if not path.exists():
+        return pd.DataFrame(columns=config.COLUMNS)
+    df = pd.read_csv(path, dtype={"class_nbr": str, "section": str, "catalog": str})
+    for col in ("enrolled", "capacity", "waitlist", "waitlist_capacity"):
+        df[col] = pd.to_numeric(df[col], errors="coerce")
+    return df
+
+
+def save_snapshot(term: str, day: str, sections: list[dict]) -> pd.DataFrame:
+    """Add today's sections to the term's history, replacing an earlier run from today."""
+    hist = load_history(term)
+    hist = hist[hist["date"] != day]
+    new = pd.DataFrame(sections)
+    new["date"], new["term"] = day, term
+    for col in config.COLUMNS:
+        if col not in new:
+            new[col] = None
+    out = pd.concat([hist, new[config.COLUMNS]], ignore_index=True) if len(hist) else new[config.COLUMNS]
+    out = out.sort_values(["date", "subject", "catalog", "section"], kind="stable")
+    path = history_path(term)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    out.to_csv(path, index=False)
+    return out
+
+
+def snapshot(hist: pd.DataFrame, day: str | None = None) -> pd.DataFrame:
+    """Sections on one day (the latest by default)."""
+    if hist.empty:
+        return hist
+    day = day or hist["date"].max()
+    return hist[hist["date"] == day].copy()
+
+
+def previous_day(hist: pd.DataFrame, day: str) -> str | None:
+    days = sorted(d for d in hist["date"].unique() if d < day)
+    return days[-1] if days else None
+
+
+def day_on_or_before(hist: pd.DataFrame, day: str) -> str | None:
+    days = sorted(d for d in hist["date"].unique() if d <= day)
+    return days[-1] if days else None
+
+
+# ---------------------------------------------------------------------------
+# Summaries and changes
+# ---------------------------------------------------------------------------
+def totals(snap: pd.DataFrame) -> dict:
+    enrolled = int(snap["enrolled"].fillna(0).sum())
+    capacity = int(snap["capacity"].fillna(0).sum())
+    return {
+        "enrolled": enrolled, "capacity": capacity,
+        "fill": enrolled / capacity if capacity else None,
+        "sections": int(len(snap)), "courses": int(snap["course"].nunique()),
+        "open": int((snap["status"] == "Open").sum()),
+        "closed": int((snap["status"] == "Closed").sum()),
+        "waitlist": int((snap["status"] == "Wait List").sum()),
+    }
+
+
+def by_subject(snap: pd.DataFrame) -> pd.DataFrame:
+    g = snap.groupby("subject").agg(enrolled=("enrolled", "sum"), capacity=("capacity", "sum"),
+                                    sections=("class_nbr", "count"), courses=("course", "nunique"))
+    g = g.reindex([s for s in config.SUBJECTS if s in g.index] +
+                  [s for s in g.index if s not in config.SUBJECTS])
+    g["fill"] = g["enrolled"] / g["capacity"].where(g["capacity"] > 0)
+    return g
+
+
+def by_course(snap: pd.DataFrame) -> pd.DataFrame:
+    g = snap.groupby(["subject", "course", "title"], as_index=False).agg(
+        enrolled=("enrolled", "sum"), capacity=("capacity", "sum"), sections=("class_nbr", "count"))
+    g["fill"] = g["enrolled"] / g["capacity"].where(g["capacity"] > 0)
+    return g
+
+
+def _key(df: pd.DataFrame) -> pd.DataFrame:
+    return df.set_index("class_nbr")
+
+
+def section_changes(before: pd.DataFrame, after: pd.DataFrame) -> dict:
+    """Every difference between two days: enrollment, limits, status, added and removed."""
+    b, a = _key(before), _key(after)
+    both = a.index.intersection(b.index)
+    moved = []
+    for nbr in both:
+        rb, ra = b.loc[nbr], a.loc[nbr]
+        de = (ra["enrolled"] or 0) - (rb["enrolled"] or 0) if pd.notna(ra["enrolled"]) and pd.notna(rb["enrolled"]) else 0
+        dc = (ra["capacity"] or 0) - (rb["capacity"] or 0) if pd.notna(ra["capacity"]) and pd.notna(rb["capacity"]) else 0
+        status = (rb["status"], ra["status"]) if rb["status"] != ra["status"] else None
+        if de or dc or status:
+            moved.append({"class_nbr": nbr, "course": ra["course"], "section": ra["section"],
+                          "title": ra["title"], "subject": ra["subject"],
+                          "before": rb["enrolled"], "after": ra["enrolled"], "change": de,
+                          "capacity_before": rb["capacity"], "capacity": ra["capacity"],
+                          "capacity_change": dc, "status": status})
+    added = a.loc[a.index.difference(b.index)].reset_index().to_dict("records")
+    removed = b.loc[b.index.difference(a.index)].reset_index().to_dict("records")
+    moved.sort(key=lambda r: (-abs(r["change"]), r["course"]))
+    return {"changed": moved, "added": added, "removed": removed}
+
+
+def course_changes(before: pd.DataFrame, after: pd.DataFrame) -> pd.DataFrame:
+    """Enrollment change per course (all sections together) between two days."""
+    cb = by_course(before).set_index("course")["enrolled"] if len(before) else pd.Series(dtype=float)
+    ca = by_course(after).set_index(["course"])
+    out = ca[["subject", "title", "enrolled", "capacity"]].copy()
+    out["before"] = cb.reindex(out.index).fillna(0)
+    out["change"] = out["enrolled"] - out["before"]
+    out["pct"] = out["change"] / out["before"].where(out["before"] > 0)
+    return out.reset_index().sort_values("change", ascending=False)

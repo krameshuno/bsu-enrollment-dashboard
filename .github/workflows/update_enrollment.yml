@@ -1,0 +1,132 @@
+name: Update enrollment
+
+on:
+  schedule:
+    # Once a day on New York time. An outside timer (cron-job.org) starts the run on time;
+    # this GitHub schedule is the backup and stands down while the outside timer works.
+    - cron: "50 6 * * *"
+      timezone: "America/New_York"
+  workflow_dispatch:
+    inputs:
+      trigger:
+        description: "Who started the run (the outside timer sends outside-timer)"
+        type: string
+        default: manual
+      term:
+        description: "Collect one term only, for example Spring 2027 (blank = all running and upcoming terms)"
+        type: string
+        default: ""
+      test_email:
+        description: "Send the email even if nothing changed"
+        type: boolean
+        default: false
+
+run-name: ${{ inputs.trigger == 'outside-timer' && 'Update (outside timer)' || github.workflow }}
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: update-enrollment
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - name: Skip this backup run if the outside timer is working
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          since=$(date -u -d '26 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          n=$(gh api "repos/${{ github.repository }}/actions/workflows/update_enrollment.yml/runs?event=workflow_dispatch&created=%3E$since&per_page=100" \
+                -q '[.workflow_runs[] | select(.display_title | endswith("(outside timer)"))] | length' || echo 0)
+          if [ "${n:-0}" -gt 0 ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "The outside timer ran in the last 26 hours, so this backup run stands down." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  update:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      EMAIL_API_URL: ${{ secrets.EMAIL_API_URL }}
+      EMAIL_SOURCE: ${{ secrets.EMAIL_SOURCE }}
+      EMAIL_SENDER_NAME: ${{ vars.EMAIL_SENDER_NAME || 'BSU enrollment dashboard' }}
+      EMAIL_TO: ${{ secrets.EMAIL_TO || vars.EMAIL_TO }}
+      TEST_EMAIL: ${{ inputs.test_email }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies and a headless browser
+        run: |
+          pip install -r requirements.txt playwright==1.49.1
+          python -m playwright install --with-deps chromium
+
+      - name: Remember the latest snapshot before collecting
+        run: python notify.py snapshot
+
+      - name: Collect sections and enrollment from the class search
+        id: collect
+        continue-on-error: true
+        run: python collect.py "${{ inputs.term }}"
+
+      - name: Save debug screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug
+          path: debug/
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Commit new data
+        id: commit
+        run: |
+          git config user.name "krameshuno"
+          git config user.email "krameshuno@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"; echo "No new data."
+          else
+            git commit -m "Enrollment snapshot $(TZ=America/New_York date +%Y-%m-%d)"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Email what changed
+        if: always()
+        env:
+          COLLECT_OUTCOME: ${{ steps.collect.outcome }}
+        run: python notify.py report
+
+      - name: Keep the schedule active
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow enable update_enrollment.yml
+
+      - name: Mark the run failed if collection failed
+        if: steps.collect.outcome == 'failure'
+        run: exit 1
