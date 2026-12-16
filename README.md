@@ -4,7 +4,10 @@ Enrollment for Bowie State AFISE courses.
 
 Live dashboard: https://afise-enrollment-dashboard.streamlit.app
 
-Copy without hosting branding: https://sriram882004-afise-enrollment-dashboard.static.hf.space
+Copies without hosting branding (the same app running in the visitor's browser with stlite,
+reading code and data from this repository on every visit; neither ever sleeps):
+- GitHub Pages: https://krameshuno.github.io/bsu-enrollment-dashboard/ (from `docs/`)
+- Hugging Face: https://sriram882004-afise-enrollment-dashboard.static.hf.space
 (a free static Hugging Face Space, `hf_space/`, that runs the same app in the visitor's browser
 with stlite and reads code and data from this repository on every visit; static Spaces never sleep)
 
