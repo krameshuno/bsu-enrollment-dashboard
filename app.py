@@ -409,19 +409,19 @@ with tabs[4]:
         in_room = loc[loc["room"] != ""]
         online = int((loc["building"] == "Online").sum())
         tba = int((loc["building"] == "Not assigned yet").sum())
-        st.markdown(f"**{len(in_room)} of {len(loc)} sections have a room;** {online} are online and "
-                    f"{tba} do not have a room assigned yet."
+        st.markdown(f"**{len(in_room)} of {len(loc)} sections have a room;** {online} "
+                    f"{'is' if online == 1 else 'are'} online and {tba} "
+                    f"{'does' if tba == 1 else 'do'} not have a room assigned yet."
                     + (" Rooms for upcoming semesters are often assigned close to the start of classes."
                        if tba > len(loc) / 2 else ""))
 
-        a, b = st.columns(2)
-        with a:
+        if True:
             st.subheader("Students by building")
             bld = loc.groupby("building")["enrolled"].sum().sort_values(ascending=False)
             bcol = [d3c.GOLD if x == "Online" else "#6F6F6F" if x in ("Not assigned yet", "Not read")
                     else d3c.BLUE for x in bld.index]
             d3c.hbar_chart(list(bld.index), bld, fmt=",.0f", signed=False, colors=bcol, x_label="Students")
-        with b:
+        if True:
             st.subheader("Students by building and subject")
             bs = loc.pivot_table(index="building", columns="subject", values="enrolled", aggfunc="sum", fill_value=0)
             bs = bs.reindex(index=bld.index, columns=[s for s in subj.index if s in bs.columns]).fillna(0)

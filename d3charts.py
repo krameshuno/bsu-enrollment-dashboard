@@ -593,7 +593,9 @@ function drawHeatmap(spec, W, H) {
   }
 
   // x axis labels
-  const every = spec.colsAreDates ? null : Math.ceil(cols.length / Math.max(2, Math.floor(w / 70)));
+  // Show every column label when each fits in its cell; otherwise thin them out.
+  const fitsAllLabels = !spec.colsAreDates && d3.max(cols, c => String(c).length) * 6.5 <= x.bandwidth() + 8;
+  const every = spec.colsAreDates ? null : (fitsAllLabels ? 1 : Math.ceil(cols.length / Math.max(2, Math.floor(w / 70))));
   const ticks = d3.range(cols.length).filter(j => spec.colsAreDates
       ? (parseDate(cols[j]).getUTCMonth() === 0 || (cols.length <= 14 && j % 2 === 0))
       : (cols.length - 1 - j) % every === 0);
