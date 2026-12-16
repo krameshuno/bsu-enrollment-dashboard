@@ -189,6 +189,9 @@ def search_subject(page: Page, subject: str) -> list[str]:
         info = page.evaluate("""() => ({
             ids: [...document.querySelectorAll("tr[id*='_row_']")].map(r => r.id).slice(-6),
             more: [...document.querySelectorAll("a[id^='PTS_SEEMORE']")].map(a => a.id + ':' + (a.offsetParent !== null)),
+            pager: [...document.querySelectorAll("a,button,span[onclick],div[onclick]")].filter(e =>
+                /next|prev|page|ptpg|nav/i.test((e.id||'') + (e.title||'') + (e.getAttribute('aria-label')||'') + (e.className||'')))
+                .map(e => `${e.tagName}#${e.id} t=${e.title||e.getAttribute('aria-label')||''} h=${(e.getAttribute('href')||e.getAttribute('onclick')||'').slice(0,90)}`).slice(0, 25),
             tail: document.body.innerText.slice(-400)})""")
         print(f"  debug: {info}")
     return [rows.nth(i).inner_text() for i in range(rows.count())]
