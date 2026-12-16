@@ -92,7 +92,8 @@ def line_chart(dates, series: Sequence[dict], *, y_label: str = "", fmt: str = "
                suffix: str = "", height: int = 320, ref_line: dict | None = None,
                date_format: str = "%b %Y", tip_date_format: str | None = None,
                band: dict | None = None, categories: bool = False, step: bool = False) -> None:
-    """series: [{"label", "color", "values", optional "dashed": bool, "annotate": bool}]
+    """series: [{"label", "color", "values", optional "dashed": bool,
+                 "annotate": True | False | "latest" (end value only, for busy multi-line charts)}]
 
     date_format labels dates in annotations (D3 time format, e.g. "%b %-d, %Y" for weekly
     data); tip_date_format does the same in the hover tooltip and defaults to date_format.
@@ -391,7 +392,7 @@ function drawLine(spec, W, H) {
     placer.place(t, [0, -13, 22, 35, -26]);
   });
   spec.series.forEach(s => {
-    if (s.annotate === false) return;
+    if (s.annotate === false || s.annotate === "latest") return;   // "latest": end label only
     const idx = s.values.map((v, i) => [v, i]).filter(p => p[0] != null);
     if (idx.length < 3) return;
     const last = idx[idx.length - 1][1];

@@ -179,3 +179,25 @@ def test_long_email_is_trimmed(monkeypatch):
     monkeypatch.setattr(notify.requests, "get", lambda url, timeout, params: sent.update(params) or R())
     notify.send_email("s", "line\n" * 2000)
     assert len(sent["body"]) < notify.MAX_BODY + 200 and "Changes tab" in sent["body"]
+
+
+def test_derived_measures(data):
+    assert en.level("211") == "200s" and en.level("538") == "Graduate (500+)" and en.level("x") is None
+    assert en.time_block("Mon Wed Fri : 9:00 AM-9:50 AM") == "Before 10 AM"
+    assert en.time_block("Tue : 5:00 PM-7:30 PM") == "4–6 PM"
+    assert en.time_block("Mon : 7:30 PM-10:00 PM") == "6 PM and later"
+    assert en.time_block("To Be Announced") is None
+    assert en.meeting_days("Tue Thu : 9:30 AM-10:45 AM") == ["Tue", "Thu"]
+    snap = pd.DataFrame([dict(sec("1", "BUIS 260", 10), units=3.0), dict(sec("2", "ACCT 211", 25, 25, "Closed"), units=4.0)])
+    assert en.credit_hours(snap).to_dict() == {"ACCT": 100.0, "BUIS": 30.0}
+    for day, n in (("2026-12-14 06:50", 5), ("2026-12-14 20:50", 8), ("2026-12-15 06:50", 12)):
+        en.save_snapshot("Spring 2027", day, [sec("1", "BUIS 260", n)])
+    hist = en.load_history("Spring 2027")
+    s = en.subject_series(hist)
+    assert list(s.index) == ["2026-12-14", "2026-12-15"] and list(s["BUIS"]) == [8, 12]
+    assert en.days_before_start("2026-12-15 06:50", "2027-01-25") == 41
+    assert en.at_same_point(hist, "2027-01-25", 41)["BUIS"] == 12
+    assert en.at_same_point(hist, "2027-01-25", 100) is None
+    w = en.sections_to_watch(pd.DataFrame([dict(sec("1", "BUIS 260", 3), meetings="Mon : 9:00 AM-9:50 AM"),
+                                            dict(sec("2", "ACCT 211", 25, 25, "Closed"))]))
+    assert list(w["full"]["course"]) == ["ACCT 211"] and list(w["small"]["course"]) == ["BUIS 260"]

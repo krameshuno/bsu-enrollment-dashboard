@@ -322,3 +322,97 @@ def course_changes(before: pd.DataFrame, after: pd.DataFrame) -> pd.DataFrame:
     out["change"] = out["enrolled"] - out["before"]
     out["pct"] = out["change"] / out["before"].where(out["before"] > 0)
     return out.reset_index().sort_values("change", ascending=False)
+
+
+# ---------------------------------------------------------------------------
+# Derived measures for the growth and planning views
+# ---------------------------------------------------------------------------
+LEVELS = ["100s", "200s", "300s", "400s", "Graduate (500+)"]
+TIME_BLOCKS = ["Before 10 AM", "10 AM–12 PM", "12–2 PM", "2–4 PM", "4–6 PM", "6 PM and later"]
+WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+_TIME_RE = re.compile(r"(\d{1,2}):(\d{2})\s*(AM|PM)", re.I)
+
+
+def level(catalog) -> str | None:
+    m = re.match(r"(\d)", str(catalog))
+    if not m:
+        return None
+    d = int(m.group(1))
+    return "Graduate (500+)" if d >= 5 else (f"{d}00s" if d >= 1 else None)
+
+
+def start_hour(meetings) -> float | None:
+    m = _TIME_RE.search(str(meetings))
+    if not m:
+        return None
+    h = int(m.group(1)) % 12 + (12 if m.group(3).upper() == "PM" else 0)
+    return h + int(m.group(2)) / 60
+
+
+def time_block(meetings) -> str | None:
+    h = start_hour(meetings)
+    if h is None:
+        return None
+    for limit, name in ((10, TIME_BLOCKS[0]), (12, TIME_BLOCKS[1]), (14, TIME_BLOCKS[2]),
+                        (16, TIME_BLOCKS[3]), (18, TIME_BLOCKS[4])):
+        if h < limit:
+            return name
+    return TIME_BLOCKS[5]
+
+
+def meeting_days(meetings) -> list[str]:
+    return [d for d in WEEKDAYS if re.search(rf"\b{d}\b", str(meetings))]
+
+
+def is_scheduled(meetings) -> bool:
+    return start_hour(meetings) is not None
+
+
+def credit_hours(snap: pd.DataFrame) -> pd.Series:
+    """Student credit hours per subject: seats taken x course units."""
+    units = pd.to_numeric(snap["units"], errors="coerce").fillna(3.0)
+    return (snap["enrolled"].fillna(0) * units).groupby(snap["subject"]).sum()
+
+
+def subject_series(hist: pd.DataFrame, value: str = "enrolled") -> pd.DataFrame:
+    """Day-by-day totals per subject (each day's last collection): rows dates, columns subjects.
+
+    value: "enrolled", "capacity", or "fill" (enrolled / capacity)."""
+    daily = daily_last(hist)
+    if daily.empty:
+        return pd.DataFrame()
+    g = daily.groupby(["date", "subject"])[["enrolled", "capacity"]].sum()
+    if value == "fill":
+        out = (g["enrolled"] / g["capacity"].where(g["capacity"] > 0)).unstack()
+    else:
+        out = g[value].unstack(fill_value=0)
+    return out[[s for s in config.SUBJECTS if s in out.columns]]
+
+
+def days_before_start(day: str, first_class_day: str | None) -> int | None:
+    if not first_class_day:
+        return None
+    return (date.fromisoformat(first_class_day) - date.fromisoformat(str(day)[:10])).days
+
+
+def at_same_point(hist: pd.DataFrame, first_class_day: str | None, days_before: int) -> pd.Series | None:
+    """Seats per subject in a semester the given number of days before its classes started
+    (the last collection on or before that point), or None when it was not collected then."""
+    if not first_class_day or hist.empty:
+        return None
+    target = (date.fromisoformat(first_class_day) - pd.Timedelta(days=days_before).to_pytimedelta())
+    stamp = day_on_or_before(hist, target.isoformat())
+    if stamp is None or abs((date.fromisoformat(stamp[:10]) - target).days) > 3:
+        return None
+    return by_subject(snapshot(hist, stamp))["enrolled"]
+
+
+def sections_to_watch(snap: pd.DataFrame, small: int = 8) -> dict[str, pd.DataFrame]:
+    """Full or wait-listed sections (demand for another section) and small sections."""
+    s = snap.copy()
+    s["fill"] = s["enrolled"] / s["capacity"].where(s["capacity"] > 0)
+    full = s[(s["status"] != "Open") | (s["fill"] >= 1)]
+    low = s[(s["enrolled"].fillna(0) < small) & s["meetings"].map(is_scheduled)]
+    cols = ["course", "section", "title", "status", "enrolled", "capacity", "fill", "meetings"]
+    return {"full": full.sort_values("fill", ascending=False)[cols],
+            "small": low.sort_values("enrolled")[cols]}

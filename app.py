@@ -13,6 +13,7 @@ import pandas as pd
 import streamlit as st
 
 import importlib
+import json
 
 import config
 import d3charts as d3c
@@ -162,7 +163,10 @@ def insight() -> str:
 
 st.info(insight())
 
-tabs = st.tabs(["Overview", "Courses", "Trends", "Changes", "All sections", "Compare semesters"])
+tabs = st.tabs(["Overview", "Growth", "Courses", "Schedule", "Changes", "All sections",
+                "Compare semesters", "Data health"])
+upto = en.daily_last(hist[hist["date"] <= as_of])
+n_days = upto["date"].nunique()
 
 # ---------------------------------------------------------------------------
 # Overview
@@ -178,32 +182,143 @@ with tabs[0]:
         d3c.hbar_chart(list(subj.index), subj["fill"] * 100, fmt=".0f", suffix="%", signed=False,
                        colors=[SUBJECT_COLORS.get(s, d3c.BLUE) for s in subj.index], x_label="Seats filled")
 
-    st.subheader("When students are in class")
-    st.caption("Students enrolled by subject and meeting day. Online classes with no meeting time are left out.")
+    a, b = st.columns(2)
+    with a:
+        st.subheader("Student credit hours by subject")
+        st.caption("Seats taken times course units: the workload measure departments are usually judged on.")
+        sch = en.credit_hours(snap).reindex(subj.index).fillna(0)
+        d3c.hbar_chart(list(sch.index), sch, fmt=",.0f", signed=False,
+                       colors=[SUBJECT_COLORS.get(s, d3c.BLUE) for s in sch.index], x_label="Credit hours")
+    with b:
+        st.subheader("Sections by status")
+        status = snap.pivot_table(index="subject", columns="status", values="class_nbr", aggfunc="count", fill_value=0)
+        status = status.reindex(index=subj.index, columns=[c for c in ["Open", "Wait List", "Closed"] if c in status.columns])
+        heat(list(status.index), list(status.columns), status.values.tolist(), fmt=".0f",
+             legend_label="Sections", high_color=d3c.PURPLE, show_values="all", extremes=False, row_height=34)
 
-    def meeting_days(text: str) -> list[str]:
-        return [d for d in DAYS if re.search(rf"\b{d}\b", str(text))]
+# ---------------------------------------------------------------------------
+# Growth: how enrollment is rising over time
+# ---------------------------------------------------------------------------
+with tabs[1]:
+    if n_days < 2:
+        st.info(f"Growth charts fill in from the second day of collection (collection of {term} "
+                f"began {fmt_day(first_day)}). Each day adds a point, morning and night.")
+    else:
+        enr = en.subject_series(hist[hist["date"] <= as_of])
+        start_day, end_day = enr.index[0], enr.index[-1]
+        total_gain = enr.iloc[-1].sum() - enr.iloc[0].sum()
+        gains = (enr.iloc[-1] - enr.iloc[0]).sort_values(ascending=False)
+        st.markdown(f"**Since {short_day(start_day)}, seats taken in {term} changed by "
+                    f"{signed(total_gain)}.** Fastest growing: {gains.index[0]} ({signed(gains.iloc[0])}); "
+                    f"slowest: {gains.index[-1]} ({signed(gains.iloc[-1])}).")
 
-    grid = pd.DataFrame(0.0, index=subj.index, columns=DAYS)
-    for r in snap.itertuples():
-        for d in meeting_days(r.meetings):
-            grid.loc[r.subject, d] += r.enrolled if pd.notna(r.enrolled) else 0
-    grid = grid.loc[:, grid.sum() > 0]
-    if grid.size:
-        heat(list(grid.index), list(grid.columns), grid.values.tolist(), fmt=",.0f",
-                    legend_label="Students", high_color=d3c.BLUE, show_values="all", extremes=False,
-                    row_height=34)
+        st.subheader("Seats taken over time, by subject")
+        series = [{"label": s, "color": SUBJECT_COLORS.get(s, d3c.BLUE), "values": enr[s].tolist(), "annotate": "latest"}
+                  for s in enr.columns]
+        d3c.line_chart(list(enr.index), series, fmt=",.0f", date_format="%b %-d", y_label="Students")
 
-    st.subheader("Sections by status")
-    status = snap.pivot_table(index="subject", columns="status", values="class_nbr", aggfunc="count", fill_value=0)
-    status = status.reindex(index=subj.index, columns=[c for c in ["Open", "Wait List", "Closed"] if c in status.columns])
-    heat(list(status.index), list(status.columns), status.values.tolist(), fmt=".0f",
-                legend_label="Sections", high_color=d3c.PURPLE, show_values="all", extremes=False, row_height=34)
+        st.subheader("Total seats taken, all five subjects")
+        d3c.line_chart(list(enr.index), [{"label": "All subjects", "color": d3c.BLUE,
+                                          "values": enr.sum(axis=1).tolist()}],
+                       fmt=",.0f", date_format="%b %-d", y_label="Students")
+
+        st.subheader("Seats gained or lost each day")
+        st.caption("Blue: seats added that day. Orange: seats dropped. Each row is a subject.")
+        delta = enr.diff().iloc[1:]
+        d3c.heatmap(list(delta.columns), [short_day(d) for d in delta.index], delta.T.values.tolist(),
+                    fmt="+,.0f", signed=True, legend_label="Change", row_height=34)
+
+        a, b = st.columns(2)
+        with a:
+            st.subheader("Share of seats filled, over time")
+            fill = en.subject_series(hist[hist["date"] <= as_of], "fill") * 100
+            d3c.line_chart(list(fill.index), [{"label": s, "color": SUBJECT_COLORS.get(s, d3c.BLUE),
+                                               "values": fill[s].tolist(), "annotate": "latest"} for s in fill.columns],
+                           fmt=".0f", suffix="%", date_format="%b %-d", y_label="Seats filled")
+        with b:
+            st.subheader("Each subject's share of all seats")
+            share = enr.div(enr.sum(axis=1), axis=0) * 100
+            d3c.line_chart(list(share.index), [{"label": s, "color": SUBJECT_COLORS.get(s, d3c.BLUE),
+                                                "values": share[s].tolist(), "annotate": "latest"} for s in share.columns],
+                           fmt=".0f", suffix="%", date_format="%b %-d", y_label="Share of seats")
+
+        st.subheader("Open, wait-listed and closed sections over time")
+        st_counts = upto.groupby(["date", "status"])["class_nbr"].count().unstack(fill_value=0)
+        colors = {"Open": d3c.BLUE, "Wait List": d3c.GOLD, "Closed": d3c.ORANGE}
+        d3c.line_chart(list(st_counts.index), [{"label": c, "color": colors.get(c, d3c.PURPLE),
+                                                "values": st_counts[c].tolist(), "annotate": "latest"} for c in st_counts.columns],
+                       fmt=".0f", date_format="%b %-d", y_label="Sections")
+
+    if week is not None and week_day != as_of:
+        st.subheader(f"Courses that gained or lost the most since {short_day(week_day)}")
+        cc = en.course_changes(week, snap)
+        cc = cc[cc["change"] != 0]
+        movers = pd.concat([cc[cc["change"] > 0].head(10), cc[cc["change"] < 0].tail(8)])
+        if len(movers):
+            d3c.hbar_chart(list(movers["course"]), movers["change"], fmt=",.0f", x_label="Change in students")
+
+    st.subheader("Compared with past semesters at the same point")
+    first = info.get("first_class_day")
+    dbs = en.days_before_start(as_of, first)
+    rows = {}
+    for other in with_data:
+        if other == term:
+            continue
+        h = load_history(other)
+        same = en.at_same_point(h[h["subject"].isin(subjects)], terms[other].get("first_class_day"), dbs) if dbs is not None else None
+        if same is not None:
+            rows[other] = same
+    if rows and dbs is not None:
+        st.caption(f"{term} is {dbs} days before its first class. Each bar compares today's seats with "
+                   "that semester's seats the same number of days before its classes began.")
+        for other, same in rows.items():
+            diff = subj["enrolled"].sub(same.reindex(subj.index).fillna(0))
+            st.markdown(f"**Against {other}:** {signed(diff.sum())} seats overall")
+            d3c.hbar_chart(list(diff.index), diff, fmt=",.0f", x_label=f"Seats vs {other}")
+    else:
+        st.caption("This view compares this semester with earlier ones at the same number of days before "
+                   "classes start. It fills in as more semesters are collected from registration onward; "
+                   "the first full comparison will be Spring 2028 against Spring 2027.")
+
+    curves = {}
+    for other in with_data:
+        f_day = terms[other].get("first_class_day")
+        if not f_day:
+            continue
+        d = en.daily_last(load_history(other))
+        d = d[d["subject"].isin(subjects)]
+        tot = d.groupby("date")["enrolled"].sum()
+        if len(tot) >= 2:
+            curves[other] = {en.days_before_start(k, f_day): v for k, v in tot.items()}
+    if len(curves) >= 2:
+        st.subheader("Registration curves: seats taken by days before classes start")
+        xs = sorted({x for c in curves.values() for x in c}, reverse=True)
+        palette = [d3c.BLUE, d3c.MAGENTA, d3c.GOLD, d3c.PURPLE, d3c.ORANGE]
+        d3c.line_chart([str(x) for x in xs],
+                       [{"label": t, "color": palette[i % 5], "values": [c.get(x) for x in xs]}
+                        for i, (t, c) in enumerate(curves.items())],
+                       categories=True, fmt=",.0f", y_label="Students")
 
 # ---------------------------------------------------------------------------
 # Courses
 # ---------------------------------------------------------------------------
-with tabs[1]:
+with tabs[2]:
+    st.subheader("Seats taken by subject and course level")
+    st.caption("Shows how the student pipeline moves from introductory to upper-level and graduate courses.")
+    lv = snap.assign(level=snap["catalog"].map(en.level)).dropna(subset=["level"])
+    lvl = lv.pivot_table(index="subject", columns="level", values="enrolled", aggfunc="sum", fill_value=0)
+    lvl = lvl.reindex(index=subj.index, columns=[c for c in en.LEVELS if c in lvl.columns]).fillna(0)
+    heat(list(lvl.index), list(lvl.columns), lvl.values.tolist(), fmt=",.0f",
+         legend_label="Students", high_color=d3c.BLUE, show_values="all", extremes=False, row_height=34)
+
+    grad = lv.assign(kind=lv["level"].map(lambda x: "Graduate" if x.startswith("Graduate") else "Undergraduate"))
+    gk = grad.pivot_table(index="subject", columns="kind", values="enrolled", aggfunc="sum", fill_value=0)
+    if "Graduate" in gk.columns:
+        st.subheader("Graduate share of seats by subject")
+        gshare = (gk["Graduate"] / gk.sum(axis=1)).reindex(subj.index).fillna(0) * 100
+        d3c.hbar_chart(list(gshare.index), gshare, fmt=".0f", suffix="%", signed=False,
+                       colors=[SUBJECT_COLORS.get(s, d3c.BLUE) for s in gshare.index], x_label="Graduate seats")
+
     st.subheader("Seats filled in each course")
     st.caption("Each row is a course; the color shows the share of its seats taken, the label shows enrolled of limit.")
     cs = courses.sort_values(["subject", "course"])
@@ -212,39 +327,73 @@ with tabs[1]:
         [[None if pd.isna(f) else f * 100] for f in cs["fill"]], fmt=".0f", suffix="%",
         text=[[f"{int(e)}/{int(c)}"] for e, c in zip(cs["enrolled"], cs["capacity"])],
         legend_label="Seats filled", high_color=d3c.BLUE, show_values="all", row_height=22, extremes=False)
+
     st.subheader("Largest courses")
     top = courses.sort_values("enrolled", ascending=False).head(15)
     d3c.hbar_chart(list(top["course"]), top["enrolled"], fmt=",.0f", signed=False,
                    colors=[SUBJECT_COLORS.get(s, d3c.BLUE) for s in top["subject"]], x_label="Students")
 
+    st.subheader("Class sizes")
+    st.caption("How many sections have each number of students.")
+    bins = pd.cut(snap["enrolled"].fillna(0), [-1, 9, 19, 29, 39, 10_000],
+                  labels=["0–9", "10–19", "20–29", "30–39", "40+"])
+    size = snap.assign(size=bins).pivot_table(index="subject", columns="size", values="class_nbr",
+                                              aggfunc="count", fill_value=0, observed=False)
+    size = size.reindex(index=subj.index).fillna(0)
+    heat(list(size.index), [str(c) for c in size.columns], size.values.tolist(), fmt=".0f",
+         legend_label="Sections", high_color=d3c.PURPLE, show_values="all", extremes=False, row_height=34)
+
+    watch = en.sections_to_watch(snap)
+    a, b = st.columns(2)
+    fmt_cols = {"fill": st.column_config.ProgressColumn("Fill", format="percent", min_value=0, max_value=1)}
+    with a:
+        st.subheader("Full or wait-listed sections")
+        st.caption("Demand may justify another section.")
+        st.dataframe(watch["full"], hide_index=True, width="stretch", column_config=fmt_cols)
+    with b:
+        st.subheader("Small sections (under 8 students)")
+        st.caption("Scheduled sections with few students so far; online sections are left out.")
+        st.dataframe(watch["small"], hide_index=True, width="stretch", column_config=fmt_cols)
+
 # ---------------------------------------------------------------------------
-# Trends
+# Schedule
 # ---------------------------------------------------------------------------
-with tabs[2]:
-    upto = en.daily_last(hist[hist["date"] <= as_of])
-    daily = upto.groupby(["date", "subject"])["enrolled"].sum().unstack(fill_value=0)
-    if len(daily) < 2:
-        st.info(f"Trends appear once there are two days of data (collection began {fmt_day(first_day)}).")
-    else:
-        st.subheader("Students enrolled over time")
-        series = [{"label": "All subjects", "color": "#F4F4F4", "values": daily.sum(axis=1).tolist()}]
-        series += [{"label": s, "color": SUBJECT_COLORS.get(s, d3c.BLUE), "values": daily[s].tolist()}
-                   for s in daily.columns]
-        d3c.line_chart(list(daily.index), series, fmt=",.0f", date_format="%b %-d", y_label="Students")
-        st.subheader("Course enrollment day by day")
-        st.caption("Each row is a course; darker cells mean more students. The last 30 collection days are shown.")
-        cd = upto.groupby(["course", "date"])["enrolled"].sum().unstack().sort_index()
-        cd = cd.iloc[:, -30:]
-        heat(list(cd.index), [short_day(d) for d in cd.columns], cd.values.tolist(), fmt=",.0f",
-                    legend_label="Students", high_color=d3c.BLUE, row_height=20, missing_label="Not listed")
-        st.subheader("Daily change in students enrolled")
-        d3c.bar_chart(list(daily.index), daily.sum(axis=1).diff().fillna(0).tolist(), fmt="+,.0f",
-                      value_label="Change")
+with tabs[3]:
+    st.subheader("When students are in class")
+    st.caption("Seats taken by meeting day and start time. Online and to-be-announced sections are left out.")
+    grid = pd.DataFrame(0.0, index=en.TIME_BLOCKS, columns=en.WEEKDAYS)
+    for r in snap.itertuples():
+        block = en.time_block(r.meetings)
+        if block is None:
+            continue
+        for d in en.meeting_days(r.meetings):
+            grid.loc[block, d] += r.enrolled if pd.notna(r.enrolled) else 0
+    grid = grid.loc[:, grid.sum() > 0]
+    if grid.size:
+        heat(list(grid.index), list(grid.columns), grid.values.tolist(), fmt=",.0f",
+             legend_label="Students", high_color=d3c.BLUE, show_values="all", extremes=False, row_height=34)
+
+    st.subheader("Meeting days by subject")
+    days_grid = pd.DataFrame(0.0, index=subj.index, columns=en.WEEKDAYS)
+    for r in snap.itertuples():
+        for d in en.meeting_days(r.meetings):
+            days_grid.loc[r.subject, d] += r.enrolled if pd.notna(r.enrolled) else 0
+    days_grid = days_grid.loc[:, days_grid.sum() > 0]
+    heat(list(days_grid.index), list(days_grid.columns), days_grid.values.tolist(), fmt=",.0f",
+         legend_label="Students", high_color=d3c.BLUE, show_values="all", extremes=False, row_height=34)
+
+    st.subheader("Scheduled vs online or to be announced")
+    mode = snap.assign(mode=snap["meetings"].map(lambda m: "Scheduled meetings" if en.is_scheduled(m)
+                                                 else "Online or to be announced"))
+    md = mode.pivot_table(index="subject", columns="mode", values="enrolled", aggfunc="sum", fill_value=0)
+    md = md.reindex(index=subj.index).fillna(0)
+    heat(list(md.index), list(md.columns), md.values.tolist(), fmt=",.0f",
+         legend_label="Students", high_color=d3c.GOLD, show_values="all", extremes=False, row_height=34)
 
 # ---------------------------------------------------------------------------
 # Changes
 # ---------------------------------------------------------------------------
-with tabs[3]:
+with tabs[4]:
     if not prev_day:
         st.info("Changes appear after the second collection.")
     else:
@@ -279,7 +428,7 @@ with tabs[3]:
 # ---------------------------------------------------------------------------
 # All sections
 # ---------------------------------------------------------------------------
-with tabs[4]:
+with tabs[5]:
     table = snap.copy()
     table["Fill"] = table["enrolled"] / table["capacity"].where(table["capacity"] > 0)
     for label, base in (("Change (day)", prev if prev_day else None), ("Change (week)", week)):
@@ -300,7 +449,7 @@ with tabs[4]:
 # ---------------------------------------------------------------------------
 # Compare semesters
 # ---------------------------------------------------------------------------
-with tabs[5]:
+with tabs[6]:
     st.subheader("Students enrolled by subject in each semester")
     st.caption("Each semester's latest collection day. A semester still registering will keep rising.")
     rows = {}
@@ -330,6 +479,47 @@ with tabs[5]:
         heat(list(fdf.index), list(fdf.columns), fdf.values.tolist(), fmt=",.0f",
              legend_label="Final students", high_color=d3c.PURPLE, show_values="all",
              extremes=False, row_height=34)
+
+        if len(fin) >= 2:
+            st.subheader("Final enrollment trend by subject")
+            st.caption("Compare like with like: Fall with Fall, Spring with Spring.")
+            d3c.line_chart(list(fdf.columns), [{"label": s, "color": SUBJECT_COLORS.get(s, d3c.BLUE),
+                                                "values": fdf.loc[s].tolist()} for s in fdf.index],
+                           categories=True, fmt=",.0f", y_label="Final students")
+            fch = {tm: en.credit_hours(finals[finals["term"] == tm]) for tm in fin}
+            fcd = pd.DataFrame(fch).reindex(subjects).fillna(0)
+            st.subheader("Final student credit hours by semester")
+            heat(list(fcd.index), list(fcd.columns), fcd.values.tolist(), fmt=",.0f",
+                 legend_label="Credit hours", high_color=d3c.GOLD, show_values="all", extremes=False, row_height=34)
+
+# ---------------------------------------------------------------------------
+# Data health
+# ---------------------------------------------------------------------------
+with tabs[7]:
+    st.subheader("Collection status")
+    st.caption("Classes are read from Bowie State's class search every morning and night; a failed "
+               "collection keeps the last good data and is retried two hours later.")
+    rows = []
+    for tm in sorted(terms, key=en.term_key, reverse=True):
+        i = terms[tm]
+        rows.append({"Semester": tm,
+                     "Classes posted": "Yes" if i.get("available") else "Not yet",
+                     "Last checked": i.get("last_checked", ""),
+                     "Last collection": fmt_day(i["last_snapshot"]) if i.get("last_snapshot") else "",
+                     "Sections": i.get("sections"),
+                     "Final recorded": fmt_day(i["final_stamp"]) if i.get("final_stamp") else ""})
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+    last_run = json.loads(config.LAST_RUN_FILE.read_text()) if config.LAST_RUN_FILE.exists() else {}
+    if last_run:
+        failed = last_run.get("failed") or []
+        msg = (f"Last run: {fmt_day(last_run['date'])} ({last_run.get('mode', 'daily')}), collected "
+               f"{', '.join(last_run.get('collected', [])) or 'nothing new'}.")
+        (st.warning if failed else st.success)(msg + (f" Failed: {', '.join(failed)}; a retry is scheduled." if failed else ""))
+    missing = snap[snap["enrolled"].isna()]
+    if len(missing):
+        st.warning(f"{len(missing)} sections in this view have no enrollment reading.")
+    st.caption(f"{len(with_data)} semesters on file, {hist['date'].nunique()} collections of {term}. "
+               "Every collection is also stored in Firebase (Cloud Firestore).")
 
 st.caption("Source: Bowie State University class search (pcs.bowiestate.edu), read once a day. "
            "Enrolled counts seats, so a student in two of these courses counts twice.")
