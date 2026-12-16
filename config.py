@@ -1,4 +1,4 @@
-"""Settings for the Bowie State business course enrollment dashboard."""
+"""Settings for the AFISE dashboard (Bowie State course enrollment)."""
 
 from __future__ import annotations
 

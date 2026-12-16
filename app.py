@@ -1,4 +1,4 @@
-"""Bowie State business course enrollment dashboard (Streamlit).
+"""AFISE dashboard: Bowie State course enrollment (Streamlit).
 
 Reads the daily snapshots in data/terms/ written by collect.py. The term menu holds every
 semester on file, so past semesters stay one click away; the dashboard opens on the
@@ -16,9 +16,17 @@ import config
 import d3charts as d3c
 import enrollment as en
 
-st.set_page_config(page_title="BSU business course enrollment", page_icon="🎓", layout="wide")
+st.set_page_config(page_title="AFISE dashboard", page_icon="🎓", layout="wide")
+
 
 SUBJECT_COLORS = dict(zip(config.SUBJECTS, [d3c.BLUE, d3c.MAGENTA, d3c.GOLD, d3c.PURPLE, d3c.ORANGE]))
+
+
+def heat(*args, **kw):
+    """Count heat maps: one-sided color scale from dark to the subject blue."""
+    d3c.heatmap(*args, sequential=True, **kw)
+
+
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 
@@ -55,7 +63,7 @@ def pct(x) -> str:
 terms = load_terms()
 with_data = sorted([t for t, i in terms.items() if i.get("last_snapshot")], key=en.term_key, reverse=True)
 
-st.title("Bowie State business course enrollment")
+st.title("AFISE dashboard")
 st.caption("Accounting, Business Information Systems, Economics, Finance, and Information Systems "
            "sections from Bowie State's public class search, collected every morning.")
 
@@ -170,14 +178,14 @@ with tabs[0]:
             grid.loc[r.subject, d] += r.enrolled if pd.notna(r.enrolled) else 0
     grid = grid.loc[:, grid.sum() > 0]
     if grid.size:
-        d3c.heatmap(list(grid.index), list(grid.columns), grid.values.tolist(), fmt=",.0f",
+        heat(list(grid.index), list(grid.columns), grid.values.tolist(), fmt=",.0f",
                     legend_label="Students", high_color=d3c.BLUE, show_values="all", extremes=False,
                     row_height=34)
 
     st.subheader("Sections by status")
     status = snap.pivot_table(index="subject", columns="status", values="class_nbr", aggfunc="count", fill_value=0)
     status = status.reindex(index=subj.index, columns=[c for c in ["Open", "Wait List", "Closed"] if c in status.columns])
-    d3c.heatmap(list(status.index), list(status.columns), status.values.tolist(), fmt=".0f",
+    heat(list(status.index), list(status.columns), status.values.tolist(), fmt=".0f",
                 legend_label="Sections", high_color=d3c.PURPLE, show_values="all", extremes=False, row_height=34)
 
 # ---------------------------------------------------------------------------
@@ -187,7 +195,7 @@ with tabs[1]:
     st.subheader("Seats filled in each course")
     st.caption("Each row is a course; the color shows the share of its seats taken, the label shows enrolled of limit.")
     cs = courses.sort_values(["subject", "course"])
-    d3c.heatmap(
+    heat(
         list(cs["course"] + "  " + cs["title"].str.slice(0, 28)), ["Seats filled"],
         [[None if pd.isna(f) else f * 100] for f in cs["fill"]], fmt=".0f", suffix="%",
         text=[[f"{int(e)}/{int(c)}"] for e, c in zip(cs["enrolled"], cs["capacity"])],
@@ -215,7 +223,7 @@ with tabs[2]:
         st.caption("Each row is a course; darker cells mean more students. The last 30 collection days are shown.")
         cd = upto.groupby(["course", "date"])["enrolled"].sum().unstack().sort_index()
         cd = cd.iloc[:, -30:]
-        d3c.heatmap(list(cd.index), [short_day(d) for d in cd.columns], cd.values.tolist(), fmt=",.0f",
+        heat(list(cd.index), [short_day(d) for d in cd.columns], cd.values.tolist(), fmt=",.0f",
                     legend_label="Students", high_color=d3c.BLUE, row_height=20, missing_label="Not listed")
         st.subheader("Daily change in students enrolled")
         d3c.bar_chart(list(daily.index), daily.sum(axis=1).diff().fillna(0).tolist(), fmt="+,.0f",
@@ -291,7 +299,7 @@ with tabs[5]:
             rows[tm] = en.by_subject(en.snapshot(h))["enrolled"]
     comp = pd.DataFrame(rows).reindex(subjects).fillna(0)
     if comp.shape[1]:
-        d3c.heatmap(list(comp.index), list(comp.columns), comp.values.tolist(), fmt=",.0f",
+        heat(list(comp.index), list(comp.columns), comp.values.tolist(), fmt=",.0f",
                     legend_label="Students", high_color=d3c.BLUE, show_values="all", extremes=False, row_height=34)
         d3c.hbar_chart(list(comp.columns), comp.sum().tolist(), fmt=",.0f", signed=False,
                        highlight=[term], x_label="Students, all selected subjects")

@@ -63,7 +63,7 @@ jobs:
     env:
       EMAIL_API_URL: ${{ secrets.EMAIL_API_URL }}
       EMAIL_SOURCE: ${{ secrets.EMAIL_SOURCE }}
-      EMAIL_SENDER_NAME: ${{ vars.EMAIL_SENDER_NAME || 'BSU enrollment dashboard' }}
+      EMAIL_SENDER_NAME: ${{ vars.EMAIL_SENDER_NAME || 'AFISE dashboard' }}
       EMAIL_TO: ${{ secrets.EMAIL_TO || vars.EMAIL_TO }}
       TEST_EMAIL: ${{ inputs.test_email }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

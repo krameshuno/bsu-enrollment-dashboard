@@ -153,7 +153,8 @@ def heatmap(rows: Sequence[str], cols: Sequence, values, *, cols_are_dates: bool
             low_color: str = ORANGE, high_color: str = BLUE, row_height: int = 24,
             clamp_quantile: float = 0.95, show_values: str = "auto", signed: bool = False,
             hide=None, calendar: bool = False, text=None, tips=None, extremes: bool = True,
-            legend_ticks: Sequence[str] | None = None, missing_label: str = "Not published") -> None:
+            legend_ticks: Sequence[str] | None = None, missing_label: str = "Not published",
+            sequential: bool = False) -> None:
     """values: list of rows, each a list of numbers (None = not published).
 
     low_color is used below `center`, high_color above it. Extreme values beyond the
@@ -175,7 +176,7 @@ def heatmap(rows: Sequence[str], cols: Sequence, values, *, cols_are_dates: bool
         "showValues": show_values, "signed": signed, "calendar": calendar,
         "hide": hide or [[False] * len(cols) for _ in rows],
         "text": text, "tips": tips, "extremes": extremes, "legendTicks": legend_ticks,
-        "missingLabel": missing_label,
+        "missingLabel": missing_label, "sequential": sequential,
     }, height)
 
 
@@ -551,9 +552,13 @@ function drawHeatmap(spec, W, H) {
   if (!flat.length) { g.append("text").attr("fill", THEME.muted).text("No data in this range"); return; }
   const c = spec.center || 0;
   const span = d3.quantile(flat.map(d => Math.abs(d.v - c)).sort(d3.ascending), spec.clampQuantile || 0.95) || 1;
-  const interp = d3.piecewise(d3.interpolateLab, [spec.lowColor, THEME.neutral, spec.highColor]);
+  const seq = !!spec.sequential;
+  const top = seq ? (d3.max(flat, d => d.v) || 1) : 0;
+  const interp = seq ? d3.interpolateLab("#262A33", spec.highColor)
+                     : d3.piecewise(d3.interpolateLab, [spec.lowColor, THEME.neutral, spec.highColor]);
   // Square-root mapping lifts small differences off the neutral midpoint.
-  const color = v => { const d = (v - c) / span; return interp(0.5 + 0.5 * Math.sign(d) * Math.sqrt(Math.min(1, Math.abs(d)))); };
+  const color = seq ? (v => interp(Math.sqrt(Math.max(0, v) / top)))
+                    : (v => { const d = (v - c) / span; return interp(0.5 + 0.5 * Math.sign(d) * Math.sqrt(Math.min(1, Math.abs(d)))); });
 
   const x = d3.scaleBand().domain(d3.range(cols.length)).range([0, w]).paddingInner(cols.length > 30 ? 0.06 : 0.08);
   const y = d3.scaleBand().domain(d3.range(rows.length)).range([0, h]).paddingInner(0.1);
@@ -619,12 +624,14 @@ function drawHeatmap(spec, W, H) {
   const lgW = Math.min(220, w * 0.4), lgX = w - lgW, lgY = -34;
   const gid = "lg" + Math.random().toString(36).slice(2);
   const lg = defs.append("linearGradient").attr("id", gid);
-  d3.range(0, 1.0001, 0.1).forEach(t => lg.append("stop").attr("offset", t).attr("stop-color", interp(t)));
+  d3.range(0, 1.0001, 0.1).forEach(t => lg.append("stop").attr("offset", t).attr("stop-color", seq ? interp(Math.sqrt(t)) : interp(t)));
   g.append("rect").attr("x", lgX).attr("y", lgY).attr("width", lgW).attr("height", 9).attr("rx", 2).attr("fill", `url(#${gid})`);
   const lf = makeFmt(spec);
-  [[0, c - span, "start"], [0.5, c, "middle"], [1, c + span, "end"]].forEach(([t, v, a], k) =>
+  const stops = seq ? [[0, 0, "start"], [0.5, top / 2, "middle"], [1, top, "end"]]
+                    : [[0, c - span, "start"], [0.5, c, "middle"], [1, c + span, "end"]];
+  stops.forEach(([t, v, a], k) =>
     g.append("text").attr("x", lgX + t * lgW).attr("y", lgY + 22).attr("text-anchor", a).attr("fill", THEME.muted)
-      .attr("font-size", 11).text(spec.legendTicks ? spec.legendTicks[k] : (t === 0 ? "≤ " : t === 1 ? "≥ " : "") + lf(v)));
+      .attr("font-size", 11).text(spec.legendTicks ? spec.legendTicks[k] : (!seq && t === 0 ? "≤ " : !seq && t === 1 ? "≥ " : "") + lf(v)));
   if (spec.legendLabel) g.append("text").attr("x", lgX - 10).attr("y", lgY + 8).attr("text-anchor", "end")
     .attr("fill", THEME.muted).attr("font-size", 11.5).text(spec.legendLabel);
   if (hasMissing) {

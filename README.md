@@ -1,4 +1,6 @@
-# Bowie State business course enrollment dashboard
+# AFISE dashboard
+
+Enrollment for Bowie State AFISE courses.
 
 Live dashboard: https://bowie-state-business-enrollment.streamlit.app
 
