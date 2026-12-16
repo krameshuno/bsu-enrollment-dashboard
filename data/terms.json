@@ -9,7 +9,7 @@
     "sections": 97,
     "enrolled": 1771,
     "capacity": 2601,
-    "last_snapshot": "2026-12-16 00:57"
+    "last_snapshot": "2026-12-16 01:11"
   },
   "Spring 2027": {
     "available": true,
@@ -19,9 +19,9 @@
     "first_class_day": "2027-01-25",
     "last_class_day": "2027-05-10",
     "sections": 98,
-    "enrolled": 962,
+    "enrolled": 963,
     "capacity": 2450,
-    "last_snapshot": "2026-12-16 00:51"
+    "last_snapshot": "2026-12-16 01:11"
   },
   "Summer 2027": {
     "available": false,

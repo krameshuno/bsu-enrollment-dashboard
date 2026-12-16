@@ -1,7 +1,13 @@
 {
-  "date": "2026-12-16 00:57",
+  "date": "2026-12-16 01:11",
   "collected": [
-    "Fall 2026"
+    "Fall 2026",
+    "Spring 2027",
+    "Summer 2027",
+    "Fall 2027",
+    "Spring 2028",
+    "Summer 2028",
+    "Fall 2028"
   ],
   "failed": []
 }
