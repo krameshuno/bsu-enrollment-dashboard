@@ -198,7 +198,7 @@ PAGE = r"""<!doctype html>
 const DATA = JSON.parse(document.getElementById("data").textContent);
 const TEMPLATE = __TEMPLATE__;
 const C = __COLORS__;
-const SUBJ_COLORS = {ACCT: C.blue, BUIS: C.magenta, ECON: C.gold, FINA: C.purple, INSS: C.orange, PHIS: C.gold, PHIT: C.purple};
+const SUBJ_COLORS = {ACCT: C.blue, BUIS: C.magenta, ECON: C.gold, FINA: C.purple, INSS: C.orange, DANL: "#009D9A", PHIS: C.gold, PHIT: C.purple};
 const TABS = ["Overview", "Growth", "Courses", "Schedule", "Rooms", "Changes", "All sections",
               "Compare semesters", "PHIS & PHIT", DATA.faculty, "Data health"];
 let state = {term: DATA.newest || (DATA.terms[0] || {}).name, subjects: Object.keys(DATA.subjects), tab: "Overview"};
@@ -525,6 +525,10 @@ const RENDER = {
     const ksub = [...Object.keys(DATA.subjects), ...Object.keys(DATA.extra)].filter(s => secs.some(x => x.s === s));
     heat(box(kb), ksub, kinds, ksub.map(s => kinds.map(k => sum(secs.filter(x => x.s === s && kind(x) === k).map(x => x.e)))), {legend: "Registrations", rowHeight: 34});
     add(p, "p", "Graduate means course numbers 500 and above. Rows are subjects (BUIS, INSS, PHIS, PHIT and any other subject taught).", "cap");
+    const ms = [...secs].sort((a, b) => (b.e || 0) - (a.e || 0));
+    add(p, "h2", "Registrations in each class");
+    hbar(box(p), ms.map(x => `${x.c}-${x.sec} (${fmt(x.e || 0)}/${fmt(x.cap || 0)})`), ms.map(x => x.e || 0), {colors: ms.map(x => SUBJ_COLORS[x.s] || C.blue), xLabel: "Registrations"});
+    add(p, "p", "Each bar is one section, with registrations / seat limit. Cross-listed sections appear as separate bars.", "cap");
     if (t.dates.length >= 2) { add(p, "h2", "Registrations over time"); line(box(p), t.dates, [{label: "Registrations", color: C.blue, values: t.mine_daily}], {yLabel: "Registrations"}); }
   },
   "Data health"(p) {

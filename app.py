@@ -35,7 +35,8 @@ st.markdown("""<style>
 </style>""", unsafe_allow_html=True)
 
 
-SUBJECT_COLORS = dict(zip(config.SUBJECTS, [d3c.BLUE, d3c.MAGENTA, d3c.GOLD, d3c.PURPLE, d3c.ORANGE]))
+SUBJECT_COLORS = dict(zip(config.SUBJECTS, [d3c.BLUE, d3c.MAGENTA, d3c.GOLD, d3c.PURPLE, d3c.ORANGE, "#009D9A"]))
+SUBJECT_COLORS.update({"PHIS": d3c.GOLD, "PHIT": d3c.PURPLE})
 
 
 def heat(*args, **kw):
@@ -666,6 +667,14 @@ with tabs[9]:
                  high_color=d3c.BLUE, show_values="all", extremes=False, row_height=34)
         st.caption("Graduate means course numbers 500 and above. Rows are subjects (BUIS, INSS, PHIS, PHIT and "
                    "any other subject you teach).")
+
+        st.subheader("Registrations in each class")
+        ms = msnap.sort_values("enrolled", ascending=False)
+        labels = [f"{r.course}-{r.section} ({int(r.enrolled or 0)}/{int(r.capacity or 0)})" for r in ms.itertuples()]
+        d3c.hbar_chart(labels, ms["enrolled"].fillna(0).tolist(), fmt=",.0f", signed=False,
+                       colors=[SUBJECT_COLORS.get(s, d3c.BLUE) for s in ms["subject"]], x_label="Registrations")
+        st.caption("Each bar is one section, with registrations / seat limit. Cross-listed sections appear as "
+                   "separate bars.")
 
         mser = mall[mall["date"] <= as_of]
         mdaily = en.daily_last(mser).groupby("date")["enrolled"].sum()
