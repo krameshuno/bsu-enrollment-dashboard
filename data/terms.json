@@ -1,4 +1,8 @@
 {
+  "Fall 2026": {
+    "available": false,
+    "first_seen": "2026-12-16"
+  },
   "Spring 2027": {
     "available": true,
     "first_seen": "2026-12-16",
@@ -9,7 +13,7 @@
     "sections": 95,
     "enrolled": 934,
     "capacity": 2375,
-    "last_snapshot": "2026-12-16"
+    "last_snapshot": "2026-12-16 00:33"
   },
   "Summer 2027": {
     "available": false,
