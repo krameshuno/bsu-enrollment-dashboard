@@ -130,18 +130,42 @@ def choose_term(page: Page, term: str) -> bool:
     return True
 
 
+def _results_for(page: Page, subject: str) -> str:
+    """'ok' once the results list shows this subject, 'none' for no classes, '' while loading."""
+    return page.evaluate("""s => {
+        const t = document.body.innerText;
+        if (/No classes found|no classes available|\\b0 results/i.test(t)) return 'none';
+        const row = document.querySelector("tr[id^='DESCR100$0_row_']");
+        return row && row.innerText.trim().startsWith(s + ' ') ? 'ok' : '';
+    }""", subject)
+
+
 def search_subject(page: Page, subject: str) -> list[str]:
     """Search one subject in the chosen term; returns each result row's text."""
-    page.evaluate("""s => {
-        const sel = document.getElementById('BW_CLSRCH_WRK2_SUBJECT');
-        if (![...sel.options].some(o => o.value === s)) sel.add(new Option(s, s));
-        sel.value = s; addchg_win0(sel);
-        submitAction_win0(document.win0, 'BW_CLSRCH_WRK_SSR_PB_SEARCH');
-    }""", subject)
-    settle(page, 1200)
-    body = page.inner_text("body")
-    if dismiss_message(page) or "No classes found" in body:
+    state = ""
+    for attempt in range(3):
+        page.evaluate("""s => {
+            const sel = document.getElementById('BW_CLSRCH_WRK2_SUBJECT');
+            if (![...sel.options].some(o => o.value === s)) sel.add(new Option(s, s));
+            sel.value = s; addchg_win0(sel);
+            submitAction_win0(document.win0, 'BW_CLSRCH_WRK_SSR_PB_SEARCH');
+        }""", subject)
+        settle(page, 800)
+        for _ in range(60):                      # the old subject's rows linger briefly
+            state = _results_for(page, subject)
+            if state:
+                break
+            page.wait_for_timeout(500)
+        if state:
+            break
+        dismiss_message(page)
+    if state != "ok":
+        dismiss_message(page)
+        if state == "":
+            snap(page, f"search-{subject}")
+            raise RuntimeError(f"The {subject} search did not show {subject} classes.")
         return []
+    body = page.inner_text("body")
     expected = en.parse_count(body)
     rows = page.locator("tr[id^='DESCR100$0_row_']")
     for _ in range(15):                          # long lists load more rows as they scroll
@@ -204,7 +228,11 @@ def collect_term(page: Page, term: str) -> list[dict] | None:
         return None
     sections = []
     for subject in config.SUBJECTS:
-        rows = search_subject(page, subject)
+        try:
+            rows = search_subject(page, subject)
+        except Exception as exc:
+            print(f"{term} {subject}: {exc}")
+            raise
         print(f"{term} {subject}: {len(rows)} sections")
         for i, text in enumerate(rows):
             row = en.parse_result_row(text)
