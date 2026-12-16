@@ -219,7 +219,7 @@ def parse_details(text: str) -> dict:
         # Special-topics classes list the room after the instructor line instead.
         after = [l for j, l in enumerate(lines) if j > 0 and lines[j - 1].lower().startswith("instructor")
                  and not l.lower().startswith("instructor")]
-        locs = [l for l in locs if "see topic" not in l.lower()] + after
+        locs = [l for l in locs if "see topic" not in l.lower()] + after or ["Not listed"]
     locs = list(dict.fromkeys(locs))                       # keep order, drop repeats
     if locs:
         out["location"] = "; ".join(locs)

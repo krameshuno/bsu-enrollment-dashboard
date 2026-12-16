@@ -5,7 +5,7 @@ both change data/. Instead of a git rebase that stops on conflicts, this takes t
 data from GitHub and merges this run's files into it:
     history and finals CSVs   rows from both, this run's row winning for the same section and time
     terms.json                per semester, the version checked most recently wins
-    last_run.json             this run's
+    last_run.json, finals/    this run's
 
     python commit_data.py "Enrollment snapshot 2026-12-16"
 """
@@ -60,7 +60,8 @@ def merge_into(saved: Path) -> None:
         rel = src.relative_to(saved)
         dst = DATA / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
-        if not dst.exists() or rel.name == "last_run.json":
+        if not dst.exists() or rel.name == "last_run.json" or rel.parts[0] == "finals":
+            # A semester's final file is replaced whole by a newer final collection.
             shutil.copy2(src, dst)
         elif rel.name == "terms.json":
             merged = merge_terms(json.loads(dst.read_text()), json.loads(src.read_text()))
