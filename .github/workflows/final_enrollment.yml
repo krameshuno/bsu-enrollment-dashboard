@@ -1,0 +1,85 @@
+name: Final enrollment
+
+# Once per semester: the first morning after a semester's last class day, collect that
+# semester one more time and store it as its final enrollment (Firebase "finals" and
+# data/finals/). These finals are the record for comparing semesters and predicting the
+# next one. The daily check is cheap: it skips the browser unless a semester just ended.
+
+on:
+  schedule:
+    - cron: "20 9 * * *"       # 9:20 a.m. New York time
+      timezone: "America/New_York"
+  workflow_dispatch:
+    inputs:
+      term:
+        description: "Force a final collection of one semester, for example Fall 2026"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: update-enrollment        # never at the same time as the daily collection
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Has a semester ended without its final collection?
+        id: check
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -n "${{ inputs.term }}" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          pip install -q pandas==3.0.5 firebase-admin==7.8.0
+          python check_jobs.py final
+
+  final:
+    needs: check
+    if: needs.check.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      EMAIL_API_URL: ${{ secrets.EMAIL_API_URL }}
+      EMAIL_SOURCE: ${{ secrets.EMAIL_SOURCE }}
+      EMAIL_SENDER_NAME: ${{ vars.EMAIL_SENDER_NAME || 'AFISE dashboard' }}
+      EMAIL_TO: ${{ secrets.EMAIL_TO || vars.EMAIL_TO }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies and a headless browser
+        run: |
+          pip install -r requirements.txt playwright==1.49.1 firebase-admin==7.8.0
+          python -m playwright install --with-deps chromium
+      - name: Collect final enrollment
+        id: collect
+        continue-on-error: true
+        run: python collect.py --final "${{ inputs.term }}"
+      - name: Commit
+        run: |
+          git config user.name "krameshuno"
+          git config user.email "krameshuno@users.noreply.github.com"
+          git add data
+          if ! git diff --cached --quiet; then
+            git commit -m "Final enrollment $(TZ=America/New_York date +%Y-%m-%d)"
+            git pull --rebase --quiet && git push
+          fi
+      - name: Email the final numbers
+        env:
+          COLLECT_OUTCOME: ${{ steps.collect.outcome }}
+        run: python notify.py final

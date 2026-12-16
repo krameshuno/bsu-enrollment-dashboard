@@ -67,6 +67,14 @@ def should_collect(name: str, terms: dict, today: date) -> bool:
     return True
 
 
+def needs_final(name: str, terms: dict, today: date) -> bool:
+    """A semester gets its final collection once, the first run after its last class day."""
+    info = terms.get(name, {})
+    last_day = info.get("last_class_day")
+    return (tracked(name) and bool(last_day) and not info.get("final_stamp")
+            and today > date.fromisoformat(last_day))
+
+
 def default_term(terms: dict) -> str | None:
     """The newest term that has classes posted: the dashboard opens on it, so it moves
     to the next semester as soon as that semester's classes appear."""
@@ -192,6 +200,28 @@ def save_snapshot(term: str, day: str, sections: list[dict]) -> pd.DataFrame:
     path.parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(path, index=False)
     return out
+
+
+def finals_path(term: str) -> Path:
+    return config.DATA_DIR / "finals" / f"{term_slug(term)}.csv"
+
+
+def save_final(term: str, stamp: str, snap: pd.DataFrame) -> None:
+    """Keep a semester's final enrollment in data/finals/ as well (a copy beside Firebase)."""
+    path = finals_path(term)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    out = snap.copy()
+    out["date"] = stamp
+    out[config.COLUMNS].to_csv(path, index=False)
+
+
+def load_finals() -> pd.DataFrame:
+    """Every semester's final enrollment, one row per section, for comparison and prediction."""
+    files = sorted((config.DATA_DIR / "finals").glob("*.csv"))
+    if not files:
+        return pd.DataFrame(columns=config.COLUMNS)
+    return pd.concat([pd.read_csv(f, dtype={"class_nbr": str, "section": str, "catalog": str})
+                      for f in files], ignore_index=True)
 
 
 def snapshot(hist: pd.DataFrame, day: str | None = None) -> pd.DataFrame:

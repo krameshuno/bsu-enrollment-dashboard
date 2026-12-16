@@ -61,6 +61,31 @@ service URL stay out of the code.
 
 Without them the daily report is written to the run's summary page.
 
+## Firebase storage (free Spark plan)
+
+Every collection is also written to Cloud Firestore, which keeps the history outside the
+repository for later analysis and prediction:
+
+| Collection | Contents |
+| --- | --- |
+| `terms/{year-season}` | semester dates, availability, latest totals, final totals |
+| `snapshots/{year-season}_{time}` | one document per run per semester with every section, totals, and per-subject sums |
+| `finals/{year-season}` | the semester's final enrollment, taken once the morning after its last class day, with per-course sums |
+| `failed_jobs/{id}` | a collection that failed (term, time, error); `pending` until a retry succeeds, then `resolved` |
+
+Firestore on the free plan cannot start a job by itself (that needs Cloud Functions on the
+paid plan), so the retry runs at 8:50 a.m. and 10:50 p.m. read `failed_jobs`, collect only
+the failed semesters, and mark them resolved. `final_enrollment.yml` checks every morning
+whether a semester has ended without its final collection. A day of runs costs about ten
+writes, far inside the free plan's 20,000 writes per day and 1 GB of storage.
+
+Setup: create a Firebase project on the Spark plan, add a Cloud Firestore database, create a
+service account key (Project settings, Service accounts, Generate new private key), and save
+the whole JSON file as the repository secret `FIREBASE_SERVICE_ACCOUNT`. Then run the
+"Upload history to Firebase" workflow once to copy the data collected so far. Without the
+secret everything still works from the CSV files in `data/`, and finals are also kept in
+`data/finals/`.
+
 ## Running locally
 
 ```

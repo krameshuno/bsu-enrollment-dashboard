@@ -307,5 +307,20 @@ with tabs[5]:
         d3c.hbar_chart(list(comp.columns), comp.sum().tolist(), fmt=",.0f", signed=False,
                        highlight=[term], x_label="Students, all selected subjects")
 
+    finals = en.load_finals()
+    finals = finals[finals["subject"].isin(subjects)] if len(finals) else finals
+    st.subheader("Final enrollment of past semesters")
+    if finals.empty:
+        st.caption("Each semester's final numbers are recorded once, the morning after its last class "
+                   "day. They will appear here and form the record for predicting future enrollment.")
+    else:
+        st.caption("Taken once, the morning after each semester's last class day.")
+        fin = {tm: en.by_subject(finals[finals["term"] == tm])["enrolled"]
+               for tm in sorted(finals["term"].unique(), key=en.term_key)}
+        fdf = pd.DataFrame(fin).reindex(subjects).fillna(0)
+        heat(list(fdf.index), list(fdf.columns), fdf.values.tolist(), fmt=",.0f",
+             legend_label="Final students", high_color=d3c.PURPLE, show_values="all",
+             extremes=False, row_height=34)
+
 st.caption("Source: Bowie State University class search (pcs.bowiestate.edu), read once a day. "
            "Enrolled counts seats, so a student in two of these courses counts twice.")

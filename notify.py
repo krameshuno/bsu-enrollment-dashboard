@@ -163,8 +163,45 @@ def build_report(before: dict) -> tuple[str, str, int]:
     return subject, body, total
 
 
+def build_final_report() -> tuple[str, str]:
+    """Email for the end-of-semester collection: each semester's final numbers."""
+    last = json.loads(config.LAST_RUN_FILE.read_text()) if config.LAST_RUN_FILE.exists() else {}
+    terms = en.load_terms()
+    finals = en.load_finals()
+    blocks = []
+    for term in last.get("collected", []):
+        if term in last.get("failed", []) or finals.empty:
+            continue
+        snap = finals[finals["term"] == term]
+        if snap.empty:
+            continue
+        t = en.totals(snap)
+        lines = [f"{term.upper()} FINAL ENROLLMENT",
+                 f"{t['enrolled']:,} seats taken in {t['sections']} sections "
+                 f"({t['fill']:.0%} of {t['capacity']:,} seats)." if t["fill"] else ""]
+        for s, r in en.by_subject(snap).iterrows():
+            lines.append(f"  {s}: {int(r['enrolled']):,} enrolled, {int(r['sections'])} sections")
+        season = en.parse_term(term)[0]
+        earlier = sorted((x for x in finals["term"].unique()
+                          if x != term and en.parse_term(x)[0] == season and en.term_key(x) < en.term_key(term)),
+                         key=en.term_key)
+        if earlier:
+            prev = en.totals(finals[finals["term"] == earlier[-1]])
+            lines.append(f"Compared with {earlier[-1]}: {_signed(t['enrolled'] - prev['enrolled'])} seats.")
+        blocks.append("\n".join(lines))
+    problems = []
+    if os.environ.get("COLLECT_OUTCOME") == "failure" or last.get("failed"):
+        problems.append("The final collection had trouble with: " + ", ".join(last.get("failed", []) or ["the class search"])
+                        + ". It is recorded as a failed job and tried again tomorrow morning.")
+    subject = "AFISE dashboard: final enrollment " + ", ".join(t for t in last.get("collected", []) if t not in last.get("failed", []))
+    return subject, "\n\n".join(blocks + problems + [f"Dashboard: {config.APP_URL}"])
+
+
 def main(argv: list[str]) -> int:
     cmd = argv[1] if len(argv) > 1 else "report"
+    if cmd == "final":
+        send_email(*build_final_report())
+        return 0
     if cmd == "snapshot":
         take_snapshot()
         return 0

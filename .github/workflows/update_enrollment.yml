@@ -9,8 +9,8 @@ on:
       timezone: "America/New_York"
     - cron: "50 20 * * *"      # 8:50 p.m.
       timezone: "America/New_York"
-    # Retries two hours later. They run only if the last collection had a problem (the
-    # class search was down or a term failed); otherwise they stop right away.
+    # Retries two hours later. They run only if a collection failed (recorded in Firebase's
+    # failed_jobs collection and in data/last_run.json); otherwise they stop right away.
     - cron: "50 8 * * *"       # 8:50 a.m. retry
       timezone: "America/New_York"
     - cron: "50 22 * * *"      # 10:50 p.m. retry
@@ -21,6 +21,11 @@ on:
         description: "Who started the run (the outside timer sends outside-timer)"
         type: string
         default: manual
+      mode:
+        description: "daily = running and upcoming semesters; retry = only failed ones; final = ended semesters"
+        type: choice
+        options: [daily, retry, final]
+        default: daily
       term:
         description: "Collect one term only, for example Spring 2027 (blank = all running and upcoming terms)"
         type: string
@@ -49,23 +54,25 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
       - name: Decide whether this run is needed
         id: check
         env:
           GH_TOKEN: ${{ github.token }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
           case "${{ github.event.schedule }}" in
             "50 8 * * *"|"50 22 * * *")
-              if python3 -c "import json,sys; d=json.load(open('data/last_run.json')); sys.exit(0 if d.get('failed') else 1)" 2>/dev/null; then
-                echo "run=true" >> "$GITHUB_OUTPUT"
-                echo "The last collection had a problem, so this run retries it." | tee -a "$GITHUB_STEP_SUMMARY"
-              else
-                echo "run=false" >> "$GITHUB_OUTPUT"
-                echo "The last collection worked; no retry needed." | tee -a "$GITHUB_STEP_SUMMARY"
-              fi
+              pip install -q pandas==3.0.5 firebase-admin==7.8.0
+              python check_jobs.py retry
               exit 0;;
           esac
           since=$(date -u -d '14 hours ago' +%Y-%m-%dT%H:%M:%SZ)
@@ -89,6 +96,7 @@ jobs:
       EMAIL_SENDER_NAME: ${{ vars.EMAIL_SENDER_NAME || 'AFISE dashboard' }}
       EMAIL_TO: ${{ secrets.EMAIL_TO || vars.EMAIL_TO }}
       TEST_EMAIL: ${{ inputs.test_email }}
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - name: Check out repository
@@ -102,7 +110,7 @@ jobs:
 
       - name: Install dependencies and a headless browser
         run: |
-          pip install -r requirements.txt playwright==1.49.1
+          pip install -r requirements.txt playwright==1.49.1 firebase-admin==7.8.0
           python -m playwright install --with-deps chromium
 
       - name: Remember the latest snapshot before collecting
@@ -111,7 +119,10 @@ jobs:
       - name: Collect sections and enrollment from the class search
         id: collect
         continue-on-error: true
-        run: python collect.py "${{ inputs.term }}"
+        run: |
+          mode="${{ inputs.mode || 'daily' }}"
+          case "${{ github.event.schedule }}" in "50 8 * * *"|"50 22 * * *") mode=retry;; esac
+          python collect.py "--$mode" "${{ inputs.term }}"
 
       - name: Save debug screenshots
         if: always()

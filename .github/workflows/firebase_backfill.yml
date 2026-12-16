@@ -1,0 +1,24 @@
+name: Upload history to Firebase
+
+# Run once by hand after adding the FIREBASE_SERVICE_ACCOUNT secret: copies the history
+# already in data/ to Firestore. Running it again overwrites the same documents.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt firebase-admin==7.8.0
+      - env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: python backfill_firebase.py

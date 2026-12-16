@@ -25,6 +25,7 @@ from playwright.sync_api import Page, sync_playwright
 
 import config
 import enrollment as en
+import store
 
 NOW = datetime.now(ZoneInfo("America/New_York"))
 TODAY = NOW.date()
@@ -281,22 +282,47 @@ def collect_term(page: Page, term: str) -> list[dict] | None:
     return sections
 
 
+def pick_targets(mode: str, only: str | None, listed: list[str], terms: dict) -> list[str]:
+    """Which semesters this run collects."""
+    if only:
+        return [t for t in listed if t == only]
+    daily = [t for t in listed if en.should_collect(t, terms, TODAY)]
+    if mode == "final":
+        return [t for t in listed if en.needs_final(t, terms, TODAY) and not store.has_final(t)]
+    if mode == "retry":
+        failed = {f["term"] for f in store.pending_failures()}
+        if config.LAST_RUN_FILE.exists():
+            failed |= set(json.loads(config.LAST_RUN_FILE.read_text()).get("failed", []))
+        if "class search" in failed:
+            return daily
+        return [t for t in listed if t in failed]
+    return daily
+
+
 def main(argv: list[str]) -> int:
-    only = argv[1] if len(argv) > 1 else None
+    args = [a for a in argv[1:] if a]
+    mode = "daily"
+    if args and args[0].startswith("--"):
+        mode = args.pop(0)[2:]
+    only = args[0] if args else None
     terms = en.load_terms()
     targets: list[str] = []
     try:
-        failures, targets = _run(only, terms)
+        failures, targets = _run(mode, only, terms)
     except Exception as exc:                     # the class search is down or changed
         print(f"The class search could not be read: {exc}")
         failures = ["class search"]
+        store.record_failure("class search", STAMP, exc, job=mode)
     en.save_terms(terms)
+    for term, info in terms.items():
+        if term in targets and term not in failures:
+            store.save_term(term, info)
     config.LAST_RUN_FILE.write_text(json.dumps({
-        "date": STAMP, "collected": targets, "failed": failures}, indent=2) + "\n")
+        "date": STAMP, "mode": mode, "collected": targets, "failed": failures}, indent=2) + "\n")
     return 1 if failures else 0
 
 
-def _run(only: str | None, terms: dict) -> tuple[list[str], list[str]]:
+def _run(mode: str, only: str | None, terms: dict) -> tuple[list[str], list[str]]:
     failures: list[str] = []
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=not os.environ.get("HEADFUL"))
@@ -312,13 +338,15 @@ def _run(only: str | None, terms: dict) -> tuple[list[str], list[str]]:
         for name in listed:
             if en.tracked(name):
                 terms.setdefault(name, {"available": False, "first_seen": TODAY.isoformat()})
-        targets = [t for t in listed if (t == only if only else en.should_collect(t, terms, TODAY))]
+        targets = pick_targets(mode, only, listed, terms)
+        print(f"Mode {mode}: collecting {', '.join(targets) or 'nothing'}")
         for term in sorted(targets, key=en.term_key):
             try:
                 sections = collect_term(page, term)
             except Exception as exc:
                 failures.append(term)
                 print(f"{term}: failed: {exc}")
+                store.record_failure(term, STAMP, exc, job=mode)
                 snap(page, f"failed-{en.term_slug(term)}")
                 page.goto(config.SEARCH_URL, wait_until="domcontentloaded", timeout=90_000)
                 settle(page, 1500)
@@ -340,9 +368,19 @@ def _run(only: str | None, terms: dict) -> tuple[list[str], list[str]]:
             t = en.totals(today)
             info.update({"sections": t["sections"], "enrolled": t["enrolled"],
                          "capacity": t["capacity"], "last_snapshot": STAMP})
+            kind = "final" if mode == "final" else "daily"
+            store.save_snapshot(term, STAMP, today, kind=kind)
+            if mode == "final":
+                en.save_final(term, STAMP, today)
+                store.save_final(term, STAMP, today, info)
+                info.update({"final_stamp": STAMP, "final_enrolled": t["enrolled"],
+                             "final_capacity": t["capacity"], "final_sections": t["sections"]})
+            resolved = store.resolve_failures(term, STAMP)
             missing = int(today["enrolled"].isna().sum())
             print(f"{term}: {t['sections']} sections, {t['enrolled']} enrolled of {t['capacity']}"
-                  + (f" ({missing} sections without enrollment)" if missing else ""))
+                  + (f" ({missing} sections without enrollment)" if missing else "")
+                  + (" [final]" if mode == "final" else "")
+                  + (f"; {resolved} earlier failure(s) resolved" if resolved else ""))
         browser.close()
     return failures, targets
 
