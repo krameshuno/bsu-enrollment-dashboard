@@ -170,18 +170,27 @@ def search_subject(page: Page, subject: str) -> list[str]:
     body = page.inner_text("body")
     expected = en.parse_count(body)
     rows = page.locator("tr[id^='DESCR100$0_row_']")
-    for _ in range(15):                          # long lists end with "See More"
+    for _ in range(20):                          # long lists load more as you scroll or "See More"
         if rows.count() >= expected:
             break
-        if page.locator("a[id^='PTS_SEEMORE']").count():
-            submit(page, page.locator("a[id^='PTS_SEEMORE']").first.get_attribute("id"))
-        else:
-            page.mouse.wheel(0, 5000)
-        settle(page, 800)
+        try:
+            rows.last.scroll_into_view_if_needed(timeout=5_000)
+            page.mouse.move(640, 500)
+            page.mouse.wheel(0, 4000)
+        except Exception:
+            pass
+        more = page.locator("a[id^='PTS_SEEMORE']")
+        if more.count() and more.first.is_visible():
+            more.first.click()
+        settle(page, 1000)
     if rows.count() < expected:
         print(f"  {subject}: page says {expected} results but shows {rows.count()}")
         snap(page, f"short-{subject}")
-        (config.DEBUG_DIR / f"short-{subject}.html").write_text(page.content())
+        info = page.evaluate("""() => ({
+            ids: [...document.querySelectorAll("tr[id*='_row_']")].map(r => r.id).slice(-6),
+            more: [...document.querySelectorAll("a[id^='PTS_SEEMORE']")].map(a => a.id + ':' + (a.offsetParent !== null)),
+            tail: document.body.innerText.slice(-400)})""")
+        print(f"  debug: {info}")
     return [rows.nth(i).inner_text() for i in range(rows.count())]
 
 
