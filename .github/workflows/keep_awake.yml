@@ -45,6 +45,6 @@ jobs:
 
       - name: Visit the dashboard
         env:
-          # Both copies: Streamlit Community Cloud and the Hugging Face Space.
-          APP_URL: https://afise-enrollment-dashboard.streamlit.app,https://sriram882004-afise-enrollment-dashboard.hf.space
+          # The Hugging Face copy is a static Space, which never sleeps, so only Streamlit needs visits.
+          APP_URL: https://afise-enrollment-dashboard.streamlit.app
         run: python keep_awake.py
