@@ -167,6 +167,9 @@ def test_long_email_is_trimmed(monkeypatch):
 
     class R:
         status_code, text = 200, "ok"
+
+        def json(self):
+            return {"err": None, "data": {"MessageId": "m1"}}
         request = type("Q", (), {"url": "x"})()
 
     monkeypatch.setenv("EMAIL_TO", "a@b.c")

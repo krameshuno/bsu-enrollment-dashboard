@@ -54,8 +54,16 @@ def send_email(subject: str, body: str) -> str:
             "from": sender, "source": os.environ["EMAIL_SOURCE"]})
         if r.status_code >= 400:
             raise RuntimeError(f"Email service returned HTTP {r.status_code}: {r.text[:200]}")
-        print(f"Email service answered HTTP {r.status_code} for {address}; request length "
-              f"{len(r.request.url)} characters; reply: {r.text[:300]!r}")
+        # Log only the message id: the service echoes the request (addresses included),
+        # and this repository's run logs are public.
+        try:
+            msg_id = (r.json().get("data") or {}).get("MessageId", "none")
+            err = r.json().get("err")
+        except ValueError:
+            msg_id, err = "unreadable reply", None
+        if err:
+            raise RuntimeError(f"Email service reported an error: {str(err)[:200]}")
+        print(f"Email service sent the message (HTTP {r.status_code}, message id {msg_id}).")
     return "sent"
 
 
