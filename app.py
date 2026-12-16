@@ -224,7 +224,7 @@ with tabs[1]:
                   for s in enr.columns]
         d3c.line_chart(list(enr.index), series, fmt=",.0f", date_format="%b %-d", y_label="Registrations")
 
-        st.subheader("Total registrations, all five subjects")
+        st.subheader("Total registrations, all AFISE subjects")
         d3c.line_chart(list(enr.index), [{"label": "All subjects", "color": d3c.BLUE,
                                           "values": enr.sum(axis=1).tolist()}],
                        fmt=",.0f", date_format="%b %-d", y_label="Registrations")
@@ -645,13 +645,9 @@ with tabs[9]:
         c1, c2, c3 = st.columns(3)
         c1.metric("Registrations", f"{mt['enrolled']:,}",
                   help="Seats taken across these sections. A student registered in two of them counts twice.")
-        c2.metric("Sections listed", f"{mt['sections']}",
-                  help="Cross-listed sections appear separately in the class search, so one class can be "
-                       "listed as two or more sections.")
+        c2.metric("Seats still open", f"{max(mt['capacity'] - mt['enrolled'], 0):,}",
+                  help="Seats left before these sections reach their limits.")
         c3.metric("Seats filled", pct(mt["fill"]), f"{mt['capacity']:,} seats", delta_color="off")
-        st.caption("Cross-listed sections are listed separately in the class search, so the section count can "
-                   "be higher than the number of classes taught. Registrations add up correctly either way: "
-                   "each registration is one seat in one section.")
         lvl = msnap.assign(kind=msnap["catalog"].map(
             lambda c: "Graduate" if (en.level(c) or "").startswith("Graduate") else "Undergraduate"))
         by_kind = lvl.groupby("kind")["enrolled"].sum().reindex(["Undergraduate", "Graduate"]).fillna(0)

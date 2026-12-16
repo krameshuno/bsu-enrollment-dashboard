@@ -103,8 +103,8 @@ def term_report(term: str, base_day: str | None) -> tuple[list[str], int]:
     if len(mine):
         now = en.snapshot(mine, hist_all["date"].max())
         t = en.totals(now)
-        lines += ["", f"{config.FACULTY_NAME.upper()}'S CLASSES: {t['enrolled']:,} registrations across "
-                      f"{t['sections']} listed sections (cross-listed sections are listed separately)"]
+        lines += ["", f"{config.FACULTY_NAME.upper()}'S CLASSES: {t['enrolled']:,} registrations, "
+                      f"{max(t['capacity'] - t['enrolled'], 0):,} seats still open ({t['fill']:.0%} filled)"]
     return lines, n
 
 

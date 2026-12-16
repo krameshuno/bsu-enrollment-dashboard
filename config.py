@@ -28,6 +28,7 @@ SUBJECTS = {
     "ECON": "Economics",
     "FINA": "Finance",
     "INSS": "Information Systems (graduate)",
+    "DANL": "Data Analytics",
 }
 
 # Collected too, but reported on their own and never counted in the AFISE totals.

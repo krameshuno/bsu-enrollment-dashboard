@@ -513,7 +513,7 @@ const RENDER = {
     add(p, "p", `Every section the class search lists for ${DATA.faculty} in ${t.name}, in any subject.`, "cap");
     if (!secs.length) { add(p, "div", `No sections listed for ${DATA.faculty} in ${t.name}.`, "note"); return; }
     const x = totals(secs), k = add(p, "div", "", "kpis");
-    k.innerHTML = [["Registrations", fmt(x.enrolled), "seats taken across these sections"], ["Sections listed", x.sections, "cross-listed sections appear separately"], ["Seats filled", pct(x.fill), `${fmt(x.capacity)} seats`]]
+    k.innerHTML = [["Registrations", fmt(x.enrolled), "seats taken across these sections"], ["Seats still open", fmt(Math.max(x.capacity - x.enrolled, 0)), "seats left before sections fill"], ["Seats filled", pct(x.fill), `${fmt(x.capacity)} seats`]]
       .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
     add(p, "p", "Cross-listed sections are listed separately in the class search, so the section count can be higher than the number of classes taught. Registrations add up correctly either way: each registration is one seat in one section.", "cap");
     const kind = s => (s.lv || "").startsWith("Graduate") ? "Graduate" : "Undergraduate", kinds = ["Undergraduate", "Graduate"];
