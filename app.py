@@ -137,11 +137,11 @@ c4.metric("Courses", f"{t['courses']}", f"{len(subj)} subjects", delta_color="of
 def insight() -> str:
     parts = []
     lead = subj["enrolled"].idxmax()
-    shares = ", ".join(f"{s} {int(r['enrolled']):,} ({r['enrolled'] / max(t['enrolled'], 1):.0%})"
+    shares = ", ".join(f"{s} has {int(r['enrolled']):,} students ({r['enrolled'] / max(t['enrolled'], 1):.0%} of seats)"
                        for s, r in subj.sort_values("enrolled", ascending=False).iterrows())
     parts.append(f"As of {fmt_day(as_of)}, {t['enrolled']:,} seats are taken in {term} across "
                  f"{t['sections']} sections, filling {pct(t['fill'])} of {t['capacity']:,} seats. "
-                 f"By subject: {shares}. {lead} has the most students.")
+                 f"By subject, {shares}. {lead} has the most students.")
     fullest = subj["fill"].idxmax() if subj["fill"].notna().any() else None
     if fullest:
         parts.append(f"{fullest} is the fullest subject at {pct(subj.loc[fullest, 'fill'])} of its seats.")
