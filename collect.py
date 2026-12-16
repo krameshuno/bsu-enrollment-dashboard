@@ -266,6 +266,8 @@ def collect_term(page: Page, term: str) -> list[dict] | None:
                 continue
             if row["subject"] != subject:        # a search can match cross-listed classes
                 continue
+            if any(s["class_nbr"] == row["class_nbr"] for s in sections):
+                continue                         # the results list can repeat a section
             info = {}
             for attempt in range(2):
                 try:
