@@ -172,19 +172,29 @@ DETAIL_DATE_RE = re.compile(r"Last Date to Enroll\s*(\d{2}/\d{2}/\d{4})", re.I)
 ONLINE_RE = re.compile(r"on-?line", re.I)
 
 
+BUILDING_ALIASES = {                       # the class search spells some buildings two ways
+    "business & grad studies": "Business and Grad Studies",
+    "business and grad studies": "Business and Grad Studies",
+    "mlkc": "Martin Luther King Jr Center",
+    "martin luther king jr ctr": "Martin Luther King Jr Center",
+}
+ROOM_RE = re.compile(r"^(.*?)[\s-]+([A-Z]{0,2}\d{3,4}[A-Z]?)$")
+
+
 def split_location(loc: str) -> tuple[str, str]:
-    """'Business & Grad Studies-L3216' -> ('Business & Grad Studies', 'L3216');
-    online and unassigned rooms keep their label as the building and have no room."""
+    """'Business & Grad Studies-L3216' -> ('Business and Grad Studies', 'L3216');
+    'MLKC 3309' -> ('Martin Luther King Jr Center', '3309'); online and unassigned rooms
+    keep a label as the building and have no room."""
     loc = (loc or "").strip()
     if not loc or loc.upper() in ("TBA", "TO BE ANNOUNCED"):
         return "Not assigned yet", ""
     if ONLINE_RE.search(loc):
         return "Online", ""
-    if "-" in loc:
-        building, room = loc.rsplit("-", 1)
-        if re.search(r"\d", room):
-            return building.strip(), room.strip()
-    return loc, ""
+    m = ROOM_RE.match(loc)
+    if m:
+        building = m.group(1).strip()
+        return BUILDING_ALIASES.get(building.lower(), building), m.group(2)
+    return BUILDING_ALIASES.get(loc.lower(), loc), ""
 
 
 def parse_details(text: str) -> dict:
@@ -205,10 +215,17 @@ def parse_details(text: str) -> dict:
             nxt = lines[i + 1] if i + 1 < len(lines) else ""
             if nxt and not nxt.lower().startswith("instructor"):
                 locs.append(nxt)
+    if any("see topic" in l.lower() for l in locs):
+        # Special-topics classes list the room after the instructor line instead.
+        after = [l for j, l in enumerate(lines) if j > 0 and lines[j - 1].lower().startswith("instructor")
+                 and not l.lower().startswith("instructor")]
+        locs = [l for l in locs if "see topic" not in l.lower()] + after
     locs = list(dict.fromkeys(locs))                       # keep order, drop repeats
     if locs:
         out["location"] = "; ".join(locs)
-        out["building"], out["room"] = split_location(locs[0])
+        # Prefer a real room when a class lists both a room and online/TBA.
+        parts = [split_location(l) for l in locs]
+        out["building"], out["room"] = next((p for p in parts if p[1]), parts[0])
     if m := DETAIL_DATE_RE.search(text):
         out["last_day_to_enroll"] = _iso(m.group(1))
     return out

@@ -231,8 +231,21 @@ Last Date to Enroll09/04/2026
 def test_parse_details():
     d = en.parse_details(DETAILS)
     assert d["location"] == "Business & Grad Studies-L3216"
-    assert (d["building"], d["room"]) == ("Business & Grad Studies", "L3216")
+    assert (d["building"], d["room"]) == ("Business and Grad Studies", "L3216")
     assert d["last_day_to_enroll"] == "2026-09-04"
     assert en.parse_details(DETAILS.replace("Business & Grad Studies-L3216", "TBA"))["building"] == "Not assigned yet"
     assert en.parse_details(DETAILS.replace("Business & Grad Studies-L3216", "On-Line Course"))["building"] == "Online"
     assert en.parse_details("nothing")["location"] is None
+
+
+def test_room_names_are_normalized():
+    assert en.split_location("Business & Grad Studies-L2206") == ("Business and Grad Studies", "L2206")
+    assert en.split_location("Business and Grad Studies-3209") == ("Business and Grad Studies", "3209")
+    assert en.split_location("Martin Luther King Jr Ctr 3309") == ("Martin Luther King Jr Center", "3309")
+    assert en.split_location("MLKC 3309") == ("Martin Luther King Jr Center", "3309")
+    assert en.split_location("Off-Campus") == ("Off-Campus", "")
+    assert en.split_location("On-Line Course; TBA")[0] == "Online"
+    topic = DETAILS.replace("Business & Grad Studies-L3216", "click Section/see Topic header").replace(
+        "Instructor: Hamdan Alabsi", "Instructor: Hamdan Alabsi\n\t\nMLKC 3309")
+    d = en.parse_details(topic)
+    assert (d["building"], d["room"]) == ("Martin Luther King Jr Center", "3309") and d["location"] == "MLKC 3309"
