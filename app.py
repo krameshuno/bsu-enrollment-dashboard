@@ -27,6 +27,12 @@ en = importlib.reload(en)
 d3c = importlib.reload(d3c)
 
 st.set_page_config(page_title="AFISE dashboard", page_icon="🎓", layout="wide")
+# Hide the top toolbar (share, star, edit, and GitHub links) for a cleaner public page.
+st.markdown("""<style>
+[data-testid="stToolbar"], [data-testid="stToolbarActions"], [data-testid="stAppDeployButton"],
+[data-testid="stDecoration"] {display: none !important;}
+[data-testid="stHeader"] {background: transparent;}
+</style>""", unsafe_allow_html=True)
 
 
 SUBJECT_COLORS = dict(zip(config.SUBJECTS, [d3c.BLUE, d3c.MAGENTA, d3c.GOLD, d3c.PURPLE, d3c.ORANGE]))

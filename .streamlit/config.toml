@@ -14,3 +14,6 @@ headless = true
 
 [browser]
 gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"   # hide the developer toolbar (edit, GitHub, deploy) from visitors
