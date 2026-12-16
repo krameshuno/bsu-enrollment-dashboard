@@ -41,11 +41,14 @@ def load_history(term: str) -> pd.DataFrame:
 
 
 def fmt_day(d: str) -> str:
-    return pd.Timestamp(d).strftime("%b %-d, %Y")
+    """Snapshot label: 'Dec 16, 2026, 6:50 AM' (older day-only snapshots show the date)."""
+    ts = pd.Timestamp(d)
+    return ts.strftime("%b %-d, %Y, %-I:%M %p") if len(str(d)) > 10 else ts.strftime("%b %-d, %Y")
 
 
 def short_day(d: str) -> str:
-    return pd.Timestamp(d).strftime("%b %-d")
+    ts = pd.Timestamp(d)
+    return ts.strftime("%b %-d %-I%p").replace("AM", "am").replace("PM", "pm") if len(str(d)) > 10 else ts.strftime("%b %-d")
 
 
 def signed(n) -> str:
@@ -65,7 +68,7 @@ with_data = sorted([t for t, i in terms.items() if i.get("last_snapshot")], key=
 
 st.title("AFISE dashboard")
 st.caption("Accounting, Business Information Systems, Economics, Finance, and Information Systems "
-           "sections from Bowie State's public class search, collected every morning.")
+           "sections from Bowie State's public class search, collected every morning and night.")
 
 if not with_data:
     st.info("No enrollment has been collected yet. The first collection runs every morning.")
@@ -83,7 +86,7 @@ with st.sidebar:
     hist = load_history(term)
     days = sorted(hist["date"].unique(), reverse=True)
     as_of = st.selectbox("As of", days, format_func=fmt_day,
-                         help="See enrollment as it stood on any day it was collected.")
+                         help="See enrollment as it stood at any collection (morning and night).")
     subjects = st.multiselect("Subjects", list(config.SUBJECTS), default=list(config.SUBJECTS),
                               format_func=lambda s: f"{s}, {config.SUBJECTS[s]}")
     if waiting:
@@ -209,7 +212,7 @@ with tabs[1]:
 # Trends
 # ---------------------------------------------------------------------------
 with tabs[2]:
-    upto = hist[hist["date"] <= as_of]
+    upto = en.daily_last(hist[hist["date"] <= as_of])
     daily = upto.groupby(["date", "subject"])["enrolled"].sum().unstack(fill_value=0)
     if len(daily) < 2:
         st.info(f"Trends appear once there are two days of data (collection began {fmt_day(first_day)}).")
@@ -234,7 +237,7 @@ with tabs[2]:
 # ---------------------------------------------------------------------------
 with tabs[3]:
     if not prev_day:
-        st.info("Changes appear after the second day of collection.")
+        st.info("Changes appear after the second collection.")
     else:
         st.subheader(f"What changed from {fmt_day(prev_day)} to {fmt_day(as_of)}")
         ch = en.section_changes(prev, snap)

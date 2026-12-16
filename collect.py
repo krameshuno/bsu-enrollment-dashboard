@@ -26,7 +26,9 @@ from playwright.sync_api import Page, sync_playwright
 import config
 import enrollment as en
 
-TODAY = datetime.now(ZoneInfo("America/New_York")).date()
+NOW = datetime.now(ZoneInfo("America/New_York"))
+TODAY = NOW.date()
+STAMP = NOW.strftime("%Y-%m-%d %H:%M")      # one snapshot per run: morning and night
 NO_CLASSES = re.compile(r"no classes available for selected term", re.I)
 
 
@@ -295,7 +297,7 @@ def main(argv: list[str]) -> int:
             if not info.get("available"):
                 info["available"] = True
                 info["classes_posted"] = TODAY.isoformat()
-            hist = en.save_snapshot(term, TODAY.isoformat(), sections)
+            hist = en.save_snapshot(term, STAMP, sections)
             today = en.snapshot(hist)
             ends = [e for e in today["end"].dropna() if e]
             starts = [s for s in today["start"].dropna() if s]
@@ -303,14 +305,14 @@ def main(argv: list[str]) -> int:
             info["last_class_day"] = max(ends) if ends else None
             t = en.totals(today)
             info.update({"sections": t["sections"], "enrolled": t["enrolled"],
-                         "capacity": t["capacity"], "last_snapshot": TODAY.isoformat()})
+                         "capacity": t["capacity"], "last_snapshot": STAMP})
             missing = int(today["enrolled"].isna().sum())
             print(f"{term}: {t['sections']} sections, {t['enrolled']} enrolled of {t['capacity']}"
                   + (f" ({missing} sections without enrollment)" if missing else ""))
         browser.close()
     en.save_terms(terms)
     config.LAST_RUN_FILE.write_text(json.dumps({
-        "date": TODAY.isoformat(), "collected": targets, "failed": failures}, indent=2) + "\n")
+        "date": STAMP, "collected": targets, "failed": failures}, indent=2) + "\n")
     return 1 if failures else 0
 
 

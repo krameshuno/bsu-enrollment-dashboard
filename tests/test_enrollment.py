@@ -138,3 +138,18 @@ def test_report(data):
     assert "BUIS 260-001" in body and "10 -> 12 (+2)" in body
     assert "INSS 538-001" in body and "New semester posted: Summer 2027" in body
     assert "Total enrolled: 19" in body and "Change since 2026-12-15: +9" in body
+
+
+def test_morning_and_night_snapshots(data):
+    en.save_snapshot("Spring 2027", "2026-12-16 06:50", [sec("1", "BUIS 260", 10)])
+    en.save_terms({"Spring 2027": {"available": True, "last_snapshot": "2026-12-16 06:50"}})
+    notify.take_snapshot()
+    en.save_snapshot("Spring 2027", "2026-12-16 20:50", [sec("1", "BUIS 260", 13)])
+    en.save_terms({"Spring 2027": {"available": True, "last_snapshot": "2026-12-16 20:50"}})
+    config.LAST_RUN_FILE.write_text(json.dumps({"date": "2026-12-16 20:50", "failed": []}))
+    hist = en.load_history("Spring 2027")
+    assert len(hist) == 2                                  # the night run keeps the morning one
+    assert list(en.daily_last(hist)["enrolled"]) == [13]
+    assert en.day_on_or_before(hist, "2026-12-16") == "2026-12-16 20:50"
+    subject, body, n = notify.build_report(json.loads(notify.BEFORE_FILE.read_text()))
+    assert n == 1 and "10 -> 13 (+3)" in body

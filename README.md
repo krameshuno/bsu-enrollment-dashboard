@@ -42,9 +42,9 @@ colorblind-safe palette.
 
 ## Schedule
 
-`update_enrollment.yml` runs daily. An outside timer (cron-job.org) starts it on time with
-`workflow_dispatch` and `trigger=outside-timer`; the GitHub schedule (6:50 a.m. New York
-time) is a backup that stands down while the outside timer has run in the last 26 hours.
+`update_enrollment.yml` runs twice a day, morning and night. An outside timer (cron-job.org) starts it on time with
+`workflow_dispatch` and `trigger=outside-timer`; the GitHub schedule (6:50 a.m. and 8:50 p.m. New York
+time) is a backup that stands down while the outside timer has run in the last 14 hours.
 `keep_awake.yml` opens the dashboard every 4 hours so Streamlit Community Cloud does not put
 it to sleep.
 

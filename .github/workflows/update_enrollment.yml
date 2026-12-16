@@ -2,9 +2,12 @@ name: Update enrollment
 
 on:
   schedule:
-    # Once a day on New York time. An outside timer (cron-job.org) starts the run on time;
-    # this GitHub schedule is the backup and stands down while the outside timer works.
-    - cron: "50 6 * * *"
+    # Twice a day on New York time: morning and night. An outside timer (cron-job.org)
+    # starts the runs on time; this GitHub schedule is the backup and stands down while
+    # the outside timer works.
+    - cron: "50 6 * * *"       # 6:50 a.m.
+      timezone: "America/New_York"
+    - cron: "50 20 * * *"      # 8:50 p.m.
       timezone: "America/New_York"
   workflow_dispatch:
     inputs:
@@ -45,12 +48,12 @@ jobs:
           if [ "${{ github.event_name }}" != "schedule" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          since=$(date -u -d '26 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          since=$(date -u -d '14 hours ago' +%Y-%m-%dT%H:%M:%SZ)
           n=$(gh api "repos/${{ github.repository }}/actions/workflows/update_enrollment.yml/runs?event=workflow_dispatch&created=%3E$since&per_page=100" \
                 -q '[.workflow_runs[] | select(.display_title | endswith("(outside timer)"))] | length' || echo 0)
           if [ "${n:-0}" -gt 0 ]; then
             echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "The outside timer ran in the last 26 hours, so this backup run stands down." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "The outside timer ran in the last 14 hours, so this backup run stands down." | tee -a "$GITHUB_STEP_SUMMARY"
           else
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
@@ -109,7 +112,7 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"; echo "No new data."
           else
             git commit -m "Enrollment snapshot $(TZ=America/New_York date +%Y-%m-%d)"
-            git push
+            git pull --rebase --quiet && git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 

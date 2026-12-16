@@ -208,8 +208,19 @@ def previous_day(hist: pd.DataFrame, day: str) -> str | None:
 
 
 def day_on_or_before(hist: pd.DataFrame, day: str) -> str | None:
-    days = sorted(d for d in hist["date"].unique() if d <= day)
+    """Latest snapshot taken on or before a day (snapshots carry a time of day)."""
+    days = sorted(d for d in hist["date"].unique() if d[:10] <= day[:10])
     return days[-1] if days else None
+
+
+def daily_last(hist: pd.DataFrame) -> pd.DataFrame:
+    """Keep each calendar day's last snapshot (for day-by-day charts)."""
+    if hist.empty:
+        return hist
+    last = hist.groupby(hist["date"].str[:10])["date"].transform("max")
+    out = hist[hist["date"] == last].copy()
+    out["date"] = out["date"].str[:10]
+    return out
 
 
 # ---------------------------------------------------------------------------

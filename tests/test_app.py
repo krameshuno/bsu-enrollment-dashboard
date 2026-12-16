@@ -13,13 +13,13 @@ def test_app_renders(tmp_path, monkeypatch):
                       ("TERMS_FILE", tmp_path / "terms.json")):
         monkeypatch.setattr(config, name, val)
     en.save_snapshot("Fall 2026", "2026-12-10", [sec("7", "ACCT 211", 30, 30, "Closed")])
-    for day, n in (("2026-12-14", 10), ("2026-12-15", 12), ("2026-12-16", 15)):
+    for day, n in (("2026-12-14 06:50", 10), ("2026-12-15 06:50", 12), ("2026-12-15 20:50", 13), ("2026-12-16 06:50", 15)):
         en.save_snapshot("Spring 2027", day, [
             dict(sec("1", "BUIS 260", n), meetings="Mon Wed Fri : 9:00 AM-9:50 AM"),
             dict(sec("2", "ACCT 211", 20, 25), meetings="Tue Thu : 11:00 AM-12:15 PM"),
             sec("3", "INSS 538", 8, 20), sec("4", "FINA 331", n // 2), sec("5", "ECON 211", 22, 22, "Closed")])
     en.save_terms({"Fall 2026": {"available": True, "last_snapshot": "2026-12-10"},
-                   "Spring 2027": {"available": True, "last_snapshot": "2026-12-16",
+                   "Spring 2027": {"available": True, "last_snapshot": "2026-12-16 06:50",
                                    "first_class_day": "2027-01-25", "last_class_day": "2027-05-10"},
                    "Summer 2027": {"available": False}})
     at = AppTest.from_file("../app.py", default_timeout=120).run()
