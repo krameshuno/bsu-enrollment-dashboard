@@ -1,60 +1,13 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AFISE dashboard</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.css" />
-  <style>
-    html, body { margin: 0; background: #161616; color: #F4F4F4; font-family: "Source Sans 3", -apple-system, "Segoe UI", sans-serif; }
-    #status { padding: 48px 24px; text-align: center; color: #A8A8A8; font-size: 15px; }
-  </style>
-</head>
-<body>
-  <div id="status">Loading the AFISE dashboard. The first visit takes about 20 to 40 seconds while it starts in your browser.</div>
-  <div id="root"></div>
-  <script type="module">
-    // This page runs the AFISE Streamlit dashboard entirely in the visitor's browser (stlite).
-    // Code and data come straight from the public GitHub repository, so every visit shows
-    // the latest collection without anyone updating this Space.
-    import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.js";
-
-    const REPO = "krameshuno/bsu-enrollment-dashboard";
-    const RAW = `https://raw.githubusercontent.com/${REPO}/main/`;
-    const CODE = ["app.py", "config.py", "enrollment.py", "d3charts.py"];
-
-    async function dataFiles() {
-      // Every file under data/ (history CSVs, finals, terms.json, last_run.json).
-      const r = await fetch(`https://api.github.com/repos/${REPO}/git/trees/main?recursive=1`);
-      if (!r.ok) throw new Error("GitHub file list unavailable (" + r.status + ")");
-      const tree = (await r.json()).tree;
-      return tree.filter(t => t.type === "blob" && t.path.startsWith("data/") &&
-                              /\.(csv|json)$/.test(t.path)).map(t => t.path);
-    }
-
-    try {
-      const files = {};
-      const stamp = Math.floor(Date.now() / 300000);          // refresh at most every 5 minutes
-      for (const p of [...CODE, ...(await dataFiles())]) files[p] = { url: `${RAW}${p}?v=${stamp}` };
-      document.getElementById("status").remove();
-      mount({
-        requirements: ["pandas"],
-        entrypoint: "app.py",
-        files,
-        streamlitConfig: {
-          "theme.base": "dark",
-          "theme.primaryColor": "#648FFF",
-          "theme.backgroundColor": "#161616",
-          "theme.secondaryBackgroundColor": "#262626",
-          "theme.textColor": "#F4F4F4",
-          "client.toolbarMode": "minimal",
-        },
-      }, document.getElementById("root"));
-    } catch (e) {
-      document.getElementById("status").textContent =
-        "The dashboard could not load right now (" + e.message + "). Please refresh in a minute, " +
-        "or open https://afise-enrollment-dashboard.streamlit.app";
-    }
-  </script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AFISE dashboard</title>
+<style>html,body{margin:0;background:#161616;color:#A8A8A8;font-family:-apple-system,"Segoe UI",sans-serif}p{padding:40px;text-align:center}</style>
+</head><body><p>Loading the AFISE dashboard…</p>
+<script>
+// The fast AFISE page is rebuilt in GitHub after every collection; this Space shows the
+// latest copy, so it never needs updating.
+fetch("https://raw.githubusercontent.com/krameshuno/bsu-enrollment-dashboard/main/docs/index.html?v=" + Math.floor(Date.now() / 300000))
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(html => { document.open(); document.write(html); document.close(); })
+  .catch(() => { document.body.innerHTML = '<p>The dashboard could not load. Open <a style="color:#9DB7FF" href="https://afise-enrollment.web.app">afise-enrollment.web.app</a></p>'; });
+</script></body></html>

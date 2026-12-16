@@ -140,6 +140,14 @@ jobs:
           git config user.email "krameshuno@users.noreply.github.com"
           python commit_data.py "Enrollment snapshot $(TZ=America/New_York date '+%Y-%m-%d %H:%M')"
 
+      - name: Publish the fast page on Firebase Hosting
+        continue-on-error: true
+        run: |
+          git pull --quiet origin main || true
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/sa.json"
+          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json" \
+            npx --yes firebase-tools@13 deploy --only hosting --project afise-enrollment --non-interactive
+
       - name: Email what changed
         if: always()
         env:

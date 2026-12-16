@@ -1,0 +1,570 @@
+"""Build the fast, pre-built AFISE dashboard page (docs/index.html).
+
+The page carries the latest data inside it and draws every chart in the visitor's browser
+with D3 (the same chart code as the Streamlit app), so it opens in a second or two with no
+Python in the browser. It is rebuilt after every collection and published on Firebase
+Hosting and GitHub Pages; the Streamlit app remains the full interactive version.
+
+    python build_site.py            writes docs/index.html
+"""
+
+from __future__ import annotations
+
+import json
+import math
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+import pandas as pd
+
+import config
+import d3charts
+import enrollment as en
+
+OUT = config.ROOT / "docs" / "index.html"
+SHORT_BUILDING = {"Business and Grad Studies": "BGS", "Martin Luther King Jr Center": "MLK"}
+
+
+def _clean(v):
+    if v is None:
+        return None
+    if isinstance(v, float) and (math.isnan(v) or math.isinf(v)):
+        return None
+    if hasattr(v, "item"):
+        v = v.item()
+    return v
+
+
+def _num(v):
+    v = _clean(v)
+    try:
+        return None if v is None else (int(v) if float(v).is_integer() else round(float(v), 3))
+    except (TypeError, ValueError):
+        return None
+
+
+def section_records(snap: pd.DataFrame) -> list[dict]:
+    """Each section with the derived fields the page needs (level, time block, days, room)."""
+    out = []
+    for r in snap.itertuples():
+        building, room = (r.building if isinstance(r.building, str) else None), (r.room if isinstance(r.room, str) else "")
+        label = f"{SHORT_BUILDING.get(building, building)} {room}" if room else ""
+        out.append({
+            "s": r.subject, "cat": str(r.catalog), "c": r.course, "t": r.title, "sec": str(r.section),
+            "n": str(r.class_nbr), "st": r.status or "", "u": _num(r.units), "m": r.meetings if isinstance(r.meetings, str) else "",
+            "ins": r.instructor if isinstance(r.instructor, str) else "",
+            "e": _num(r.enrolled), "cap": _num(r.capacity),
+            "lv": en.level(r.catalog), "blk": en.time_block(r.meetings), "d": en.meeting_days(r.meetings),
+            "sch": en.is_scheduled(r.meetings), "b": building, "r": label,
+            "loc": r.location if isinstance(r.location, str) else "", "sess": r.session if isinstance(r.session, str) else "",
+        })
+    return out
+
+
+def term_payload(term: str, info: dict) -> dict | None:
+    hist = en.load_history(term)
+    if hist.empty:
+        return None
+    latest = hist["date"].max()
+    prev = en.previous_day(hist, latest)
+    week = en.day_on_or_before(hist, (pd.Timestamp(latest) - pd.Timedelta(days=7)).strftime("%Y-%m-%d"))
+    snap = en.snapshot(hist, latest)
+    daily = en.daily_last(hist)
+    dates = sorted(daily["date"].unique())
+    by = daily.groupby(["date", "subject"])[["enrolled", "capacity"]].sum()
+    subj_series = {}
+    for s in config.ALL_SUBJECTS:
+        subj_series[s] = {
+            "e": [_num(by["enrolled"].get((d, s), 0)) for d in dates],
+            "cap": [_num(by["capacity"].get((d, s), 0)) for d in dates],
+        }
+    status = daily.groupby(["date", "status", "subject"])["class_nbr"].count()
+    status_series = {}
+    for (d, stt, s), n in status.items():
+        status_series.setdefault(stt, {}).setdefault(s, [0] * len(dates))[dates.index(d)] = int(n)
+    cd = daily.groupby(["course", "date"])["enrolled"].sum().unstack()
+    cd = cd.reindex(columns=dates[-30:])
+    course_daily = {c: [_num(v) for v in row] for c, row in cd.iterrows()}
+    mine = en.faculty(daily).groupby("date")["enrolled"].sum()
+    payload = {
+        "name": term, "slug": en.term_slug(term), "info": {k: _clean(v) for k, v in info.items()},
+        "latest": latest, "prev": prev, "week": week if week != latest else None,
+        "sections": section_records(snap),
+        "prev_sections": ({r.class_nbr: [_num(r.enrolled), _num(r.capacity), r.status, r.course, str(r.section), r.title]
+                           for r in en.snapshot(hist, prev).itertuples()} if prev else {}),
+        "week_course": ({c: _num(v) for c, v in en.snapshot(hist, week).groupby("course")["enrolled"].sum().items()}
+                        if week and week != latest else {}),
+        "dates": dates, "subj": subj_series, "status": status_series,
+        "course_dates": dates[-30:], "course_daily": course_daily,
+        "mine_daily": [_num(mine.get(d, 0)) for d in dates],
+    }
+    final = en.finals_path(term)
+    if final.exists():
+        f = pd.read_csv(final, dtype={"class_nbr": str, "section": str, "catalog": str})
+        f["enrolled"] = pd.to_numeric(f["enrolled"], errors="coerce")
+        payload["final"] = {"stamp": f["date"].max(),
+                            "subj": {s: _num(v) for s, v in f.groupby("subject")["enrolled"].sum().items()},
+                            "ch": {s: _num(v) for s, v in en.credit_hours(f).items()}}
+    return payload
+
+
+def build() -> str:
+    terms = en.load_terms()
+    payload_terms = []
+    for term in sorted(terms, key=en.term_key, reverse=True):
+        if terms[term].get("last_snapshot"):
+            p = term_payload(term, terms[term])
+            if p:
+                payload_terms.append(p)
+    last_run = json.loads(config.LAST_RUN_FILE.read_text()) if config.LAST_RUN_FILE.exists() else {}
+    data = {
+        "generated": datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d %H:%M"),
+        "subjects": config.SUBJECTS, "extra": config.EXTRA_SUBJECTS,
+        "faculty": config.FACULTY_NAME, "faculty_match": config.FACULTY_MATCH,
+        "newest": en.default_term(terms),
+        "waiting": sorted([t for t, i in terms.items() if en.tracked(t) and not i.get("available")], key=en.term_key),
+        "terms_meta": {t: {k: _clean(v) for k, v in i.items()} for t, i in terms.items()},
+        "terms": payload_terms, "last_run": last_run, "app_url": config.APP_URL,
+        "levels": en.LEVELS, "blocks": en.TIME_BLOCKS, "weekdays": en.WEEKDAYS,
+    }
+    template = (d3charts._TEMPLATE.replace("__THEME__", json.dumps(d3charts.THEME))
+                .replace("__D3_URLS__", json.dumps(d3charts.D3_URLS))
+                .replace("__D3_INLINE__", (d3charts._inline_d3() or "").replace("</script", "<\\/script"))
+                .replace("__BG__", d3charts.THEME["bg"]).replace("__TEXT__", d3charts.THEME["text"]))
+    page = (PAGE.replace("__DATA__", json.dumps(data, separators=(",", ":")).replace("</", "<\\/"))
+            .replace("__TEMPLATE__", json.dumps(template).replace("</", "<\\/"))
+            .replace("__COLORS__", json.dumps({"blue": d3charts.BLUE, "magenta": d3charts.MAGENTA,
+                                               "gold": d3charts.GOLD, "purple": d3charts.PURPLE,
+                                               "orange": d3charts.ORANGE})))
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(page)
+    return str(OUT)
+
+
+PAGE = r"""<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AFISE dashboard</title>
+<style>
+  :root { --bg:#161616; --panel:#262626; --line:#393939; --text:#F4F4F4; --muted:#A8A8A8; --blue:#648FFF; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 "Source Sans 3","Source Sans Pro",-apple-system,"Segoe UI",sans-serif; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 28px 24px 60px; }
+  h1 { font-size: 38px; margin: 0 0 4px; } h2 { font-size: 22px; margin: 30px 0 6px; } h3 { font-size: 17px; margin: 18px 0 4px; }
+  .sub, .cap { color: var(--muted); font-size: 14px; } .cap { margin: 0 0 6px; }
+  .controls { display:flex; flex-wrap:wrap; gap:14px 22px; align-items:flex-end; margin: 18px 0 8px; padding: 14px 16px; background: var(--panel); border-radius: 10px; }
+  .controls label { display:block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  select { background:#161616; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 10px; font:inherit; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; } .chip { border:1px solid var(--line); border-radius: 14px; padding: 3px 11px; cursor:pointer; user-select:none; font-size:14px; }
+  .chip.on { background: var(--blue); border-color: var(--blue); color:#fff; }
+  .kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap: 12px; margin: 16px 0; }
+  .kpi { background: var(--panel); border-radius: 10px; padding: 12px 16px; } .kpi .l { color: var(--muted); font-size: 13px; }
+  .kpi .v { font-size: 32px; font-weight: 600; } .kpi .d { font-size: 13px; color: var(--muted); }
+  .insight { background: #1d2a44; border-left: 4px solid var(--blue); padding: 12px 16px; border-radius: 6px; color: #DDE6FF; }
+  .tabs { display:flex; flex-wrap:wrap; gap: 2px; border-bottom: 1px solid var(--line); margin-top: 22px; position: sticky; top: 0; background: var(--bg); z-index: 5; }
+  .tab { padding: 10px 14px; cursor: pointer; color: var(--muted); border-bottom: 2px solid transparent; }
+  .tab.on { color: var(--blue); border-bottom-color: var(--blue); }
+  .pane { display:none; } .pane.on { display:block; }
+  .cols { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; } .cols > div { min-width: 0; } @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
+  iframe.chart { width: 100%; border: 0; display:block; }
+  .note { background: var(--panel); border-radius: 8px; padding: 12px 16px; color: var(--muted); margin: 12px 0; }
+  .warn { background: #3a2a12; color: #FFD8A8; } .ok { background: #12301f; color: #B6F0C9; }
+  table { width:100%; border-collapse: collapse; font-size: 14px; } th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  th { position: sticky; top: 0; background: var(--panel); cursor: pointer; } td.num, th.num { text-align: right; }
+  .tbl { max-height: 560px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .bar { background: #333; border-radius: 3px; height: 8px; width: 90px; display:inline-block; vertical-align: middle; margin-right: 6px; }
+  .bar i { display:block; height:100%; background: var(--blue); border-radius: 3px; }
+  input[type=search] { background:#161616; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 10px; font:inherit; width: 260px; }
+  button { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
+  a { color: #9DB7FF; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
+</style></head>
+<body><div class="wrap">
+  <h1>AFISE dashboard</h1>
+  <div class="sub">Accounting, Business Information Systems, Economics, Finance, and Information Systems sections from Bowie State's public class search, collected every morning and night.</div>
+  <div class="controls">
+    <div><label for="term">Semester</label><select id="term"></select></div>
+    <div><label>Subjects</label><div class="chips" id="subjects"></div></div>
+    <div class="cap" id="meta"></div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="insight" id="insight"></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="panes"></div>
+  <footer id="footer"></footer>
+</div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const DATA = JSON.parse(document.getElementById("data").textContent);
+const TEMPLATE = __TEMPLATE__;
+const C = __COLORS__;
+const SUBJ_COLORS = {ACCT: C.blue, BUIS: C.magenta, ECON: C.gold, FINA: C.purple, INSS: C.orange, PHIS: C.gold, PHIT: C.purple};
+const TABS = ["Overview", "Growth", "Courses", "Schedule", "Rooms", "Changes", "All sections",
+              "Compare semesters", "PHIS & PHIT", DATA.faculty, "Data health"];
+let state = {term: DATA.newest || (DATA.terms[0] || {}).name, subjects: Object.keys(DATA.subjects), tab: "Overview"};
+
+// ---------- formatting ----------
+const nf = new Intl.NumberFormat("en-US");
+const fmt = v => (v == null ? "n/a" : nf.format(Math.round(v)));
+const pct = v => (v == null || isNaN(v) ? "n/a" : Math.round(v * 100) + "%");
+const signed = v => (v > 0 ? "+" : v < 0 ? "−" : "") + nf.format(Math.abs(Math.round(v)));
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function parseStamp(s) { const [d, t] = String(s).split(" "); const [y, m, dd] = d.split("-").map(Number);
+  const [hh, mm] = (t || "0:0").split(":").map(Number); return {y, m, dd, hh, mm, hasTime: !!t}; }
+function fmtDay(s) { const p = parseStamp(s); let out = `${MONTHS[p.m - 1]} ${p.dd}, ${p.y}`;
+  if (p.hasTime) { const h = p.hh % 12 || 12; out += `, ${h}:${String(p.mm).padStart(2, "0")} ${p.hh < 12 ? "AM" : "PM"}`; } return out; }
+function shortDay(s) { const p = parseStamp(s); return `${MONTHS[p.m - 1]} ${p.dd}`; }
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const sum = a => a.reduce((x, y) => x + (y || 0), 0);
+
+// ---------- charts: the same D3 code as the Streamlit app, one small frame per chart ----------
+function chart(el, kind, spec, height) {
+  const f = document.createElement("iframe"); f.className = "chart"; f.loading = "lazy";
+  f.style.height = (height + 8) + "px";
+  f.srcdoc = TEMPLATE.replace("__SPEC__", JSON.stringify({...spec, height}).replace(/<\//g, "<\\/")).replace("__KIND__", kind);
+  el.appendChild(f);
+}
+function hbar(el, labels, values, o = {}) {
+  const rh = o.rowHeight || 26;
+  chart(el, "hbar", {labels: labels.map(String), values, xLabel: o.xLabel || "", fmt: o.fmt || ",.0f", suffix: o.suffix || "",
+    signed: o.signed !== undefined ? o.signed : false, prefix: "", highlight: o.highlight || [], colors: o.colors || null},
+    40 + rh * labels.length + 30);
+}
+function line(el, dates, series, o = {}) {
+  chart(el, "line", {x: dates.map(String), xType: o.categories ? "point" : "time", step: false, band: null,
+    series: series.map(s => ({label: s.label, color: s.color, values: s.values, dashed: false, annotate: s.annotate === undefined ? true : s.annotate})),
+    yLabel: o.yLabel || "", fmt: o.fmt || ",.0f", suffix: o.suffix || "", refLine: null,
+    dateFmt: o.dateFmt || "%b %-d", tipDateFmt: o.dateFmt || "%b %-d"}, o.height || 320);
+}
+function heat(el, rows, cols, values, o = {}) {
+  const rh = o.rowHeight || 24;
+  chart(el, "heatmap", {rows: rows.map(String), cols: cols.map(String), colsAreDates: false, values,
+    fmt: o.fmt || ",.0f", suffix: o.suffix || "", center: 0, legendLabel: o.legend || "", lowColor: C.orange,
+    highColor: o.color || C.blue, clampQuantile: 0.95, showValues: o.showValues || "all", signed: !!o.signed,
+    calendar: false, hide: rows.map(() => cols.map(() => false)), text: o.text || null, tips: null,
+    extremes: !!o.extremes, legendTicks: null, missingLabel: o.missing || "Not listed", sequential: !o.signed},
+    58 + rh * rows.length + 48);
+}
+function bar(el, dates, values, o = {}) {
+  chart(el, "bar", {x: dates, isDate: true, values, overlay: null, yLabel: "", fmt: o.fmt || "+,.0f", suffix: "",
+    valueLabel: o.valueLabel || "Change", upColor: null, downColor: null}, 300);
+}
+
+// ---------- small DOM helpers ----------
+function h(tag, attrs = {}, html = "") { const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (html) e.innerHTML = html; return e; }
+function add(pane, tag, html, cls) { const e = h(tag, cls ? {class: cls} : {}, html); pane.appendChild(e); return e; }
+function box(pane) { const d = h("div"); pane.appendChild(d); return d; }
+function cols2(pane) { const d = h("div", {class: "cols"}); const a = h("div"), b = h("div"); d.append(a, b); pane.appendChild(d); return [a, b]; }
+function table(pane, rows, columns) {
+  // columns: [{k, label, num, fmt, bar}]
+  const wrap = h("div", {class: "tbl"}); const t = h("table"); const thead = h("thead"); const tr = h("tr");
+  let sortK = null, asc = true;
+  columns.forEach(c => { const th = h("th", c.num ? {class: "num"} : {}, esc(c.label));
+    th.onclick = () => { asc = sortK === c.k ? !asc : false; sortK = c.k; draw(); }; tr.appendChild(th); });
+  thead.appendChild(tr); t.appendChild(thead); const tb = h("tbody"); t.appendChild(tb); wrap.appendChild(t); pane.appendChild(wrap);
+  function draw() {
+    const rs = rows.slice(); if (sortK) rs.sort((a, b) => { const x = a[sortK], y = b[sortK];
+      const r = (x == null) - (y == null) || (typeof x === "number" ? x - y : String(x).localeCompare(String(y))); return asc ? r : -r; });
+    tb.innerHTML = rs.map(r => "<tr>" + columns.map(c => { const v = r[c.k];
+      if (c.bar) return `<td><span class="bar"><i style="width:${Math.min(100, Math.round((v || 0) * 100))}%"></i></span>${pct(v)}</td>`;
+      return `<td${c.num ? ' class="num"' : ""}>${esc(c.fmt ? c.fmt(v) : (v == null ? "" : v))}</td>`; }).join("") + "</tr>").join("");
+  }
+  draw(); return {rows, draw};
+}
+
+// ---------- data for the current choice ----------
+function T() { return DATA.terms.find(t => t.name === state.term) || DATA.terms[0]; }
+function afiseSections(t) { return t.sections.filter(s => state.subjects.includes(s.s)); }
+function totals(secs) {
+  const e = sum(secs.map(s => s.e)), cap = sum(secs.map(s => s.cap));
+  return {enrolled: e, capacity: cap, fill: cap ? e / cap : null, sections: secs.length,
+    courses: new Set(secs.map(s => s.c)).size, open: secs.filter(s => s.st === "Open").length,
+    closed: secs.filter(s => s.st === "Closed").length, waitlist: secs.filter(s => s.st === "Wait List").length};
+}
+function bySubject(secs, order) {
+  const out = {}; for (const s of secs) { const o = out[s.s] || (out[s.s] = {enrolled: 0, capacity: 0, sections: 0, courses: new Set(), ch: 0});
+    o.enrolled += s.e || 0; o.capacity += s.cap || 0; o.sections++; o.courses.add(s.c); o.ch += (s.e || 0) * (s.u || 3); }
+  const keys = (order || Object.keys(out)).filter(k => out[k]);
+  return keys.map(k => ({s: k, ...out[k], courses: out[k].courses.size, fill: out[k].capacity ? out[k].enrolled / out[k].capacity : null}));
+}
+function byCourse(secs) {
+  const out = {}; for (const s of secs) { const o = out[s.c] || (out[s.c] = {c: s.c, s: s.s, t: s.t, enrolled: 0, capacity: 0, sections: 0});
+    o.enrolled += s.e || 0; o.capacity += s.cap || 0; o.sections++; }
+  return Object.values(out).map(o => ({...o, fill: o.capacity ? o.enrolled / o.capacity : null}));
+}
+function seriesFor(t, subjects, key = "e") {
+  return subjects.filter(s => t.subj[s]).map(s => ({s, v: t.subj[s][key]}));
+}
+
+// ---------- header ----------
+function renderHeader() {
+  const t = T(), secs = afiseSections(t), tot = totals(secs);
+  const prevSecs = Object.entries(t.prev_sections || {}).map(([n, v]) => ({n, e: v[0], cap: v[1], st: v[2], c: v[3], s: (v[3] || "").split(" ")[0]}))
+    .filter(s => state.subjects.includes(s.s));
+  const pt = t.prev ? totals(prevSecs) : null;
+  document.getElementById("kpis").innerHTML = [
+    ["Students enrolled", fmt(tot.enrolled), pt ? `${signed(tot.enrolled - pt.enrolled)} since ${fmtDay(t.prev)}` : "First collection"],
+    ["Seats filled", pct(tot.fill), `${fmt(tot.capacity)} seats in total`],
+    ["Sections", tot.sections, `${tot.open} open, ${tot.closed} closed, ${tot.waitlist} wait list`],
+    ["Courses", tot.courses, `${bySubject(secs).length} subjects`],
+  ].map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join("");
+  const subj = bySubject(secs, Object.keys(DATA.subjects)).sort((a, b) => b.enrolled - a.enrolled);
+  const parts = [`As of ${fmtDay(t.latest)}, ${fmt(tot.enrolled)} seats are taken in ${t.name} across ${tot.sections} sections, filling ${pct(tot.fill)} of ${fmt(tot.capacity)} seats.`];
+  if (subj.length) {
+    parts.push("By subject, " + subj.map(r => `${r.s} has ${fmt(r.enrolled)} students (${pct(r.enrolled / Math.max(tot.enrolled, 1))} of seats)`).join(", ") + `. ${subj[0].s} has the most students.`);
+    const fullest = subj.filter(r => r.fill != null).sort((a, b) => b.fill - a.fill)[0];
+    if (fullest) parts.push(`${fullest.s} is the fullest subject at ${pct(fullest.fill)} of its seats.`);
+    const top = byCourse(secs).sort((a, b) => b.enrolled - a.enrolled)[0];
+    if (top) parts.push(`The largest course is ${top.c} (${top.t}) with ${fmt(top.enrolled)} students.`);
+    const full = secs.filter(s => s.cap && s.e >= s.cap).length;
+    if (full) parts.push(`${full} section${full === 1 ? " is" : "s are"} full.`);
+  }
+  document.getElementById("insight").textContent = parts.join(" ");
+  const info = t.info || {};
+  document.getElementById("meta").innerHTML = [
+    info.first_class_day ? `Classes run ${fmtDay(info.first_class_day)} to ${fmtDay(info.last_class_day)}.` : "",
+    `Last collected ${fmtDay(t.latest)}.`,
+    DATA.waiting.length ? `Checked daily, classes not posted yet: ${DATA.waiting.join(", ")}.` : "",
+  ].filter(Boolean).join("<br>");
+}
+
+// ---------- tabs ----------
+const RENDER = {
+  "Overview"(p) {
+    const t = T(), secs = afiseSections(t), subj = bySubject(secs, Object.keys(DATA.subjects));
+    const [a, b] = cols2(p);
+    add(a, "h2", "Students enrolled by subject"); hbar(box(a), subj.map(r => r.s), subj.map(r => r.enrolled), {colors: subj.map(r => SUBJ_COLORS[r.s]), xLabel: "Students"});
+    add(b, "h2", "Share of seats filled by subject"); hbar(box(b), subj.map(r => r.s), subj.map(r => r.fill == null ? null : r.fill * 100), {suffix: "%", fmt: ".0f", colors: subj.map(r => SUBJ_COLORS[r.s]), xLabel: "Seats filled"});
+    const [c, d] = cols2(p);
+    add(c, "h2", "Student credit hours by subject"); add(c, "p", "Seats taken times course units: the workload measure departments are usually judged on.", "cap");
+    hbar(box(c), subj.map(r => r.s), subj.map(r => r.ch), {colors: subj.map(r => SUBJ_COLORS[r.s]), xLabel: "Credit hours"});
+    add(d, "h2", "Sections by status");
+    const sts = ["Open", "Wait List", "Closed"].filter(st => secs.some(s => s.st === st));
+    heat(box(d), subj.map(r => r.s), sts, subj.map(r => sts.map(st => secs.filter(s => s.s === r.s && s.st === st).length)), {fmt: ".0f", legend: "Sections", color: C.purple, rowHeight: 34});
+  },
+  "Growth"(p) {
+    const t = T(), subs = state.subjects.filter(s => t.subj[s]);
+    if (t.dates.length < 2) { add(p, "div", `Growth charts fill in from the second day of collection (collection of ${t.name} began ${fmtDay(t.dates[0])}). Each day adds a point.`, "note"); return; }
+    const ser = seriesFor(t, subs), totalS = t.dates.map((_, i) => sum(ser.map(x => x.v[i])));
+    const gains = ser.map(x => ({s: x.s, g: x.v[x.v.length - 1] - x.v[0]})).sort((a, b) => b.g - a.g);
+    add(p, "p", `<b>Since ${shortDay(t.dates[0])}, seats taken in ${t.name} changed by ${signed(totalS[totalS.length - 1] - totalS[0])}.</b> Fastest growing: ${gains[0].s} (${signed(gains[0].g)}); slowest: ${gains[gains.length - 1].s} (${signed(gains[gains.length - 1].g)}).`);
+    add(p, "h2", "Seats taken over time, by subject");
+    line(box(p), t.dates, ser.map(x => ({label: x.s, color: SUBJ_COLORS[x.s], values: x.v, annotate: "latest"})), {yLabel: "Students"});
+    add(p, "h2", "Total seats taken, all selected subjects");
+    line(box(p), t.dates, [{label: "All subjects", color: C.blue, values: totalS}], {yLabel: "Students"});
+    add(p, "h2", "Seats gained or lost each day"); add(p, "p", "Blue: seats added that day. Orange: seats dropped. Each row is a subject.", "cap");
+    heat(box(p), ser.map(x => x.s), t.dates.slice(1).map(shortDay), ser.map(x => x.v.slice(1).map((v, i) => v - x.v[i])), {fmt: "+,.0f", signed: true, legend: "Change", rowHeight: 34, extremes: true});
+    const [a, b] = cols2(p);
+    add(a, "h2", "Share of seats filled, over time");
+    const caps = seriesFor(t, subs, "cap");
+    line(box(a), t.dates, ser.map((x, j) => ({label: x.s, color: SUBJ_COLORS[x.s], values: x.v.map((v, i) => caps[j].v[i] ? v / caps[j].v[i] * 100 : null), annotate: "latest"})), {fmt: ".0f", suffix: "%", yLabel: "Seats filled"});
+    add(b, "h2", "Each subject's share of all seats");
+    line(box(b), t.dates, ser.map(x => ({label: x.s, color: SUBJ_COLORS[x.s], values: x.v.map((v, i) => totalS[i] ? v / totalS[i] * 100 : null), annotate: "latest"})), {fmt: ".0f", suffix: "%", yLabel: "Share of seats"});
+    add(p, "h2", "Open, wait-listed and closed sections over time");
+    const scol = {"Open": C.blue, "Wait List": C.gold, "Closed": C.orange};
+    line(box(p), t.dates, Object.entries(t.status).map(([st, bys]) => ({label: st, color: scol[st] || C.purple,
+      values: t.dates.map((_, i) => sum(subs.map(s => (bys[s] || [])[i] || 0))), annotate: "latest"})), {yLabel: "Sections"});
+    if (t.week) {
+      const now = byCourse(afiseSections(t)), moves = now.map(c => ({c: c.c, d: c.enrolled - (t.week_course[c.c] || 0)})).filter(m => m.d !== 0).sort((a, b) => b.d - a.d);
+      const movers = moves.filter(m => m.d > 0).slice(0, 10).concat(moves.filter(m => m.d < 0).slice(-8));
+      if (movers.length) { add(p, "h2", `Courses that gained or lost the most since ${fmtDay(t.week)}`);
+        hbar(box(p), movers.map(m => m.c), movers.map(m => m.d), {signed: true, colors: movers.map(m => m.d > 0 ? C.blue : C.orange), xLabel: "Change in students"}); }
+    }
+    add(p, "h2", "Compared with past semesters at the same point");
+    const first = (t.info || {}).first_class_day;
+    const curves = DATA.terms.filter(o => o.info && o.info.first_class_day && o.dates.length >= 2);
+    if (first && curves.length >= 2) {
+      const dbs = d => Math.round((new Date(first) - new Date(d.slice(0, 10))) / 864e5);
+      const xs = [...new Set(curves.flatMap(o => o.dates.map(d => Math.round((new Date(o.info.first_class_day) - new Date(d)) / 864e5))))].sort((a, b) => b - a);
+      line(box(p), xs.map(String), curves.map((o, i) => { const m = {}; o.dates.forEach((d, k) => { m[Math.round((new Date(o.info.first_class_day) - new Date(d)) / 864e5)] = sum(subs.map(s => (o.subj[s] || {e: []}).e[k])); });
+        return {label: o.name, color: [C.blue, C.magenta, C.gold, C.purple, C.orange][i % 5], values: xs.map(x => m[x] == null ? null : m[x])}; }), {categories: true, yLabel: "Students"});
+      add(p, "p", `Each line is a semester's seats taken by days before its classes start; ${t.name} is ${dbs(t.latest)} days before its first class.`, "cap");
+    } else add(p, "p", "This view compares semesters at the same number of days before classes start. It fills in as more semesters are collected from registration onward; the first full comparison will be Spring 2028 against Spring 2027.", "cap");
+  },
+  "Courses"(p) {
+    const t = T(), secs = afiseSections(t), subj = bySubject(secs, Object.keys(DATA.subjects)).map(r => r.s);
+    add(p, "h2", "Seats taken by subject and course level"); add(p, "p", "Shows how the student pipeline moves from introductory to upper-level and graduate courses.", "cap");
+    const lvls = DATA.levels.filter(l => secs.some(s => s.lv === l));
+    heat(box(p), subj, lvls, subj.map(s => lvls.map(l => sum(secs.filter(x => x.s === s && x.lv === l).map(x => x.e)))), {legend: "Students", rowHeight: 34});
+    const g = subj.map(s => { const all = secs.filter(x => x.s === s), gr = all.filter(x => (x.lv || "").startsWith("Graduate")); return sum(all.map(x => x.e)) ? sum(gr.map(x => x.e)) / sum(all.map(x => x.e)) * 100 : 0; });
+    if (g.some(v => v > 0)) { add(p, "h2", "Graduate share of seats by subject"); hbar(box(p), subj, g, {fmt: ".0f", suffix: "%", colors: subj.map(s => SUBJ_COLORS[s]), xLabel: "Graduate seats"}); }
+    add(p, "h2", "Seats filled in each course"); add(p, "p", "Each row is a course; the color shows the share of its seats taken, the label shows enrolled of limit.", "cap");
+    const cs = byCourse(secs).sort((a, b) => a.s.localeCompare(b.s) || a.c.localeCompare(b.c));
+    heat(box(p), cs.map(c => `${c.c}  ${c.t.slice(0, 28)}`), ["Seats filled"], cs.map(c => [c.fill == null ? null : c.fill * 100]), {fmt: ".0f", suffix: "%", text: cs.map(c => [`${c.enrolled}/${c.capacity}`]), legend: "Seats filled", rowHeight: 22});
+    add(p, "h2", "Largest courses");
+    const top = byCourse(secs).sort((a, b) => b.enrolled - a.enrolled).slice(0, 15);
+    hbar(box(p), top.map(c => c.c), top.map(c => c.enrolled), {colors: top.map(c => SUBJ_COLORS[c.s]), xLabel: "Students"});
+    add(p, "h2", "Class sizes"); add(p, "p", "How many sections have each number of students.", "cap");
+    const bins = [["0–9", 0, 9], ["10–19", 10, 19], ["20–29", 20, 29], ["30–39", 30, 39], ["40+", 40, 1e9]];
+    heat(box(p), subj, bins.map(b => b[0]), subj.map(s => bins.map(([, lo, hi]) => secs.filter(x => x.s === s && (x.e || 0) >= lo && (x.e || 0) <= hi).length)), {fmt: ".0f", legend: "Sections", color: C.purple, rowHeight: 34});
+    const cols = [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "st", label: "Status"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Limit", num: true}, {k: "f", label: "Fill", bar: true}, {k: "m", label: "Meets"}];
+    const withF = secs.map(s => ({...s, f: s.cap ? s.e / s.cap : null}));
+    const [a, b] = cols2(p);
+    add(a, "h2", "Full or wait-listed sections"); add(a, "p", "Demand may justify another section.", "cap");
+    table(a, withF.filter(s => s.st !== "Open" || (s.f != null && s.f >= 1)).sort((x, y) => (y.f || 0) - (x.f || 0)), cols);
+    add(b, "h2", "Small sections (under 8 students)"); add(b, "p", "Scheduled sections with few students so far; online sections are left out.", "cap");
+    table(b, withF.filter(s => (s.e || 0) < 8 && s.sch).sort((x, y) => (x.e || 0) - (y.e || 0)), cols);
+  },
+  "Schedule"(p) {
+    const t = T(), secs = afiseSections(t), subj = bySubject(secs, Object.keys(DATA.subjects)).map(r => r.s);
+    add(p, "h2", "When students are in class"); add(p, "p", "Seats taken by meeting day and start time. Online and to-be-announced sections are left out.", "cap");
+    const days = DATA.weekdays.filter(d => secs.some(s => s.d.includes(d)));
+    heat(box(p), DATA.blocks, days, DATA.blocks.map(b => days.map(d => sum(secs.filter(s => s.blk === b && s.d.includes(d)).map(s => s.e)))), {legend: "Students", rowHeight: 34});
+    add(p, "h2", "Meeting days by subject");
+    heat(box(p), subj, days, subj.map(su => days.map(d => sum(secs.filter(s => s.s === su && s.d.includes(d)).map(s => s.e)))), {legend: "Students", rowHeight: 34});
+    add(p, "h2", "Scheduled vs online or to be announced");
+    const modes = ["Scheduled meetings", "Online or to be announced"];
+    heat(box(p), subj, modes, subj.map(su => [sum(secs.filter(s => s.s === su && s.sch).map(s => s.e)), sum(secs.filter(s => s.s === su && !s.sch).map(s => s.e))]), {legend: "Students", color: C.gold, rowHeight: 34});
+  },
+  "Rooms"(p) {
+    const t = T(), secs = afiseSections(t);
+    if (!secs.some(s => s.b)) { add(p, "div", "Rooms are read from each class's details; this view fills in after the next collection.", "note"); return; }
+    const inRoom = secs.filter(s => s.r), online = secs.filter(s => s.b === "Online").length, tba = secs.filter(s => s.b === "Not assigned yet").length;
+    add(p, "p", "Room labels: BGS = Business and Grad Studies, MLK = Martin Luther King Jr Center.", "cap");
+    add(p, "p", `<b>${inRoom.length} of ${secs.length} sections have a room;</b> ${online} ${online === 1 ? "is" : "are"} online and ${tba} ${tba === 1 ? "does" : "do"} not have a room assigned yet.` + (tba > secs.length / 2 ? " Rooms for upcoming semesters are often assigned close to the start of classes." : ""));
+    const bl = {}; secs.forEach(s => { const k = s.b || "Not read"; bl[k] = (bl[k] || 0) + (s.e || 0); });
+    const bks = Object.keys(bl).sort((a, b) => bl[b] - bl[a]);
+    add(p, "h2", "Students by building");
+    hbar(box(p), bks, bks.map(k => bl[k]), {colors: bks.map(k => k === "Online" ? C.gold : ["Not assigned yet", "Not read", "Not listed"].includes(k) ? "#6F6F6F" : C.blue), xLabel: "Students"});
+    const subj = bySubject(secs, Object.keys(DATA.subjects)).map(r => r.s);
+    add(p, "h2", "Students by building and subject");
+    heat(box(p), bks, subj, bks.map(b => subj.map(s => sum(secs.filter(x => (x.b || "Not read") === b && x.s === s).map(x => x.e)))), {legend: "Students", rowHeight: 30});
+    if (!inRoom.length) return;
+    const rooms = [...new Set(inRoom.map(s => s.r))].sort((a, b) => sum(inRoom.filter(s => s.r === b).map(s => s.e)) - sum(inRoom.filter(s => s.r === a).map(s => s.e)));
+    add(p, "h2", "How busy each room is, by time of day"); add(p, "p", "Number of class meetings per week in each room and time block (a Mon-Wed-Fri class counts 3).", "cap");
+    const blocks = DATA.blocks.filter(b => inRoom.some(s => s.blk === b));
+    heat(box(p), rooms, blocks, rooms.map(r => blocks.map(b => sum(inRoom.filter(s => s.r === r && s.blk === b).map(s => s.d.length)))), {fmt: ".0f", legend: "Meetings per week", color: C.purple, rowHeight: 26});
+    add(p, "h2", "Students in each room, by day");
+    const days = DATA.weekdays.filter(d => inRoom.some(s => s.d.includes(d)));
+    heat(box(p), rooms, days, rooms.map(r => days.map(d => sum(inRoom.filter(s => s.r === r && s.d.includes(d)).map(s => s.e)))), {legend: "Students", rowHeight: 26});
+    add(p, "h2", "Seats filled in each room");
+    hbar(box(p), rooms, rooms.map(r => { const x = inRoom.filter(s => s.r === r); const c = sum(x.map(s => s.cap)); return c ? sum(x.map(s => s.e)) / c * 100 : null; }), {fmt: ".0f", suffix: "%", xLabel: "Seats filled"});
+    add(p, "h2", "One room's week");
+    const sel = h("select"); rooms.forEach(r => sel.appendChild(h("option", {value: r}, esc(r)))); p.appendChild(sel);
+    const wk = box(p);
+    const drawRoom = () => { wk.innerHTML = ""; const x = inRoom.filter(s => s.r === sel.value), ds = DATA.weekdays.filter(d => x.some(s => s.d.includes(d)));
+      heat(wk, DATA.blocks, ds, DATA.blocks.map(b => ds.map(d => { const v = x.filter(s => s.blk === b && s.d.includes(d)); return v.length ? sum(v.map(s => s.e)) : null; })),
+        {text: DATA.blocks.map(b => ds.map(d => x.filter(s => s.blk === b && s.d.includes(d)).map(s => `${s.c}-${s.sec}`).join(" "))), legend: "Students", rowHeight: 34, missing: "Free"}); };
+    sel.onchange = drawRoom; drawRoom();
+    add(p, "h2", "Room schedule");
+    table(p, inRoom.slice().sort((a, b) => a.r.localeCompare(b.r)), [{k: "b", label: "Building"}, {k: "r", label: "Room"}, {k: "m", label: "Meets"}, {k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Limit", num: true}]);
+  },
+  "Changes"(p) {
+    const t = T(); if (!t.prev) { add(p, "div", "Changes appear after the second collection.", "note"); return; }
+    const now = afiseSections(t), prev = t.prev_sections; add(p, "h2", `What changed from ${fmtDay(t.prev)} to ${fmtDay(t.latest)}`);
+    const changed = now.filter(s => prev[s.n] && (prev[s.n][0] !== s.e || prev[s.n][1] !== s.cap || prev[s.n][2] !== s.st))
+      .map(s => ({c: s.c, sec: s.sec, t: s.t, b: prev[s.n][0], e: s.e, d: (s.e || 0) - (prev[s.n][0] || 0), cap: s.cap, st: prev[s.n][2] !== s.st ? `${prev[s.n][2]} → ${s.st}` : ""}))
+      .sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
+    if (changed.length) table(p, changed, [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "b", label: "Before", num: true}, {k: "e", label: "Now", num: true}, {k: "d", label: "Change", num: true, fmt: signed}, {k: "cap", label: "Limit", num: true}, {k: "st", label: "Status"}]);
+    else add(p, "p", "No enrollment, limit, or status changes.");
+    const added = now.filter(s => !prev[s.n]), nowN = new Set(now.map(s => s.n));
+    const removed = Object.entries(prev).filter(([n, v]) => !nowN.has(n) && state.subjects.includes((v[3] || "").split(" ")[0])).map(([n, v]) => ({c: v[3], sec: v[4], t: v[5], e: v[0], cap: v[1]}));
+    if (added.length) { add(p, "h3", "New sections"); table(p, added, [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "m", label: "Meets"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Limit", num: true}]); }
+    if (removed.length) { add(p, "h3", "Sections no longer listed"); table(p, removed, [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Limit", num: true}]); }
+  },
+  "All sections"(p) {
+    const t = T(), secs = afiseSections(t).map(s => ({...s, f: s.cap ? s.e / s.cap : null, dd: t.prev_sections[s.n] ? (s.e || 0) - (t.prev_sections[s.n][0] || 0) : null}));
+    const bar = h("div", {style: "display:flex;gap:10px;align-items:center;margin:12px 0"}); const q = h("input", {type: "search", placeholder: "Search course, title, room…"});
+    const dl = h("button", {}, "Download CSV"); bar.append(q, dl); p.appendChild(bar);
+    const cols = [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "n", label: "Class Nbr"}, {k: "t", label: "Title"}, {k: "st", label: "Status"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Limit", num: true}, {k: "f", label: "Fill", bar: true}, {k: "dd", label: "Change (last)", num: true, fmt: v => v == null ? "" : signed(v)}, {k: "m", label: "Meets"}, {k: "loc", label: "Room"}, {k: "sess", label: "Session"}];
+    const tb = table(p, secs, cols);
+    q.oninput = () => { const s = q.value.toLowerCase(); tb.rows.length = 0; secs.filter(r => !s || [r.c, r.t, r.loc, r.m].join(" ").toLowerCase().includes(s)).forEach(r => tb.rows.push(r)); tb.draw(); };
+    dl.onclick = () => { const head = cols.map(c => c.label); const lines = [head.join(",")].concat(tb.rows.map(r => cols.map(c => `"${String(r[c.k] == null ? "" : r[c.k]).replace(/"/g, '""')}"`).join(",")));
+      const a = h("a", {href: URL.createObjectURL(new Blob([lines.join("\n")], {type: "text/csv"})), download: `${t.slug}-sections.csv`}); a.click(); };
+  },
+  "Compare semesters"(p) {
+    const subs = state.subjects;
+    add(p, "h2", "Students enrolled by subject in each semester"); add(p, "p", "Each semester's latest collection. A semester still registering will keep rising.", "cap");
+    const ts = DATA.terms.slice().reverse();
+    heat(box(p), subs, ts.map(t => t.name), subs.map(s => ts.map(t => sum(t.sections.filter(x => x.s === s).map(x => x.e)))), {legend: "Students", rowHeight: 34});
+    hbar(box(p), ts.map(t => t.name), ts.map(t => sum(t.sections.filter(x => subs.includes(x.s)).map(x => x.e))), {highlight: [state.term], xLabel: "Students, selected subjects"});
+    add(p, "h2", "Final enrollment of past semesters");
+    const fin = ts.filter(t => t.final);
+    if (!fin.length) add(p, "p", "Each semester's final numbers are recorded once, the morning after its last class day.", "cap");
+    else {
+      add(p, "p", "Taken once, the morning after each semester's last class day.", "cap");
+      heat(box(p), subs, fin.map(t => t.name), subs.map(s => fin.map(t => t.final.subj[s] || 0)), {legend: "Final students", color: C.purple, rowHeight: 34});
+      if (fin.length >= 2) { add(p, "h2", "Final enrollment trend by subject");
+        line(box(p), fin.map(t => t.name), subs.map(s => ({label: s, color: SUBJ_COLORS[s], values: fin.map(t => t.final.subj[s] || 0)})), {categories: true, yLabel: "Final students"}); }
+    }
+  },
+  "PHIS & PHIT"(p) {
+    const t = T(), secs = t.sections.filter(s => DATA.extra[s.s]);
+    add(p, "p", "Public Health Informatics (PHIS) and Public Health Informatics and Technology (PHIT). These are reported separately and are not included in any AFISE total on this page.", "cap");
+    if (!secs.length) { add(p, "div", `No PHIS or PHIT sections collected for ${t.name} yet.`, "note"); return; }
+    const x = totals(secs), subj = bySubject(secs, Object.keys(DATA.extra));
+    const k = add(p, "div", "", "kpis");
+    k.innerHTML = [["PHIS and PHIT students", fmt(x.enrolled), ""], ["Seats filled", pct(x.fill), `${fmt(x.capacity)} seats`], ["Sections", x.sections, `${x.open} open, ${x.closed} closed`]]
+      .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+    add(p, "p", "<b>By subject:</b> " + subj.map(r => `${r.s} has ${fmt(r.enrolled)} students in ${r.sections} sections`).join(", ") + ".");
+    const [a, b] = cols2(p);
+    add(a, "h2", "Students by subject"); hbar(box(a), subj.map(r => r.s), subj.map(r => r.enrolled), {colors: subj.map(r => SUBJ_COLORS[r.s]), xLabel: "Students"});
+    add(b, "h2", "Students by course"); const cs = byCourse(secs).sort((m, n) => n.enrolled - m.enrolled);
+    hbar(box(b), cs.map(c => c.c), cs.map(c => c.enrolled), {colors: cs.map(c => SUBJ_COLORS[c.s]), xLabel: "Students"});
+    if (t.dates.length >= 2) { add(p, "h2", "PHIS and PHIT students over time");
+      line(box(p), t.dates, Object.keys(DATA.extra).filter(s => t.subj[s]).map(s => ({label: s, color: SUBJ_COLORS[s], values: t.subj[s].e, annotate: "latest"})), {yLabel: "Students"}); }
+    add(p, "h2", "PHIS and PHIT sections");
+    table(p, secs, [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "st", label: "Status"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Limit", num: true}, {k: "m", label: "Meets"}, {k: "loc", label: "Room"}]);
+  },
+  [DATA.faculty](p) {
+    const t = T(), re = new RegExp(DATA.faculty_match, "i"), secs = t.sections.filter(s => re.test(s.ins));
+    add(p, "p", `Every section the class search lists for ${DATA.faculty} in ${t.name}, in any subject.`, "cap");
+    if (!secs.length) { add(p, "div", `No sections listed for ${DATA.faculty} in ${t.name}.`, "note"); return; }
+    const x = totals(secs), k = add(p, "div", "", "kpis");
+    k.innerHTML = [["Total students", fmt(x.enrolled), ""], ["Sections", x.sections, ""], ["Seats filled", pct(x.fill), `${fmt(x.capacity)} seats`]]
+      .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+    const ms = secs.slice().sort((a, b) => (b.e || 0) - (a.e || 0));
+    add(p, "h2", "Students in each class, and its share of the total");
+    add(p, "p", `Each bar is one section; the label gives its share of all ${fmt(x.enrolled)} students.`, "cap");
+    hbar(box(p), ms.map(s => `${s.c}-${s.sec} (${Math.round((s.e || 0) / Math.max(x.enrolled, 1) * 100)}%)`), ms.map(s => s.e), {colors: ms.map(s => SUBJ_COLORS[s.s] || C.gold), xLabel: "Students"});
+    add(p, "h2", "Seats filled in each class");
+    hbar(box(p), ms.map(s => `${s.c}-${s.sec}`), ms.map(s => s.cap ? s.e / s.cap * 100 : null), {fmt: ".0f", suffix: "%", xLabel: "Seats filled"});
+    if (t.dates.length >= 2) { add(p, "h2", "Total students over time"); line(box(p), t.dates, [{label: "Total", color: C.blue, values: t.mine_daily}], {yLabel: "Students"}); }
+    table(p, ms, [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Limit", num: true}, {k: "m", label: "Meets"}, {k: "loc", label: "Room"}]);
+  },
+  "Data health"(p) {
+    add(p, "h2", "Collection status"); add(p, "p", "Classes are read from Bowie State's class search every morning and night; a failed collection keeps the last good data and is retried two hours later.", "cap");
+    const rows = Object.entries(DATA.terms_meta).sort((a, b) => (b[1].first_seen || "").localeCompare(a[1].first_seen || "") || a[0].localeCompare(b[0]))
+      .map(([n, i]) => ({n, posted: i.available ? "Yes" : "Not yet", checked: i.last_checked || "", last: i.last_snapshot ? fmtDay(i.last_snapshot) : "", sections: i.sections, fin: i.final_stamp ? fmtDay(i.final_stamp) : ""}));
+    table(p, rows, [{k: "n", label: "Semester"}, {k: "posted", label: "Classes posted"}, {k: "checked", label: "Last checked"}, {k: "last", label: "Last collection"}, {k: "sections", label: "AFISE sections", num: true}, {k: "fin", label: "Final recorded"}]);
+    const lr = DATA.last_run || {};
+    if (lr.date) add(p, "div", `Last run: ${fmtDay(lr.date)} (${lr.mode || "daily"}), collected ${(lr.collected || []).join(", ") || "nothing new"}.` + ((lr.failed || []).length ? ` Failed: ${lr.failed.join(", ")}; a retry is scheduled.` : ""), (lr.failed || []).length ? "note warn" : "note ok");
+  },
+};
+
+// ---------- wiring ----------
+function renderTabs() {
+  const tabs = document.getElementById("tabs"), panes = document.getElementById("panes");
+  tabs.innerHTML = ""; panes.innerHTML = "";
+  TABS.forEach(name => {
+    const tab = h("div", {class: "tab" + (name === state.tab ? " on" : "")}, esc(name));
+    const pane = h("div", {class: "pane" + (name === state.tab ? " on" : "")});
+    tab.onclick = () => { state.tab = name; [...tabs.children].forEach(x => x.classList.toggle("on", x === tab));
+      [...panes.children].forEach(x => x.classList.toggle("on", x === pane)); if (!pane.dataset.done) { RENDER[name](pane); pane.dataset.done = 1; } };
+    tabs.appendChild(tab); panes.appendChild(pane);
+    if (name === state.tab) { RENDER[name](pane); pane.dataset.done = 1; }
+  });
+}
+function renderAll() { renderHeader(); renderTabs(); }
+function init() {
+  if (!DATA.terms.length) { document.getElementById("insight").textContent = "No enrollment collected yet."; return; }
+  const sel = document.getElementById("term");
+  DATA.terms.forEach(t => sel.appendChild(h("option", {value: t.name}, esc(t.name + (t.name === DATA.newest ? " (newest)" : "")))));
+  sel.value = state.term; sel.onchange = () => { state.term = sel.value; renderAll(); };
+  const chips = document.getElementById("subjects");
+  Object.entries(DATA.subjects).forEach(([code, name]) => { const c = h("span", {class: "chip on", title: name}, code);
+    c.onclick = () => { const on = state.subjects.includes(code); if (on && state.subjects.length === 1) return;
+      state.subjects = on ? state.subjects.filter(s => s !== code) : Object.keys(DATA.subjects).filter(s => s === code || state.subjects.includes(s));
+      c.classList.toggle("on", !on); renderAll(); }; chips.appendChild(c); });
+  document.getElementById("footer").innerHTML = `Source: Bowie State University class search (pcs.bowiestate.edu), read every morning and night. Enrolled counts seats, so a student in two of these courses counts twice. Page built ${fmtDay(DATA.generated)}. Full interactive version, including any past day: <a href="${DATA.app_url}">${DATA.app_url.replace("https://", "")}</a>.`;
+  renderAll();
+}
+init();
+</script>
+</body></html>
+"""
+
+
+if __name__ == "__main__":
+    print("Wrote", build())

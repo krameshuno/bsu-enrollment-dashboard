@@ -75,6 +75,14 @@ jobs:
           git config user.name "krameshuno"
           git config user.email "krameshuno@users.noreply.github.com"
           python commit_data.py "Final enrollment $(TZ=America/New_York date +%Y-%m-%d)"
+      - name: Publish the fast page on Firebase Hosting
+        continue-on-error: true
+        run: |
+          git pull --quiet origin main || true
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/sa.json"
+          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json" \
+            npx --yes firebase-tools@13 deploy --only hosting --project afise-enrollment --non-interactive
+
       - name: Email the final numbers
         env:
           COLLECT_OUTCOME: ${{ steps.collect.outcome }}

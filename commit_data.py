@@ -72,8 +72,18 @@ def merge_into(saved: Path) -> None:
             shutil.copy2(src, dst)
 
 
+def rebuild_site() -> None:
+    """Re-create the fast dashboard page (docs/index.html) from the merged data."""
+    try:
+        import build_site
+        build_site.build()
+    except Exception as exc:                     # the data still gets saved
+        print(f"Could not rebuild the fast page: {exc}")
+
+
 def main(message: str) -> int:
-    git("add", "data")
+    rebuild_site()
+    git("add", "data", "docs")
     if git("diff", "--cached", "--quiet", check=False).returncode == 0:
         print("No new data.")
         return 0
@@ -83,7 +93,8 @@ def main(message: str) -> int:
         git("fetch", "--quiet", "origin", "main")
         git("reset", "--quiet", "--hard", "origin/main")
         merge_into(saved)
-        git("add", "data")
+        rebuild_site()
+        git("add", "data", "docs")
         if git("diff", "--cached", "--quiet", check=False).returncode == 0:
             print("Nothing new after merging with the latest data.")
             return 0
