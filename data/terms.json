@@ -9,7 +9,11 @@
     "sections": 97,
     "enrolled": 1771,
     "capacity": 2601,
-    "last_snapshot": "2026-12-16 01:11"
+    "last_snapshot": "2026-12-16 01:25",
+    "final_stamp": "2026-12-16 01:25",
+    "final_enrolled": 1771,
+    "final_capacity": 2601,
+    "final_sections": 97
   },
   "Spring 2027": {
     "available": true,
