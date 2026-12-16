@@ -162,5 +162,16 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: gh workflow enable update_enrollment.yml
 
+      - name: Start the final enrollment check after the morning run
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if [ "$(TZ=America/New_York date +%H)" -lt 12 ]; then
+            gh workflow run final_enrollment.yml && echo "Final enrollment check started."
+          fi
+
       # A failed collection keeps the previous data on the dashboard; the retry two hours
       # later tries again, so the run itself is not marked failed.

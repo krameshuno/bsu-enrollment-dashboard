@@ -7,7 +7,7 @@ name: Final enrollment
 
 on:
   schedule:
-    - cron: "20 9 * * *"       # 9:20 a.m. New York time
+    - cron: "20 9 * * *"       # 4:20 a.m. New York time (backup; the morning update also starts it)
       timezone: "America/New_York"
   workflow_dispatch:
     inputs:
