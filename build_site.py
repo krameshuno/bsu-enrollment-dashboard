@@ -124,7 +124,7 @@ def build() -> str:
         "newest": en.default_term(terms),
         "waiting": sorted([t for t, i in terms.items() if en.tracked(t) and not i.get("available")], key=en.term_key),
         "terms_meta": {t: {k: _clean(v) for k, v in i.items()} for t, i in terms.items()},
-        "terms": payload_terms, "last_run": last_run, "app_url": config.APP_URL,
+        "terms": payload_terms, "last_run": last_run,
         "levels": en.LEVELS, "blocks": en.TIME_BLOCKS, "weekdays": en.WEEKDAYS,
     }
     template = (d3charts._TEMPLATE.replace("__THEME__", json.dumps(d3charts.THEME))
@@ -565,7 +565,7 @@ function init() {
     c.onclick = () => { const on = state.subjects.includes(code); if (on && state.subjects.length === 1) return;
       state.subjects = on ? state.subjects.filter(s => s !== code) : Object.keys(DATA.subjects).filter(s => s === code || state.subjects.includes(s));
       c.classList.toggle("on", !on); renderAll(); }; chips.appendChild(c); });
-  document.getElementById("footer").innerHTML = `Source: Bowie State University class search (pcs.bowiestate.edu), read every morning and night. A registration is one seat in one section, so a student in two of these courses counts twice. Page built ${fmtDay(DATA.generated)}. Full interactive version, including any past day: <a href="${DATA.app_url}">${DATA.app_url.replace("https://", "")}</a>.`;
+  document.getElementById("footer").innerHTML = `Source: Bowie State University class search (pcs.bowiestate.edu), read every morning and night. A registration is one seat in one section, so a student in two of these courses counts twice. Page built ${fmtDay(DATA.generated)}.`;
   renderAll();
 }
 init();
