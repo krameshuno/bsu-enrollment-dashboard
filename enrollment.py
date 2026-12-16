@@ -286,6 +286,8 @@ def by_course(snap: pd.DataFrame) -> pd.DataFrame:
 
 
 def _key(df: pd.DataFrame) -> pd.DataFrame:
+    """Sections by class number; a section listed twice in one collection counts once."""
+    df = df.dropna(subset=["class_nbr"]).drop_duplicates(subset=["class_nbr"], keep="last")
     return df.set_index("class_nbr")
 
 

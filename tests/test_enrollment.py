@@ -153,3 +153,10 @@ def test_morning_and_night_snapshots(data):
     assert en.day_on_or_before(hist, "2026-12-16") == "2026-12-16 20:50"
     subject, body, n = notify.build_report(json.loads(notify.BEFORE_FILE.read_text()))
     assert n == 1 and "10 -> 13 (+3)" in body
+
+
+def test_duplicate_section_in_a_collection(data):
+    before = pd.DataFrame([sec("1", "BUIS 260", 10), sec("1", "BUIS 260", 10)])
+    after = pd.DataFrame([sec("1", "BUIS 260", 12)])
+    ch = en.section_changes(before, after)
+    assert len(ch["changed"]) == 1 and ch["changed"][0]["change"] == 2

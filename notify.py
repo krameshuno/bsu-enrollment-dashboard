@@ -206,7 +206,15 @@ def main(argv: list[str]) -> int:
         take_snapshot()
         return 0
     before = json.loads(BEFORE_FILE.read_text()) if BEFORE_FILE.exists() else {}
-    subject, body, total = build_report(before)
+    try:
+        subject, body, total = build_report(before)
+    except Exception as exc:                     # a report bug must not fail the collection
+        import traceback
+        traceback.print_exc()
+        subject = "AFISE dashboard: data updated, change report failed"
+        body = (f"The collection finished and the data is saved, but the change report hit an "
+                f"error: {exc}\nDetails: {os.environ.get('RUN_URL', 'see the Actions tab')}\n\n"
+                f"Dashboard: {config.APP_URL}")
     send_email(subject, body)                    # every day, changes or not
     return 0
 
