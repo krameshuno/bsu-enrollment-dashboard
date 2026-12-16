@@ -406,9 +406,12 @@ with tabs[4]:
     else:
         loc = snap.assign(building=snap["building"].fillna("Not read"),
                           room=snap["room"].fillna(""))
+        short = {"Business and Grad Studies": "BGS", "Martin Luther King Jr Center": "MLK"}
+        loc["room"] = [f"{short.get(b, b)} {r}" if r else "" for b, r in zip(loc["building"], loc["room"])]
         in_room = loc[loc["room"] != ""]
         online = int((loc["building"] == "Online").sum())
         tba = int((loc["building"] == "Not assigned yet").sum())
+        st.caption("Room labels: BGS = Business and Grad Studies, MLK = Martin Luther King Jr Center.")
         st.markdown(f"**{len(in_room)} of {len(loc)} sections have a room;** {online} "
                     f"{'is' if online == 1 else 'are'} online and {tba} "
                     f"{'does' if tba == 1 else 'do'} not have a room assigned yet."
