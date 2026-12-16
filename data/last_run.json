@@ -1,8 +1,14 @@
 {
-  "date": "2026-12-16 01:45",
+  "date": "2026-12-16 02:36",
   "mode": "daily",
   "collected": [
-    "Spring 2027"
+    "Fall 2026",
+    "Spring 2027",
+    "Summer 2027",
+    "Fall 2027",
+    "Spring 2028",
+    "Summer 2028",
+    "Fall 2028"
   ],
   "failed": []
 }
