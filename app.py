@@ -547,8 +547,10 @@ with tabs[6]:
 # Compare semesters
 # ---------------------------------------------------------------------------
 with tabs[7]:
-    st.subheader("Students enrolled by subject in each semester")
-    st.caption("Each semester's latest collection day. A semester still registering will keep rising.")
+    st.subheader("Registrations by subject in each semester")
+    st.caption("A registration is one seat taken in one section, so a student taking three of these courses "
+               "counts three times. The public class search does not show how many distinct students there "
+               "are. Each semester's latest collection is shown; a semester still registering will keep rising.")
     rows = {}
     for tm in sorted(with_data, key=en.term_key):
         h = load_history(tm)
@@ -558,13 +560,14 @@ with tabs[7]:
     comp = pd.DataFrame(rows).reindex(subjects).fillna(0)
     if comp.shape[1]:
         heat(list(comp.index), list(comp.columns), comp.values.tolist(), fmt=",.0f",
-                    legend_label="Students", high_color=d3c.BLUE, show_values="all", extremes=False, row_height=34)
+                    legend_label="Registrations", high_color=d3c.BLUE, show_values="all", extremes=False, row_height=34)
+        st.subheader("Total registrations in each semester")
         d3c.hbar_chart(list(comp.columns), comp.sum().tolist(), fmt=",.0f", signed=False,
-                       highlight=[term], x_label="Students, all selected subjects")
+                       highlight=[term], x_label="Registrations, all selected subjects")
 
     finals = en.load_finals()
     finals = finals[finals["subject"].isin(subjects)] if len(finals) else finals
-    st.subheader("Final enrollment of past semesters")
+    st.subheader("Final registrations of past semesters")
     if finals.empty:
         st.caption("Each semester's final numbers are recorded once, the morning after its last class "
                    "day. They will appear here and form the record for predicting future enrollment.")
@@ -574,15 +577,15 @@ with tabs[7]:
                for tm in sorted(finals["term"].unique(), key=en.term_key)}
         fdf = pd.DataFrame(fin).reindex(subjects).fillna(0)
         heat(list(fdf.index), list(fdf.columns), fdf.values.tolist(), fmt=",.0f",
-             legend_label="Final students", high_color=d3c.PURPLE, show_values="all",
+             legend_label="Final registrations", high_color=d3c.PURPLE, show_values="all",
              extremes=False, row_height=34)
 
         if len(fin) >= 2:
-            st.subheader("Final enrollment trend by subject")
+            st.subheader("Final registrations by subject, semester to semester")
             st.caption("Compare like with like: Fall with Fall, Spring with Spring.")
             d3c.line_chart(list(fdf.columns), [{"label": s, "color": SUBJECT_COLORS.get(s, d3c.BLUE),
                                                 "values": fdf.loc[s].tolist()} for s in fdf.index],
-                           categories=True, fmt=",.0f", y_label="Final students")
+                           categories=True, fmt=",.0f", y_label="Final registrations")
             fch = {tm: en.credit_hours(finals[finals["term"] == tm]) for tm in fin}
             fcd = pd.DataFrame(fch).reindex(subjects).fillna(0)
             st.subheader("Final student credit hours by semester")
@@ -640,30 +643,21 @@ with tabs[9]:
     else:
         mt = en.totals(msnap)
         c1, c2, c3 = st.columns(3)
-        c1.metric("Total students", f"{mt['enrolled']:,}")
-        c2.metric("Sections", f"{mt['sections']}")
+        c1.metric("Registrations", f"{mt['enrolled']:,}",
+                  help="Seats taken across these sections. A student registered in two of them counts twice.")
+        c2.metric("Sections listed", f"{mt['sections']}",
+                  help="Cross-listed sections appear separately in the class search, so one class can be "
+                       "listed as two or more sections.")
         c3.metric("Seats filled", pct(mt["fill"]), f"{mt['capacity']:,} seats", delta_color="off")
-        ms = msnap.assign(label=msnap["course"] + "-" + msnap["section"],
-                          share=msnap["enrolled"].fillna(0) / max(mt["enrolled"], 1) * 100)
-        ms = ms.sort_values("enrolled", ascending=False)
-        st.subheader("Students in each class, and its share of the total")
-        st.caption(f"Each bar is one section; the label gives its students and its share of all "
-                   f"{mt['enrolled']:,} students.")
-        d3c.hbar_chart([f"{l} ({s:.0f}%)" for l, s in zip(ms["label"], ms["share"])], ms["enrolled"],
-                       fmt=",.0f", signed=False,
-                       colors=[SUBJECT_COLORS.get(s, d3c.GOLD if s == "PHIS" else d3c.PURPLE) for s in ms["subject"]],
-                       x_label="Students")
-        st.subheader("Seats filled in each class")
-        d3c.hbar_chart(list(ms["label"]), (ms["enrolled"] / ms["capacity"].where(ms["capacity"] > 0) * 100),
-                       fmt=".0f", suffix="%", signed=False, x_label="Seats filled")
+        st.caption("Cross-listed sections are listed separately in the class search, so the section count can "
+                   "be higher than the number of classes taught. Registrations add up correctly either way: "
+                   "each registration is one seat in one section.")
         mser = mall[mall["date"] <= as_of]
         mdaily = en.daily_last(mser).groupby("date")["enrolled"].sum()
         if len(mdaily) >= 2:
-            st.subheader("Total students over time")
-            d3c.line_chart(list(mdaily.index), [{"label": "Total", "color": d3c.BLUE, "values": mdaily.tolist()}],
-                           fmt=",.0f", date_format="%b %-d", y_label="Students")
-        st.dataframe(ms[["course", "section", "title", "enrolled", "capacity", "meetings", "location"]]
-                     .rename(columns=str.capitalize), hide_index=True, width="stretch")
+            st.subheader("Registrations over time")
+            d3c.line_chart(list(mdaily.index), [{"label": "Registrations", "color": d3c.BLUE, "values": mdaily.tolist()}],
+                           fmt=",.0f", date_format="%b %-d", y_label="Registrations")
 
 # ---------------------------------------------------------------------------
 # Data health

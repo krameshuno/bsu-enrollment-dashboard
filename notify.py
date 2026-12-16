@@ -103,12 +103,8 @@ def term_report(term: str, base_day: str | None) -> tuple[list[str], int]:
     if len(mine):
         now = en.snapshot(mine, hist_all["date"].max())
         t = en.totals(now)
-        lines += ["", f"{config.FACULTY_NAME.upper()}'S CLASSES: {t['enrolled']:,} students in "
-                      f"{t['sections']} sections"]
-        for r in now.sort_values("enrolled", ascending=False).itertuples():
-            share = (r.enrolled or 0) / t["enrolled"] if t["enrolled"] else 0
-            lines.append(f"  {r.course}-{r.section} {r.title}: {int(r.enrolled or 0)} of "
-                         f"{int(r.capacity or 0)} ({share:.0%} of your students)")
+        lines += ["", f"{config.FACULTY_NAME.upper()}'S CLASSES: {t['enrolled']:,} registrations across "
+                      f"{t['sections']} listed sections (cross-listed sections are listed separately)"]
     return lines, n
 
 

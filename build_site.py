@@ -475,18 +475,19 @@ const RENDER = {
   },
   "Compare semesters"(p) {
     const subs = state.subjects;
-    add(p, "h2", "Students enrolled by subject in each semester"); add(p, "p", "Each semester's latest collection. A semester still registering will keep rising.", "cap");
+    add(p, "h2", "Registrations by subject in each semester"); add(p, "p", "A registration is one seat taken in one section, so a student taking three of these courses counts three times. The public class search does not show how many distinct students there are. Each semester's latest collection is shown; a semester still registering will keep rising.", "cap");
     const ts = DATA.terms.slice().reverse();
-    heat(box(p), subs, ts.map(t => t.name), subs.map(s => ts.map(t => sum(t.sections.filter(x => x.s === s).map(x => x.e)))), {legend: "Students", rowHeight: 34});
-    hbar(box(p), ts.map(t => t.name), ts.map(t => sum(t.sections.filter(x => subs.includes(x.s)).map(x => x.e))), {highlight: [state.term], xLabel: "Students, selected subjects"});
-    add(p, "h2", "Final enrollment of past semesters");
+    heat(box(p), subs, ts.map(t => t.name), subs.map(s => ts.map(t => sum(t.sections.filter(x => x.s === s).map(x => x.e)))), {legend: "Registrations", rowHeight: 34});
+    add(p, "h2", "Total registrations in each semester");
+    hbar(box(p), ts.map(t => t.name), ts.map(t => sum(t.sections.filter(x => subs.includes(x.s)).map(x => x.e))), {highlight: [state.term], xLabel: "Registrations, selected subjects"});
+    add(p, "h2", "Final registrations of past semesters");
     const fin = ts.filter(t => t.final);
     if (!fin.length) add(p, "p", "Each semester's final numbers are recorded once, the morning after its last class day.", "cap");
     else {
       add(p, "p", "Taken once, the morning after each semester's last class day.", "cap");
-      heat(box(p), subs, fin.map(t => t.name), subs.map(s => fin.map(t => t.final.subj[s] || 0)), {legend: "Final students", color: C.purple, rowHeight: 34});
-      if (fin.length >= 2) { add(p, "h2", "Final enrollment trend by subject");
-        line(box(p), fin.map(t => t.name), subs.map(s => ({label: s, color: SUBJ_COLORS[s], values: fin.map(t => t.final.subj[s] || 0)})), {categories: true, yLabel: "Final students"}); }
+      heat(box(p), subs, fin.map(t => t.name), subs.map(s => fin.map(t => t.final.subj[s] || 0)), {legend: "Final registrations", color: C.purple, rowHeight: 34});
+      if (fin.length >= 2) { add(p, "h2", "Final registrations by subject, semester to semester");
+        line(box(p), fin.map(t => t.name), subs.map(s => ({label: s, color: SUBJ_COLORS[s], values: fin.map(t => t.final.subj[s] || 0)})), {categories: true, yLabel: "Final registrations"}); }
     }
   },
   "PHIS & PHIT"(p) {
@@ -512,16 +513,10 @@ const RENDER = {
     add(p, "p", `Every section the class search lists for ${DATA.faculty} in ${t.name}, in any subject.`, "cap");
     if (!secs.length) { add(p, "div", `No sections listed for ${DATA.faculty} in ${t.name}.`, "note"); return; }
     const x = totals(secs), k = add(p, "div", "", "kpis");
-    k.innerHTML = [["Total students", fmt(x.enrolled), ""], ["Sections", x.sections, ""], ["Seats filled", pct(x.fill), `${fmt(x.capacity)} seats`]]
+    k.innerHTML = [["Registrations", fmt(x.enrolled), "seats taken across these sections"], ["Sections listed", x.sections, "cross-listed sections appear separately"], ["Seats filled", pct(x.fill), `${fmt(x.capacity)} seats`]]
       .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
-    const ms = secs.slice().sort((a, b) => (b.e || 0) - (a.e || 0));
-    add(p, "h2", "Students in each class, and its share of the total");
-    add(p, "p", `Each bar is one section; the label gives its share of all ${fmt(x.enrolled)} students.`, "cap");
-    hbar(box(p), ms.map(s => `${s.c}-${s.sec} (${Math.round((s.e || 0) / Math.max(x.enrolled, 1) * 100)}%)`), ms.map(s => s.e), {colors: ms.map(s => SUBJ_COLORS[s.s] || C.gold), xLabel: "Students"});
-    add(p, "h2", "Seats filled in each class");
-    hbar(box(p), ms.map(s => `${s.c}-${s.sec}`), ms.map(s => s.cap ? s.e / s.cap * 100 : null), {fmt: ".0f", suffix: "%", xLabel: "Seats filled"});
-    if (t.dates.length >= 2) { add(p, "h2", "Total students over time"); line(box(p), t.dates, [{label: "Total", color: C.blue, values: t.mine_daily}], {yLabel: "Students"}); }
-    table(p, ms, [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Limit", num: true}, {k: "m", label: "Meets"}, {k: "loc", label: "Room"}]);
+    add(p, "p", "Cross-listed sections are listed separately in the class search, so the section count can be higher than the number of classes taught. Registrations add up correctly either way: each registration is one seat in one section.", "cap");
+    if (t.dates.length >= 2) { add(p, "h2", "Registrations over time"); line(box(p), t.dates, [{label: "Registrations", color: C.blue, values: t.mine_daily}], {yLabel: "Registrations"}); }
   },
   "Data health"(p) {
     add(p, "h2", "Collection status"); add(p, "p", "Classes are read from Bowie State's class search every morning and night; a failed collection keeps the last good data and is retried two hours later.", "cap");
