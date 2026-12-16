@@ -137,7 +137,7 @@ def test_report(data):
     assert n == 3                                          # one up, one new section, newest term posted
     assert "BUIS 260-001" in body and "10 -> 12 (+2)" in body
     assert "INSS 538-001" in body and "New semester posted: Summer 2027" in body
-    assert "Total enrolled: 19" in body and "Change since 2026-12-15: +9" in body
+    assert "Total registrations: 19" in body and "Change since 2026-12-15: +9" in body
 
 
 def test_morning_and_night_snapshots(data):
@@ -263,6 +263,6 @@ def test_phis_phit_kept_out_of_afise_and_faculty_view(data):
     assert set(en.faculty(snap)["course"]) == {"BUIS 260", "PHIT 485"}
     lines, _ = notify.term_report("Spring 2027", "2026-12-15 06:50")
     body = "\n".join(lines)
-    assert "Total enrolled: 32 in 2 sections" in body                   # AFISE only
-    assert "PHIS AND PHIT (separate" in body and "Total enrolled: 22 in 2 sections" in body
+    assert "Total registrations: 32 in 2 sections" in body                   # AFISE only
+    assert "PHIS AND PHIT (separate" in body and "Total registrations: 22 in 2 sections" in body
     assert "SRIRAM SRINIVASAN'S CLASSES: 27 registrations across 2 listed sections" in body

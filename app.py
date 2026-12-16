@@ -133,7 +133,7 @@ courses = en.by_course(snap)
 # Headline numbers and insight
 # ---------------------------------------------------------------------------
 c1, c2, c3, c4 = st.columns(4)
-c1.metric("Students enrolled", f"{t['enrolled']:,}",
+c1.metric("Registrations", f"{t['enrolled']:,}",
           f"{signed(t['enrolled'] - tp['enrolled'])} since {short_day(prev_day)}" if tp else None,
           help="Seats taken across all sections. A student in two of these classes counts twice.")
 c2.metric("Seats filled", pct(t["fill"]), f"{t['capacity']:,} seats in total", delta_color="off")
@@ -145,16 +145,16 @@ c4.metric("Courses", f"{t['courses']}", f"{len(subj)} subjects", delta_color="of
 def insight() -> str:
     parts = []
     lead = subj["enrolled"].idxmax()
-    shares = ", ".join(f"{s} has {int(r['enrolled']):,} students ({r['enrolled'] / max(t['enrolled'], 1):.0%} of seats)"
+    shares = ", ".join(f"{s} has {int(r['enrolled']):,} registrations ({r['enrolled'] / max(t['enrolled'], 1):.0%} of seats)"
                        for s, r in subj.sort_values("enrolled", ascending=False).iterrows())
     parts.append(f"As of {fmt_day(as_of)}, {t['enrolled']:,} seats are taken in {term} across "
                  f"{t['sections']} sections, filling {pct(t['fill'])} of {t['capacity']:,} seats. "
-                 f"By subject, {shares}. {lead} has the most students.")
+                 f"By subject, {shares}. {lead} has the most registrations.")
     fullest = subj["fill"].idxmax() if subj["fill"].notna().any() else None
     if fullest:
         parts.append(f"{fullest} is the fullest subject at {pct(subj.loc[fullest, 'fill'])} of its seats.")
     top = courses.sort_values("enrolled", ascending=False).iloc[0]
-    parts.append(f"The largest course is {top['course']} ({top['title']}) with {int(top['enrolled'])} students.")
+    parts.append(f"The largest course is {top['course']} ({top['title']}) with {int(top['enrolled'])} registrations.")
     if week is not None and week_day != as_of:
         cc = en.course_changes(week, snap)
         gain = cc[cc["change"] > 0].head(3)
@@ -181,9 +181,9 @@ n_days = upto["date"].nunique()
 with tabs[0]:
     a, b = st.columns(2)
     with a:
-        st.subheader("Students enrolled by subject")
+        st.subheader("Registrations by subject")
         d3c.hbar_chart([f"{s}" for s in subj.index], subj["enrolled"], fmt=",.0f", signed=False,
-                       colors=[SUBJECT_COLORS.get(s, d3c.BLUE) for s in subj.index], x_label="Students")
+                       colors=[SUBJECT_COLORS.get(s, d3c.BLUE) for s in subj.index], x_label="Registrations")
     with b:
         st.subheader("Share of seats filled by subject")
         d3c.hbar_chart(list(subj.index), subj["fill"] * 100, fmt=".0f", suffix="%", signed=False,
@@ -219,18 +219,18 @@ with tabs[1]:
                     f"{signed(total_gain)}.** Fastest growing: {gains.index[0]} ({signed(gains.iloc[0])}); "
                     f"slowest: {gains.index[-1]} ({signed(gains.iloc[-1])}).")
 
-        st.subheader("Seats taken over time, by subject")
+        st.subheader("Registrations over time, by subject")
         series = [{"label": s, "color": SUBJECT_COLORS.get(s, d3c.BLUE), "values": enr[s].tolist(), "annotate": "latest"}
                   for s in enr.columns]
-        d3c.line_chart(list(enr.index), series, fmt=",.0f", date_format="%b %-d", y_label="Students")
+        d3c.line_chart(list(enr.index), series, fmt=",.0f", date_format="%b %-d", y_label="Registrations")
 
-        st.subheader("Total seats taken, all five subjects")
+        st.subheader("Total registrations, all five subjects")
         d3c.line_chart(list(enr.index), [{"label": "All subjects", "color": d3c.BLUE,
                                           "values": enr.sum(axis=1).tolist()}],
-                       fmt=",.0f", date_format="%b %-d", y_label="Students")
+                       fmt=",.0f", date_format="%b %-d", y_label="Registrations")
 
-        st.subheader("Seats gained or lost each day")
-        st.caption("Blue: seats added that day. Orange: seats dropped. Each row is a subject.")
+        st.subheader("Registrations gained or lost each day")
+        st.caption("Blue: registrations added that day. Orange: registrations dropped. Each row is a subject.")
         delta = enr.diff().iloc[1:]
         d3c.heatmap(list(delta.columns), [short_day(d) for d in delta.index], delta.T.values.tolist(),
                     fmt="+,.0f", signed=True, legend_label="Change", row_height=34)
@@ -243,11 +243,11 @@ with tabs[1]:
                                                "values": fill[s].tolist(), "annotate": "latest"} for s in fill.columns],
                            fmt=".0f", suffix="%", date_format="%b %-d", y_label="Seats filled")
         with b:
-            st.subheader("Each subject's share of all seats")
+            st.subheader("Each subject's share of all registrations")
             share = enr.div(enr.sum(axis=1), axis=0) * 100
             d3c.line_chart(list(share.index), [{"label": s, "color": SUBJECT_COLORS.get(s, d3c.BLUE),
                                                 "values": share[s].tolist(), "annotate": "latest"} for s in share.columns],
-                           fmt=".0f", suffix="%", date_format="%b %-d", y_label="Share of seats")
+                           fmt=".0f", suffix="%", date_format="%b %-d", y_label="Share of registrations")
 
         st.subheader("Open, wait-listed and closed sections over time")
         st_counts = upto.groupby(["date", "status"])["class_nbr"].count().unstack(fill_value=0)
@@ -262,7 +262,7 @@ with tabs[1]:
         cc = cc[cc["change"] != 0]
         movers = pd.concat([cc[cc["change"] > 0].head(10), cc[cc["change"] < 0].tail(8)])
         if len(movers):
-            d3c.hbar_chart(list(movers["course"]), movers["change"], fmt=",.0f", x_label="Change in students")
+            d3c.hbar_chart(list(movers["course"]), movers["change"], fmt=",.0f", x_label="Change in registrations")
 
     st.subheader("Compared with past semesters at the same point")
     first = info.get("first_class_day")
@@ -304,27 +304,27 @@ with tabs[1]:
         d3c.line_chart([str(x) for x in xs],
                        [{"label": t, "color": palette[i % 5], "values": [c.get(x) for x in xs]}
                         for i, (t, c) in enumerate(curves.items())],
-                       categories=True, fmt=",.0f", y_label="Students")
+                       categories=True, fmt=",.0f", y_label="Registrations")
 
 # ---------------------------------------------------------------------------
 # Courses
 # ---------------------------------------------------------------------------
 with tabs[2]:
-    st.subheader("Seats taken by subject and course level")
+    st.subheader("Registrations by subject and course level")
     st.caption("Shows how the student pipeline moves from introductory to upper-level and graduate courses.")
     lv = snap.assign(level=snap["catalog"].map(en.level)).dropna(subset=["level"])
     lvl = lv.pivot_table(index="subject", columns="level", values="enrolled", aggfunc="sum", fill_value=0)
     lvl = lvl.reindex(index=subj.index, columns=[c for c in en.LEVELS if c in lvl.columns]).fillna(0)
     heat(list(lvl.index), list(lvl.columns), lvl.values.tolist(), fmt=",.0f",
-         legend_label="Students", high_color=d3c.BLUE, show_values="all", extremes=False, row_height=34)
+         legend_label="Registrations", high_color=d3c.BLUE, show_values="all", extremes=False, row_height=34)
 
     grad = lv.assign(kind=lv["level"].map(lambda x: "Graduate" if x.startswith("Graduate") else "Undergraduate"))
     gk = grad.pivot_table(index="subject", columns="kind", values="enrolled", aggfunc="sum", fill_value=0)
     if "Graduate" in gk.columns:
-        st.subheader("Graduate share of seats by subject")
+        st.subheader("Graduate share of registrations by subject")
         gshare = (gk["Graduate"] / gk.sum(axis=1)).reindex(subj.index).fillna(0) * 100
         d3c.hbar_chart(list(gshare.index), gshare, fmt=".0f", suffix="%", signed=False,
-                       colors=[SUBJECT_COLORS.get(s, d3c.BLUE) for s in gshare.index], x_label="Graduate seats")
+                       colors=[SUBJECT_COLORS.get(s, d3c.BLUE) for s in gshare.index], x_label="Graduate registrations")
 
     st.subheader("Seats filled in each course")
     st.caption("Each row is a course; the color shows the share of its seats taken, the label shows enrolled of limit.")
@@ -335,13 +335,13 @@ with tabs[2]:
         text=[[f"{int(e)}/{int(c)}"] for e, c in zip(cs["enrolled"], cs["capacity"])],
         legend_label="Seats filled", high_color=d3c.BLUE, show_values="all", row_height=22, extremes=False)
 
-    st.subheader("Largest courses")
+    st.subheader("Largest courses by registrations")
     top = courses.sort_values("enrolled", ascending=False).head(15)
     d3c.hbar_chart(list(top["course"]), top["enrolled"], fmt=",.0f", signed=False,
-                   colors=[SUBJECT_COLORS.get(s, d3c.BLUE) for s in top["subject"]], x_label="Students")
+                   colors=[SUBJECT_COLORS.get(s, d3c.BLUE) for s in top["subject"]], x_label="Registrations")
 
     st.subheader("Class sizes")
-    st.caption("How many sections have each number of students.")
+    st.caption("How many sections have each number of registrations.")
     bins = pd.cut(snap["enrolled"].fillna(0), [-1, 9, 19, 29, 39, 10_000],
                   labels=["0–9", "10–19", "20–29", "30–39", "40+"])
     size = snap.assign(size=bins).pivot_table(index="subject", columns="size", values="class_nbr",
@@ -358,16 +358,16 @@ with tabs[2]:
         st.caption("Demand may justify another section.")
         st.dataframe(watch["full"], hide_index=True, width="stretch", column_config=fmt_cols)
     with b:
-        st.subheader("Small sections (under 8 students)")
-        st.caption("Scheduled sections with few students so far; online sections are left out.")
+        st.subheader("Small sections (under 8 registrations)")
+        st.caption("Scheduled sections with few registrations so far; online sections are left out.")
         st.dataframe(watch["small"], hide_index=True, width="stretch", column_config=fmt_cols)
 
 # ---------------------------------------------------------------------------
 # Schedule
 # ---------------------------------------------------------------------------
 with tabs[3]:
-    st.subheader("When students are in class")
-    st.caption("Seats taken by meeting day and start time. Online and to-be-announced sections are left out.")
+    st.subheader("When classes meet")
+    st.caption("Registrations by meeting day and start time. Online and to-be-announced sections are left out.")
     grid = pd.DataFrame(0.0, index=en.TIME_BLOCKS, columns=en.WEEKDAYS)
     for r in snap.itertuples():
         block = en.time_block(r.meetings)
@@ -378,7 +378,7 @@ with tabs[3]:
     grid = grid.loc[:, grid.sum() > 0]
     if grid.size:
         heat(list(grid.index), list(grid.columns), grid.values.tolist(), fmt=",.0f",
-             legend_label="Students", high_color=d3c.BLUE, show_values="all", extremes=False, row_height=34)
+             legend_label="Registrations", high_color=d3c.BLUE, show_values="all", extremes=False, row_height=34)
 
     st.subheader("Meeting days by subject")
     days_grid = pd.DataFrame(0.0, index=subj.index, columns=en.WEEKDAYS)
@@ -387,7 +387,7 @@ with tabs[3]:
             days_grid.loc[r.subject, d] += r.enrolled if pd.notna(r.enrolled) else 0
     days_grid = days_grid.loc[:, days_grid.sum() > 0]
     heat(list(days_grid.index), list(days_grid.columns), days_grid.values.tolist(), fmt=",.0f",
-         legend_label="Students", high_color=d3c.BLUE, show_values="all", extremes=False, row_height=34)
+         legend_label="Registrations", high_color=d3c.BLUE, show_values="all", extremes=False, row_height=34)
 
     st.subheader("Scheduled vs online or to be announced")
     mode = snap.assign(mode=snap["meetings"].map(lambda m: "Scheduled meetings" if en.is_scheduled(m)
@@ -395,7 +395,7 @@ with tabs[3]:
     md = mode.pivot_table(index="subject", columns="mode", values="enrolled", aggfunc="sum", fill_value=0)
     md = md.reindex(index=subj.index).fillna(0)
     heat(list(md.index), list(md.columns), md.values.tolist(), fmt=",.0f",
-         legend_label="Students", high_color=d3c.GOLD, show_values="all", extremes=False, row_height=34)
+         legend_label="Registrations", high_color=d3c.GOLD, show_values="all", extremes=False, row_height=34)
 
 # ---------------------------------------------------------------------------
 # Rooms: which buildings and rooms are used, and when
@@ -420,17 +420,17 @@ with tabs[4]:
                        if tba > len(loc) / 2 else ""))
 
         if True:
-            st.subheader("Students by building")
+            st.subheader("Registrations by building")
             bld = loc.groupby("building")["enrolled"].sum().sort_values(ascending=False)
             bcol = [d3c.GOLD if x == "Online" else "#6F6F6F" if x in ("Not assigned yet", "Not read")
                     else d3c.BLUE for x in bld.index]
-            d3c.hbar_chart(list(bld.index), bld, fmt=",.0f", signed=False, colors=bcol, x_label="Students")
+            d3c.hbar_chart(list(bld.index), bld, fmt=",.0f", signed=False, colors=bcol, x_label="Registrations")
         if True:
-            st.subheader("Students by building and subject")
+            st.subheader("Registrations by building and subject")
             bs = loc.pivot_table(index="building", columns="subject", values="enrolled", aggfunc="sum", fill_value=0)
             bs = bs.reindex(index=bld.index, columns=[s for s in subj.index if s in bs.columns]).fillna(0)
             heat(list(bs.index), list(bs.columns), bs.values.tolist(), fmt=",.0f",
-                 legend_label="Students", high_color=d3c.BLUE, show_values="all", extremes=False, row_height=30)
+                 legend_label="Registrations", high_color=d3c.BLUE, show_values="all", extremes=False, row_height=30)
 
         if len(in_room):
             def meetings_long(df: pd.DataFrame) -> pd.DataFrame:
@@ -454,11 +454,11 @@ with tabs[4]:
                  legend_label="Meetings per week", high_color=d3c.PURPLE, show_values="all", extremes=False,
                  row_height=26)
 
-            st.subheader("Students in each room, by day")
+            st.subheader("Registrations in each room, by day")
             rd = ml.pivot_table(index="room", columns="day", values="enrolled", aggfunc="sum", fill_value=0)
             rd = rd.reindex(index=room_order, columns=[d for d in en.WEEKDAYS if d in rd.columns]).fillna(0)
             heat(list(rd.index), list(rd.columns), rd.values.tolist(), fmt=",.0f",
-                 legend_label="Students", high_color=d3c.BLUE, show_values="all", extremes=False, row_height=26)
+                 legend_label="Registrations", high_color=d3c.BLUE, show_values="all", extremes=False, row_height=26)
 
             st.subheader("Seats filled in each room")
             rf = in_room.groupby("room")[["enrolled", "capacity"]].sum()
@@ -479,7 +479,7 @@ with tabs[4]:
             keep = [d for d in en.WEEKDAYS if grid[d].str.len().sum() > 0]
             if keep:
                 heat(list(grid.index), keep, vals[keep].values.tolist(), fmt=",.0f", text=grid[keep].values.tolist(),
-                     legend_label="Students", high_color=d3c.BLUE, show_values="all", extremes=False, row_height=34,
+                     legend_label="Registrations", high_color=d3c.BLUE, show_values="all", extremes=False, row_height=34,
                      missing_label="Free")
 
             st.subheader("Room schedule")
@@ -518,7 +518,7 @@ with tabs[5]:
         cc = en.course_changes(prev, snap)
         cc = cc[cc["change"] != 0]
         if len(cc):
-            d3c.hbar_chart(list(cc["course"]), cc["change"], fmt=",.0f", x_label="Change in students")
+            d3c.hbar_chart(list(cc["course"]), cc["change"], fmt=",.0f", x_label="Change in registrations")
         else:
             st.write("No course changed.")
 
@@ -605,28 +605,28 @@ with tabs[8]:
     else:
         xt = en.totals(xsnap)
         c1, c2, c3 = st.columns(3)
-        c1.metric("PHIS and PHIT students", f"{xt['enrolled']:,}")
+        c1.metric("PHIS and PHIT registrations", f"{xt['enrolled']:,}")
         c2.metric("Seats filled", pct(xt["fill"]), f"{xt['capacity']:,} seats", delta_color="off")
         c3.metric("Sections", f"{xt['sections']}", f"{xt['open']} open, {xt['closed']} closed", delta_color="off")
         xs = en.by_subject(xsnap)
-        st.markdown("**By subject:** " + ", ".join(f"{s} has {int(r['enrolled']):,} students in "
+        st.markdown("**By subject:** " + ", ".join(f"{s} has {int(r['enrolled']):,} registrations in "
                                                   f"{int(r['sections'])} sections" for s, r in xs.iterrows()) + ".")
         a, b = st.columns(2)
         with a:
-            st.subheader("Students by subject")
+            st.subheader("Registrations by subject")
             d3c.hbar_chart(list(xs.index), xs["enrolled"], fmt=",.0f", signed=False,
-                           colors=[d3c.GOLD, d3c.PURPLE][:len(xs)], x_label="Students")
+                           colors=[d3c.GOLD, d3c.PURPLE][:len(xs)], x_label="Registrations")
         with b:
-            st.subheader("Students by course")
+            st.subheader("Registrations by course")
             xc = en.by_course(xsnap).sort_values("enrolled", ascending=False)
             d3c.hbar_chart(list(xc["course"]), xc["enrolled"], fmt=",.0f", signed=False,
-                           colors=[d3c.GOLD if s == "PHIS" else d3c.PURPLE for s in xc["subject"]], x_label="Students")
+                           colors=[d3c.GOLD if s == "PHIS" else d3c.PURPLE for s in xc["subject"]], x_label="Registrations")
         xser = en.subject_series(xall[xall["date"] <= as_of])
         if len(xser) >= 2:
-            st.subheader("PHIS and PHIT students over time")
+            st.subheader("PHIS and PHIT registrations over time")
             d3c.line_chart(list(xser.index), [{"label": s, "color": d3c.GOLD if s == "PHIS" else d3c.PURPLE,
                                                "values": xser[s].tolist(), "annotate": "latest"} for s in xser.columns],
-                           fmt=",.0f", date_format="%b %-d", y_label="Students")
+                           fmt=",.0f", date_format="%b %-d", y_label="Registrations")
         st.subheader("PHIS and PHIT sections")
         st.dataframe(xsnap[["course", "section", "title", "status", "enrolled", "capacity", "meetings", "location"]]
                      .rename(columns=str.capitalize), hide_index=True, width="stretch")
@@ -652,6 +652,25 @@ with tabs[9]:
         st.caption("Cross-listed sections are listed separately in the class search, so the section count can "
                    "be higher than the number of classes taught. Registrations add up correctly either way: "
                    "each registration is one seat in one section.")
+        lvl = msnap.assign(kind=msnap["catalog"].map(
+            lambda c: "Graduate" if (en.level(c) or "").startswith("Graduate") else "Undergraduate"))
+        by_kind = lvl.groupby("kind")["enrolled"].sum().reindex(["Undergraduate", "Graduate"]).fillna(0)
+        total_k = max(by_kind.sum(), 1)
+        st.subheader("Undergraduate and graduate registrations")
+        st.markdown(" · ".join(f"**{k}:** {int(v):,} registrations ({v / total_k:.0%})" for k, v in by_kind.items()))
+        a1, b1 = st.columns(2)
+        with a1:
+            d3c.hbar_chart(list(by_kind.index), by_kind.tolist(), fmt=",.0f", signed=False,
+                           colors=[d3c.BLUE, d3c.PURPLE], x_label="Registrations")
+        with b1:
+            kd = lvl.pivot_table(index="subject", columns="kind", values="enrolled", aggfunc="sum", fill_value=0)
+            kd = kd.reindex(columns=[c for c in ["Undergraduate", "Graduate"] if c in kd.columns])
+            kd = kd.reindex([s for s in config.ALL_SUBJECTS if s in kd.index])
+            heat(list(kd.index), list(kd.columns), kd.values.tolist(), fmt=",.0f", legend_label="Registrations",
+                 high_color=d3c.BLUE, show_values="all", extremes=False, row_height=34)
+        st.caption("Graduate means course numbers 500 and above. Rows are subjects (BUIS, INSS, PHIS, PHIT and "
+                   "any other subject you teach).")
+
         mser = mall[mall["date"] <= as_of]
         mdaily = en.daily_last(mser).groupby("date")["enrolled"].sum()
         if len(mdaily) >= 2:
@@ -689,4 +708,4 @@ with tabs[10]:
                "Every collection is also stored in Firebase (Cloud Firestore).")
 
 st.caption("Source: Bowie State University class search (pcs.bowiestate.edu), read once a day. "
-           "Enrolled counts seats, so a student in two of these courses counts twice.")
+           "A registration is one seat in one section, so a student in two of these courses counts twice.")

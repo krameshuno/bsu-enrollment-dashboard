@@ -304,7 +304,7 @@ function renderHeader() {
     .filter(s => state.subjects.includes(s.s));
   const pt = t.prev ? totals(prevSecs) : null;
   document.getElementById("kpis").innerHTML = [
-    ["Students enrolled", fmt(tot.enrolled), pt ? `${signed(tot.enrolled - pt.enrolled)} since ${fmtDay(t.prev)}` : "First collection"],
+    ["Registrations", fmt(tot.enrolled), pt ? `${signed(tot.enrolled - pt.enrolled)} since ${fmtDay(t.prev)}` : "First collection"],
     ["Seats filled", pct(tot.fill), `${fmt(tot.capacity)} seats in total`],
     ["Sections", tot.sections, `${tot.open} open, ${tot.closed} closed, ${tot.waitlist} wait list`],
     ["Courses", tot.courses, `${bySubject(secs).length} subjects`],
@@ -312,11 +312,11 @@ function renderHeader() {
   const subj = bySubject(secs, Object.keys(DATA.subjects)).sort((a, b) => b.enrolled - a.enrolled);
   const parts = [`As of ${fmtDay(t.latest)}, ${fmt(tot.enrolled)} seats are taken in ${t.name} across ${tot.sections} sections, filling ${pct(tot.fill)} of ${fmt(tot.capacity)} seats.`];
   if (subj.length) {
-    parts.push("By subject, " + subj.map(r => `${r.s} has ${fmt(r.enrolled)} students (${pct(r.enrolled / Math.max(tot.enrolled, 1))} of seats)`).join(", ") + `. ${subj[0].s} has the most students.`);
+    parts.push("By subject, " + subj.map(r => `${r.s} has ${fmt(r.enrolled)} registrations (${pct(r.enrolled / Math.max(tot.enrolled, 1))} of seats)`).join(", ") + `. ${subj[0].s} has the most registrations.`);
     const fullest = subj.filter(r => r.fill != null).sort((a, b) => b.fill - a.fill)[0];
     if (fullest) parts.push(`${fullest.s} is the fullest subject at ${pct(fullest.fill)} of its seats.`);
     const top = byCourse(secs).sort((a, b) => b.enrolled - a.enrolled)[0];
-    if (top) parts.push(`The largest course is ${top.c} (${top.t}) with ${fmt(top.enrolled)} students.`);
+    if (top) parts.push(`The largest course is ${top.c} (${top.t}) with ${fmt(top.enrolled)} registrations.`);
     const full = secs.filter(s => s.cap && s.e >= s.cap).length;
     if (full) parts.push(`${full} section${full === 1 ? " is" : "s are"} full.`);
   }
@@ -334,7 +334,7 @@ const RENDER = {
   "Overview"(p) {
     const t = T(), secs = afiseSections(t), subj = bySubject(secs, Object.keys(DATA.subjects));
     const [a, b] = cols2(p);
-    add(a, "h2", "Students enrolled by subject"); hbar(box(a), subj.map(r => r.s), subj.map(r => r.enrolled), {colors: subj.map(r => SUBJ_COLORS[r.s]), xLabel: "Students"});
+    add(a, "h2", "Registrations by subject"); hbar(box(a), subj.map(r => r.s), subj.map(r => r.enrolled), {colors: subj.map(r => SUBJ_COLORS[r.s]), xLabel: "Registrations"});
     add(b, "h2", "Share of seats filled by subject"); hbar(box(b), subj.map(r => r.s), subj.map(r => r.fill == null ? null : r.fill * 100), {suffix: "%", fmt: ".0f", colors: subj.map(r => SUBJ_COLORS[r.s]), xLabel: "Seats filled"});
     const [c, d] = cols2(p);
     add(c, "h2", "Student credit hours by subject"); add(c, "p", "Seats taken times course units: the workload measure departments are usually judged on.", "cap");
@@ -349,18 +349,18 @@ const RENDER = {
     const ser = seriesFor(t, subs), totalS = t.dates.map((_, i) => sum(ser.map(x => x.v[i])));
     const gains = ser.map(x => ({s: x.s, g: x.v[x.v.length - 1] - x.v[0]})).sort((a, b) => b.g - a.g);
     add(p, "p", `<b>Since ${shortDay(t.dates[0])}, seats taken in ${t.name} changed by ${signed(totalS[totalS.length - 1] - totalS[0])}.</b> Fastest growing: ${gains[0].s} (${signed(gains[0].g)}); slowest: ${gains[gains.length - 1].s} (${signed(gains[gains.length - 1].g)}).`);
-    add(p, "h2", "Seats taken over time, by subject");
-    line(box(p), t.dates, ser.map(x => ({label: x.s, color: SUBJ_COLORS[x.s], values: x.v, annotate: "latest"})), {yLabel: "Students"});
-    add(p, "h2", "Total seats taken, all selected subjects");
-    line(box(p), t.dates, [{label: "All subjects", color: C.blue, values: totalS}], {yLabel: "Students"});
-    add(p, "h2", "Seats gained or lost each day"); add(p, "p", "Blue: seats added that day. Orange: seats dropped. Each row is a subject.", "cap");
+    add(p, "h2", "Registrations over time, by subject");
+    line(box(p), t.dates, ser.map(x => ({label: x.s, color: SUBJ_COLORS[x.s], values: x.v, annotate: "latest"})), {yLabel: "Registrations"});
+    add(p, "h2", "Total registrations, all selected subjects");
+    line(box(p), t.dates, [{label: "All subjects", color: C.blue, values: totalS}], {yLabel: "Registrations"});
+    add(p, "h2", "Registrations gained or lost each day"); add(p, "p", "Blue: registrations added that day. Orange: registrations dropped. Each row is a subject.", "cap");
     heat(box(p), ser.map(x => x.s), t.dates.slice(1).map(shortDay), ser.map(x => x.v.slice(1).map((v, i) => v - x.v[i])), {fmt: "+,.0f", signed: true, legend: "Change", rowHeight: 34, extremes: true});
     const [a, b] = cols2(p);
     add(a, "h2", "Share of seats filled, over time");
     const caps = seriesFor(t, subs, "cap");
     line(box(a), t.dates, ser.map((x, j) => ({label: x.s, color: SUBJ_COLORS[x.s], values: x.v.map((v, i) => caps[j].v[i] ? v / caps[j].v[i] * 100 : null), annotate: "latest"})), {fmt: ".0f", suffix: "%", yLabel: "Seats filled"});
-    add(b, "h2", "Each subject's share of all seats");
-    line(box(b), t.dates, ser.map(x => ({label: x.s, color: SUBJ_COLORS[x.s], values: x.v.map((v, i) => totalS[i] ? v / totalS[i] * 100 : null), annotate: "latest"})), {fmt: ".0f", suffix: "%", yLabel: "Share of seats"});
+    add(b, "h2", "Each subject's share of all registrations");
+    line(box(b), t.dates, ser.map(x => ({label: x.s, color: SUBJ_COLORS[x.s], values: x.v.map((v, i) => totalS[i] ? v / totalS[i] * 100 : null), annotate: "latest"})), {fmt: ".0f", suffix: "%", yLabel: "Share of registrations"});
     add(p, "h2", "Open, wait-listed and closed sections over time");
     const scol = {"Open": C.blue, "Wait List": C.gold, "Closed": C.orange};
     line(box(p), t.dates, Object.entries(t.status).map(([st, bys]) => ({label: st, color: scol[st] || C.purple,
@@ -369,7 +369,7 @@ const RENDER = {
       const now = byCourse(afiseSections(t)), moves = now.map(c => ({c: c.c, d: c.enrolled - (t.week_course[c.c] || 0)})).filter(m => m.d !== 0).sort((a, b) => b.d - a.d);
       const movers = moves.filter(m => m.d > 0).slice(0, 10).concat(moves.filter(m => m.d < 0).slice(-8));
       if (movers.length) { add(p, "h2", `Courses that gained or lost the most since ${fmtDay(t.week)}`);
-        hbar(box(p), movers.map(m => m.c), movers.map(m => m.d), {signed: true, colors: movers.map(m => m.d > 0 ? C.blue : C.orange), xLabel: "Change in students"}); }
+        hbar(box(p), movers.map(m => m.c), movers.map(m => m.d), {signed: true, colors: movers.map(m => m.d > 0 ? C.blue : C.orange), xLabel: "Change in registrations"}); }
     }
     add(p, "h2", "Compared with past semesters at the same point");
     const first = (t.info || {}).first_class_day;
@@ -378,24 +378,24 @@ const RENDER = {
       const dbs = d => Math.round((new Date(first) - new Date(d.slice(0, 10))) / 864e5);
       const xs = [...new Set(curves.flatMap(o => o.dates.map(d => Math.round((new Date(o.info.first_class_day) - new Date(d)) / 864e5))))].sort((a, b) => b - a);
       line(box(p), xs.map(String), curves.map((o, i) => { const m = {}; o.dates.forEach((d, k) => { m[Math.round((new Date(o.info.first_class_day) - new Date(d)) / 864e5)] = sum(subs.map(s => (o.subj[s] || {e: []}).e[k])); });
-        return {label: o.name, color: [C.blue, C.magenta, C.gold, C.purple, C.orange][i % 5], values: xs.map(x => m[x] == null ? null : m[x])}; }), {categories: true, yLabel: "Students"});
+        return {label: o.name, color: [C.blue, C.magenta, C.gold, C.purple, C.orange][i % 5], values: xs.map(x => m[x] == null ? null : m[x])}; }), {categories: true, yLabel: "Registrations"});
       add(p, "p", `Each line is a semester's seats taken by days before its classes start; ${t.name} is ${dbs(t.latest)} days before its first class.`, "cap");
     } else add(p, "p", "This view compares semesters at the same number of days before classes start. It fills in as more semesters are collected from registration onward; the first full comparison will be Spring 2028 against Spring 2027.", "cap");
   },
   "Courses"(p) {
     const t = T(), secs = afiseSections(t), subj = bySubject(secs, Object.keys(DATA.subjects)).map(r => r.s);
-    add(p, "h2", "Seats taken by subject and course level"); add(p, "p", "Shows how the student pipeline moves from introductory to upper-level and graduate courses.", "cap");
+    add(p, "h2", "Registrations by subject and course level"); add(p, "p", "Shows how the student pipeline moves from introductory to upper-level and graduate courses.", "cap");
     const lvls = DATA.levels.filter(l => secs.some(s => s.lv === l));
-    heat(box(p), subj, lvls, subj.map(s => lvls.map(l => sum(secs.filter(x => x.s === s && x.lv === l).map(x => x.e)))), {legend: "Students", rowHeight: 34});
+    heat(box(p), subj, lvls, subj.map(s => lvls.map(l => sum(secs.filter(x => x.s === s && x.lv === l).map(x => x.e)))), {legend: "Registrations", rowHeight: 34});
     const g = subj.map(s => { const all = secs.filter(x => x.s === s), gr = all.filter(x => (x.lv || "").startsWith("Graduate")); return sum(all.map(x => x.e)) ? sum(gr.map(x => x.e)) / sum(all.map(x => x.e)) * 100 : 0; });
-    if (g.some(v => v > 0)) { add(p, "h2", "Graduate share of seats by subject"); hbar(box(p), subj, g, {fmt: ".0f", suffix: "%", colors: subj.map(s => SUBJ_COLORS[s]), xLabel: "Graduate seats"}); }
+    if (g.some(v => v > 0)) { add(p, "h2", "Graduate share of registrations by subject"); hbar(box(p), subj, g, {fmt: ".0f", suffix: "%", colors: subj.map(s => SUBJ_COLORS[s]), xLabel: "Graduate registrations"}); }
     add(p, "h2", "Seats filled in each course"); add(p, "p", "Each row is a course; the color shows the share of its seats taken, the label shows enrolled of limit.", "cap");
     const cs = byCourse(secs).sort((a, b) => a.s.localeCompare(b.s) || a.c.localeCompare(b.c));
     heat(box(p), cs.map(c => `${c.c}  ${c.t.slice(0, 28)}`), ["Seats filled"], cs.map(c => [c.fill == null ? null : c.fill * 100]), {fmt: ".0f", suffix: "%", text: cs.map(c => [`${c.enrolled}/${c.capacity}`]), legend: "Seats filled", rowHeight: 22});
-    add(p, "h2", "Largest courses");
+    add(p, "h2", "Largest courses by registrations");
     const top = byCourse(secs).sort((a, b) => b.enrolled - a.enrolled).slice(0, 15);
-    hbar(box(p), top.map(c => c.c), top.map(c => c.enrolled), {colors: top.map(c => SUBJ_COLORS[c.s]), xLabel: "Students"});
-    add(p, "h2", "Class sizes"); add(p, "p", "How many sections have each number of students.", "cap");
+    hbar(box(p), top.map(c => c.c), top.map(c => c.enrolled), {colors: top.map(c => SUBJ_COLORS[c.s]), xLabel: "Registrations"});
+    add(p, "h2", "Class sizes"); add(p, "p", "How many sections have each number of registrations.", "cap");
     const bins = [["0–9", 0, 9], ["10–19", 10, 19], ["20–29", 20, 29], ["30–39", 30, 39], ["40+", 40, 1e9]];
     heat(box(p), subj, bins.map(b => b[0]), subj.map(s => bins.map(([, lo, hi]) => secs.filter(x => x.s === s && (x.e || 0) >= lo && (x.e || 0) <= hi).length)), {fmt: ".0f", legend: "Sections", color: C.purple, rowHeight: 34});
     const cols = [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "st", label: "Status"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Limit", num: true}, {k: "f", label: "Fill", bar: true}, {k: "m", label: "Meets"}];
@@ -403,19 +403,19 @@ const RENDER = {
     const [a, b] = cols2(p);
     add(a, "h2", "Full or wait-listed sections"); add(a, "p", "Demand may justify another section.", "cap");
     table(a, withF.filter(s => s.st !== "Open" || (s.f != null && s.f >= 1)).sort((x, y) => (y.f || 0) - (x.f || 0)), cols);
-    add(b, "h2", "Small sections (under 8 students)"); add(b, "p", "Scheduled sections with few students so far; online sections are left out.", "cap");
+    add(b, "h2", "Small sections (under 8 registrations)"); add(b, "p", "Scheduled sections with few registrations so far; online sections are left out.", "cap");
     table(b, withF.filter(s => (s.e || 0) < 8 && s.sch).sort((x, y) => (x.e || 0) - (y.e || 0)), cols);
   },
   "Schedule"(p) {
     const t = T(), secs = afiseSections(t), subj = bySubject(secs, Object.keys(DATA.subjects)).map(r => r.s);
-    add(p, "h2", "When students are in class"); add(p, "p", "Seats taken by meeting day and start time. Online and to-be-announced sections are left out.", "cap");
+    add(p, "h2", "When classes meet"); add(p, "p", "Registrations by meeting day and start time. Online and to-be-announced sections are left out.", "cap");
     const days = DATA.weekdays.filter(d => secs.some(s => s.d.includes(d)));
-    heat(box(p), DATA.blocks, days, DATA.blocks.map(b => days.map(d => sum(secs.filter(s => s.blk === b && s.d.includes(d)).map(s => s.e)))), {legend: "Students", rowHeight: 34});
+    heat(box(p), DATA.blocks, days, DATA.blocks.map(b => days.map(d => sum(secs.filter(s => s.blk === b && s.d.includes(d)).map(s => s.e)))), {legend: "Registrations", rowHeight: 34});
     add(p, "h2", "Meeting days by subject");
-    heat(box(p), subj, days, subj.map(su => days.map(d => sum(secs.filter(s => s.s === su && s.d.includes(d)).map(s => s.e)))), {legend: "Students", rowHeight: 34});
+    heat(box(p), subj, days, subj.map(su => days.map(d => sum(secs.filter(s => s.s === su && s.d.includes(d)).map(s => s.e)))), {legend: "Registrations", rowHeight: 34});
     add(p, "h2", "Scheduled vs online or to be announced");
     const modes = ["Scheduled meetings", "Online or to be announced"];
-    heat(box(p), subj, modes, subj.map(su => [sum(secs.filter(s => s.s === su && s.sch).map(s => s.e)), sum(secs.filter(s => s.s === su && !s.sch).map(s => s.e))]), {legend: "Students", color: C.gold, rowHeight: 34});
+    heat(box(p), subj, modes, subj.map(su => [sum(secs.filter(s => s.s === su && s.sch).map(s => s.e)), sum(secs.filter(s => s.s === su && !s.sch).map(s => s.e))]), {legend: "Registrations", color: C.gold, rowHeight: 34});
   },
   "Rooms"(p) {
     const t = T(), secs = afiseSections(t);
@@ -425,19 +425,19 @@ const RENDER = {
     add(p, "p", `<b>${inRoom.length} of ${secs.length} sections have a room;</b> ${online} ${online === 1 ? "is" : "are"} online and ${tba} ${tba === 1 ? "does" : "do"} not have a room assigned yet.` + (tba > secs.length / 2 ? " Rooms for upcoming semesters are often assigned close to the start of classes." : ""));
     const bl = {}; secs.forEach(s => { const k = s.b || "Not read"; bl[k] = (bl[k] || 0) + (s.e || 0); });
     const bks = Object.keys(bl).sort((a, b) => bl[b] - bl[a]);
-    add(p, "h2", "Students by building");
-    hbar(box(p), bks, bks.map(k => bl[k]), {colors: bks.map(k => k === "Online" ? C.gold : ["Not assigned yet", "Not read", "Not listed"].includes(k) ? "#6F6F6F" : C.blue), xLabel: "Students"});
+    add(p, "h2", "Registrations by building");
+    hbar(box(p), bks, bks.map(k => bl[k]), {colors: bks.map(k => k === "Online" ? C.gold : ["Not assigned yet", "Not read", "Not listed"].includes(k) ? "#6F6F6F" : C.blue), xLabel: "Registrations"});
     const subj = bySubject(secs, Object.keys(DATA.subjects)).map(r => r.s);
-    add(p, "h2", "Students by building and subject");
-    heat(box(p), bks, subj, bks.map(b => subj.map(s => sum(secs.filter(x => (x.b || "Not read") === b && x.s === s).map(x => x.e)))), {legend: "Students", rowHeight: 30});
+    add(p, "h2", "Registrations by building and subject");
+    heat(box(p), bks, subj, bks.map(b => subj.map(s => sum(secs.filter(x => (x.b || "Not read") === b && x.s === s).map(x => x.e)))), {legend: "Registrations", rowHeight: 30});
     if (!inRoom.length) return;
     const rooms = [...new Set(inRoom.map(s => s.r))].sort((a, b) => sum(inRoom.filter(s => s.r === b).map(s => s.e)) - sum(inRoom.filter(s => s.r === a).map(s => s.e)));
     add(p, "h2", "How busy each room is, by time of day"); add(p, "p", "Number of class meetings per week in each room and time block (a Mon-Wed-Fri class counts 3).", "cap");
     const blocks = DATA.blocks.filter(b => inRoom.some(s => s.blk === b));
     heat(box(p), rooms, blocks, rooms.map(r => blocks.map(b => sum(inRoom.filter(s => s.r === r && s.blk === b).map(s => s.d.length)))), {fmt: ".0f", legend: "Meetings per week", color: C.purple, rowHeight: 26});
-    add(p, "h2", "Students in each room, by day");
+    add(p, "h2", "Registrations in each room, by day");
     const days = DATA.weekdays.filter(d => inRoom.some(s => s.d.includes(d)));
-    heat(box(p), rooms, days, rooms.map(r => days.map(d => sum(inRoom.filter(s => s.r === r && s.d.includes(d)).map(s => s.e)))), {legend: "Students", rowHeight: 26});
+    heat(box(p), rooms, days, rooms.map(r => days.map(d => sum(inRoom.filter(s => s.r === r && s.d.includes(d)).map(s => s.e)))), {legend: "Registrations", rowHeight: 26});
     add(p, "h2", "Seats filled in each room");
     hbar(box(p), rooms, rooms.map(r => { const x = inRoom.filter(s => s.r === r); const c = sum(x.map(s => s.cap)); return c ? sum(x.map(s => s.e)) / c * 100 : null; }), {fmt: ".0f", suffix: "%", xLabel: "Seats filled"});
     add(p, "h2", "One room's week");
@@ -445,7 +445,7 @@ const RENDER = {
     const wk = box(p);
     const drawRoom = () => { wk.innerHTML = ""; const x = inRoom.filter(s => s.r === sel.value), ds = DATA.weekdays.filter(d => x.some(s => s.d.includes(d)));
       heat(wk, DATA.blocks, ds, DATA.blocks.map(b => ds.map(d => { const v = x.filter(s => s.blk === b && s.d.includes(d)); return v.length ? sum(v.map(s => s.e)) : null; })),
-        {text: DATA.blocks.map(b => ds.map(d => x.filter(s => s.blk === b && s.d.includes(d)).map(s => `${s.c}-${s.sec}`).join(" "))), legend: "Students", rowHeight: 34, missing: "Free"}); };
+        {text: DATA.blocks.map(b => ds.map(d => x.filter(s => s.blk === b && s.d.includes(d)).map(s => `${s.c}-${s.sec}`).join(" "))), legend: "Registrations", rowHeight: 34, missing: "Free"}); };
     sel.onchange = drawRoom; drawRoom();
     add(p, "h2", "Room schedule");
     table(p, inRoom.slice().sort((a, b) => a.r.localeCompare(b.r)), [{k: "b", label: "Building"}, {k: "r", label: "Room"}, {k: "m", label: "Meets"}, {k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Limit", num: true}]);
@@ -496,15 +496,15 @@ const RENDER = {
     if (!secs.length) { add(p, "div", `No PHIS or PHIT sections collected for ${t.name} yet.`, "note"); return; }
     const x = totals(secs), subj = bySubject(secs, Object.keys(DATA.extra));
     const k = add(p, "div", "", "kpis");
-    k.innerHTML = [["PHIS and PHIT students", fmt(x.enrolled), ""], ["Seats filled", pct(x.fill), `${fmt(x.capacity)} seats`], ["Sections", x.sections, `${x.open} open, ${x.closed} closed`]]
+    k.innerHTML = [["PHIS and PHIT registrations", fmt(x.enrolled), ""], ["Seats filled", pct(x.fill), `${fmt(x.capacity)} seats`], ["Sections", x.sections, `${x.open} open, ${x.closed} closed`]]
       .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
-    add(p, "p", "<b>By subject:</b> " + subj.map(r => `${r.s} has ${fmt(r.enrolled)} students in ${r.sections} sections`).join(", ") + ".");
+    add(p, "p", "<b>By subject:</b> " + subj.map(r => `${r.s} has ${fmt(r.enrolled)} registrations in ${r.sections} sections`).join(", ") + ".");
     const [a, b] = cols2(p);
-    add(a, "h2", "Students by subject"); hbar(box(a), subj.map(r => r.s), subj.map(r => r.enrolled), {colors: subj.map(r => SUBJ_COLORS[r.s]), xLabel: "Students"});
-    add(b, "h2", "Students by course"); const cs = byCourse(secs).sort((m, n) => n.enrolled - m.enrolled);
-    hbar(box(b), cs.map(c => c.c), cs.map(c => c.enrolled), {colors: cs.map(c => SUBJ_COLORS[c.s]), xLabel: "Students"});
-    if (t.dates.length >= 2) { add(p, "h2", "PHIS and PHIT students over time");
-      line(box(p), t.dates, Object.keys(DATA.extra).filter(s => t.subj[s]).map(s => ({label: s, color: SUBJ_COLORS[s], values: t.subj[s].e, annotate: "latest"})), {yLabel: "Students"}); }
+    add(a, "h2", "Registrations by subject"); hbar(box(a), subj.map(r => r.s), subj.map(r => r.enrolled), {colors: subj.map(r => SUBJ_COLORS[r.s]), xLabel: "Registrations"});
+    add(b, "h2", "Registrations by course"); const cs = byCourse(secs).sort((m, n) => n.enrolled - m.enrolled);
+    hbar(box(b), cs.map(c => c.c), cs.map(c => c.enrolled), {colors: cs.map(c => SUBJ_COLORS[c.s]), xLabel: "Registrations"});
+    if (t.dates.length >= 2) { add(p, "h2", "PHIS and PHIT registrations over time");
+      line(box(p), t.dates, Object.keys(DATA.extra).filter(s => t.subj[s]).map(s => ({label: s, color: SUBJ_COLORS[s], values: t.subj[s].e, annotate: "latest"})), {yLabel: "Registrations"}); }
     add(p, "h2", "PHIS and PHIT sections");
     table(p, secs, [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "st", label: "Status"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Limit", num: true}, {k: "m", label: "Meets"}, {k: "loc", label: "Room"}]);
   },
@@ -516,6 +516,15 @@ const RENDER = {
     k.innerHTML = [["Registrations", fmt(x.enrolled), "seats taken across these sections"], ["Sections listed", x.sections, "cross-listed sections appear separately"], ["Seats filled", pct(x.fill), `${fmt(x.capacity)} seats`]]
       .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
     add(p, "p", "Cross-listed sections are listed separately in the class search, so the section count can be higher than the number of classes taught. Registrations add up correctly either way: each registration is one seat in one section.", "cap");
+    const kind = s => (s.lv || "").startsWith("Graduate") ? "Graduate" : "Undergraduate", kinds = ["Undergraduate", "Graduate"];
+    const kv = kinds.map(k => sum(secs.filter(s => kind(s) === k).map(s => s.e))), kt = Math.max(sum(kv), 1);
+    add(p, "h2", "Undergraduate and graduate registrations");
+    add(p, "p", kinds.map((k, i) => `<b>${k}:</b> ${fmt(kv[i])} registrations (${Math.round(kv[i] / kt * 100)}%)`).join(" · "));
+    const [ka, kb] = cols2(p);
+    hbar(box(ka), kinds, kv, {colors: [C.blue, C.purple], xLabel: "Registrations"});
+    const ksub = [...Object.keys(DATA.subjects), ...Object.keys(DATA.extra)].filter(s => secs.some(x => x.s === s));
+    heat(box(kb), ksub, kinds, ksub.map(s => kinds.map(k => sum(secs.filter(x => x.s === s && kind(x) === k).map(x => x.e)))), {legend: "Registrations", rowHeight: 34});
+    add(p, "p", "Graduate means course numbers 500 and above. Rows are subjects (BUIS, INSS, PHIS, PHIT and any other subject taught).", "cap");
     if (t.dates.length >= 2) { add(p, "h2", "Registrations over time"); line(box(p), t.dates, [{label: "Registrations", color: C.blue, values: t.mine_daily}], {yLabel: "Registrations"}); }
   },
   "Data health"(p) {
@@ -552,7 +561,7 @@ function init() {
     c.onclick = () => { const on = state.subjects.includes(code); if (on && state.subjects.length === 1) return;
       state.subjects = on ? state.subjects.filter(s => s !== code) : Object.keys(DATA.subjects).filter(s => s === code || state.subjects.includes(s));
       c.classList.toggle("on", !on); renderAll(); }; chips.appendChild(c); });
-  document.getElementById("footer").innerHTML = `Source: Bowie State University class search (pcs.bowiestate.edu), read every morning and night. Enrolled counts seats, so a student in two of these courses counts twice. Page built ${fmtDay(DATA.generated)}. Full interactive version, including any past day: <a href="${DATA.app_url}">${DATA.app_url.replace("https://", "")}</a>.`;
+  document.getElementById("footer").innerHTML = `Source: Bowie State University class search (pcs.bowiestate.edu), read every morning and night. A registration is one seat in one section, so a student in two of these courses counts twice. Page built ${fmtDay(DATA.generated)}. Full interactive version, including any past day: <a href="${DATA.app_url}">${DATA.app_url.replace("https://", "")}</a>.`;
   renderAll();
 }
 init();

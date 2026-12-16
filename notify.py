@@ -117,14 +117,14 @@ def _group_report(hist: pd.DataFrame, term: str, base_day: str | None, title: st
     t = en.totals(after)
     fill = f", {t['fill']:.0%} of seats filled" if t["fill"] is not None else ""
     lines = [f"{title} (as of {today})",
-             f"Total enrolled: {t['enrolled']:,} in {t['sections']} sections{fill}."]
+             f"Total registrations: {t['enrolled']:,} in {t['sections']} sections{fill}."]
     if base_day is None or base_day == today:
         base_day = en.previous_day(hist, today)
     subj = en.by_subject(after)
     if base_day is None:
         lines.append("First snapshot of this term, so there is nothing to compare yet.")
         for s, r in subj.iterrows():
-            lines.append(f"  {s}: {int(r['enrolled']):,} enrolled, {int(r['sections'])} sections")
+            lines.append(f"  {s}: {int(r['enrolled']):,} registrations, {int(r['sections'])} sections")
         return lines, 1
     before = en.snapshot(hist, base_day)
     tb = en.totals(before)
@@ -133,7 +133,7 @@ def _group_report(hist: pd.DataFrame, term: str, base_day: str | None, title: st
     lines.append("By subject:")
     for s, r in subj.iterrows():
         d = r["enrolled"] - sb.get(s, 0)
-        lines.append(f"  {s}: {int(r['enrolled']):,} enrolled ({_signed(d)})")
+        lines.append(f"  {s}: {int(r['enrolled']):,} registrations ({_signed(d)})")
 
     ch = en.section_changes(before, after)
     up = [r for r in ch["changed"] if r["change"] > 0]
@@ -214,7 +214,7 @@ def build_final_report() -> tuple[str, str]:
                  f"{t['enrolled']:,} seats taken in {t['sections']} sections "
                  f"({t['fill']:.0%} of {t['capacity']:,} seats)." if t["fill"] else ""]
         for s, r in en.by_subject(snap).iterrows():
-            lines.append(f"  {s}: {int(r['enrolled']):,} enrolled, {int(r['sections'])} sections")
+            lines.append(f"  {s}: {int(r['enrolled']):,} registrations, {int(r['sections'])} sections")
         season = en.parse_term(term)[0]
         earlier = sorted((x for x in finals["term"].unique()
                           if x != term and en.parse_term(x)[0] == season and en.term_key(x) < en.term_key(term)),
