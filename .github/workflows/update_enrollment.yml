@@ -138,14 +138,7 @@ jobs:
         run: |
           git config user.name "krameshuno"
           git config user.email "krameshuno@users.noreply.github.com"
-          git add data
-          if git diff --cached --quiet; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"; echo "No new data."
-          else
-            git commit -m "Enrollment snapshot $(TZ=America/New_York date +%Y-%m-%d)"
-            git pull --rebase --quiet && git push
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          fi
+          python commit_data.py "Enrollment snapshot $(TZ=America/New_York date '+%Y-%m-%d %H:%M')"
 
       - name: Email what changed
         if: always()

@@ -140,3 +140,18 @@ def test_without_firebase_everything_is_a_no_op(data, monkeypatch):
     store.record_failure("Spring 2027", "x", "y")
     assert store.pending_failures() == [] and not store.has_final("Fall 2026")
     assert store.save_snapshot("Spring 2027", "x", en.snapshot(en.save_snapshot("Spring 2027", "x", spring()))) is None
+
+
+def test_merge_data_from_two_runs(tmp_path):
+    import commit_data
+    theirs = {"Spring 2027": {"last_snapshot": "2026-12-16 06:50", "enrolled": 962},
+              "Fall 2026": {"last_snapshot": "2026-12-16 00:57"}}
+    ours = {"Spring 2027": {"last_snapshot": "2026-12-16 00:51", "enrolled": 950},
+            "Fall 2026": {"last_snapshot": "2026-12-16 09:20", "final_stamp": "2026-12-16 09:20"}}
+    m = commit_data.merge_terms(theirs, ours)
+    assert m["Spring 2027"]["enrolled"] == 962 and m["Fall 2026"]["final_stamp"] == "2026-12-16 09:20"
+    cols = "date,subject,catalog,section,class_nbr,enrolled\n"
+    a, b = tmp_path / "a.csv", tmp_path / "b.csv"
+    a.write_text(cols + "d1,BUIS,260,001,1,10\nd2,BUIS,260,001,1,12\n")
+    b.write_text(cols + "d1,BUIS,260,001,1,10\nd3,BUIS,260,001,1,14\n")
+    assert list(commit_data.merge_csv(a, b)["date"]) == ["d1", "d2", "d3"]
