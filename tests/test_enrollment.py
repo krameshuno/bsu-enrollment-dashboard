@@ -160,3 +160,19 @@ def test_duplicate_section_in_a_collection(data):
     after = pd.DataFrame([sec("1", "BUIS 260", 12)])
     ch = en.section_changes(before, after)
     assert len(ch["changed"]) == 1 and ch["changed"][0]["change"] == 2
+
+
+def test_long_email_is_trimmed(monkeypatch):
+    sent = {}
+
+    class R:
+        status_code, text = 200, "ok"
+        request = type("Q", (), {"url": "x"})()
+
+    monkeypatch.setenv("EMAIL_TO", "a@b.c")
+    monkeypatch.setenv("EMAIL_API_URL", "https://mail.example")
+    monkeypatch.setenv("EMAIL_SOURCE", "s@b.c")
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
+    monkeypatch.setattr(notify.requests, "get", lambda url, timeout, params: sent.update(params) or R())
+    notify.send_email("s", "line\n" * 2000)
+    assert len(sent["body"]) < notify.MAX_BODY + 200 and "Changes tab" in sent["body"]

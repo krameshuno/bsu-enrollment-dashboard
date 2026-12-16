@@ -24,6 +24,7 @@ import requests
 import config
 import enrollment as en
 
+MAX_BODY = 3500        # characters; longer reports are trimmed with a link to the dashboard
 BEFORE_FILE = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "enrollment_before.json"
 
 
@@ -43,13 +44,18 @@ def send_email(subject: str, body: str) -> str:
         print(f"Email not configured (add EMAIL_API_URL, EMAIL_SOURCE, and EMAIL_TO secrets).\n\n{subject}\n\n{body}")
         return "printed"
     sender = os.environ.get("EMAIL_SENDER_NAME") or "AFISE dashboard"
+    if len(body) > MAX_BODY:                     # the service takes the message in the URL
+        cut = body[:MAX_BODY].rsplit("\n", 1)[0]
+        body = (cut + f"\n\n(The rest of today's changes are on the dashboard's Changes tab: "
+                f"{config.APP_URL})")
     for address in _recipients():
         r = requests.get(os.environ["EMAIL_API_URL"], timeout=30, params={
             "name": sender, "email": address, "subject": subject, "body": body,
             "from": sender, "source": os.environ["EMAIL_SOURCE"]})
         if r.status_code >= 400:
             raise RuntimeError(f"Email service returned HTTP {r.status_code}: {r.text[:200]}")
-        print(f"Email service accepted the message for {address}.")
+        print(f"Email service answered HTTP {r.status_code} for {address}; request length "
+              f"{len(r.request.url)} characters; reply: {r.text[:300]!r}")
     return "sent"
 
 
@@ -199,6 +205,11 @@ def build_final_report() -> tuple[str, str]:
 
 def main(argv: list[str]) -> int:
     cmd = argv[1] if len(argv) > 1 else "report"
+    if cmd == "test":
+        send_email("AFISE dashboard: test email",
+                   "This is a test from the AFISE enrollment dashboard. If you can read this, "
+                   f"daily enrollment emails will reach you.\n\nDashboard: {config.APP_URL}")
+        return 0
     if cmd == "final":
         send_email(*build_final_report())
         return 0
