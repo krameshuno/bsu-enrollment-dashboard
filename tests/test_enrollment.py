@@ -265,4 +265,4 @@ def test_phis_phit_kept_out_of_afise_and_faculty_view(data):
     body = "\n".join(lines)
     assert "Total registrations: 32 in 2 sections" in body                   # AFISE only
     assert "PHIS AND PHIT (separate" in body and "Total registrations: 22 in 2 sections" in body
-    assert "SRIRAM SRINIVASAN'S CLASSES: 27 registrations across 2 listed sections" in body
+    assert "SRIRAM SRINIVASAN'S CLASSES: 27 registrations, 23 seats still open" in body
