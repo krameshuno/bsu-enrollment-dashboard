@@ -146,6 +146,11 @@ def search_subject(page: Page, subject: str) -> list[str]:
     """Search one subject in the chosen term; returns each result row's text."""
     state = ""
     for attempt in range(3):
+        try:                                     # after a term change the form reloads
+            page.wait_for_selector("#BW_CLSRCH_WRK2_SUBJECT", state="attached", timeout=30_000)
+        except Exception:
+            dismiss_message(page)
+            continue
         page.evaluate("""s => {
             const sel = document.getElementById('BW_CLSRCH_WRK2_SUBJECT');
             if (![...sel.options].some(o => o.value === s)) sel.add(new Option(s, s));
