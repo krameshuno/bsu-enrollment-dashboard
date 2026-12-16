@@ -112,14 +112,14 @@ def list_terms(page: Page) -> list[tuple[str, str]]:
         snap(page, "no-term-list")
         raise RuntimeError("Could not find the term list on the class search page.")
     return f.evaluate("""() => [...document.querySelectorAll("a[id^='SSR_CSTRM']")]
-        .map(a => [a.innerText.trim(), a.id]).filter(t => /\\d{4}$/.test(t[0]))""")
+        .map(a => [a.textContent.trim(), a.id]).filter(t => /\\d{4}$/.test(t[0]))""")
 
 
 def choose_term(page: Page, term: str) -> bool:
     """Switch the search to a term. False when the term has no classes posted yet."""
     f = term_frame(page)
     ids = dict(f.evaluate("""() => [...document.querySelectorAll("a[id^='SSR_CSTRM']")]
-        .map(a => [a.innerText.trim(), a.id])"""))
+        .map(a => [a.textContent.trim(), a.id])"""))
     if term not in ids:
         raise RuntimeError(f"{term} is not in the term list.")
     submit(f, ids[term])
@@ -168,11 +168,14 @@ def search_subject(page: Page, subject: str) -> list[str]:
     body = page.inner_text("body")
     expected = en.parse_count(body)
     rows = page.locator("tr[id^='DESCR100$0_row_']")
-    for _ in range(15):                          # long lists load more rows as they scroll
+    for _ in range(15):                          # long lists end with "See More"
         if rows.count() >= expected:
             break
-        page.mouse.wheel(0, 5000)
-        settle(page, 600)
+        if page.locator("a[id^='PTS_SEEMORE']").count():
+            submit(page, page.locator("a[id^='PTS_SEEMORE']").first.get_attribute("id"))
+        else:
+            page.mouse.wheel(0, 5000)
+        settle(page, 800)
     if rows.count() < expected:
         print(f"  {subject}: page says {expected} results but shows {rows.count()}")
     return [rows.nth(i).inner_text() for i in range(rows.count())]

@@ -1,3 +1,70 @@
 # Bowie State business course enrollment dashboard
 
-Daily enrollment for ACCT, BUIS, ECON, FINA and INSS sections, read from Bowie State's public class search.
+Live dashboard: https://bowie-state-business-enrollment.streamlit.app
+
+Every morning a GitHub Actions run reads Bowie State's public class search
+(pcs.bowiestate.edu) for Accounting (ACCT), Business Information Systems (BUIS),
+Economics (ECON), Finance (FINA), and Information Systems (INSS). It records each section's
+status, meeting time, instructor, and Enrolled/Limit, saves the day's snapshot, and emails
+every change since the previous day.
+
+## How it works
+
+The class search is a PeopleSoft page that keeps its state on the server, so `collect.py`
+drives a headless Chromium browser with Playwright: it picks a term, picks a subject,
+searches, and opens each class's Availability tab to read Enrolled/Limit.
+
+The collector checks every Spring, Summer, and Fall term listed in the class search. A term
+whose classes are not posted yet is checked again each day; the day its classes appear it
+becomes available, the email announces it, and the dashboard opens on it. A term stops being
+collected two weeks after its last class ends, and its history stays in the semester menu.
+
+Data lives in the repository:
+
+| File | Contents |
+| --- | --- |
+| `data/terms/<year>-<season>.csv` | one row per section per collection day |
+| `data/terms.json` | every term seen, whether classes are posted, class dates, latest totals |
+| `data/last_run.json` | what the last run collected and any term that failed |
+
+## Dashboard
+
+The sidebar picks the semester (any semester on file), the day to view, and the subjects.
+The headline shows students enrolled (seats taken), seats filled, sections by status, and a
+short written insight. Tabs: Overview (enrollment and fill by subject, heat maps of
+students by meeting day and of section status), Courses (fill heat map for every course,
+largest courses), Trends (enrollment over time and a course-by-day heat map), Changes,
+All sections (sortable table with day and week changes, CSV download), and Compare
+semesters (subject-by-semester heat map). Charts use D3 on a dark theme with the IBM
+colorblind-safe palette.
+
+## Schedule
+
+`update_enrollment.yml` runs daily. An outside timer (cron-job.org) starts it on time with
+`workflow_dispatch` and `trigger=outside-timer`; the GitHub schedule (6:50 a.m. New York
+time) is a backup that stands down while the outside timer has run in the last 26 hours.
+`keep_awake.yml` opens the dashboard every 4 hours so Streamlit Community Cloud does not put
+it to sleep.
+
+## Email
+
+Add these repository secrets (Settings, Secrets and variables, Actions). Addresses and the
+service URL stay out of the code.
+
+| Secret | Meaning |
+| --- | --- |
+| `EMAIL_API_URL` | the email web service's URL |
+| `EMAIL_SOURCE` | sender address the service sends from |
+| `EMAIL_TO` | recipient address(es), comma-separated |
+
+Without them the daily report is written to the run's summary page.
+
+## Running locally
+
+```
+pip install -r requirements-dev.txt
+python -m playwright install chromium
+python collect.py "Spring 2027"      # one term; no argument = all running and upcoming terms
+streamlit run app.py
+pytest
+```

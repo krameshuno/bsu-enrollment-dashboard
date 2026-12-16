@@ -8,7 +8,7 @@ name: Keep the dashboard awake
 
 on:
   schedule:
-    - cron: "23 */4 * * *"
+    - cron: "53 */4 * * *"
   workflow_dispatch:
     inputs:
       trigger:
@@ -45,5 +45,5 @@ jobs:
 
       - name: Visit the dashboard
         env:
-          APP_URL: https://buffett-value-check.streamlit.app
+          APP_URL: https://bowie-state-business-enrollment.streamlit.app
         run: python keep_awake.py
