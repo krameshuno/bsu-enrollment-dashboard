@@ -12,9 +12,18 @@ import re
 import pandas as pd
 import streamlit as st
 
+import importlib
+
 import config
 import d3charts as d3c
 import enrollment as en
+
+# Streamlit Cloud pulls new code without restarting Python, so a helper module imported
+# before an update can be an old copy. Reload the project modules on each run so the
+# page and its helpers always come from the same version.
+config = importlib.reload(config)
+en = importlib.reload(en)
+d3c = importlib.reload(d3c)
 
 st.set_page_config(page_title="AFISE dashboard", page_icon="🎓", layout="wide")
 
