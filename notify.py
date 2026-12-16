@@ -134,8 +134,9 @@ def term_report(term: str, base_day: str | None) -> tuple[list[str], int]:
 def build_report(before: dict) -> tuple[str, str, int]:
     terms = en.load_terms()
     blocks, total, news = [], 0, []
+    newest = en.default_term(terms)
     for term, info in terms.items():
-        if info.get("available") and not before.get(term, {}).get("available"):
+        if term == newest and info.get("available") and not before.get(term, {}).get("available"):
             news.append(f"New semester posted: {term} classes are now in the class search, "
                         f"and the dashboard now opens on {en.default_term(terms)}.")
     collected = sorted((t for t, i in terms.items() if i.get("last_snapshot")

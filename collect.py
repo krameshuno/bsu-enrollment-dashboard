@@ -180,6 +180,8 @@ def search_subject(page: Page, subject: str) -> list[str]:
         settle(page, 800)
     if rows.count() < expected:
         print(f"  {subject}: page says {expected} results but shows {rows.count()}")
+        snap(page, f"short-{subject}")
+        (config.DEBUG_DIR / f"short-{subject}.html").write_text(page.content())
     return [rows.nth(i).inner_text() for i in range(rows.count())]
 
 

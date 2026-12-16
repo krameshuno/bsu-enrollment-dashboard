@@ -134,7 +134,7 @@ def test_report(data):
                    "Summer 2027": {"available": True, "last_snapshot": None}})
     config.LAST_RUN_FILE.write_text(json.dumps({"date": "2026-12-16", "failed": []}))
     subject, body, n = notify.build_report(json.loads(notify.BEFORE_FILE.read_text()))
-    assert n == 3                                          # one up, one new section, one new term
+    assert n == 3                                          # one up, one new section, newest term posted
     assert "BUIS 260-001" in body and "10 -> 12 (+2)" in body
     assert "INSS 538-001" in body and "New semester posted: Summer 2027" in body
     assert "Total enrolled: 19" in body and "Change since 2026-12-15: +9" in body
