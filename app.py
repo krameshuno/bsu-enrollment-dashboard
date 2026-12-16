@@ -163,7 +163,7 @@ def insight() -> str:
 
 st.info(insight())
 
-tabs = st.tabs(["Overview", "Growth", "Courses", "Schedule", "Changes", "All sections",
+tabs = st.tabs(["Overview", "Growth", "Courses", "Schedule", "Rooms", "Changes", "All sections",
                 "Compare semesters", "Data health"])
 upto = en.daily_last(hist[hist["date"] <= as_of])
 n_days = upto["date"].nunique()
@@ -391,9 +391,96 @@ with tabs[3]:
          legend_label="Students", high_color=d3c.GOLD, show_values="all", extremes=False, row_height=34)
 
 # ---------------------------------------------------------------------------
-# Changes
+# Rooms: which buildings and rooms are used, and when
 # ---------------------------------------------------------------------------
 with tabs[4]:
+    if snap["building"].isna().all():
+        st.info("Rooms are read from each class's details starting with the next collection "
+                "(every morning and night). This view fills in then.")
+    else:
+        loc = snap.assign(building=snap["building"].fillna("Not read"),
+                          room=snap["room"].fillna(""))
+        in_room = loc[loc["room"] != ""]
+        online = int((loc["building"] == "Online").sum())
+        tba = int((loc["building"] == "Not assigned yet").sum())
+        st.markdown(f"**{len(in_room)} of {len(loc)} sections have a room;** {online} are online and "
+                    f"{tba} do not have a room assigned yet."
+                    + (" Rooms for upcoming semesters are often assigned close to the start of classes."
+                       if tba > len(loc) / 2 else ""))
+
+        a, b = st.columns(2)
+        with a:
+            st.subheader("Students by building")
+            bld = loc.groupby("building")["enrolled"].sum().sort_values(ascending=False)
+            bcol = [d3c.GOLD if x == "Online" else "#6F6F6F" if x in ("Not assigned yet", "Not read")
+                    else d3c.BLUE for x in bld.index]
+            d3c.hbar_chart(list(bld.index), bld, fmt=",.0f", signed=False, colors=bcol, x_label="Students")
+        with b:
+            st.subheader("Students by building and subject")
+            bs = loc.pivot_table(index="building", columns="subject", values="enrolled", aggfunc="sum", fill_value=0)
+            bs = bs.reindex(index=bld.index, columns=[s for s in subj.index if s in bs.columns]).fillna(0)
+            heat(list(bs.index), list(bs.columns), bs.values.tolist(), fmt=",.0f",
+                 legend_label="Students", high_color=d3c.BLUE, show_values="all", extremes=False, row_height=30)
+
+        if len(in_room):
+            def meetings_long(df: pd.DataFrame) -> pd.DataFrame:
+                rows = []
+                for r in df.itertuples():
+                    block = en.time_block(r.meetings)
+                    for d in en.meeting_days(r.meetings):
+                        rows.append({"room": r.room, "building": r.building, "day": d, "block": block,
+                                     "start": en.start_hour(r.meetings), "course": f"{r.course}-{r.section}",
+                                     "enrolled": r.enrolled, "capacity": r.capacity})
+                return pd.DataFrame(rows)
+
+            ml = meetings_long(in_room)
+            room_order = ml.groupby("room")["enrolled"].sum().sort_values(ascending=False).index.tolist()
+
+            st.subheader("How busy each room is, by time of day")
+            st.caption("Number of class meetings per week in each room and time block (a Mon-Wed-Fri class counts 3).")
+            rt = ml.pivot_table(index="room", columns="block", values="course", aggfunc="count", fill_value=0)
+            rt = rt.reindex(index=room_order, columns=[c for c in en.TIME_BLOCKS if c in rt.columns]).fillna(0)
+            heat(list(rt.index), list(rt.columns), rt.values.tolist(), fmt=".0f",
+                 legend_label="Meetings per week", high_color=d3c.PURPLE, show_values="all", extremes=False,
+                 row_height=26)
+
+            st.subheader("Students in each room, by day")
+            rd = ml.pivot_table(index="room", columns="day", values="enrolled", aggfunc="sum", fill_value=0)
+            rd = rd.reindex(index=room_order, columns=[d for d in en.WEEKDAYS if d in rd.columns]).fillna(0)
+            heat(list(rd.index), list(rd.columns), rd.values.tolist(), fmt=",.0f",
+                 legend_label="Students", high_color=d3c.BLUE, show_values="all", extremes=False, row_height=26)
+
+            st.subheader("Seats filled in each room")
+            rf = in_room.groupby("room")[["enrolled", "capacity"]].sum()
+            rf["fill"] = rf["enrolled"] / rf["capacity"].where(rf["capacity"] > 0) * 100
+            rf = rf.reindex(room_order)
+            d3c.hbar_chart(list(rf.index), rf["fill"], fmt=".0f", suffix="%", signed=False, x_label="Seats filled")
+
+            st.subheader("One room's week")
+            pick = st.selectbox("Room", room_order, key="room_pick")
+            one = ml[ml["room"] == pick]
+            grid = pd.DataFrame("", index=en.TIME_BLOCKS, columns=en.WEEKDAYS)
+            vals = pd.DataFrame(None, index=en.TIME_BLOCKS, columns=en.WEEKDAYS, dtype=float)
+            for r in one.itertuples():
+                if r.block is None:
+                    continue
+                grid.loc[r.block, r.day] = (grid.loc[r.block, r.day] + " " + r.course).strip()
+                vals.loc[r.block, r.day] = (0 if pd.isna(vals.loc[r.block, r.day]) else vals.loc[r.block, r.day]) + (r.enrolled or 0)
+            keep = [d for d in en.WEEKDAYS if grid[d].str.len().sum() > 0]
+            if keep:
+                heat(list(grid.index), keep, vals[keep].values.tolist(), fmt=",.0f", text=grid[keep].values.tolist(),
+                     legend_label="Students", high_color=d3c.BLUE, show_values="all", extremes=False, row_height=34,
+                     missing_label="Free")
+
+            st.subheader("Room schedule")
+            sched = in_room.assign(start=in_room["meetings"].map(en.start_hour)).sort_values(["room", "start"])
+            st.dataframe(sched[["building", "room", "meetings", "course", "section", "title", "enrolled", "capacity"]]
+                         .rename(columns=str.capitalize), hide_index=True, width="stretch")
+
+# ---------------------------------------------------------------------------
+# Changes
+# ---------------------------------------------------------------------------
+with tabs[5]:
     if not prev_day:
         st.info("Changes appear after the second collection.")
     else:
@@ -428,7 +515,7 @@ with tabs[4]:
 # ---------------------------------------------------------------------------
 # All sections
 # ---------------------------------------------------------------------------
-with tabs[5]:
+with tabs[6]:
     table = snap.copy()
     table["Fill"] = table["enrolled"] / table["capacity"].where(table["capacity"] > 0)
     for label, base in (("Change (day)", prev if prev_day else None), ("Change (week)", week)):
@@ -438,9 +525,9 @@ with tabs[5]:
     table = table.rename(columns={"course": "Course", "section": "Section", "class_nbr": "Class Nbr",
                                   "title": "Title", "status": "Status", "enrolled": "Enrolled",
                                   "capacity": "Limit", "meetings": "Meets", "instructor": "Instructor",
-                                  "session": "Session"})
+                                  "session": "Session", "location": "Room"})
     cols = ["Course", "Section", "Class Nbr", "Title", "Status", "Enrolled", "Limit", "Fill"] + \
-        [c for c in ("Change (day)", "Change (week)") if c in table] + ["Meets", "Instructor", "Session"]
+        [c for c in ("Change (day)", "Change (week)") if c in table] + ["Meets", "Room", "Session"]
     st.dataframe(table[cols], hide_index=True, width="stretch", height=560,
                  column_config={"Fill": st.column_config.ProgressColumn("Fill", format="percent", min_value=0, max_value=1)})
     st.download_button("Download these sections (CSV)", table[cols].to_csv(index=False),
@@ -449,7 +536,7 @@ with tabs[5]:
 # ---------------------------------------------------------------------------
 # Compare semesters
 # ---------------------------------------------------------------------------
-with tabs[6]:
+with tabs[7]:
     st.subheader("Students enrolled by subject in each semester")
     st.caption("Each semester's latest collection day. A semester still registering will keep rising.")
     rows = {}
@@ -495,7 +582,7 @@ with tabs[6]:
 # ---------------------------------------------------------------------------
 # Data health
 # ---------------------------------------------------------------------------
-with tabs[7]:
+with tabs[8]:
     st.subheader("Collection status")
     st.caption("Classes are read from Bowie State's class search every morning and night; a failed "
                "collection keeps the last good data and is retried two hours later.")

@@ -15,8 +15,10 @@ def test_app_renders(tmp_path, monkeypatch):
     en.save_snapshot("Fall 2026", "2026-12-10", [sec("7", "ACCT 211", 30, 30, "Closed")])
     for day, n in (("2026-12-14 06:50", 10), ("2026-12-15 06:50", 12), ("2026-12-15 20:50", 13), ("2026-12-16 06:50", 15)):
         en.save_snapshot("Spring 2027", day, [
-            dict(sec("1", "BUIS 260", n), meetings="Mon Wed Fri : 9:00 AM-9:50 AM"),
-            dict(sec("2", "ACCT 211", 20, 25), meetings="Tue Thu : 11:00 AM-12:15 PM"),
+            dict(sec("1", "BUIS 260", n), meetings="Mon Wed Fri : 9:00 AM-9:50 AM",
+                 location="Business & Grad Studies-L3216", building="Business & Grad Studies", room="L3216"),
+            dict(sec("2", "ACCT 211", 20, 25), meetings="Tue Thu : 11:00 AM-12:15 PM",
+                 location="Business & Grad Studies-L2206", building="Business & Grad Studies", room="L2206"),
             sec("3", "INSS 538", 8, 20), sec("4", "FINA 331", n // 2), sec("5", "ECON 211", 22, 22, "Closed")])
     en.save_terms({"Fall 2026": {"available": True, "last_snapshot": "2026-12-10"},
                    "Spring 2027": {"available": True, "last_snapshot": "2026-12-16 06:50",
@@ -27,5 +29,6 @@ def test_app_renders(tmp_path, monkeypatch):
     assert at.sidebar.selectbox[0].value == "Spring 2027"
     assert at.metric[0].value == "72"
     assert "BUIS 260" in at.info[0].value or "ECON" in at.info[0].value
+    assert any(sb.label == "Room" for sb in at.selectbox)
     at.sidebar.selectbox[0].set_value("Fall 2026").run()
     assert not at.exception, at.exception

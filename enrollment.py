@@ -168,6 +168,52 @@ def parse_availability(text: str, class_nbr: str) -> dict:
     return out
 
 
+DETAIL_DATE_RE = re.compile(r"Last Date to Enroll\s*(\d{2}/\d{2}/\d{4})", re.I)
+ONLINE_RE = re.compile(r"on-?line", re.I)
+
+
+def split_location(loc: str) -> tuple[str, str]:
+    """'Business & Grad Studies-L3216' -> ('Business & Grad Studies', 'L3216');
+    online and unassigned rooms keep their label as the building and have no room."""
+    loc = (loc or "").strip()
+    if not loc or loc.upper() in ("TBA", "TO BE ANNOUNCED"):
+        return "Not assigned yet", ""
+    if ONLINE_RE.search(loc):
+        return "Online", ""
+    if "-" in loc:
+        building, room = loc.rsplit("-", 1)
+        if re.search(r"\d", room):
+            return building.strip(), room.strip()
+    return loc, ""
+
+
+def parse_details(text: str) -> dict:
+    """The Details tab of a class: where it meets, and the last day to enroll.
+
+    The meeting block reads (one group per meeting pattern):
+        Mon Wed Fri : 9:00 AM-9:50 AM   8/24/2026 - 12/8/2026   Business & Grad Studies-L3216
+        Instructor: ...
+    """
+    out = {"location": None, "building": None, "room": None, "last_day_to_enroll": None}
+    if "Building/Room/Instructor" not in text:
+        return out
+    block = text.split("Building/Room/Instructor", 1)[1].split("Final Exam", 1)[0]
+    lines = [l.strip() for l in block.replace("\t", "\n").splitlines() if l.strip()]
+    locs = []
+    for i, line in enumerate(lines):
+        if re.match(r"\d{1,2}/\d{1,2}/\d{4}\s*-\s*\d{1,2}/\d{1,2}/\d{4}", line):
+            nxt = lines[i + 1] if i + 1 < len(lines) else ""
+            if nxt and not nxt.lower().startswith("instructor"):
+                locs.append(nxt)
+    locs = list(dict.fromkeys(locs))                       # keep order, drop repeats
+    if locs:
+        out["location"] = "; ".join(locs)
+        out["building"], out["room"] = split_location(locs[0])
+    if m := DETAIL_DATE_RE.search(text):
+        out["last_day_to_enroll"] = _iso(m.group(1))
+    return out
+
+
 # ---------------------------------------------------------------------------
 # History files
 # ---------------------------------------------------------------------------
@@ -179,7 +225,11 @@ def load_history(term: str) -> pd.DataFrame:
     path = history_path(term)
     if not path.exists():
         return pd.DataFrame(columns=config.COLUMNS)
-    df = pd.read_csv(path, dtype={"class_nbr": str, "section": str, "catalog": str})
+    df = pd.read_csv(path, dtype={"class_nbr": str, "section": str, "catalog": str,
+                                  "room": str, "location": str, "building": str})
+    for col in config.COLUMNS:                   # older files lack the newer columns
+        if col not in df:
+            df[col] = None
     for col in ("enrolled", "capacity", "waitlist", "waitlist_capacity"):
         df[col] = pd.to_numeric(df[col], errors="coerce")
     return df

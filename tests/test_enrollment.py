@@ -201,3 +201,38 @@ def test_derived_measures(data):
     w = en.sections_to_watch(pd.DataFrame([dict(sec("1", "BUIS 260", 3), meetings="Mon : 9:00 AM-9:50 AM"),
                                             dict(sec("2", "ACCT 211", 25, 25, "Closed"))]))
     assert list(w["full"]["course"]) == ["ACCT 211"] and list(w["small"]["course"]) == ["BUIS 260"]
+
+
+DETAILS = """Class Information
+Details
+Availability
+BUIS (Business Information Syst) 260: Computer App In Business
+Fall 2026
+Lecture
+Section 001 / Class Nbr 1585 Open
+Days & Times
+\t
+Schedule
+\t
+Building/Room/Instructor
+Tue Thu : 9:30 AM-10:45 AM
+\t
+8/24/2026 - 12/8/2026
+\t
+Business & Grad Studies-L3216
+Instructor: Hamdan Alabsi
+Final Exam Schedule
+Section Dates
+Class Begins08/24/2026
+Last Date to Enroll09/04/2026
+"""
+
+
+def test_parse_details():
+    d = en.parse_details(DETAILS)
+    assert d["location"] == "Business & Grad Studies-L3216"
+    assert (d["building"], d["room"]) == ("Business & Grad Studies", "L3216")
+    assert d["last_day_to_enroll"] == "2026-09-04"
+    assert en.parse_details(DETAILS.replace("Business & Grad Studies-L3216", "TBA"))["building"] == "Not assigned yet"
+    assert en.parse_details(DETAILS.replace("Business & Grad Studies-L3216", "On-Line Course"))["building"] == "Online"
+    assert en.parse_details("nothing")["location"] is None

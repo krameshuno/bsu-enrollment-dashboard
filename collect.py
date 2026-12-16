@@ -210,6 +210,16 @@ def read_enrollment(page: Page, index: int, class_nbr: str) -> dict:
     if frame is None:
         snap(page, f"no-detail-{class_nbr}")
         return {}
+    details = {}
+    for _ in range(25):                          # the Details tab opens first: read the room
+        try:
+            text = frame.inner_text("body")
+        except Exception:
+            text = ""
+        if "Building/Room/Instructor" in text:
+            details = en.parse_details(text)
+            break
+        page.wait_for_timeout(300)
     try:
         frame.locator("label", has_text=re.compile(r"^\s*Availability\s*$")).first.click(timeout=10_000)
     except Exception:
@@ -225,6 +235,7 @@ def read_enrollment(page: Page, index: int, class_nbr: str) -> dict:
         if "Enrolled/Limit" in text and re.search(r"\d+\s*/\s*\d+", text.split("Enrolled/Limit", 1)[1]):
             break
     info = en.parse_availability(text, class_nbr)
+    info.update({k: v for k, v in details.items() if v})
     try:
         frame.evaluate("() => document.getElementById('#ICCancel').click()")
     except Exception:
