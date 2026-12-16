@@ -323,6 +323,22 @@ def daily_last(hist: pd.DataFrame) -> pd.DataFrame:
 # ---------------------------------------------------------------------------
 # Summaries and changes
 # ---------------------------------------------------------------------------
+def afise(df: pd.DataFrame) -> pd.DataFrame:
+    """Only the AFISE subjects (ACCT, BUIS, ECON, FINA, INSS): the basis of every AFISE total."""
+    return df[df["subject"].isin(config.SUBJECTS)]
+
+
+def extra(df: pd.DataFrame) -> pd.DataFrame:
+    """PHIS and PHIT, reported separately and never added to AFISE totals."""
+    return df[df["subject"].isin(config.EXTRA_SUBJECTS)]
+
+
+def faculty(df: pd.DataFrame, match: str | None = None) -> pd.DataFrame:
+    """Sections taught by one instructor (any subject, PHIS and PHIT included)."""
+    match = match or config.FACULTY_MATCH
+    return df[df["instructor"].fillna("").str.contains(match, case=False)]
+
+
 def totals(snap: pd.DataFrame) -> dict:
     enrolled = int(snap["enrolled"].fillna(0).sum())
     capacity = int(snap["capacity"].fillna(0).sum())
@@ -339,8 +355,8 @@ def totals(snap: pd.DataFrame) -> dict:
 def by_subject(snap: pd.DataFrame) -> pd.DataFrame:
     g = snap.groupby("subject").agg(enrolled=("enrolled", "sum"), capacity=("capacity", "sum"),
                                     sections=("class_nbr", "count"), courses=("course", "nunique"))
-    g = g.reindex([s for s in config.SUBJECTS if s in g.index] +
-                  [s for s in g.index if s not in config.SUBJECTS])
+    g = g.reindex([s for s in config.ALL_SUBJECTS if s in g.index] +
+                  [s for s in g.index if s not in config.ALL_SUBJECTS])
     g["fill"] = g["enrolled"] / g["capacity"].where(g["capacity"] > 0)
     return g
 
@@ -453,7 +469,7 @@ def subject_series(hist: pd.DataFrame, value: str = "enrolled") -> pd.DataFrame:
         out = (g["enrolled"] / g["capacity"].where(g["capacity"] > 0)).unstack()
     else:
         out = g[value].unstack(fill_value=0)
-    return out[[s for s in config.SUBJECTS if s in out.columns]]
+    return out[[s for s in config.ALL_SUBJECTS if s in out.columns]]
 
 
 def days_before_start(day: str, first_class_day: str | None) -> int | None:

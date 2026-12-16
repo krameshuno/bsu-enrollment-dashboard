@@ -30,6 +30,17 @@ SUBJECTS = {
     "INSS": "Information Systems (graduate)",
 }
 
+# Collected too, but reported on their own and never counted in the AFISE totals.
+EXTRA_SUBJECTS = {
+    "PHIS": "Public Health Informatics",
+    "PHIT": "Public Health Informatics and Technology",
+}
+ALL_SUBJECTS = {**SUBJECTS, **EXTRA_SUBJECTS}
+
+# The faculty member whose own classes get a dedicated view (matched on surname).
+FACULTY_NAME = "Sriram Srinivasan"
+FACULTY_MATCH = "Srinivasan"
+
 # Terms tracked. Winter terms are skipped.
 SEASONS = ("Spring", "Summer", "Fall")
 SEASON_ORDER = {"Winter": 0, "Spring": 1, "Summer": 2, "Fall": 3}

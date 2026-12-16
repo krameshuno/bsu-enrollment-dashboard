@@ -112,7 +112,8 @@ with st.sidebar:
         st.caption(f"Classes run {fmt_day(info['first_class_day'])} to {fmt_day(info['last_class_day'])}.")
     st.caption(f"Last collected {fmt_day(max(days))}.")
 
-hist = hist[hist["subject"].isin(subjects)]
+hist_all = hist                                   # every subject, PHIS and PHIT included
+hist = hist[hist["subject"].isin(subjects)]        # AFISE subjects only: the basis of all AFISE totals
 if hist.empty:
     st.warning("Pick at least one subject.")
     st.stop()
@@ -170,7 +171,7 @@ def insight() -> str:
 st.info(insight())
 
 tabs = st.tabs(["Overview", "Growth", "Courses", "Schedule", "Rooms", "Changes", "All sections",
-                "Compare semesters", "Data health"])
+                "Compare semesters", "PHIS & PHIT", config.FACULTY_NAME, "Data health"])
 upto = en.daily_last(hist[hist["date"] <= as_of])
 n_days = upto["date"].nunique()
 
@@ -589,9 +590,85 @@ with tabs[7]:
                  legend_label="Credit hours", high_color=d3c.GOLD, show_values="all", extremes=False, row_height=34)
 
 # ---------------------------------------------------------------------------
-# Data health
+# PHIS and PHIT: shown on their own, never added to the AFISE numbers
 # ---------------------------------------------------------------------------
 with tabs[8]:
+    xall = en.extra(hist_all)
+    xsnap = en.snapshot(xall, as_of) if len(xall) and as_of in set(xall["date"]) else (en.snapshot(xall) if len(xall) else xall)
+    st.caption("Public Health Informatics (PHIS) and Public Health Informatics and Technology (PHIT). "
+               "These are reported separately and are not included in any AFISE total on this dashboard.")
+    if xsnap.empty:
+        st.info(f"No PHIS or PHIT sections collected for {term} yet. They are read from the next collection on.")
+    else:
+        xt = en.totals(xsnap)
+        c1, c2, c3 = st.columns(3)
+        c1.metric("PHIS and PHIT students", f"{xt['enrolled']:,}")
+        c2.metric("Seats filled", pct(xt["fill"]), f"{xt['capacity']:,} seats", delta_color="off")
+        c3.metric("Sections", f"{xt['sections']}", f"{xt['open']} open, {xt['closed']} closed", delta_color="off")
+        xs = en.by_subject(xsnap)
+        st.markdown("**By subject:** " + ", ".join(f"{s} has {int(r['enrolled']):,} students in "
+                                                  f"{int(r['sections'])} sections" for s, r in xs.iterrows()) + ".")
+        a, b = st.columns(2)
+        with a:
+            st.subheader("Students by subject")
+            d3c.hbar_chart(list(xs.index), xs["enrolled"], fmt=",.0f", signed=False,
+                           colors=[d3c.GOLD, d3c.PURPLE][:len(xs)], x_label="Students")
+        with b:
+            st.subheader("Students by course")
+            xc = en.by_course(xsnap).sort_values("enrolled", ascending=False)
+            d3c.hbar_chart(list(xc["course"]), xc["enrolled"], fmt=",.0f", signed=False,
+                           colors=[d3c.GOLD if s == "PHIS" else d3c.PURPLE for s in xc["subject"]], x_label="Students")
+        xser = en.subject_series(xall[xall["date"] <= as_of])
+        if len(xser) >= 2:
+            st.subheader("PHIS and PHIT students over time")
+            d3c.line_chart(list(xser.index), [{"label": s, "color": d3c.GOLD if s == "PHIS" else d3c.PURPLE,
+                                               "values": xser[s].tolist(), "annotate": "latest"} for s in xser.columns],
+                           fmt=",.0f", date_format="%b %-d", y_label="Students")
+        st.subheader("PHIS and PHIT sections")
+        st.dataframe(xsnap[["course", "section", "title", "status", "enrolled", "capacity", "meetings", "location"]]
+                     .rename(columns=str.capitalize), hide_index=True, width="stretch")
+
+# ---------------------------------------------------------------------------
+# One faculty member's classes (all subjects, PHIS and PHIT included)
+# ---------------------------------------------------------------------------
+with tabs[9]:
+    mall = en.faculty(hist_all)
+    msnap = en.snapshot(mall, as_of) if len(mall) and as_of in set(mall["date"]) else (en.snapshot(mall) if len(mall) else mall)
+    st.caption(f"Every section the class search lists for {config.FACULTY_NAME} in {term}, in any subject.")
+    if msnap.empty:
+        st.info(f"No sections listed for {config.FACULTY_NAME} in {term}.")
+    else:
+        mt = en.totals(msnap)
+        c1, c2, c3 = st.columns(3)
+        c1.metric("Total students", f"{mt['enrolled']:,}")
+        c2.metric("Sections", f"{mt['sections']}")
+        c3.metric("Seats filled", pct(mt["fill"]), f"{mt['capacity']:,} seats", delta_color="off")
+        ms = msnap.assign(label=msnap["course"] + "-" + msnap["section"],
+                          share=msnap["enrolled"].fillna(0) / max(mt["enrolled"], 1) * 100)
+        ms = ms.sort_values("enrolled", ascending=False)
+        st.subheader("Students in each class, and its share of the total")
+        st.caption(f"Each bar is one section; the label gives its students and its share of all "
+                   f"{mt['enrolled']:,} students.")
+        d3c.hbar_chart([f"{l} ({s:.0f}%)" for l, s in zip(ms["label"], ms["share"])], ms["enrolled"],
+                       fmt=",.0f", signed=False,
+                       colors=[SUBJECT_COLORS.get(s, d3c.GOLD if s == "PHIS" else d3c.PURPLE) for s in ms["subject"]],
+                       x_label="Students")
+        st.subheader("Seats filled in each class")
+        d3c.hbar_chart(list(ms["label"]), (ms["enrolled"] / ms["capacity"].where(ms["capacity"] > 0) * 100),
+                       fmt=".0f", suffix="%", signed=False, x_label="Seats filled")
+        mser = mall[mall["date"] <= as_of]
+        mdaily = en.daily_last(mser).groupby("date")["enrolled"].sum()
+        if len(mdaily) >= 2:
+            st.subheader("Total students over time")
+            d3c.line_chart(list(mdaily.index), [{"label": "Total", "color": d3c.BLUE, "values": mdaily.tolist()}],
+                           fmt=",.0f", date_format="%b %-d", y_label="Students")
+        st.dataframe(ms[["course", "section", "title", "enrolled", "capacity", "meetings", "location"]]
+                     .rename(columns=str.capitalize), hide_index=True, width="stretch")
+
+# ---------------------------------------------------------------------------
+# Data health
+# ---------------------------------------------------------------------------
+with tabs[10]:
     st.subheader("Collection status")
     st.caption("Classes are read from Bowie State's class search every morning and night; a failed "
                "collection keeps the last good data and is retried two hours later.")

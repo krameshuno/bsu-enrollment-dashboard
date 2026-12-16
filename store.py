@@ -64,7 +64,8 @@ def _clean(records: list[dict]) -> list[dict]:
 def _summary(snap: pd.DataFrame) -> dict:
     subj = en.by_subject(snap)
     return {
-        "totals": en.totals(snap),
+        "totals": en.totals(en.afise(snap)),              # AFISE subjects only
+        "phis_phit_totals": en.totals(en.extra(snap)),     # kept separate from AFISE
         "by_subject": {s: {"enrolled": int(r["enrolled"]), "capacity": int(r["capacity"]),
                            "sections": int(r["sections"]), "courses": int(r["courses"])}
                        for s, r in subj.iterrows()},

@@ -249,3 +249,20 @@ def test_room_names_are_normalized():
         "Instructor: Hamdan Alabsi", "Instructor: Hamdan Alabsi\n\t\nMLKC 3309")
     d = en.parse_details(topic)
     assert (d["building"], d["room"]) == ("Martin Luther King Jr Center", "3309") and d["location"] == "MLKC 3309"
+
+
+def test_phis_phit_kept_out_of_afise_and_faculty_view(data):
+    en.save_snapshot("Spring 2027", "2026-12-15 06:50", [sec("1", "BUIS 260", 10)])
+    en.save_snapshot("Spring 2027", "2026-12-16 06:50", [
+        dict(sec("1", "BUIS 260", 12), instructor="S Srinivasan"), sec("2", "ACCT 211", 20),
+        dict(sec("8", "PHIT 485", 15), instructor="S Srinivasan"), sec("9", "PHIS 301", 7)])
+    en.save_terms({"Spring 2027": {"available": True, "last_snapshot": "2026-12-16 06:50"}})
+    config.LAST_RUN_FILE.write_text(json.dumps({"date": "2026-12-16 06:50", "failed": []}))
+    snap = en.snapshot(en.load_history("Spring 2027"))
+    assert en.totals(en.afise(snap))["enrolled"] == 32 and en.totals(en.extra(snap))["enrolled"] == 22
+    assert set(en.faculty(snap)["course"]) == {"BUIS 260", "PHIT 485"}
+    lines, _ = notify.term_report("Spring 2027", "2026-12-15 06:50")
+    body = "\n".join(lines)
+    assert "Total enrolled: 32 in 2 sections" in body                   # AFISE only
+    assert "PHIS AND PHIT (separate" in body and "Total enrolled: 22 in 2 sections" in body
+    assert "SRIRAM SRINIVASAN'S CLASSES: 27 students in 2 sections" in body

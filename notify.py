@@ -88,15 +88,39 @@ def _sec(r: dict) -> str:
 
 
 def term_report(term: str, base_day: str | None) -> tuple[list[str], int]:
-    """Lines describing one term's changes, and how many changes there were."""
-    hist = en.load_history(term)
+    """One term's email section: AFISE, then PHIS and PHIT separately, then the faculty view."""
+    hist_all = en.load_history(term)
+    if hist_all.empty:
+        return [], 0
+    lines, n = _group_report(en.afise(hist_all), term, base_day, f"{term.upper()} AFISE")
+    extra = en.extra(hist_all)
+    if len(extra):
+        more, m = _group_report(extra, term, base_day,
+                                "PHIS AND PHIT (separate, not included in the AFISE totals above)")
+        lines += [""] + more
+        n += m
+    mine = en.faculty(hist_all)
+    if len(mine):
+        now = en.snapshot(mine, hist_all["date"].max())
+        t = en.totals(now)
+        lines += ["", f"{config.FACULTY_NAME.upper()}'S CLASSES: {t['enrolled']:,} students in "
+                      f"{t['sections']} sections"]
+        for r in now.sort_values("enrolled", ascending=False).itertuples():
+            share = (r.enrolled or 0) / t["enrolled"] if t["enrolled"] else 0
+            lines.append(f"  {r.course}-{r.section} {r.title}: {int(r.enrolled or 0)} of "
+                         f"{int(r.capacity or 0)} ({share:.0%} of your students)")
+    return lines, n
+
+
+def _group_report(hist: pd.DataFrame, term: str, base_day: str | None, title: str) -> tuple[list[str], int]:
+    """Lines describing one group of subjects' changes, and how many changes there were."""
     if hist.empty:
         return [], 0
     today = hist["date"].max()
     after = en.snapshot(hist, today)
     t = en.totals(after)
     fill = f", {t['fill']:.0%} of seats filled" if t["fill"] is not None else ""
-    lines = [f"{term.upper()} (as of {today})",
+    lines = [f"{title} (as of {today})",
              f"Total enrolled: {t['enrolled']:,} in {t['sections']} sections{fill}."]
     if base_day is None or base_day == today:
         base_day = en.previous_day(hist, today)

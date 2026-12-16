@@ -19,7 +19,9 @@ def test_app_renders(tmp_path, monkeypatch):
                  location="Business & Grad Studies-L3216", building="Business & Grad Studies", room="L3216"),
             dict(sec("2", "ACCT 211", 20, 25), meetings="Tue Thu : 11:00 AM-12:15 PM",
                  location="Business & Grad Studies-L2206", building="Business & Grad Studies", room="L2206"),
-            sec("3", "INSS 538", 8, 20), sec("4", "FINA 331", n // 2), sec("5", "ECON 211", 22, 22, "Closed")])
+            dict(sec("3", "INSS 538", 8, 20), instructor="S Srinivasan"), sec("4", "FINA 331", n // 2),
+            sec("5", "ECON 211", 22, 22, "Closed"),
+            dict(sec("6", "PHIT 485", 12, 20), instructor="S Srinivasan"), sec("7", "PHIS 301", 9, 25)])
     en.save_terms({"Fall 2026": {"available": True, "last_snapshot": "2026-12-10"},
                    "Spring 2027": {"available": True, "last_snapshot": "2026-12-16 06:50",
                                    "first_class_day": "2027-01-25", "last_class_day": "2027-05-10"},
@@ -27,7 +29,9 @@ def test_app_renders(tmp_path, monkeypatch):
     at = AppTest.from_file("../app.py", default_timeout=120).run()
     assert not at.exception, at.exception
     assert at.sidebar.selectbox[0].value == "Spring 2027"
-    assert at.metric[0].value == "72"
+    assert at.metric[0].value == "72"                      # PHIS and PHIT are not in the AFISE total
+    texts = " ".join(m.value for m in at.metric)
+    assert "21" in texts and "20" in texts                 # PHIS+PHIT 21 students; Srinivasan 8+12=20
     assert "BUIS 260" in at.info[0].value or "ECON" in at.info[0].value
     assert any(sb.label == "Room" for sb in at.selectbox)
     at.sidebar.selectbox[0].set_value("Fall 2026").run()

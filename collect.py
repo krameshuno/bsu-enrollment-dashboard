@@ -263,7 +263,7 @@ def collect_term(page: Page, term: str) -> list[dict] | None:
         print(f"{term}: no classes posted yet.")
         return None
     sections = []
-    for subject in config.SUBJECTS:
+    for subject in config.ALL_SUBJECTS:
         try:
             rows = search_subject(page, subject)
         except Exception as exc:
@@ -378,9 +378,11 @@ def _run(mode: str, only: str | None, terms: dict) -> tuple[list[str], list[str]
             starts = [s for s in today["start"].dropna() if s]
             info["first_class_day"] = min(starts) if starts else None
             info["last_class_day"] = max(ends) if ends else None
-            t = en.totals(today)
+            t = en.totals(en.afise(today))              # AFISE subjects only
+            tx = en.totals(en.extra(today))             # PHIS and PHIT, kept separate
             info.update({"sections": t["sections"], "enrolled": t["enrolled"],
-                         "capacity": t["capacity"], "last_snapshot": STAMP})
+                         "capacity": t["capacity"], "last_snapshot": STAMP,
+                         "phis_phit_sections": tx["sections"], "phis_phit_enrolled": tx["enrolled"]})
             kind = "final" if mode == "final" else "daily"
             store.save_snapshot(term, STAMP, today, kind=kind)
             if mode == "final":
@@ -390,7 +392,8 @@ def _run(mode: str, only: str | None, terms: dict) -> tuple[list[str], list[str]
                              "final_capacity": t["capacity"], "final_sections": t["sections"]})
             resolved = store.resolve_failures(term, STAMP)
             missing = int(today["enrolled"].isna().sum())
-            print(f"{term}: {t['sections']} sections, {t['enrolled']} enrolled of {t['capacity']}"
+            print(f"{term}: AFISE {t['sections']} sections, {t['enrolled']} enrolled of {t['capacity']}; "
+                  f"PHIS/PHIT {tx['sections']} sections, {tx['enrolled']} enrolled"
                   + (f" ({missing} sections without enrollment)" if missing else "")
                   + (" [final]" if mode == "final" else "")
                   + (f"; {resolved} earlier failure(s) resolved" if resolved else ""))
