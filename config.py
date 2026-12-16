@@ -19,6 +19,7 @@ SEARCH_URL = ("https://pcs.bowiestate.edu/psc/csprdpubsrch/EMPLOYEE/SA/c/"
 APP_URL = os.environ.get("APP_URL", "https://afise-enrollment-dashboard.streamlit.app")
 HF_URL = "https://sriram882004-afise-enrollment-dashboard.static.hf.space"   # free copy on Hugging Face
 PAGES_URL = "https://krameshuno.github.io/bsu-enrollment-dashboard/"          # free copy on GitHub Pages
+FIREBASE_URL = "https://afise-enrollment.web.app"                              # free copy on Firebase Hosting
 
 # Subjects tracked, in the order the dashboard shows them.
 SUBJECTS = {

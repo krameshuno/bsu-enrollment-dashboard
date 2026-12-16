@@ -173,7 +173,7 @@ def build_report(before: dict) -> tuple[str, str, int]:
     if problems:
         subject += " (collection problem)"
     body = "\n\n".join(news + blocks + problems +
-                       [f"Dashboard: {config.APP_URL}\nNo-logo copy: {config.PAGES_URL}\nSubjects: {', '.join(config.SUBJECTS)}"])
+                       [f"Dashboard: {config.APP_URL}\nNo-logo copy: {config.FIREBASE_URL}\nSubjects: {', '.join(config.SUBJECTS)}"])
     return subject, body, total
 
 
