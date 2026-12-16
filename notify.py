@@ -151,7 +151,8 @@ def build_report(before: dict) -> tuple[str, str, int]:
     problems = []
     if os.environ.get("COLLECT_OUTCOME") == "failure" or last.get("failed"):
         problems.append("The collector had trouble with: " + (", ".join(last.get("failed", [])) or "the class search")
-                        + f". Details: {os.environ.get('RUN_URL', 'see the Actions tab')}")
+                        + ". The dashboard keeps showing the last good data, and the collection runs again in "
+                        "about two hours." + f" Details: {os.environ.get('RUN_URL', 'see the Actions tab')}")
     day = last.get("date", "")
     subject = (f"AFISE dashboard {day}: {total} change{'s' if total != 1 else ''}" if total
                else f"AFISE dashboard {day}: no changes")

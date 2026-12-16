@@ -9,6 +9,12 @@ on:
       timezone: "America/New_York"
     - cron: "50 20 * * *"      # 8:50 p.m.
       timezone: "America/New_York"
+    # Retries two hours later. They run only if the last collection had a problem (the
+    # class search was down or a term failed); otherwise they stop right away.
+    - cron: "50 8 * * *"       # 8:50 a.m. retry
+      timezone: "America/New_York"
+    - cron: "50 22 * * *"      # 10:50 p.m. retry
+      timezone: "America/New_York"
   workflow_dispatch:
     inputs:
       trigger:
@@ -40,7 +46,10 @@ jobs:
     outputs:
       run: ${{ steps.check.outputs.run }}
     steps:
-      - name: Skip this backup run if the outside timer is working
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Decide whether this run is needed
         id: check
         env:
           GH_TOKEN: ${{ github.token }}
@@ -48,6 +57,17 @@ jobs:
           if [ "${{ github.event_name }}" != "schedule" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
+          case "${{ github.event.schedule }}" in
+            "50 8 * * *"|"50 22 * * *")
+              if python3 -c "import json,sys; d=json.load(open('data/last_run.json')); sys.exit(0 if d.get('failed') else 1)" 2>/dev/null; then
+                echo "run=true" >> "$GITHUB_OUTPUT"
+                echo "The last collection had a problem, so this run retries it." | tee -a "$GITHUB_STEP_SUMMARY"
+              else
+                echo "run=false" >> "$GITHUB_OUTPUT"
+                echo "The last collection worked; no retry needed." | tee -a "$GITHUB_STEP_SUMMARY"
+              fi
+              exit 0;;
+          esac
           since=$(date -u -d '14 hours ago' +%Y-%m-%dT%H:%M:%SZ)
           n=$(gh api "repos/${{ github.repository }}/actions/workflows/update_enrollment.yml/runs?event=workflow_dispatch&created=%3E$since&per_page=100" \
                 -q '[.workflow_runs[] | select(.display_title | endswith("(outside timer)"))] | length' || echo 0)
@@ -130,6 +150,5 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: gh workflow enable update_enrollment.yml
 
-      - name: Mark the run failed if collection failed
-        if: steps.collect.outcome == 'failure'
-        run: exit 1
+      # A failed collection keeps the previous data on the dashboard; the retry two hours
+      # later tries again, so the run itself is not marked failed.

@@ -284,7 +284,20 @@ def collect_term(page: Page, term: str) -> list[dict] | None:
 def main(argv: list[str]) -> int:
     only = argv[1] if len(argv) > 1 else None
     terms = en.load_terms()
-    failures = []
+    targets: list[str] = []
+    try:
+        failures, targets = _run(only, terms)
+    except Exception as exc:                     # the class search is down or changed
+        print(f"The class search could not be read: {exc}")
+        failures = ["class search"]
+    en.save_terms(terms)
+    config.LAST_RUN_FILE.write_text(json.dumps({
+        "date": STAMP, "collected": targets, "failed": failures}, indent=2) + "\n")
+    return 1 if failures else 0
+
+
+def _run(only: str | None, terms: dict) -> tuple[list[str], list[str]]:
+    failures: list[str] = []
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=not os.environ.get("HEADFUL"))
         page = browser.new_page(viewport={"width": 1440, "height": 1000}, user_agent=(
@@ -331,10 +344,7 @@ def main(argv: list[str]) -> int:
             print(f"{term}: {t['sections']} sections, {t['enrolled']} enrolled of {t['capacity']}"
                   + (f" ({missing} sections without enrollment)" if missing else ""))
         browser.close()
-    en.save_terms(terms)
-    config.LAST_RUN_FILE.write_text(json.dumps({
-        "date": STAMP, "collected": targets, "failed": failures}, indent=2) + "\n")
-    return 1 if failures else 0
+    return failures, targets
 
 
 if __name__ == "__main__":

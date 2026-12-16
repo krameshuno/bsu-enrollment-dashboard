@@ -42,7 +42,7 @@ colorblind-safe palette.
 
 ## Schedule
 
-`update_enrollment.yml` runs twice a day, morning and night. An outside timer (cron-job.org) starts it on time with
+`update_enrollment.yml` runs twice a day, morning and night. If the class search is down or a term fails, the dashboard keeps the last good data and a retry runs two hours later (8:50 a.m. or 10:50 p.m.). An outside timer (cron-job.org) starts it on time with
 `workflow_dispatch` and `trigger=outside-timer`; the GitHub schedule (6:50 a.m. and 8:50 p.m. New York
 time) is a backup that stands down while the outside timer has run in the last 14 hours.
 `keep_awake.yml` opens the dashboard every 4 hours so Streamlit Community Cloud does not put
