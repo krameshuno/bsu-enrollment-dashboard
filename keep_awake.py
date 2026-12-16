@@ -13,19 +13,25 @@ import sys
 
 from playwright.sync_api import sync_playwright
 
-WAKE_BUTTON = re.compile(r"get this app back up", re.I)
+WAKE_BUTTON = re.compile(r"get this app back up|restart this space", re.I)
 
 
 def app_loaded(page) -> bool:
-    """The dashboard runs inside an iframe; it has loaded once Streamlit's app root appears."""
+    """The dashboard may run inside an iframe (Streamlit Cloud) or be the page itself
+    (Hugging Face); it has loaded once Streamlit's app root appears in any frame."""
     return any(f.locator('[data-testid="stApp"]').count() for f in page.frames)
 
 
 def main() -> int:
-    url = os.environ.get("APP_URL") or (sys.argv[1] if len(sys.argv) > 1 else "")
-    if not url:
+    """APP_URL may list several addresses separated by commas (each copy of the dashboard)."""
+    urls = [u.strip() for u in (os.environ.get("APP_URL") or " ".join(sys.argv[1:])).replace(" ", ",").split(",") if u.strip()]
+    if not urls:
         print("Set APP_URL to the dashboard's address.")
         return 2
+    return max(visit(u) for u in urls)
+
+
+def visit(url: str) -> int:
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page()

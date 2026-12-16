@@ -28,7 +28,7 @@ concurrency:
 jobs:
   visit:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -45,5 +45,6 @@ jobs:
 
       - name: Visit the dashboard
         env:
-          APP_URL: https://afise-enrollment-dashboard.streamlit.app
+          # Both copies: Streamlit Community Cloud and the Hugging Face Space.
+          APP_URL: https://afise-enrollment-dashboard.streamlit.app,https://sriram882004-afise-enrollment-dashboard.hf.space
         run: python keep_awake.py
