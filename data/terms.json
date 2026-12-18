@@ -57,8 +57,18 @@
     "last_checked": "2026-12-18"
   },
   "Winter 2027": {
-    "available": false,
-    "first_seen": "2026-12-18"
+    "available": true,
+    "first_seen": "2026-12-18",
+    "last_checked": "2026-12-18",
+    "classes_posted": "2026-12-18",
+    "first_class_day": "2027-01-04",
+    "last_class_day": "2027-01-22",
+    "sections": 7,
+    "enrolled": 111,
+    "capacity": 119,
+    "last_snapshot": "2026-12-18 14:45",
+    "phis_phit_sections": 0,
+    "phis_phit_enrolled": 0
   },
   "Winter 2028": {
     "available": false,
