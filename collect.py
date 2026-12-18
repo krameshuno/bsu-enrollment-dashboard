@@ -328,11 +328,26 @@ def main(argv: list[str]) -> int:
         store.record_failure("class search", STAMP, exc, job=mode)
     en.save_terms(terms)
     for term, info in terms.items():
-        if term in targets and term not in failures:
+        if term in CHANGED:
             store.save_term(term, info)
     config.LAST_RUN_FILE.write_text(json.dumps({
         "date": STAMP, "mode": mode, "collected": targets, "failed": failures}, indent=2) + "\n")
     return 1 if failures else 0
+
+
+CHANGED: set[str] = set()     # terms whose enrollment changed this run (written to Firebase)
+COMPARE = ["class_nbr", "enrolled", "capacity", "status", "location", "days", "start_time"]
+
+
+def enrollment_changed(hist) -> bool:
+    """True when this run's sections differ from the previous run's (or there is none)."""
+    stamps = sorted(hist["date"].unique())
+    if len(stamps) < 2:
+        return True
+    cols = [c for c in COMPARE if c in hist.columns]
+    cur, prev = (hist[hist["date"] == d][cols].drop_duplicates("class_nbr").astype(str)
+                 .sort_values("class_nbr").reset_index(drop=True) for d in (stamps[-1], stamps[-2]))
+    return not cur.equals(prev)
 
 
 def _run(mode: str, only: str | None, terms: dict) -> tuple[list[str], list[str]]:
@@ -384,7 +399,11 @@ def _run(mode: str, only: str | None, terms: dict) -> tuple[list[str], list[str]
                          "capacity": t["capacity"], "last_snapshot": STAMP,
                          "phis_phit_sections": tx["sections"], "phis_phit_enrolled": tx["enrolled"]})
             kind = "final" if mode == "final" else "daily"
-            store.save_snapshot(term, STAMP, today, kind=kind)
+            if mode == "final" or enrollment_changed(hist):
+                store.save_snapshot(term, STAMP, today, kind=kind)
+                CHANGED.add(term)
+            else:
+                print(f"{term}: no change since the last run; Firebase not updated.")
             if mode == "final":
                 en.save_final(term, STAMP, today)
                 store.save_final(term, STAMP, today, info)
