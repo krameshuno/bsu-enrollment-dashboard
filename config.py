@@ -42,8 +42,8 @@ ALL_SUBJECTS = {**SUBJECTS, **EXTRA_SUBJECTS}
 FACULTY_NAME = "Sriram Srinivasan"
 FACULTY_MATCH = "Srinivasan"
 
-# Terms tracked. Winter terms are skipped.
-SEASONS = ("Spring", "Summer", "Fall")
+# Terms tracked. Winter is its own term, kept separate from Spring.
+SEASONS = ("Winter", "Spring", "Summer", "Fall")
 SEASON_ORDER = {"Winter": 0, "Spring": 1, "Summer": 2, "Fall": 3}
 
 # A term stops being collected once its last class ended this many days ago; its
