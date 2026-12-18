@@ -136,8 +136,11 @@ def choose_term(page: Page, term: str) -> bool:
 def _results_for(page: Page, subject: str) -> str:
     """'ok' once the results list shows this subject, 'none' for no classes, '' while loading."""
     return page.evaluate("""s => {
-        const t = document.body.innerText;
-        if (/No classes found|no classes available|\\b0 results/i.test(t)) return 'none';
+        let t = document.body.innerText;
+        for (const f of document.querySelectorAll('iframe')) {   // messages can open in a modal
+            try { t += ' ' + f.contentDocument.body.innerText; } catch (e) {}
+        }
+        if (/No classes found|no classes available|no results|\\b0 results|not offered/i.test(t)) return 'none';
         const row = document.querySelector("tr[id^='DESCR100$0_row_']");
         return row && row.innerText.trim().startsWith(s + ' ') ? 'ok' : '';
     }""", subject)
