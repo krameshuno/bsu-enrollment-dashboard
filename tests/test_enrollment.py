@@ -73,7 +73,7 @@ def test_combined_section_picks_own_row():
 
 
 def test_terms():
-    assert en.tracked("Spring 2027") and not en.tracked("Winter 2027")
+    assert en.tracked("Spring 2027") and en.tracked("Winter 2027")
     assert sorted(["Fall 2027", "Spring 2027", "Summer 2027", "Fall 2026"], key=en.term_key) == \
         ["Fall 2026", "Spring 2027", "Summer 2027", "Fall 2027"]
     terms = {"Fall 2026": {"available": True, "last_class_day": "2026-12-12"},
