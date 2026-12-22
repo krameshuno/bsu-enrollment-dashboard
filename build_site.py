@@ -341,7 +341,7 @@ const RENDER = {
   "Overview"(p) {
     const t = T(), secs = afiseSections(t), subj = bySubject(secs, Object.keys(DATA.subjects));
     add(p, "h2", "AFISE within the whole university");
-    if (!t.uni) add(p, "p", "University-wide registrations are collected once a day, overnight; they will appear here after the first collection for this semester.", "cap");
+    if (!t.uni) add(p, "p", "University-wide registrations are collected every hour; they will appear here after the first collection for this semester.", "cap");
     else {
       const u = t.uni, k = u.dates.length - 1;
       const kp = add(p, "div", "", "kpis");

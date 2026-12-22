@@ -2,7 +2,7 @@
 
 The class search only gives a section's Enrolled/Limit on its detail page, so reading the
 whole university takes a few hours. The work is split into shards (every n-th subject)
-that GitHub Actions runs side by side once a day; combine merges them.
+that GitHub Actions runs side by side every hour; combine merges them.
 
     python collect_university.py --shard 0 --shards 6     writes university_shard_0.csv
     python collect_university.py --combine shard_dir      adds today's totals to data/university/

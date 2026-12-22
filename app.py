@@ -183,7 +183,7 @@ with tabs[0]:
     st.subheader("AFISE within the whole university")
     share = en.university_share(term, hist_all)
     if share.empty:
-        st.caption("University-wide registrations are collected once a day, overnight; they will appear here "
+        st.caption("University-wide registrations are collected every hour; they will appear here "
                    "after the first collection for this semester.")
     else:
         uni = en.load_university(term)
