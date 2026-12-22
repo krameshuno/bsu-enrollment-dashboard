@@ -149,3 +149,16 @@ def has_final(term: str) -> bool:
     if client is None:
         return False
     return client.collection("finals").document(en.term_slug(term)).get().exists
+
+
+def save_university(term: str, day: str, totals: pd.DataFrame) -> None:
+    """University-wide totals per subject for one day (kept apart from the AFISE records):
+    university/<term>__<day>. Overwritten by later runs on the same day."""
+    client = db()
+    if client is None:
+        return
+    client.collection("university").document(_doc_id(term, day)).set({
+        "term": term, "date": day, "saved_at": _now(),
+        "registrations": int(totals["enrolled"].sum()), "sections": int(totals["sections"].sum()),
+        "subjects": _clean(totals[["subject", "sections", "enrolled", "capacity"]].to_dict("records")),
+    })
