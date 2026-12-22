@@ -60,7 +60,7 @@ def merge_into(saved: Path) -> None:
         rel = src.relative_to(saved)
         dst = DATA / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
-        if not dst.exists() or rel.name == "last_run.json" or rel.parts[0] == "finals":
+        if not dst.exists() or rel.name == "last_run.json" or rel.parts[0] in ("finals", "university"):
             # A semester's final file is replaced whole by a newer final collection.
             shutil.copy2(src, dst)
         elif rel.name == "terms.json":

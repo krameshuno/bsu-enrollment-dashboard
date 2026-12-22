@@ -1,0 +1,120 @@
+"""Collect registrations for every subject at Bowie State, to show AFISE's share.
+
+The class search only gives a section's Enrolled/Limit on its detail page, so reading the
+whole university takes a few hours. The work is split into shards (every n-th subject)
+that GitHub Actions runs side by side once a day; combine merges them.
+
+    python collect_university.py --shard 0 --shards 6     writes university_shard_0.csv
+    python collect_university.py --combine shard_dir      adds today's totals to data/university/
+
+data/university/<year>-<season>.csv has one row per subject per day: date, term, subject,
+sections, enrolled, capacity. It is kept apart from the AFISE files; the dashboard only
+compares the two.
+"""
+
+from __future__ import annotations
+
+import glob
+import os
+import sys
+from pathlib import Path
+
+import pandas as pd
+from playwright.sync_api import sync_playwright
+
+import collect as c
+import config
+import enrollment as en
+
+OUT_DIR = config.DATA_DIR / "university"
+
+
+def subjects_listed(page) -> list[str]:
+    page.wait_for_selector("#BW_CLSRCH_WRK2_SUBJECT", state="attached", timeout=30_000)
+    return page.evaluate("""() => [...document.getElementById('BW_CLSRCH_WRK2_SUBJECT').options]
+        .map(o => o.value.trim()).filter(v => v)""")
+
+
+def collect_shard(shard: int, shards: int, out: Path) -> int:
+    terms = en.load_terms()
+    rows = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=not os.environ.get("HEADFUL"))
+        page = browser.new_page(viewport={"width": 1440, "height": 1000}, user_agent=(
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"))
+        page.set_default_timeout(30_000)
+        page.goto(config.SEARCH_URL, wait_until="domcontentloaded", timeout=90_000)
+        c.settle(page, 1500)
+        c.dismiss_message(page)
+        listed = [name for name, _ in c.list_terms(page)]
+        targets = [t for t in listed if en.tracked(t) and en.should_collect(t, terms, c.TODAY)]
+        print("Collecting", ", ".join(targets) or "nothing")
+        for term in sorted(targets, key=en.term_key):
+            if not c.choose_term(page, term):
+                continue
+            subjects = subjects_listed(page)
+            mine = [s for i, s in enumerate(subjects) if i % shards == shard]
+            print(f"{term}: {len(subjects)} subjects, this shard reads {len(mine)}")
+            for subject in mine:
+                try:
+                    texts = c.search_subject(page, subject)
+                except Exception as exc:
+                    print(f"  {subject}: skipped ({exc})")
+                    page.goto(config.SEARCH_URL, wait_until="domcontentloaded", timeout=90_000)
+                    c.settle(page, 1500)
+                    c.choose_term(page, term)
+                    continue
+                seen = set()
+                for i, text in enumerate(texts):
+                    row = en.parse_result_row(text)
+                    if not row or row["subject"] != subject or row["class_nbr"] in seen:
+                        continue
+                    seen.add(row["class_nbr"])
+                    info = {}
+                    for _ in range(2):
+                        try:
+                            info = c.read_enrollment(page, i, row["class_nbr"])
+                            if info.get("enrolled") is not None:
+                                break
+                        except Exception:
+                            c.dismiss_message(page)
+                    rows.append({"term": term, "subject": subject, "class_nbr": row["class_nbr"],
+                                 "enrolled": info.get("enrolled"), "capacity": info.get("capacity")})
+                print(f"  {subject}: {len(seen)} sections")
+        browser.close()
+    pd.DataFrame(rows, columns=["term", "subject", "class_nbr", "enrolled", "capacity"]).to_csv(out, index=False)
+    return 0
+
+
+def combine(shard_dir: str) -> int:
+    files = glob.glob(os.path.join(shard_dir, "**", "university_shard_*.csv"), recursive=True)
+    frames = [pd.read_csv(f, dtype={"class_nbr": str}) for f in files]
+    frames = [f for f in frames if len(f)]
+    if not frames:
+        print("No shard data.")
+        return 1
+    df = pd.concat(frames).drop_duplicates(["term", "class_nbr"])
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    for term, g in df.groupby("term"):
+        day = (g.groupby("subject").agg(sections=("class_nbr", "nunique"), enrolled=("enrolled", "sum"),
+                                        capacity=("capacity", "sum")).reset_index())
+        day.insert(0, "term", term)
+        day.insert(0, "date", c.TODAY.isoformat())
+        path = OUT_DIR / f"{en.term_slug(term)}.csv"
+        old = pd.read_csv(path) if path.exists() else pd.DataFrame()
+        if len(old):
+            old = old[old["date"] != c.TODAY.isoformat()]
+        pd.concat([old, day]).to_csv(path, index=False)
+        print(f"{term}: {int(day['enrolled'].sum()):,} registrations in {int(day['sections'].sum())} "
+              f"sections across {len(day)} subjects")
+    return 0
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if a and a[0] == "--combine":
+        sys.exit(combine(a[1] if len(a) > 1 else "."))
+    shard = int(a[a.index("--shard") + 1]) if "--shard" in a else 0
+    shards = int(a[a.index("--shards") + 1]) if "--shards" in a else 1
+    sys.exit(collect_shard(shard, shards, Path(f"university_shard_{shard}.csv")))

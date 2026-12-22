@@ -1,0 +1,72 @@
+name: University enrollment (all subjects, daily)
+
+# Reads registrations for every subject in the class search, split into shards that run
+# side by side, then adds the day's totals to data/university/. Kept apart from AFISE.
+
+on:
+  schedule:
+    - cron: "15 6 * * *"        # 1:15 a.m. New York time, after the night update
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: university
+  cancel-in-progress: false
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies and a headless browser
+        run: |
+          pip install -r requirements.txt playwright==1.49.1 firebase-admin==7.8.0
+          python -m playwright install --with-deps chromium
+      - name: Collect this shard
+        continue-on-error: true
+        run: python collect_university.py --shard ${{ matrix.shard }} --shards 8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: university-shard-${{ matrix.shard }}
+          path: university_shard_*.csv
+          if-no-files-found: ignore
+          retention-days: 3
+
+  combine:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          path: shards
+      - name: Add today's totals
+        run: python collect_university.py --combine shards
+      - name: Commit and rebuild
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python commit_data.py "University enrollment $(date -u +%F)" || true
+      - name: Publish the fast page on Firebase Hosting
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run firebase_hosting.yml || true

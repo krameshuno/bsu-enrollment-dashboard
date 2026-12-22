@@ -98,6 +98,13 @@ def term_payload(term: str, info: dict) -> dict | None:
         "course_dates": dates[-30:], "course_daily": course_daily,
         "mine_daily": [_num(mine.get(d, 0)) for d in dates],
     }
+    share = en.university_share(term, hist)
+    if len(share):
+        uni = en.load_university(term)
+        last = uni[uni["date"] == uni["date"].max()]
+        payload["uni"] = {"dates": share["date"].tolist(), "university": [_num(v) for v in share["university"]],
+                          "afise": [_num(v) for v in share["afise"]], "share": [_num(v * 100) for v in share["share"]],
+                          "subjects": int(last["subject"].nunique()), "sections": int(last["sections"].sum())}
     final = en.finals_path(term)
     if final.exists():
         f = pd.read_csv(final, dtype={"class_nbr": str, "section": str, "catalog": str})
@@ -333,6 +340,19 @@ function renderHeader() {
 const RENDER = {
   "Overview"(p) {
     const t = T(), secs = afiseSections(t), subj = bySubject(secs, Object.keys(DATA.subjects));
+    add(p, "h2", "AFISE within the whole university");
+    if (!t.uni) add(p, "p", "University-wide registrations are collected once a day, overnight; they will appear here after the first collection for this semester.", "cap");
+    else {
+      const u = t.uni, k = u.dates.length - 1;
+      const kp = add(p, "div", "", "kpis");
+      kp.innerHTML = [["University registrations", fmt(u.university[k]), `${u.subjects} subjects, ${fmt(u.sections)} sections, ${u.dates[k]}`],
+        ["AFISE registrations", fmt(u.afise[k]), "ACCT, BUIS, ECON, FINA, INSS, DANL"],
+        ["AFISE share", u.share[k].toFixed(1) + "%", "of all registrations at Bowie State"]]
+        .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join("");
+      hbar(box(p), ["AFISE", "Rest of the university"], [u.afise[k], u.university[k] - u.afise[k]], {colors: [C.blue, "#6f6f6f"], xLabel: "Registrations", rowHeight: 34});
+      if (u.dates.length >= 2) line(box(p), u.dates, [{label: "AFISE share", color: C.blue, values: u.share}], {yLabel: "AFISE share of university registrations", fmt: ".1f", suffix: "%", height: 260});
+      add(p, "p", "University registrations count every seat taken in every section in the class search, the same measure as the AFISE numbers. They are collected separately and never added to AFISE totals; PHIS and PHIT count toward the university, not AFISE.", "cap");
+    }
     const [a, b] = cols2(p);
     add(a, "h2", "Registrations by subject"); hbar(box(a), subj.map(r => r.s), subj.map(r => r.enrolled), {colors: subj.map(r => SUBJ_COLORS[r.s]), xLabel: "Registrations"});
     add(b, "h2", "Share of seats filled by subject"); hbar(box(b), subj.map(r => r.s), subj.map(r => r.fill == null ? null : r.fill * 100), {suffix: "%", fmt: ".0f", colors: subj.map(r => SUBJ_COLORS[r.s]), xLabel: "Seats filled"});

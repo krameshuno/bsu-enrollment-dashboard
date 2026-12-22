@@ -180,6 +180,30 @@ n_days = upto["date"].nunique()
 # Overview
 # ---------------------------------------------------------------------------
 with tabs[0]:
+    st.subheader("AFISE within the whole university")
+    share = en.university_share(term, hist_all)
+    if share.empty:
+        st.caption("University-wide registrations are collected once a day, overnight; they will appear here "
+                   "after the first collection for this semester.")
+    else:
+        uni = en.load_university(term)
+        lastu = uni[uni["date"] == uni["date"].max()]
+        r = share.iloc[-1]
+        u1, u2, u3 = st.columns(3)
+        u1.metric("University registrations", f"{r['university']:,.0f}",
+                  help=f"{lastu['subject'].nunique()} subjects, {int(lastu['sections'].sum()):,} sections, {r['date']}")
+        u2.metric("AFISE registrations", f"{r['afise']:,.0f}")
+        u3.metric("AFISE share", f"{r['share'] * 100:.1f}%")
+        d3c.hbar_chart(["AFISE", "Rest of the university"], [r["afise"], r["university"] - r["afise"]], fmt=",.0f",
+                       signed=False, colors=[d3c.BLUE, "#6f6f6f"], x_label="Registrations", row_height=34)
+        if len(share) >= 2:
+            d3c.line_chart(share["date"].tolist(), [{"label": "AFISE share", "color": d3c.BLUE,
+                                                     "values": (share["share"] * 100).tolist()}],
+                           y_label="AFISE share of university registrations", fmt=".1f", suffix="%", height=260)
+        st.caption("University registrations count every seat taken in every section in the class search, the "
+                   "same measure as the AFISE numbers. They are collected separately and never added to AFISE "
+                   "totals; PHIS and PHIT count toward the university, not AFISE.")
+
     a, b = st.columns(2)
     with a:
         st.subheader("Registrations by subject")

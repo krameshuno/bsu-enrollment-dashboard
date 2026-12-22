@@ -499,3 +499,34 @@ def sections_to_watch(snap: pd.DataFrame, small: int = 8) -> dict[str, pd.DataFr
     cols = ["course", "section", "title", "status", "enrolled", "capacity", "fill", "meetings"]
     return {"full": full.sort_values("fill", ascending=False)[cols],
             "small": low.sort_values("enrolled")[cols]}
+
+
+# ---------------------------------------------------------------------------
+# University-wide registrations (every subject), kept apart from the AFISE data
+# ---------------------------------------------------------------------------
+def load_university(term: str) -> pd.DataFrame:
+    """Daily totals per subject for the whole university: date, term, subject, sections,
+    enrolled, capacity. Empty until the all-subjects collection has run for the term."""
+    path = config.DATA_DIR / "university" / f"{term_slug(term)}.csv"
+    if not path.exists():
+        return pd.DataFrame(columns=["date", "term", "subject", "sections", "enrolled", "capacity"])
+    return pd.read_csv(path)
+
+
+def university_share(term: str, hist: pd.DataFrame) -> pd.DataFrame:
+    """For each day of university data: university registrations, AFISE registrations from
+    the AFISE collection that day (last run on or before it), and AFISE's share."""
+    uni = load_university(term)
+    if uni.empty:
+        return pd.DataFrame(columns=["date", "university", "afise", "share"])
+    out = []
+    for day, g in uni.groupby("date"):
+        total = float(g["enrolled"].sum())
+        a = afise(hist)
+        a = a[a["date"].astype(str).str[:10] <= str(day)]
+        if a.empty or not total:
+            continue
+        last = a[a["date"] == a["date"].max()].drop_duplicates("class_nbr")
+        mine = float(last["enrolled"].fillna(0).sum())
+        out.append({"date": str(day), "university": total, "afise": mine, "share": mine / total})
+    return pd.DataFrame(out)
