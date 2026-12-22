@@ -488,6 +488,28 @@ const RENDER = {
     heat(box(p), subs, ts.map(t => t.name), subs.map(s => ts.map(t => sum(t.sections.filter(x => x.s === s).map(x => x.e)))), {legend: "Registrations", rowHeight: 34});
     add(p, "h2", "Total registrations in each semester");
     hbar(box(p), ts.map(t => t.name), ts.map(t => sum(t.sections.filter(x => subs.includes(x.s)).map(x => x.e))), {highlight: [state.term], xLabel: "Registrations, selected subjects"});
+    if (ts.length >= 2) {
+      add(p, "h2", "Difference between two semesters");
+      add(p, "p", "Pick any two semesters. Each line joins the two registration counts for a subject; the number on the right is the change from the first to the second (blue up, orange down). A semester still registering is shown as it stands today.", "cap");
+      const names = ts.map(t => t.name);
+      if (!names.includes(state.diffA)) state.diffA = names[names.length - 2];
+      if (!names.includes(state.diffB)) state.diffB = names[names.length - 1];
+      const pick = add(p, "div", "", "cap");
+      const opts = v => names.map(n => `<option${n === v ? " selected" : ""}>${esc(n)}</option>`).join("");
+      pick.innerHTML = `First semester <select id="dA">${opts(state.diffA)}</select> &nbsp; Second semester <select id="dB">${opts(state.diffB)}</select>`;
+      const holder = box(p);
+      const draw = () => {
+        holder.innerHTML = "";
+        const A = ts.find(t => t.name === state.diffA), B = ts.find(t => t.name === state.diffB);
+        const v = t => subs.map(s => sum(t.sections.filter(x => x.s === s).map(x => x.e)));
+        const va = v(A), vb = v(B);
+        chart(holder, "dumbbell", {labels: ["Total", ...subs], a: [sum(va), ...va], b: [sum(vb), ...vb], aName: A.name, bName: B.name,
+          aColor: C.purple, bColor: C.gold, upColor: C.blue, downColor: C.orange, fmt: ",.0f"}, 34 + 36 * (subs.length + 1) + 40);
+      };
+      pick.querySelector("#dA").onchange = e => { state.diffA = e.target.value; draw(); };
+      pick.querySelector("#dB").onchange = e => { state.diffB = e.target.value; draw(); };
+      draw();
+    }
     add(p, "h2", "Final registrations of past semesters");
     const fin = ts.filter(t => t.final);
     if (!fin.length) add(p, "p", "Each semester's final numbers are recorded once, the morning after its last class day.", "cap");

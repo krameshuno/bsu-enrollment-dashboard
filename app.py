@@ -576,6 +576,19 @@ with tabs[7]:
         d3c.hbar_chart(list(comp.columns), comp.sum().tolist(), fmt=",.0f", signed=False,
                        highlight=[term], x_label="Registrations, all selected subjects")
 
+        cols = list(comp.columns)
+        if len(cols) >= 2:
+            st.subheader("Difference between two semesters")
+            st.caption("Pick any two semesters. Each line joins the two registration counts for a subject; the "
+                       "number on the right is the change from the first to the second (blue up, orange down). "
+                       "A semester still registering is shown as it stands today.")
+            ca, cb, _ = st.columns([1, 1, 2])
+            sa = ca.selectbox("First semester", cols, index=len(cols) - 2, key="diff_a")
+            sb = cb.selectbox("Second semester", cols, index=len(cols) - 1, key="diff_b")
+            labs = ["Total"] + list(comp.index)
+            d3c.dumbbell_chart(labs, [comp[sa].sum()] + comp[sa].tolist(), [comp[sb].sum()] + comp[sb].tolist(),
+                               a_name=sa, b_name=sb)
+
     finals = en.load_finals()
     finals = finals[finals["subject"].isin(subjects) & finals["term"].map(cmp_keep)] if len(finals) else finals
     st.subheader("Final registrations of past semesters")

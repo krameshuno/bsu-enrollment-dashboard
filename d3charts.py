@@ -134,6 +134,16 @@ def bar_chart(categories, values, *, dates: bool = True, y_label: str = "", fmt:
     }, height)
 
 
+def dumbbell_chart(labels, a, b, *, a_name: str, b_name: str, fmt: str = ",.0f",
+                   row_height: int = 36) -> None:
+    """Two values per row (semester A and B) joined by a line; the right column gives the
+    difference. The line is blue when B is higher and orange when it is lower."""
+    labels = [str(l) for l in labels]
+    _render("dumbbell", {"labels": labels, "a": _nums(a), "b": _nums(b), "aName": a_name, "bName": b_name,
+                         "aColor": PURPLE, "bColor": GOLD, "upColor": BLUE, "downColor": ORANGE, "fmt": fmt},
+            34 + row_height * len(labels) + 40)
+
+
 def hbar_chart(labels, values, *, x_label: str = "", fmt: str = ".1f", suffix: str = "",
                row_height: int = 26, signed: bool = True, prefix: str = "",
                highlight: Sequence[str] = (), colors: Sequence[str] | None = None) -> None:
@@ -497,6 +507,46 @@ function drawBar(spec, W, H) {
 }
 
 // ---------- horizontal ranked bars ----------
+// ---------- dumbbell: two semesters per row, a line showing the difference ----------
+function drawDumbbell(spec, W, H) {
+  const m = {top: 34, right: 150, bottom: 34, left: 90}, w = W - m.left - m.right, h = H - m.top - m.bottom;
+  const svg = d3.select("#chart").append("svg").attr("width", W).attr("height", H);
+  const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
+  const fmt = d3.format(spec.fmt || ",.0f");
+  const n = spec.labels.length, max = d3.max([...spec.a, ...spec.b]) || 1;
+  const x = d3.scaleLinear().domain([0, max * 1.05]).nice().range([0, w]);
+  const y = d3.scaleBand().domain(spec.labels).range([0, h]).padding(0.35);
+  g.append("g").attr("transform", `translate(0,${h})`).call(d3.axisBottom(x).ticks(5, "~s"))
+    .call(a => { a.select(".domain").attr("stroke", THEME.axis); a.selectAll(".tick line").attr("stroke", THEME.axis);
+                 a.selectAll(".tick text").attr("fill", THEME.muted).attr("font-size", 11.5); });
+  g.append("g").call(d3.axisBottom(x).ticks(5).tickSize(h).tickFormat("")).call(a => {
+    a.select(".domain").remove(); a.selectAll(".tick line").attr("stroke", THEME.grid); });
+  [[spec.aName, spec.aColor, 0], [spec.bName, spec.bColor, 1]].forEach(([nm, c, i]) => {
+    const lg = svg.append("g").attr("transform", `translate(${m.left + i * 170},14)`);
+    lg.append("circle").attr("r", 6).attr("cx", 6).attr("cy", 0).attr("fill", c);
+    lg.append("text").attr("x", 18).attr("y", 4).attr("fill", THEME.text).attr("font-size", 12.5).text(nm);
+  });
+  spec.labels.forEach((lab, i) => {
+    const a = spec.a[i] || 0, b = spec.b[i] || 0, d = b - a, cy = y(lab) + y.bandwidth() / 2;
+    const col = d > 0 ? spec.upColor : d < 0 ? spec.downColor : THEME.muted;
+    const row = g.append("g");
+    row.append("text").attr("x", -10).attr("y", cy + 4).attr("text-anchor", "end").attr("fill", THEME.text)
+      .attr("font-size", 12.5).attr("font-weight", lab === "Total" ? 700 : 400).text(lab);
+    row.append("line").attr("x1", x(a)).attr("x2", x(b)).attr("y1", cy).attr("y2", cy)
+      .attr("stroke", col).attr("stroke-width", 4).attr("stroke-linecap", "round").attr("opacity", 0.9);
+    row.append("circle").attr("cx", x(a)).attr("cy", cy).attr("r", 7).attr("fill", spec.aColor).attr("stroke", THEME.bg).attr("stroke-width", 2);
+    row.append("circle").attr("cx", x(b)).attr("cy", cy).attr("r", 7).attr("fill", spec.bColor).attr("stroke", THEME.bg).attr("stroke-width", 2);
+    const pctTxt = a ? ` (${d >= 0 ? "+" : ""}${Math.round(100 * d / a)}%)` : "";
+    row.append("text").attr("x", w + 12).attr("y", cy + 4).attr("fill", col).attr("font-size", 12.5).attr("font-weight", 600)
+      .text(`${d > 0 ? "+" : ""}${fmt(d)}${pctTxt}`);
+    row.append("rect").attr("x", -m.left).attr("y", y(lab) - 4).attr("width", W).attr("height", y.bandwidth() + 8)
+      .attr("fill", "transparent")
+      .on("mousemove", ev => showTip(`<b>${lab}</b><br><span class="sw" style="background:${spec.aColor}"></span>${spec.aName}: <b>${fmt(a)}</b>` +
+        `<br><span class="sw" style="background:${spec.bColor}"></span>${spec.bName}: <b>${fmt(b)}</b><br>Difference: <b>${d > 0 ? "+" : ""}${fmt(d)}${pctTxt}</b>`, ev))
+      .on("mouseleave", hideTip);
+  });
+}
+
 function drawHBar(spec, W, H) {
   const base = spec.signed === false ? makeFmt(spec) : signedFmt(spec);
   const fmt = v => {
@@ -644,7 +694,7 @@ function drawHeatmap(spec, W, H) {
 }
 
 // ---------- boot ----------
-const DRAW = {line: drawLine, bar: drawBar, hbar: drawHBar, heatmap: drawHeatmap};
+const DRAW = {line: drawLine, bar: drawBar, hbar: drawHBar, heatmap: drawHeatmap, dumbbell: drawDumbbell};
 let lastW = 0;
 function render() {
   const el = document.getElementById("chart");
