@@ -20,12 +20,14 @@ import sys
 from pathlib import Path
 
 import pandas as pd
-from playwright.sync_api import sync_playwright
 
-import collect as c
 import config
+from datetime import datetime
+from zoneinfo import ZoneInfo
 import enrollment as en
 import store
+
+TODAY = datetime.now(ZoneInfo("America/New_York")).date()
 
 OUT_DIR = config.DATA_DIR / "university"
 
@@ -37,6 +39,8 @@ def subjects_listed(page) -> list[str]:
 
 
 def collect_shard(shard: int, shards: int, out: Path) -> int:
+    from playwright.sync_api import sync_playwright   # only the shard jobs install a browser
+    import collect as c
     terms = en.load_terms()
     rows = []
     with sync_playwright() as p:
@@ -101,12 +105,12 @@ def combine(shard_dir: str) -> int:
         day = (g.groupby("subject").agg(sections=("class_nbr", "nunique"), enrolled=("enrolled", "sum"),
                                         capacity=("capacity", "sum")).reset_index())
         day.insert(0, "term", term)
-        day.insert(0, "date", c.TODAY.isoformat())
+        day.insert(0, "date", TODAY.isoformat())
         path = OUT_DIR / f"{en.term_slug(term)}.csv"
         old = pd.read_csv(path) if path.exists() else pd.DataFrame()
-        prev_today = old[old["date"] == c.TODAY.isoformat()] if len(old) else old
+        prev_today = old[old["date"] == TODAY.isoformat()] if len(old) else old
         if len(old):
-            old = old[old["date"] != c.TODAY.isoformat()]
+            old = old[old["date"] != TODAY.isoformat()]
         pd.concat([old, day]).to_csv(path, index=False)
         cols = ["subject", "sections", "enrolled", "capacity"]
         same = (len(prev_today) and prev_today[cols].astype(str).reset_index(drop=True)
@@ -115,7 +119,7 @@ def combine(shard_dir: str) -> int:
             print(f"{term}: same totals as the last run today; Firebase not updated.")
         else:
             try:
-                store.save_university(term, c.TODAY.isoformat(), day)
+                store.save_university(term, TODAY.isoformat(), day)
             except Exception as exc:
                 print(f"{term}: could not save to Firebase: {exc}")
         print(f"{term}: {int(day['enrolled'].sum()):,} registrations in {int(day['sections'].sum())} "
