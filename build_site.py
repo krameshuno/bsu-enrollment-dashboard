@@ -201,7 +201,7 @@ const C = __COLORS__;
 const SUBJ_COLORS = {ACCT: C.blue, BUIS: C.magenta, ECON: C.gold, FINA: C.purple, INSS: C.orange, DANL: "#009D9A", PHIS: C.gold, PHIT: C.purple};
 const TABS = ["Overview", "Growth", "Courses", "Schedule", "Rooms", "Changes", "All sections",
               "Compare semesters", "PHIS & PHIT", DATA.faculty, "Data health"];
-let state = {term: DATA.newest || (DATA.terms[0] || {}).name, subjects: Object.keys(DATA.subjects), tab: "Overview"};
+let state = {term: DATA.newest || (DATA.terms[0] || {}).name, subjects: Object.keys(DATA.subjects), tab: "Overview", inclWinter: false, inclSummer: false};
 
 // ---------- formatting ----------
 const nf = new Intl.NumberFormat("en-US");
@@ -476,7 +476,15 @@ const RENDER = {
   "Compare semesters"(p) {
     const subs = state.subjects;
     add(p, "h2", "Registrations by subject in each semester"); add(p, "p", "A registration is one seat taken in one section, so a student taking three of these courses counts three times. The public class search does not show how many distinct students there are. Each semester's latest collection is shown; a semester still registering will keep rising.", "cap");
-    const ts = DATA.terms.slice().reverse();
+    const ck = add(p, "div", "", "cap");
+    ck.innerHTML = `Winter and Summer are left out by default, since they are much smaller than Fall and Spring. Tick a box to include them.<br>
+      <label><input type="checkbox" id="cmpW" ${state.inclWinter ? "checked" : ""}> Include Winter</label> &nbsp;
+      <label><input type="checkbox" id="cmpS" ${state.inclSummer ? "checked" : ""}> Include Summer</label>`;
+    const redo = () => { state.inclWinter = ck.querySelector("#cmpW").checked; state.inclSummer = ck.querySelector("#cmpS").checked;
+      p.innerHTML = ""; RENDER["Compare semesters"](p); };
+    ck.querySelector("#cmpW").onchange = redo; ck.querySelector("#cmpS").onchange = redo;
+    const keep = n => !((n.startsWith("Winter") && !state.inclWinter) || (n.startsWith("Summer") && !state.inclSummer));
+    const ts = DATA.terms.slice().reverse().filter(t => keep(t.name));
     heat(box(p), subs, ts.map(t => t.name), subs.map(s => ts.map(t => sum(t.sections.filter(x => x.s === s).map(x => x.e)))), {legend: "Registrations", rowHeight: 34});
     add(p, "h2", "Total registrations in each semester");
     hbar(box(p), ts.map(t => t.name), ts.map(t => sum(t.sections.filter(x => subs.includes(x.s)).map(x => x.e))), {highlight: [state.term], xLabel: "Registrations, selected subjects"});

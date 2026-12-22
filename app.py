@@ -552,8 +552,18 @@ with tabs[7]:
     st.caption("A registration is one seat taken in one section, so a student taking three of these courses "
                "counts three times. The public class search does not show how many distinct students there "
                "are. Each semester's latest collection is shown; a semester still registering will keep rising.")
+    st.caption("Winter and Summer are left out by default, since they are much smaller than Fall and "
+               "Spring. Tick a box to include them.")
+    cw, cs, _ = st.columns([1, 1, 4])
+    incl_winter = cw.checkbox("Include Winter", value=False, key="cmp_winter")
+    incl_summer = cs.checkbox("Include Summer", value=False, key="cmp_summer")
+
+    def cmp_keep(tm: str) -> bool:
+        season = (en.parse_term(tm) or ("", 0))[0]
+        return (season != "Winter" or incl_winter) and (season != "Summer" or incl_summer)
+
     rows = {}
-    for tm in sorted(with_data, key=en.term_key):
+    for tm in sorted([t for t in with_data if cmp_keep(t)], key=en.term_key):
         h = load_history(tm)
         h = h[h["subject"].isin(subjects)]
         if len(h):
@@ -567,7 +577,7 @@ with tabs[7]:
                        highlight=[term], x_label="Registrations, all selected subjects")
 
     finals = en.load_finals()
-    finals = finals[finals["subject"].isin(subjects)] if len(finals) else finals
+    finals = finals[finals["subject"].isin(subjects) & finals["term"].map(cmp_keep)] if len(finals) else finals
     st.subheader("Final registrations of past semesters")
     if finals.empty:
         st.caption("Each semester's final numbers are recorded once, the morning after its last class "
