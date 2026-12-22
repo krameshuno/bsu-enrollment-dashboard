@@ -3,9 +3,11 @@ name: University enrollment (all subjects, daily)
 # Reads registrations for every subject in the class search, split into shards that run
 # side by side, then adds the day's totals to data/university/. Kept apart from AFISE.
 
+# Started by the hourly AFISE update (which cron-job.org triggers); the daily schedule
+# below is only a backup in case those stop.
 on:
   schedule:
-    - cron: "15 6 * * *"        # 1:15 a.m. New York time, after the night update
+    - cron: "15 6 * * *"
   workflow_dispatch:
 
 permissions:

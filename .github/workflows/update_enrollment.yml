@@ -173,5 +173,15 @@ jobs:
             gh workflow run final_enrollment.yml && echo "Final enrollment check started."
           fi
 
+      # cron-job.org starts this update every hour; each run also starts the university-wide
+      # collection. If one is still running, GitHub queues the next one behind it.
+      - name: Start the university-wide collection
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run university_enrollment.yml && echo "University collection started."
+
       # A failed collection keeps the previous data on the dashboard; the retry two hours
       # later tries again, so the run itself is not marked failed.
