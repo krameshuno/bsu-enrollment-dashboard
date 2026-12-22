@@ -8,7 +8,7 @@ that GitHub Actions runs side by side every hour; combine merges them.
     python collect_university.py --combine shard_dir      adds today's totals to data/university/
 
 data/university/<year>-<season>.csv has one row per subject per day: date, term, subject,
-sections, enrolled, capacity. It is kept apart from the AFISE files; the dashboard only
+sections, enrolled, capacity, credit_hours (seats x course units). It is kept apart from the AFISE files; the dashboard only
 compares the two.
 """
 
@@ -85,10 +85,11 @@ def collect_shard(shard: int, shards: int, out: Path) -> int:
                         except Exception:
                             c.dismiss_message(page)
                     rows.append({"term": term, "subject": subject, "class_nbr": row["class_nbr"],
+                                 "units": row.get("units"),
                                  "enrolled": info.get("enrolled"), "capacity": info.get("capacity")})
                 print(f"  {subject}: {len(seen)} sections")
         browser.close()
-    pd.DataFrame(rows, columns=["term", "subject", "class_nbr", "enrolled", "capacity"]).to_csv(out, index=False)
+    pd.DataFrame(rows, columns=["term", "subject", "class_nbr", "units", "enrolled", "capacity"]).to_csv(out, index=False)
     return 0
 
 
@@ -100,10 +101,13 @@ def combine(shard_dir: str) -> int:
         print("No shard data.")
         return 1
     df = pd.concat(frames).drop_duplicates(["term", "class_nbr"])
+    units = pd.to_numeric(df.get("units"), errors="coerce").fillna(3.0) if "units" in df else 3.0
+    df["credit_hours"] = pd.to_numeric(df["enrolled"], errors="coerce").fillna(0) * units
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for term, g in df.groupby("term"):
         day = (g.groupby("subject").agg(sections=("class_nbr", "nunique"), enrolled=("enrolled", "sum"),
-                                        capacity=("capacity", "sum")).reset_index())
+                                        capacity=("capacity", "sum"),
+                                        credit_hours=("credit_hours", "sum")).reset_index())
         day.insert(0, "term", term)
         day.insert(0, "date", TODAY.isoformat())
         path = OUT_DIR / f"{en.term_slug(term)}.csv"
@@ -112,7 +116,7 @@ def combine(shard_dir: str) -> int:
         if len(old):
             old = old[old["date"] != TODAY.isoformat()]
         pd.concat([old, day]).to_csv(path, index=False)
-        cols = ["subject", "sections", "enrolled", "capacity"]
+        cols = [c for c in ["subject", "sections", "enrolled", "capacity", "credit_hours"] if c in day and c in prev_today]
         same = (len(prev_today) and prev_today[cols].astype(str).reset_index(drop=True)
                 .equals(day[cols].astype(str).reset_index(drop=True)))
         if same:

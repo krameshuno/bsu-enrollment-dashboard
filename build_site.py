@@ -104,7 +104,9 @@ def term_payload(term: str, info: dict) -> dict | None:
         last = uni[uni["date"] == uni["date"].max()]
         payload["uni"] = {"dates": share["date"].tolist(), "university": [_num(v) for v in share["university"]],
                           "afise": [_num(v) for v in share["afise"]], "share": [_num(v * 100) for v in share["share"]],
-                          "subjects": int(last["subject"].nunique()), "sections": int(last["sections"].sum())}
+                          "subjects": int(last["subject"].nunique()), "sections": int(last["sections"].sum()),
+                          "uni_ch": [_num(v) for v in share["uni_ch"]], "afise_ch": [_num(v) for v in share["afise_ch"]],
+                          "ch_share": [None if v is None or pd.isna(v) else _num(v * 100) for v in share["ch_share"]]}
     final = en.finals_path(term)
     if final.exists():
         f = pd.read_csv(final, dtype={"class_nbr": str, "section": str, "catalog": str})
@@ -350,7 +352,17 @@ const RENDER = {
         ["AFISE share", u.share[k].toFixed(1) + "%", "of all registrations at Bowie State"]]
         .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join("");
       hbar(box(p), ["AFISE", "Rest of the university"], [u.afise[k], u.university[k] - u.afise[k]], {colors: [C.blue, "#6f6f6f"], xLabel: "Registrations", rowHeight: 34});
-      if (u.dates.length >= 2) line(box(p), u.dates, [{label: "AFISE share", color: C.blue, values: u.share}], {yLabel: "AFISE share of university registrations", fmt: ".1f", suffix: "%", height: 260});
+      if (u.uni_ch && u.uni_ch[k] != null) {
+        const kc = add(p, "div", "", "kpis");
+        kc.innerHTML = [["University credit hours", fmt(u.uni_ch[k]), "seats taken x course units, all subjects"],
+          ["AFISE credit hours", fmt(u.afise_ch[k]), "ACCT, BUIS, ECON, FINA, INSS, DANL"],
+          ["AFISE share of credit hours", u.ch_share[k].toFixed(1) + "%", "of all credit hours at Bowie State"]]
+          .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join("");
+        hbar(box(p), ["AFISE", "Rest of the university"], [u.afise_ch[k], u.uni_ch[k] - u.afise_ch[k]], {colors: [C.blue, "#6f6f6f"], xLabel: "Student credit hours", rowHeight: 34});
+      }
+      if (u.dates.length >= 2) line(box(p), u.dates, [{label: "Share of registrations", color: C.blue, values: u.share},
+        ...(u.ch_share && u.ch_share.some(v => v != null) ? [{label: "Share of credit hours", color: C.magenta, values: u.ch_share}] : [])],
+        {yLabel: "AFISE share of the university", fmt: ".1f", suffix: "%", height: 260});
       add(p, "p", "University registrations count every seat taken in every section in the class search, the same measure as the AFISE numbers. They are collected separately and never added to AFISE totals; PHIS and PHIT count toward the university, not AFISE.", "cap");
     }
     const [a, b] = cols2(p);

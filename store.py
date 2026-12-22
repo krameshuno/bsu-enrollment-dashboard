@@ -160,5 +160,7 @@ def save_university(term: str, day: str, totals: pd.DataFrame) -> None:
     client.collection("university").document(_doc_id(term, day)).set({
         "term": term, "date": day, "saved_at": _now(),
         "registrations": int(totals["enrolled"].sum()), "sections": int(totals["sections"].sum()),
-        "subjects": _clean(totals[["subject", "sections", "enrolled", "capacity"]].to_dict("records")),
+        "credit_hours": float(totals["credit_hours"].sum()) if "credit_hours" in totals else None,
+        "subjects": _clean(totals[[c for c in ["subject", "sections", "enrolled", "capacity", "credit_hours"]
+                                   if c in totals]].to_dict("records")),
     })

@@ -518,7 +518,7 @@ def university_share(term: str, hist: pd.DataFrame) -> pd.DataFrame:
     the AFISE collection that day (last run on or before it), and AFISE's share."""
     uni = load_university(term)
     if uni.empty:
-        return pd.DataFrame(columns=["date", "university", "afise", "share"])
+        return pd.DataFrame(columns=["date", "university", "afise", "share", "uni_ch", "afise_ch", "ch_share"])
     out = []
     for day, g in uni.groupby("date"):
         total = float(g["enrolled"].sum())
@@ -528,5 +528,8 @@ def university_share(term: str, hist: pd.DataFrame) -> pd.DataFrame:
             continue
         last = a[a["date"] == a["date"].max()].drop_duplicates("class_nbr")
         mine = float(last["enrolled"].fillna(0).sum())
-        out.append({"date": str(day), "university": total, "afise": mine, "share": mine / total})
+        uni_ch = float(g["credit_hours"].sum()) if "credit_hours" in g and g["credit_hours"].notna().any() else None
+        my_ch = float(credit_hours(last).sum())
+        out.append({"date": str(day), "university": total, "afise": mine, "share": mine / total,
+                    "uni_ch": uni_ch, "afise_ch": my_ch, "ch_share": (my_ch / uni_ch) if uni_ch else None})
     return pd.DataFrame(out)

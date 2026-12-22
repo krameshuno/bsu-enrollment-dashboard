@@ -196,10 +196,21 @@ with tabs[0]:
         u3.metric("AFISE share", f"{r['share'] * 100:.1f}%")
         d3c.hbar_chart(["AFISE", "Rest of the university"], [r["afise"], r["university"] - r["afise"]], fmt=",.0f",
                        signed=False, colors=[d3c.BLUE, "#6f6f6f"], x_label="Registrations", row_height=34)
+        if pd.notna(r.get("uni_ch")):
+            c1, c2, c3 = st.columns(3)
+            c1.metric("University credit hours", f"{r['uni_ch']:,.0f}", help="Seats taken x course units, all subjects")
+            c2.metric("AFISE credit hours", f"{r['afise_ch']:,.0f}")
+            c3.metric("AFISE share of credit hours", f"{r['ch_share'] * 100:.1f}%")
+            d3c.hbar_chart(["AFISE", "Rest of the university"], [r["afise_ch"], r["uni_ch"] - r["afise_ch"]],
+                           fmt=",.0f", signed=False, colors=[d3c.BLUE, "#6f6f6f"], x_label="Student credit hours",
+                           row_height=34)
         if len(share) >= 2:
-            d3c.line_chart(share["date"].tolist(), [{"label": "AFISE share", "color": d3c.BLUE,
-                                                     "values": (share["share"] * 100).tolist()}],
-                           y_label="AFISE share of university registrations", fmt=".1f", suffix="%", height=260)
+            series = [{"label": "Share of registrations", "color": d3c.BLUE, "values": (share["share"] * 100).tolist()}]
+            if share["ch_share"].notna().any():
+                series.append({"label": "Share of credit hours", "color": d3c.MAGENTA,
+                               "values": (share["ch_share"] * 100).tolist()})
+            d3c.line_chart(share["date"].tolist(), series, y_label="AFISE share of the university", fmt=".1f",
+                           suffix="%", height=260)
         st.caption("University registrations count every seat taken in every section in the class search, the "
                    "same measure as the AFISE numbers. They are collected separately and never added to AFISE "
                    "totals; PHIS and PHIT count toward the university, not AFISE.")
