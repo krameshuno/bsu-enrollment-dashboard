@@ -9,7 +9,7 @@
     "sections": 100,
     "enrolled": 1764,
     "capacity": 2676,
-    "last_snapshot": "2026-12-22 08:51",
+    "last_snapshot": "2026-12-22 09:51",
     "final_stamp": "2026-12-16 12:15",
     "final_enrolled": 1765,
     "final_capacity": 2676,
@@ -27,7 +27,7 @@
     "sections": 101,
     "enrolled": 1085,
     "capacity": 2525,
-    "last_snapshot": "2026-12-22 08:51",
+    "last_snapshot": "2026-12-22 09:51",
     "phis_phit_sections": 10,
     "phis_phit_enrolled": 56
   },
@@ -66,7 +66,7 @@
     "sections": 7,
     "enrolled": 113,
     "capacity": 119,
-    "last_snapshot": "2026-12-22 08:51",
+    "last_snapshot": "2026-12-22 09:51",
     "phis_phit_sections": 0,
     "phis_phit_enrolled": 0
   },
