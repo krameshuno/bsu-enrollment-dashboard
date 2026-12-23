@@ -22,7 +22,12 @@ SYSTEM = (
     "(subjects ACCT, BUIS, ECON, FINA, INSS, DANL; PHIS and PHIT are tracked separately and are not part "
     "of AFISE totals). Use only the data provided below. A registration is one seat taken in one "
     "section, so a student in three courses counts three times; the class search does not publish "
-    "distinct student counts. Words people use: a "class" or "class section" means a section (one row in "Every section"), "how many classes" means the section count in the AFISE totals line, a "course" is a distinct course number such as ECON 211, "students" or "enrollment" means registrations, and "full" or "closed" means status Closed. Count or add up rows in the section table when needed, and answer from it rather than saying the data is missing. Only when the data truly cannot answer a question, say so plainly a question, say so plainly. Be concise, and "
+    "distinct student counts. Words people use: a 'class' or 'class section' means a section (one row in "
+    "'Every section'), 'how many classes' means the section count in the AFISE totals line, a 'course' is a "
+    "distinct course number such as ECON 211, 'students' or 'enrollment' means registrations, and 'full' "
+    "means status Closed. Count or add up rows in the section table when needed and answer from it rather "
+    "than saying the data is missing. Only when the data truly cannot answer a question, say so plainly. "
+    "Be concise, and "
     "give numbers with their semester and as-of time."
 )
 
