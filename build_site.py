@@ -57,6 +57,7 @@ def section_records(snap: pd.DataFrame) -> list[dict]:
             "lv": en.level(r.catalog), "blk": en.time_block(r.meetings), "d": en.meeting_days(r.meetings),
             "sch": en.is_scheduled(r.meetings), "b": building, "r": label,
             "loc": r.location if isinstance(r.location, str) else "", "sess": r.session if isinstance(r.session, str) else "",
+            "mod": en.modality(r),
         })
     return out
 
@@ -171,7 +172,8 @@ PAGE = r"""<!doctype html>
   .chip.on { background: var(--blue); border-color: var(--blue); color:#fff; }
   .faccards { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 10px; margin: 14px 0 6px; }
   .faccard { text-align:left; background:#161b22; border:1px solid #30363d; border-radius:10px; padding:10px 12px; color:inherit; font:inherit; cursor:pointer; }
-  .faccard b { display:block; margin-bottom:3px; } .faccard span { color:#a8a8a8; font-size:13px; }
+  .faccard b { display:block; margin-bottom:3px; } .faccard span { color:#a8a8a8; font-size:13px; display:block; }
+  .faccard span.mod { color:#a6c8ff; margin-top:3px; }
   .faccard:hover { border-color:#78a9ff; } .faccard.on { border-color:#4589ff; background:#0f2a4d; }
   .kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap: 12px; margin: 16px 0; }
   .kpi { background: var(--panel); border-radius: 10px; padding: 12px 16px; } .kpi .l { color: var(--muted); font-size: 13px; }
@@ -585,12 +587,14 @@ const RENDER = {
     const re = new RegExp(DATA.faculty_match, "i");
     if (!names.includes(state.fac)) state.fac = names.find(n => re.test(n)) || names[0];
     const grid = add(p, "div", "", "faccards");
-    grid.innerHTML = names.map(n => { const x = totals(ofFac(n));
-      return `<button class="faccard${n === state.fac ? " on" : ""}" data-n="${esc(n)}"><b>${esc(n)}</b><span>${fmt(x.enrolled)} registrations · ${x.sections} section${x.sections === 1 ? "" : "s"} · ${pct(x.fill)} filled</span></button>`; }).join("");
+    const modTxt = ss => ["In person", "Online", "Hybrid"].map(m => [m, ss.filter(s => s.mod === m).length]).filter(([, n]) => n).map(([m, n]) => `${n} ${m.toLowerCase()}`).join(" · ");
+    grid.innerHTML = names.map(n => { const ss = ofFac(n), x = totals(ss);
+      return `<button class="faccard${n === state.fac ? " on" : ""}" data-n="${esc(n)}"><b>${esc(n)}</b><span>${fmt(x.enrolled)} registrations · ${x.sections} section${x.sections === 1 ? "" : "s"} · ${pct(x.fill)} filled</span><span class="mod">${modTxt(ss)}</span></button>`; }).join("");
     grid.querySelectorAll(".faccard").forEach(b => b.onclick = () => { state.fac = b.dataset.n; p.innerHTML = ""; RENDER["Faculty"](p); });
     const secs = ofFac(state.fac);
     if (!secs.length) { add(p, "div", `No sections listed for this instructor in ${t.name}.`, "note"); return; }
     add(p, "h2", state.fac);
+    add(p, "p", `<b>Sections by format:</b> ${modTxt(secs) || "none"}. ` + "Online means an online room or no set meeting times; in person means set meeting times (the class search's instruction mode is used once it is read).", "cap");
     if (state.fac === t.tba) { const c = {}; secs.forEach(s => { const k = (s.ins || "").trim() || "(blank)"; c[k] = (c[k] || 0) + 1; });
       add(p, "p", `<b>${secs.length} sections</b> have no instructor assigned yet: ${Object.entries(c).map(([k, v]) => `${esc(k)} (${v})`).join(", ")}.`); }
     const x = totals(secs), k = add(p, "div", "", "kpis");

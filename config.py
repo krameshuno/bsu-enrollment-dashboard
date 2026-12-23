@@ -55,5 +55,5 @@ COLUMNS = [
     "date", "term", "subject", "catalog", "course", "title", "component", "units",
     "section", "class_nbr", "session", "status", "meetings", "start", "end",
     "instructor", "enrolled", "capacity", "waitlist", "waitlist_capacity",
-    "location", "building", "room", "last_day_to_enroll",
+    "location", "building", "room", "last_day_to_enroll", "instruction_mode",
 ]

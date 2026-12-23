@@ -707,6 +707,8 @@ with tabs[9]:
             with col.container(border=True):
                 st.markdown(f"**{nm}**")
                 st.markdown(f"{ft['enrolled']:,} registrations · {ft['sections']} section{'' if ft['sections'] == 1 else 's'} · {pct(ft['fill'])} filled")
+                mc = en.modality_counts(en.by_instructor(all_snap, nm))
+                st.caption(" · ".join(f"{v} {k.lower()}" for k, v in mc.items()))
     default_i = next((i for i, n in enumerate(names) if config.FACULTY_MATCH.lower() in n.lower()), 0)
     pick = st.selectbox("Faculty member", names, index=default_i if names else None, key="fac_pick")
     mall = en.by_instructor(hist_all, pick) if pick else hist_all.iloc[0:0]
@@ -715,6 +717,10 @@ with tabs[9]:
         st.info(f"No sections listed for this instructor in {term}.")
     else:
         st.subheader(pick)
+        mcp = en.modality_counts(msnap)
+        st.markdown("**Sections by format:** " + (" · ".join(f"{v} {k.lower()}" for k, v in mcp.items()) or "none"))
+        st.caption("Online means an online room or no set meeting times; in person means set meeting times "
+                   "(the class search's instruction mode is used once it is read).")
         if pick == en.TBA:
             labels_tba = msnap["instructor"].fillna("").str.strip().replace("", "(blank)").value_counts()
             st.markdown(f"**{len(msnap)} sections** have no instructor assigned yet: " +

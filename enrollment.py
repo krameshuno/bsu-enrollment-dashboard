@@ -204,7 +204,10 @@ def parse_details(text: str) -> dict:
         Mon Wed Fri : 9:00 AM-9:50 AM   8/24/2026 - 12/8/2026   Business & Grad Studies-L3216
         Instructor: ...
     """
-    out = {"location": None, "building": None, "room": None, "last_day_to_enroll": None}
+    out = {"location": None, "building": None, "room": None, "last_day_to_enroll": None,
+           "instruction_mode": None}
+    if m := re.search(r"Instruction Mode\s*:?\s*\n?\s*([A-Za-z][^\n\t]{1,40})", text):
+        out["instruction_mode"] = m.group(1).strip()
     if "Building/Room/Instructor" not in text:
         return out
     block = text.split("Building/Room/Instructor", 1)[1].split("Final Exam", 1)[0]
@@ -343,6 +346,29 @@ NOT_FACULTY = ("staff", "to be announced", "tba")
 
 
 TBA = "TBA (instructor not yet assigned)"
+
+
+def modality(row) -> str:
+    """"Online", "Hybrid" or "In person" for one section. Uses the class search's Instruction
+    Mode when it was read; otherwise an online room ("On-Line Course") or a section with no
+    meeting times counts as online, and a section with set meeting times as in person."""
+    mode = str(getattr(row, "instruction_mode", "") or "").lower()
+    if mode and mode != "nan":
+        if "hybrid" in mode or "blend" in mode:
+            return "Hybrid"
+        if "online" in mode or "on-line" in mode or "distance" in mode or "web" in mode:
+            return "Online"
+        return "In person"
+    loc = f"{getattr(row, 'location', '') or ''} {getattr(row, 'building', '') or ''}".lower()
+    if "on-line" in loc or "online" in loc:
+        return "Online"
+    return "In person" if is_scheduled(getattr(row, "meetings", "")) else "Online"
+
+
+def modality_counts(snap: pd.DataFrame) -> dict:
+    """Sections by modality: {"In person": n, "Online": n, "Hybrid": n} (zeros left out)."""
+    c = pd.Series([modality(r) for r in snap.itertuples()]).value_counts() if len(snap) else pd.Series(dtype=int)
+    return {k: int(c[k]) for k in ("In person", "Online", "Hybrid") if k in c}
 
 
 def is_tba(ins: pd.Series) -> pd.Series:
