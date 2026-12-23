@@ -12,6 +12,7 @@ import re
 import pandas as pd
 import streamlit as st
 
+import html as _html
 import importlib
 import json
 
@@ -903,12 +904,12 @@ with st.container(key="ai_fab"):
                                     st.session_state["chat_pending"] = h
                     for m in st.session_state["chat"]:
                         log.chat_message(m["role"], avatar="🧑" if m["role"] == "user" else "✨").markdown(
-                            ('<span class="u-msg"></span>' if m["role"] == "user" else "") + m["content"],
+                            ('<span class="u-msg"></span>' + _html.escape(m["content"])) if m["role"] == "user" else m["content"],
                             unsafe_allow_html=m["role"] == "user")
                     q = st.chat_input("Message the assistant", key="chat_q") or st.session_state.pop("chat_pending", None)
                     if q:
                         st.session_state["chat"].append({"role": "user", "content": q})
-                        log.chat_message("user", avatar="🧑").markdown('<span class="u-msg"></span>' + q, unsafe_allow_html=True)
+                        log.chat_message("user", avatar="🧑").markdown('<span class="u-msg"></span>' + _html.escape(q), unsafe_allow_html=True)
                         snap_ctx = en.snapshot(hist_all, as_of) if as_of in set(hist_all["date"]) else en.snapshot(hist_all)
                         ctx = assistant.context(term, fmt_day(as_of), snap_ctx, hist_all, terms)
                         msgs = [{"role": "system", "content": assistant.SYSTEM + "\n\nDATA\n" + ctx}] + \
