@@ -853,6 +853,14 @@ div[data-testid="stPopoverBody"]:has(.st-key-ai_head) { width: min(440px, 94vw) 
 [data-testid="stLayoutWrapper"]:has(> .st-key-ai_log) { flex: 1 1 auto !important; min-height: 0 !important;
   height: auto !important; }
 .st-key-ai_log { height: 100% !important; overscroll-behavior: contain; }
+/* keep every character visible: wrap long words and numbers, let wide tables scroll sideways */
+.st-key-ai_log [data-testid="stChatMessage"], .st-key-ai_log [data-testid="stChatMessageContent"] {
+  overflow-wrap: anywhere; word-break: break-word; min-width: 0; }
+.st-key-ai_log [data-testid="stChatMessageContent"] table { display: block; max-width: 100%; overflow-x: auto; }
+.st-key-ai_log [data-testid="stChatMessageContent"] pre { white-space: pre-wrap; }
+.st-key-ai_tools { position: relative; z-index: 2; background: #1b1d22; padding-bottom: 8px !important; }
+[data-testid="stLayoutWrapper"]:has(> .st-key-ai_log) { margin-top: 2px; }
+.st-key-ai_log { padding-top: 14px !important; padding-bottom: 14px !important; }
 /* header */
 .st-key-ai_head { background: #0b57d0; padding: 12px 16px; gap: 2px !important; }
 .st-key-ai_head p { margin: 0; color: #fff; }
