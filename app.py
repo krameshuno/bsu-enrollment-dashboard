@@ -842,9 +842,8 @@ div[data-baseweb="popover"]:has(.st-key-ai_head) { position: fixed !important; i
   transform: translateX(-50%) !important; z-index: 1001 !important; }
 div[data-testid="stPopoverBody"]:has(.st-key-ai_head) { width: min(1000px, 96vw) !important; max-width: 96vw !important;
   height: 88vh !important; max-height: 88vh !important; padding: 0 !important; border-radius: 16px !important;
-  overflow: hidden !important; background: #171a21; }
-.st-key-ai_log { height: calc(88vh - 250px) !important; max-height: none !important; overflow-y: auto !important;
-  scroll-behavior: smooth; padding: 8px 18px; }
+  overflow-y: auto !important; background: #171a21; }
+.st-key-ai_log { scroll-behavior: smooth; padding: 8px 18px; }
 .st-key-ai_log [data-testid="stChatMessage"] { max-width: 78%; font-size: 15.5px; padding: 12px 16px; }
 .st-key-ai_head .ai-back { float: right; font-size: 12.5px; opacity: .9; }
 .u-msg { display: none; }
@@ -902,9 +901,9 @@ with st.container(key="ai_fab"):
                     if c2.button("New chat", key="chat_clear", width="stretch"):
                         st.session_state["chat"] = []
                     try:                                  # keep the newest message in view (Streamlit 1.5x+)
-                        log = st.container(height=520, key="ai_log", autoscroll=True)
+                        log = st.container(height=400, key="ai_log", autoscroll=True)
                     except TypeError:
-                        log = st.container(height=520, key="ai_log")
+                        log = st.container(height=400, key="ai_log")
                     if not st.session_state["chat"]:
                         log.markdown('<div class="ai-empty"><b>Ask anything about this semester</b><br>'
                                      'sections, subjects, faculty, rooms, times and trends</div>',
