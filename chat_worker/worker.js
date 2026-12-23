@@ -30,6 +30,12 @@ export default {
     const h = cors(origin);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: h });
     if (!ALLOWED.includes(origin)) return new Response("Not allowed", { status: 403, headers: h });
+    // Origin can be faked outside a browser, so also cap use per visitor: 20 requests a minute per IP.
+    if (env.LIMIT) {
+      const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+      const { success } = await env.LIMIT.limit({ key: ip });
+      if (!success) return new Response("Too many requests, wait a minute.", { status: 429, headers: h });
+    }
     const url = new URL(request.url);
     const auth = { Authorization: `Bearer ${env.NRP_LLM_TOKEN}` };
 
@@ -51,7 +57,7 @@ export default {
       const r = await fetch(`${NRP}/chat/completions`, {
         method: "POST",
         headers: { ...auth, "Content-Type": "application/json" },
-        body: JSON.stringify({ model: String(body.model), messages, stream: true, temperature: 0.2,
+        body: JSON.stringify({ model: String(body.model), messages, stream: true, temperature: 0.2, max_tokens: 1500,
           chat_template_kwargs: { enable_thinking: false, thinking: false }, reasoning_effort: "low" }),
       });
       return new Response(r.body, { status: r.status,

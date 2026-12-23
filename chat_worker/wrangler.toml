@@ -2,3 +2,9 @@ name = "afise-chat"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
+
+# Per-IP rate limit (free on all plans): 20 requests per 60 seconds.
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1001"
+simple = { limit = 20, period = 60 }
