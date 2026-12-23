@@ -878,8 +878,7 @@ with st.container(key="ai_fab"):
         with st.container(key="ai_head"):
             st.markdown(f'<p class="ai-title">AFISE assistant <span class="ai-back">Press Esc, click outside, or '
                         f'the Ask AI button to return to the dashboard</span></p><p class="ai-sub">{term} · data as '
-                        f'of {fmt_day(as_of)} · answers by NRP-hosted models · your conversation stays here while '
-                        f'you browse</p>', unsafe_allow_html=True)
+                        f'of {fmt_day(as_of)} · answers by NRP-hosted models · registrations count seats, not students; check key numbers on the dashboard</p>', unsafe_allow_html=True)
         with st.container(key="ai_body"):
             if not _token:
                 st.info("The chat is not set up yet: add NRP_LLM_TOKEN to the app's secrets.")
@@ -901,9 +900,9 @@ with st.container(key="ai_fab"):
                     if c2.button("New chat", key="chat_clear", width="stretch"):
                         st.session_state["chat"] = []
                     try:                                  # keep the newest message in view (Streamlit 1.5x+)
-                        log = st.container(height=400, key="ai_log", autoscroll=True)
+                        log = st.container(height=330, key="ai_log", autoscroll=True)
                     except TypeError:
-                        log = st.container(height=400, key="ai_log")
+                        log = st.container(height=330, key="ai_log")
                     if not st.session_state["chat"]:
                         log.markdown('<div class="ai-empty"><b>Ask anything about this semester</b><br>'
                                      'sections, subjects, faculty, rooms, times and trends</div>',
@@ -932,5 +931,3 @@ with st.container(key="ai_fab"):
                                 answer = f"The model did not answer ({type(exc).__name__}). Try again or pick another model."
                                 st.error(answer)
                         st.session_state["chat"].append({"role": "assistant", "content": str(answer)})
-                    st.caption("Registrations count seats, not distinct students. Answers can be wrong; check key "
-                               "numbers on the dashboard.")
