@@ -831,105 +831,128 @@ st.caption("Source: Bowie State University class search (pcs.bowiestate.edu), re
 
 
 # ---------------------------------------------------------------------------
-# Ask AI: a floating chat on every page, answered by an NRP-hosted LLM
+# Ask AI: a chat window docked at the bottom right of every page (like Google Chat or
+# iMessage), answered by an NRP-hosted LLM
 # ---------------------------------------------------------------------------
 st.markdown("""<style>
-.st-key-ai_fab { position: fixed; right: 26px; bottom: 26px; z-index: 1000; width: auto !important; }
-.st-key-ai_fab > div > div > button, .st-key-ai_fab button[data-testid="stPopoverButton"] {
-  border-radius: 999px; padding: 12px 20px; background: linear-gradient(135deg,#4589ff,#0f62fe); color: #fff;
-  border: 0; box-shadow: 0 8px 24px rgba(15,98,254,.45); font-weight: 600; font-size: 15px; }
-div[data-baseweb="popover"]:has(.st-key-ai_head) { position: fixed !important; inset: 4vh auto auto 50% !important;
-  transform: translateX(-50%) !important; z-index: 1001 !important; }
-div[data-testid="stPopoverBody"]:has(.st-key-ai_head) { width: min(1000px, 96vw) !important; max-width: 96vw !important;
-  height: 88vh !important; max-height: 88vh !important; padding: 0 !important; border-radius: 16px !important;
-  overflow-y: auto !important; background: #171a21; }
-.st-key-ai_log { scroll-behavior: smooth; padding: 8px 18px; }
-.st-key-ai_log [data-testid="stChatMessage"] { max-width: 78%; font-size: 15.5px; padding: 12px 16px; }
-.st-key-ai_head .ai-back { float: right; font-size: 12.5px; opacity: .9; }
-.u-msg { display: none; }
-.st-key-ai_head { background: linear-gradient(135deg,#0f62fe,#6929c4); padding: 14px 18px 10px; color: #fff; }
+/* launcher */
+.st-key-ai_fab { position: fixed; right: 24px; bottom: 22px; z-index: 1000; width: auto !important; }
+.st-key-ai_fab button[data-testid="stPopoverButton"], .st-key-ai_fab > div > div > button {
+  border-radius: 999px; padding: 12px 20px; background: #0b57d0; color: #fff; border: 0;
+  box-shadow: 0 6px 20px rgba(0,0,0,.45); font-weight: 600; font-size: 15px; }
+/* the window */
+div[data-baseweb="popover"]:has(.st-key-ai_head) { position: fixed !important; inset: auto 24px 84px auto !important;
+  transform: none !important; z-index: 1001 !important; }
+div[data-testid="stPopoverBody"]:has(.st-key-ai_head) { width: min(440px, 94vw) !important; max-width: 94vw !important;
+  max-height: calc(100vh - 110px) !important; padding: 0 !important; border-radius: 18px !important;
+  overflow-y: auto !important; background: #1b1d22; border: 1px solid #34373e; box-shadow: 0 16px 48px rgba(0,0,0,.55); }
+/* header */
+.st-key-ai_head { background: #0b57d0; padding: 12px 16px; gap: 2px !important; }
 .st-key-ai_head p { margin: 0; color: #fff; }
-.st-key-ai_head .ai-title { font-size: 17px; font-weight: 700; }
-.st-key-ai_head .ai-sub { font-size: 12.5px; opacity: .85; }
-.st-key-ai_body { padding: 8px 18px 12px; }
-.st-key-ai_log { background: #11141a; border-radius: 12px; }
-.st-key-ai_log [data-testid="stChatMessage"] { padding: 8px 12px; border-radius: 14px; margin: 6px 4px;
-  gap: 8px; max-width: 92%; line-height: 1.5; font-size: 14.5px; }
-.st-key-ai_log [data-testid="stChatMessage"]:has(.u-msg) {
-  background: #0f62fe; color: #fff; margin-left: auto; flex-direction: row-reverse; border-bottom-right-radius: 4px; }
-.st-key-ai_log [data-testid="stChatMessage"]:has(.u-msg) p { color: #fff; }
-.st-key-ai_log [data-testid="stChatMessage"]:not(:has(.u-msg)) {
-  background: #262a33; border-bottom-left-radius: 4px; }
-.st-key-ai_log [data-testid="stChatMessage"] table { font-size: 13px; }
-.st-key-ai_hints button { border-radius: 999px !important; font-size: 13px !important; padding: 4px 12px !important;
-  background: #1c2b44 !important; color: #a6c8ff !important; border: 1px solid #2f4a7a !important; }
-.ai-empty { text-align: center; color: #a8a8a8; padding: 28px 12px 8px; font-size: 14px; }
-.ai-empty b { color: #e6e6e6; font-size: 15.5px; }
+.ai-title { font-size: 16px; font-weight: 700; }
+.ai-sub { font-size: 12px; opacity: .85; }
+.st-key-ai_tools { padding: 8px 12px 0; }
+.st-key-ai_tools [data-baseweb="select"] > div { min-height: 34px; border-radius: 999px; font-size: 13px; }
+.st-key-ai_tools button { border-radius: 999px !important; min-height: 34px !important; font-size: 13px !important; }
+/* conversation */
+.st-key-ai_log { padding: 10px 12px !important; gap: 6px !important; scroll-behavior: smooth; }
+.st-key-ai_log [data-testid="stChatMessage"] { width: fit-content; max-width: 84%; padding: 9px 14px !important;
+  border-radius: 20px; margin: 2px 0; line-height: 1.45; font-size: 14.5px; background: transparent; }
+.st-key-ai_log [data-testid="stChatMessage"] > div:first-child { display: none !important; }   /* no avatars */
+.st-key-ai_log [data-testid="stChatMessage"] p { margin: 0 0 6px; }
+.st-key-ai_log [data-testid="stChatMessage"] p:last-child { margin-bottom: 0; }
+.st-key-ai_log [data-testid="stChatMessage"]:has(.u-msg) { margin-left: auto; background: #0b57d0;
+  border-bottom-right-radius: 6px; }
+.st-key-ai_log [data-testid="stChatMessage"]:has(.u-msg) * { color: #fff !important; }
+.st-key-ai_log [data-testid="stChatMessage"]:not(:has(.u-msg)) { background: #2d3038; border-bottom-left-radius: 6px; }
+.st-key-ai_log [data-testid="stChatMessage"] table { font-size: 12.5px; }
+.u-msg { display: none; }
+.ai-empty { text-align: center; color: #9aa0a6; padding: 34px 16px 10px; font-size: 13.5px; }
+.ai-empty .big { font-size: 34px; display: block; margin-bottom: 6px; }
+.ai-empty b { color: #e8eaed; font-size: 15px; }
+/* suggestion chips */
+.st-key-ai_hints { flex-direction: row !important; flex-wrap: wrap; gap: 6px !important; padding: 4px 12px 6px; }
+.st-key-ai_hints > div { width: auto !important; flex: 0 0 auto !important; }
+.st-key-ai_hints button { border-radius: 999px !important; font-size: 12.5px !important; padding: 2px 12px !important;
+  min-height: 30px !important; background: #23324d !important; color: #c2d7ff !important; border: 1px solid #3b5584 !important; }
+/* composer */
+.st-key-ai_compose { padding: 6px 10px 10px; border-top: 1px solid #2d3038; }
+.st-key-ai_compose [data-testid="stChatInput"] { border-radius: 999px !important; }
+.st-key-ai_foot p { font-size: 11px; color: #80868b; text-align: center; margin: 0; padding: 0 0 8px; }
 </style>""", unsafe_allow_html=True)
 _token = ""
 try:
     _token = (st.secrets.get("NRP_LLM_TOKEN", "") or "").strip()
 except Exception:
     _token = ""
-HINTS = ["Which sections are almost full?", "Which subject grew the most this week?",
-         "How does this semester compare with last fall?", "Which hours have the most classes?"]
+HINTS = ["Almost-full sections", "Biggest growth this week", "Compare with last fall", "Busiest class hours",
+         "Online vs in person"]
+HINT_Q = {"Almost-full sections": "Which sections are almost full?",
+          "Biggest growth this week": "Which subject grew the most this week?",
+          "Compare with last fall": "How does this semester compare with last fall?",
+          "Busiest class hours": "Which hours have the most classes?",
+          "Online vs in person": "How many sections are online and how many in person, by subject?"}
 with st.container(key="ai_fab"):
     with st.popover("💬 Ask AI"):
         with st.container(key="ai_head"):
-            st.markdown(f'<p class="ai-title">AFISE assistant <span class="ai-back">Press Esc, click outside, or '
-                        f'the Ask AI button to return to the dashboard</span></p><p class="ai-sub">{term} · data as '
-                        f'of {fmt_day(as_of)} · answers by NRP-hosted models · registrations count seats, not students; check key numbers on the dashboard</p>', unsafe_allow_html=True)
-        with st.container(key="ai_body"):
-            if not _token:
-                st.info("The chat is not set up yet: add NRP_LLM_TOKEN to the app's secrets.")
-            else:
-                @st.cache_data(ttl=600, show_spinner=False)
-                def _models(tk: str) -> list[str]:
-                    return assistant.list_models(tk)
-                try:
-                    models = _models(_token)
-                except Exception as exc:
-                    models = []
-                    st.error(f"Could not reach the NRP models ({type(exc).__name__}).")
-                if models:
-                    st.session_state.setdefault("chat", [])
-                    # A smaller, quick model first: it answers in a few seconds and handles these tables well.
-                    pref = next((m for want in ("gemma4-12b", "gemma4-small", "gemma-small", "gemma", "gpt-oss")
-                                 for m in models if m == want), models[0])
-                    c1, c2 = st.columns([4, 1.3], vertical_alignment="center")
+            st.markdown(f'<p class="ai-title">AFISE assistant</p><p class="ai-sub">{term} · data as of '
+                        f'{fmt_day(as_of)} · Esc or click outside to close</p>', unsafe_allow_html=True)
+        if not _token:
+            st.info("The chat is not set up yet: add NRP_LLM_TOKEN to the app's secrets.")
+        else:
+            @st.cache_data(ttl=600, show_spinner=False)
+            def _models(tk: str) -> list[str]:
+                return assistant.list_models(tk)
+            try:
+                models = _models(_token)
+            except Exception as exc:
+                models = []
+                st.error(f"Could not reach the NRP models ({type(exc).__name__}).")
+            if models:
+                st.session_state.setdefault("chat", [])
+                pref = next((m for want in ("gemma4-12b", "gemma4-small", "gemma-small", "gemma", "gpt-oss")
+                             for m in models if m == want), models[0])
+                with st.container(key="ai_tools"):
+                    c1, c2 = st.columns([3, 1.2], vertical_alignment="center", gap="small")
                     model = c1.selectbox("Model", models, index=models.index(pref), key="nrp_model",
-                                         label_visibility="collapsed", help="The models the NRP has running now")
-                    if c2.button("New chat", key="chat_clear", width="stretch"):
+                                         label_visibility="collapsed", help="NRP-hosted models running now")
+                    if c2.button("✎ New chat", key="chat_clear", width="stretch"):
                         st.session_state["chat"] = []
-                    try:                                  # keep the newest message in view (Streamlit 1.5x+)
-                        log = st.container(height=330, key="ai_log", autoscroll=True)
-                    except TypeError:
-                        log = st.container(height=330, key="ai_log")
-                    if not st.session_state["chat"]:
-                        log.markdown('<div class="ai-empty"><b>Ask anything about this semester</b><br>'
-                                     'sections, subjects, faculty, rooms, times and trends</div>',
-                                     unsafe_allow_html=True)
-                        with log.container(key="ai_hints"):
-                            hc = st.columns(2)
-                            for i, h in enumerate(HINTS):
-                                if hc[i % 2].button(h, key=f"hint_{i}", width="stretch"):
-                                    st.session_state["chat_pending"] = h
-                    for m in st.session_state["chat"]:
-                        log.chat_message(m["role"], avatar="🧑" if m["role"] == "user" else "✨").markdown(
-                            ('<span class="u-msg"></span>' + _html.escape(m["content"])) if m["role"] == "user" else m["content"],
-                            unsafe_allow_html=m["role"] == "user")
-                    q = st.chat_input("Message the assistant", key="chat_q") or st.session_state.pop("chat_pending", None)
-                    if q:
-                        st.session_state["chat"].append({"role": "user", "content": q})
-                        log.chat_message("user", avatar="🧑").markdown('<span class="u-msg"></span>' + _html.escape(q), unsafe_allow_html=True)
-                        snap_ctx = en.snapshot(hist_all, as_of) if as_of in set(hist_all["date"]) else en.snapshot(hist_all)
-                        ctx = assistant.context(term, fmt_day(as_of), snap_ctx, hist_all, terms)
-                        msgs = [{"role": "system", "content": assistant.SYSTEM + "\n\nDATA\n" + ctx}] + \
-                               st.session_state["chat"][-10:]
-                        with log.chat_message("assistant", avatar="✨"):
-                            try:
-                                answer = st.write_stream(assistant.stream_chat(_token, model, msgs))
-                            except Exception as exc:
-                                answer = f"The model did not answer ({type(exc).__name__}). Try again or pick another model."
-                                st.error(answer)
-                        st.session_state["chat"].append({"role": "assistant", "content": str(answer)})
+                try:
+                    log = st.container(height=420, key="ai_log", autoscroll=True)
+                except TypeError:
+                    log = st.container(height=420, key="ai_log")
+                if not st.session_state["chat"]:
+                    log.markdown('<div class="ai-empty"><span class="big">💬</span><b>Hi! Ask me about this '
+                                 'semester.</b><br>Sections, subjects, faculty, rooms, class times and trends.'
+                                 '</div>', unsafe_allow_html=True)
+                for m in st.session_state["chat"]:
+                    log.chat_message(m["role"]).markdown(
+                        ('<span class="u-msg"></span>' + _html.escape(m["content"])) if m["role"] == "user"
+                        else m["content"], unsafe_allow_html=m["role"] == "user")
+                pending = None
+                if not st.session_state["chat"]:
+                    with st.container(key="ai_hints", horizontal=True):
+                        for i, h in enumerate(HINTS):
+                            if st.button(h, key=f"hint_{i}"):
+                                pending = HINT_Q[h]
+                with st.container(key="ai_compose"):
+                    q = st.chat_input("Message", key="chat_q") or pending
+                if q:
+                    st.session_state["chat"].append({"role": "user", "content": q})
+                    log.chat_message("user").markdown('<span class="u-msg"></span>' + _html.escape(q),
+                                                      unsafe_allow_html=True)
+                    snap_ctx = en.snapshot(hist_all, as_of) if as_of in set(hist_all["date"]) else en.snapshot(hist_all)
+                    ctx = assistant.context(term, fmt_day(as_of), snap_ctx, hist_all, terms)
+                    msgs = [{"role": "system", "content": assistant.SYSTEM + "\n\nDATA\n" + ctx}] + \
+                           st.session_state["chat"][-10:]
+                    with log.chat_message("assistant"):
+                        try:
+                            answer = st.write_stream(assistant.stream_chat(_token, model, msgs))
+                        except Exception as exc:
+                            answer = f"The model did not answer ({type(exc).__name__}). Try again or pick another model."
+                            st.error(answer)
+                    st.session_state["chat"].append({"role": "assistant", "content": str(answer)})
+                with st.container(key="ai_foot"):
+                    st.markdown("Answers come from NRP-hosted models and can be wrong. Registrations count seats, "
+                                "not students.")
