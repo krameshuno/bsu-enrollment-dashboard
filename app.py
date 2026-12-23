@@ -896,7 +896,7 @@ with st.container(key="ai_fab"):
     with st.popover("💬 Ask AI"):
         with st.container(key="ai_head"):
             st.markdown(f'<p class="ai-title">AFISE assistant</p><p class="ai-sub">{term} · data as of '
-                        f'{fmt_day(as_of)} · Esc or click outside to close</p>', unsafe_allow_html=True)
+                        f'{fmt_day(as_of)} · Esc to close</p>', unsafe_allow_html=True)
         if not _token:
             st.info("The chat is not set up yet: add NRP_LLM_TOKEN to the app's secrets.")
         else:
@@ -919,9 +919,9 @@ with st.container(key="ai_fab"):
                     if c2.button("✎ New chat", key="chat_clear", width="stretch"):
                         st.session_state["chat"] = []
                 try:
-                    log = st.container(height=420, key="ai_log", autoscroll=True)
+                    log = st.container(height=290, key="ai_log", autoscroll=True)
                 except TypeError:
-                    log = st.container(height=420, key="ai_log")
+                    log = st.container(height=290, key="ai_log")
                 if not st.session_state["chat"]:
                     log.markdown('<div class="ai-empty"><span class="big">💬</span><b>Hi! Ask me about this '
                                  'semester.</b><br>Sections, subjects, faculty, rooms, class times and trends.'
