@@ -838,14 +838,19 @@ st.markdown("""<style>
 .st-key-ai_fab > div > div > button, .st-key-ai_fab button[data-testid="stPopoverButton"] {
   border-radius: 999px; padding: 12px 20px; background: linear-gradient(135deg,#4589ff,#0f62fe); color: #fff;
   border: 0; box-shadow: 0 8px 24px rgba(15,98,254,.45); font-weight: 600; font-size: 15px; }
-div[data-testid="stPopoverBody"] { width: min(520px, 94vw); max-height: 86vh; padding: 0 !important;
-  border-radius: 16px !important; overflow-y: auto; }
+div[data-testid="stPopoverBody"] { width: min(980px, 96vw) !important; max-width: 96vw !important;
+  height: 86vh; max-height: 86vh; padding: 0 !important; border-radius: 16px !important; overflow: hidden;
+  background: #171a21; }
+.st-key-ai_log { height: calc(86vh - 230px) !important; max-height: none !important; overflow-y: auto !important;
+  scroll-behavior: smooth; padding: 8px 18px; }
+.st-key-ai_log [data-testid="stChatMessage"] { max-width: 78%; font-size: 15.5px; padding: 12px 16px; }
+.st-key-ai_head .ai-back { float: right; font-size: 12.5px; opacity: .9; }
 .u-msg { display: none; }
 .st-key-ai_head { background: linear-gradient(135deg,#0f62fe,#6929c4); padding: 14px 18px 10px; color: #fff; }
 .st-key-ai_head p { margin: 0; color: #fff; }
 .st-key-ai_head .ai-title { font-size: 17px; font-weight: 700; }
 .st-key-ai_head .ai-sub { font-size: 12.5px; opacity: .85; }
-.st-key-ai_body { padding: 6px 14px 12px; }
+.st-key-ai_body { padding: 8px 18px 12px; }
 .st-key-ai_log { background: #11141a; border-radius: 12px; }
 .st-key-ai_log [data-testid="stChatMessage"] { padding: 8px 12px; border-radius: 14px; margin: 6px 4px;
   gap: 8px; max-width: 92%; line-height: 1.5; font-size: 14.5px; }
@@ -870,8 +875,10 @@ HINTS = ["Which sections are almost full?", "Which subject grew the most this we
 with st.container(key="ai_fab"):
     with st.popover("💬 Ask AI"):
         with st.container(key="ai_head"):
-            st.markdown(f'<p class="ai-title">AFISE assistant</p><p class="ai-sub">{term} · data as of '
-                        f'{fmt_day(as_of)} · answers by NRP-hosted models</p>', unsafe_allow_html=True)
+            st.markdown(f'<p class="ai-title">AFISE assistant <span class="ai-back">Press Esc, click outside, or '
+                        f'the Ask AI button to return to the dashboard</span></p><p class="ai-sub">{term} · data as '
+                        f'of {fmt_day(as_of)} · answers by NRP-hosted models · your conversation stays here while '
+                        f'you browse</p>', unsafe_allow_html=True)
         with st.container(key="ai_body"):
             if not _token:
                 st.info("The chat is not set up yet: add NRP_LLM_TOKEN to the app's secrets.")
@@ -892,7 +899,10 @@ with st.container(key="ai_fab"):
                                          label_visibility="collapsed", help="The models the NRP has running now")
                     if c2.button("New chat", key="chat_clear", width="stretch"):
                         st.session_state["chat"] = []
-                    log = st.container(height=380, key="ai_log")
+                    try:                                  # keep the newest message in view (Streamlit 1.5x+)
+                        log = st.container(height=520, key="ai_log", autoscroll=True)
+                    except TypeError:
+                        log = st.container(height=520, key="ai_log")
                     if not st.session_state["chat"]:
                         log.markdown('<div class="ai-empty"><b>Ask anything about this semester</b><br>'
                                      'sections, subjects, faculty, rooms, times and trends</div>',
