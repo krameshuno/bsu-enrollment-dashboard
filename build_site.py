@@ -138,7 +138,7 @@ def build() -> str:
         "waiting": sorted([t for t, i in terms.items() if en.tracked(t) and not i.get("available")], key=en.term_key),
         "terms_meta": {t: {k: _clean(v) for k, v in i.items()} for t, i in terms.items()},
         "terms": payload_terms, "last_run": last_run,
-        "levels": en.LEVELS, "blocks": en.TIME_BLOCKS, "weekdays": en.WEEKDAYS,
+        "app_url_chat": config.APP_URL, "levels": en.LEVELS, "blocks": en.TIME_BLOCKS, "weekdays": en.WEEKDAYS,
         "hours": en.HOURS, "hour_labels": [en.hour_label(h) for h in en.HOURS],
     }
     template = (d3charts._TEMPLATE.replace("__THEME__", json.dumps(d3charts.THEME))
@@ -219,7 +219,7 @@ const TEMPLATE = __TEMPLATE__;
 const C = __COLORS__;
 const SUBJ_COLORS = {ACCT: C.blue, BUIS: C.magenta, ECON: C.gold, FINA: C.purple, INSS: C.orange, DANL: "#009D9A", PHIS: C.gold, PHIT: C.purple};
 const TABS = ["Overview", "Growth", "Courses", "Schedule", "Rooms", "Changes", "All sections",
-              "Compare semesters", "PHIS & PHIT", "Faculty", "Data health"];
+              "Compare semesters", "PHIS & PHIT", "Faculty", "Data health", "Ask AI"];
 let state = {term: DATA.newest || (DATA.terms[0] || {}).name, subjects: Object.keys(DATA.subjects), tab: "Overview", fac: null, inclWinter: false, inclSummer: false};
 
 // ---------- formatting ----------
@@ -642,6 +642,10 @@ const RENDER = {
     hbar(box(p), ms.map(x => `${x.c}-${x.sec} (${fmt(x.e || 0)}/${fmt(x.cap || 0)})`), ms.map(x => x.e || 0), {colors: ms.map(x => SUBJ_COLORS[x.s] || C.blue), xLabel: "Registrations"});
     add(p, "p", "Each bar is one section, with registrations / seat limit. Cross-listed sections appear as separate bars.", "cap");
     if (t.dates.length >= 2) { add(p, "h2", "Registrations over time"); line(box(p), t.dates, [{label: "Registrations", color: C.blue, values: t.fac_daily[state.fac]}], {yLabel: "Registrations"}); }
+  },
+  "Ask AI"(p) {
+    add(p, "h2", "Ask about this semester");
+    add(p, "p", `The chat runs in the full dashboard, where your NRP LLM token stays private: <a href="${DATA.app_url_chat}">open Ask AI in the dashboard</a>. Pick any model the National Research Platform has running and ask questions about the semester's sections, subjects, faculty and trends. Create a token at <a href="https://nrp.ai/llmtoken">nrp.ai/llmtoken</a>.`, "cap");
   },
   "Data health"(p) {
     add(p, "h2", "Collection status"); add(p, "p", "Classes are read from Bowie State's class search every morning and night; a failed collection keeps the last good data and is retried two hours later.", "cap");

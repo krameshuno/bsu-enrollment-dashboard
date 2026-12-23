@@ -18,6 +18,7 @@ import json
 import config
 import d3charts as d3c
 import enrollment as en
+import assistant
 
 # Streamlit Cloud pulls new code without restarting Python, so a helper module imported
 # before an update can be an old copy. Reload the project modules on each run so the
@@ -25,6 +26,7 @@ import enrollment as en
 config = importlib.reload(config)
 en = importlib.reload(en)
 d3c = importlib.reload(d3c)
+assistant = importlib.reload(assistant)
 
 st.set_page_config(page_title="AFISE dashboard", page_icon="🎓", layout="wide")
 # Hide the top toolbar (share, star, edit, and GitHub links) for a cleaner public page.
@@ -172,7 +174,7 @@ def insight() -> str:
 st.info(insight())
 
 tabs = st.tabs(["Overview", "Growth", "Courses", "Schedule", "Rooms", "Changes", "All sections",
-                "Compare semesters", "PHIS & PHIT", "Faculty", "Data health"])
+                "Compare semesters", "PHIS & PHIT", "Faculty", "Data health", "Ask AI"])
 upto = en.daily_last(hist[hist["date"] <= as_of])
 n_days = upto["date"].nunique()
 
@@ -825,3 +827,59 @@ with tabs[10]:
 
 st.caption("Source: Bowie State University class search (pcs.bowiestate.edu), read once a day. "
            "A registration is one seat in one section, so a student in two of these courses counts twice.")
+
+
+# ---------------------------------------------------------------------------
+# Ask AI: questions about this semester, answered by an NRP-hosted LLM
+# ---------------------------------------------------------------------------
+with tabs[11]:
+    st.subheader("Ask about this semester")
+    st.caption("Answers come from an open-weight model hosted by the National Research Platform (NRP), given "
+               f"the data on this dashboard for {term} as of {fmt_day(as_of)}. Use your own NRP LLM token "
+               "(create one at nrp.ai/llmtoken); it is kept only for this browser session.")
+    default_token = ""
+    try:
+        default_token = st.secrets.get("NRP_LLM_TOKEN", "")
+    except Exception:
+        pass
+    tok = st.text_input("NRP LLM token", type="password", key="nrp_token",
+                        placeholder="Paste your NRP token" + (" (or leave blank to use the dashboard's)" if default_token else ""))
+    token = (tok or default_token).strip()
+    if not token:
+        st.info("Paste an NRP LLM token to choose a model and ask questions.")
+    else:
+        @st.cache_data(ttl=600, show_spinner=False)
+        def _models(tk: str) -> list[str]:
+            return assistant.list_models(tk)
+        try:
+            models = _models(token)
+        except Exception as exc:
+            models = []
+            st.error(f"Could not list the NRP models with this token ({type(exc).__name__}). Check the token.")
+        if models:
+            pref = next((m for m in models if "gpt-oss" in m), models[0])
+            model = st.selectbox("Model (the models the NRP has running now)", models, index=models.index(pref),
+                                 key="nrp_model")
+            if "chat" not in st.session_state:
+                st.session_state["chat"] = []
+            if st.button("Clear conversation", key="chat_clear"):
+                st.session_state["chat"] = []
+            for m in st.session_state["chat"]:
+                with st.chat_message(m["role"]):
+                    st.markdown(m["content"])
+            q = st.chat_input("e.g. Which ECON sections are almost full? How does Spring compare with Fall?")
+            if q:
+                st.session_state["chat"].append({"role": "user", "content": q})
+                with st.chat_message("user"):
+                    st.markdown(q)
+                snap_ctx = en.snapshot(hist_all, as_of) if as_of in set(hist_all["date"]) else en.snapshot(hist_all)
+                ctx = assistant.context(term, fmt_day(as_of), snap_ctx, hist_all, terms)
+                msgs = [{"role": "system", "content": assistant.SYSTEM + "\n\nDATA\n" + ctx}] + \
+                       st.session_state["chat"][-10:]
+                with st.chat_message("assistant"):
+                    try:
+                        answer = st.write_stream(assistant.stream_chat(token, model, msgs))
+                    except Exception as exc:
+                        answer = f"The model did not answer ({type(exc).__name__}). Try again or pick another model."
+                        st.error(answer)
+                st.session_state["chat"].append({"role": "assistant", "content": answer if isinstance(answer, str) else str(answer)})

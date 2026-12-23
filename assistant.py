@@ -1,0 +1,98 @@
+"""Ask the AFISE dashboard: a chat box backed by the NRP's hosted LLMs.
+
+The National Research Platform runs open-weight models behind an OpenAI-compatible API at
+https://ellm.nrp-nautilus.io/v1. A user brings their own NRP LLM token (from nrp.ai/llmtoken),
+picks one of the models the NRP has running, and asks questions; each question is sent with a
+compact text summary of the semester on screen, so answers come from the dashboard's numbers.
+"""
+
+from __future__ import annotations
+
+import json
+
+import pandas as pd
+import requests
+
+import enrollment as en
+
+NRP_BASE = "https://ellm.nrp-nautilus.io/v1"
+
+SYSTEM = (
+    "You answer questions about Bowie State University's AFISE course enrollment dashboard "
+    "(subjects ACCT, BUIS, ECON, FINA, INSS, DANL; PHIS and PHIT are tracked separately and are not part "
+    "of AFISE totals). Use only the data provided below. A registration is one seat taken in one "
+    "section, so a student in three courses counts three times; the class search does not publish "
+    "distinct student counts. When the data cannot answer a question, say so plainly. Be concise, and "
+    "give numbers with their semester and as-of time."
+)
+
+
+def list_models(token: str) -> list[str]:
+    r = requests.get(f"{NRP_BASE}/models", headers={"Authorization": f"Bearer {token.strip()}"}, timeout=20)
+    r.raise_for_status()
+    return sorted(m["id"] for m in r.json().get("data", []))
+
+
+def stream_chat(token: str, model: str, messages: list[dict]):
+    """Yield the answer as it is written."""
+    with requests.post(f"{NRP_BASE}/chat/completions", stream=True, timeout=180,
+                       headers={"Authorization": f"Bearer {token.strip()}", "Content-Type": "application/json"},
+                       json={"model": model, "messages": messages, "stream": True, "temperature": 0.2}) as r:
+        r.raise_for_status()
+        for line in r.iter_lines(decode_unicode=True):
+            if not line or not line.startswith("data:"):
+                continue
+            data = line[5:].strip()
+            if data == "[DONE]":
+                break
+            try:
+                delta = json.loads(data)["choices"][0]["delta"]
+            except (KeyError, IndexError, json.JSONDecodeError):
+                continue
+            if delta.get("content"):
+                yield delta["content"]
+
+
+def context(term: str, as_of: str, snap_all: pd.DataFrame, hist_all: pd.DataFrame, terms: dict) -> str:
+    """A compact, text version of what the dashboard shows for one semester."""
+    a = en.afise(snap_all)
+    t = en.totals(a)
+    lines = [f"Semester: {term}. Data as of {as_of}.",
+             f"AFISE totals: {t['enrolled']} registrations, {t['capacity']} seats, {t['sections']} sections, "
+             f"{t['courses']} courses."]
+    by = a.groupby("subject").agg(registrations=("enrolled", "sum"), seats=("capacity", "sum"),
+                                  sections=("class_nbr", "nunique"))
+    lines.append("By subject:\n" + by.to_csv())
+    ex = en.extra(snap_all)
+    if len(ex):
+        lines.append("PHIS and PHIT (not in AFISE totals):\n" +
+                     ex.groupby("subject").agg(registrations=("enrolled", "sum"), seats=("capacity", "sum"),
+                                               sections=("class_nbr", "nunique")).to_csv())
+    cols = ["subject", "course", "title", "section", "instructor", "meetings", "enrolled", "capacity",
+            "status", "units"]
+    sec = snap_all[[c for c in cols if c in snap_all]].copy()
+    sec["format"] = [en.modality(r) for r in snap_all.itertuples()]
+    lines.append("Every section (registrations = enrolled):\n" + sec.to_csv(index=False))
+    daily = en.daily_last(en.afise(hist_all)).groupby("date")["enrolled"].sum()
+    if len(daily) >= 2:
+        lines.append("AFISE registrations by collection day:\n" +
+                     "\n".join(f"{d}: {int(v)}" for d, v in daily.tail(30).items()))
+    share = en.university_share(term, hist_all)
+    if len(share):
+        r = share.iloc[-1]
+        lines.append(f"Whole university ({r['date']}): {int(r['university'])} registrations; AFISE share "
+                     f"{r['share'] * 100:.1f}%." + (f" University credit hours {int(r['uni_ch'])}, AFISE "
+                                                    f"{int(r['afise_ch'])} ({r['ch_share'] * 100:.1f}%)."
+                                                    if pd.notna(r.get("uni_ch")) else ""))
+    others = []
+    for tm in sorted(terms, key=en.term_key):
+        if tm == term:
+            continue
+        info = terms[tm]
+        if info.get("final_enrolled") is not None:
+            others.append(f"{tm}: {info['final_enrolled']} AFISE registrations (final)")
+        elif info.get("enrolled") is not None:
+            others.append(f"{tm}: {info['enrolled']} AFISE registrations (latest)")
+    if others:
+        lines.append("Other semesters on file:\n" + "\n".join(others))
+    return "\n\n".join(lines)
