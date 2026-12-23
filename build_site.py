@@ -219,7 +219,7 @@ const TEMPLATE = __TEMPLATE__;
 const C = __COLORS__;
 const SUBJ_COLORS = {ACCT: C.blue, BUIS: C.magenta, ECON: C.gold, FINA: C.purple, INSS: C.orange, DANL: "#009D9A", PHIS: C.gold, PHIT: C.purple};
 const TABS = ["Overview", "Growth", "Courses", "Schedule", "Rooms", "Changes", "All sections",
-              "Compare semesters", "PHIS & PHIT", "Faculty", "Data health", "Ask AI"];
+              "Compare semesters", "PHIS & PHIT", "Faculty", "Data health"];
 let state = {term: DATA.newest || (DATA.terms[0] || {}).name, subjects: Object.keys(DATA.subjects), tab: "Overview", fac: null, inclWinter: false, inclSummer: false};
 
 // ---------- formatting ----------
@@ -643,10 +643,6 @@ const RENDER = {
     add(p, "p", "Each bar is one section, with registrations / seat limit. Cross-listed sections appear as separate bars.", "cap");
     if (t.dates.length >= 2) { add(p, "h2", "Registrations over time"); line(box(p), t.dates, [{label: "Registrations", color: C.blue, values: t.fac_daily[state.fac]}], {yLabel: "Registrations"}); }
   },
-  "Ask AI"(p) {
-    add(p, "h2", "Ask about this semester");
-    add(p, "p", `The chat runs in the full dashboard, where your NRP LLM token stays private: <a href="${DATA.app_url_chat}">open Ask AI in the dashboard</a>. Pick any model the National Research Platform has running and ask questions about the semester's sections, subjects, faculty and trends. Create a token at <a href="https://nrp.ai/llmtoken">nrp.ai/llmtoken</a>.`, "cap");
-  },
   "Data health"(p) {
     add(p, "h2", "Collection status"); add(p, "p", "Classes are read from Bowie State's class search every morning and night; a failed collection keeps the last good data and is retried two hours later.", "cap");
     const rows = Object.entries(DATA.terms_meta).sort((a, b) => (b[1].first_seen || "").localeCompare(a[1].first_seen || "") || a[0].localeCompare(b[0]))
@@ -685,7 +681,9 @@ function init() {
   renderAll();
 }
 init();
+document.body.insertAdjacentHTML("beforeend", `<a class="ai-fab" href="${DATA.app_url_chat}" target="_blank" rel="noopener" title="Opens the full dashboard, where the chat runs">💬 Ask AI</a>`);
 </script>
+<style>.ai-fab{position:fixed;right:28px;bottom:28px;z-index:1000;background:#0f62fe;color:#fff;padding:11px 18px;border-radius:999px;font-weight:600;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.45)}</style>
 </body></html>
 """
 
