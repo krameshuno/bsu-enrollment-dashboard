@@ -837,8 +837,9 @@ st.markdown("""<style>
 .st-key-ai_fab > div > div > button, .st-key-ai_fab button[data-testid="stPopoverButton"] {
   border-radius: 999px; padding: 12px 20px; background: linear-gradient(135deg,#4589ff,#0f62fe); color: #fff;
   border: 0; box-shadow: 0 8px 24px rgba(15,98,254,.45); font-weight: 600; font-size: 15px; }
-div[data-testid="stPopoverBody"] { width: min(520px, 94vw); max-height: 82vh; padding: 0 !important;
-  border-radius: 16px !important; overflow: hidden; }
+div[data-testid="stPopoverBody"] { width: min(520px, 94vw); max-height: 86vh; padding: 0 !important;
+  border-radius: 16px !important; overflow-y: auto; }
+.u-msg { display: none; }
 .st-key-ai_head { background: linear-gradient(135deg,#0f62fe,#6929c4); padding: 14px 18px 10px; color: #fff; }
 .st-key-ai_head p { margin: 0; color: #fff; }
 .st-key-ai_head .ai-title { font-size: 17px; font-weight: 700; }
@@ -847,10 +848,10 @@ div[data-testid="stPopoverBody"] { width: min(520px, 94vw); max-height: 82vh; pa
 .st-key-ai_log { background: #11141a; border-radius: 12px; }
 .st-key-ai_log [data-testid="stChatMessage"] { padding: 8px 12px; border-radius: 14px; margin: 6px 4px;
   gap: 8px; max-width: 92%; line-height: 1.5; font-size: 14.5px; }
-.st-key-ai_log [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+.st-key-ai_log [data-testid="stChatMessage"]:has(.u-msg) {
   background: #0f62fe; color: #fff; margin-left: auto; flex-direction: row-reverse; border-bottom-right-radius: 4px; }
-.st-key-ai_log [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) p { color: #fff; }
-.st-key-ai_log [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) {
+.st-key-ai_log [data-testid="stChatMessage"]:has(.u-msg) p { color: #fff; }
+.st-key-ai_log [data-testid="stChatMessage"]:not(:has(.u-msg)) {
   background: #262a33; border-bottom-left-radius: 4px; }
 .st-key-ai_log [data-testid="stChatMessage"] table { font-size: 13px; }
 .st-key-ai_hints button { border-radius: 999px !important; font-size: 13px !important; padding: 4px 12px !important;
@@ -890,7 +891,7 @@ with st.container(key="ai_fab"):
                                          label_visibility="collapsed", help="The models the NRP has running now")
                     if c2.button("New chat", key="chat_clear", width="stretch"):
                         st.session_state["chat"] = []
-                    log = st.container(height=420, key="ai_log")
+                    log = st.container(height=380, key="ai_log")
                     if not st.session_state["chat"]:
                         log.markdown('<div class="ai-empty"><b>Ask anything about this semester</b><br>'
                                      'sections, subjects, faculty, rooms, times and trends</div>',
@@ -901,11 +902,13 @@ with st.container(key="ai_fab"):
                                 if hc[i % 2].button(h, key=f"hint_{i}", width="stretch"):
                                     st.session_state["chat_pending"] = h
                     for m in st.session_state["chat"]:
-                        log.chat_message(m["role"], avatar="🧑" if m["role"] == "user" else "✨").markdown(m["content"])
+                        log.chat_message(m["role"], avatar="🧑" if m["role"] == "user" else "✨").markdown(
+                            ('<span class="u-msg"></span>' if m["role"] == "user" else "") + m["content"],
+                            unsafe_allow_html=m["role"] == "user")
                     q = st.chat_input("Message the assistant", key="chat_q") or st.session_state.pop("chat_pending", None)
                     if q:
                         st.session_state["chat"].append({"role": "user", "content": q})
-                        log.chat_message("user", avatar="🧑").markdown(q)
+                        log.chat_message("user", avatar="🧑").markdown('<span class="u-msg"></span>' + q, unsafe_allow_html=True)
                         snap_ctx = en.snapshot(hist_all, as_of) if as_of in set(hist_all["date"]) else en.snapshot(hist_all)
                         ctx = assistant.context(term, fmt_day(as_of), snap_ctx, hist_all, terms)
                         msgs = [{"role": "system", "content": assistant.SYSTEM + "\n\nDATA\n" + ctx}] + \
