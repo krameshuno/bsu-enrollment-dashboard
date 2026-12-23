@@ -77,6 +77,9 @@ def context(term: str, as_of: str, snap_all: pd.DataFrame, hist_all: pd.DataFram
     if len(daily) >= 2:
         lines.append("AFISE registrations by collection day:\n" +
                      "\n".join(f"{d}: {int(v)}" for d, v in daily.tail(30).items()))
+    subj = en.daily_last(en.afise(hist_all)).groupby(["date", "subject"])["enrolled"].sum().unstack(fill_value=0)
+    if len(subj) >= 2:
+        lines.append("AFISE registrations by subject and collection day (last 15 days):\n" + subj.tail(15).to_csv())
     share = en.university_share(term, hist_all)
     if len(share):
         r = share.iloc[-1]

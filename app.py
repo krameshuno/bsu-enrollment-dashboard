@@ -838,10 +838,12 @@ st.markdown("""<style>
 .st-key-ai_fab > div > div > button, .st-key-ai_fab button[data-testid="stPopoverButton"] {
   border-radius: 999px; padding: 12px 20px; background: linear-gradient(135deg,#4589ff,#0f62fe); color: #fff;
   border: 0; box-shadow: 0 8px 24px rgba(15,98,254,.45); font-weight: 600; font-size: 15px; }
-div[data-testid="stPopoverBody"] { width: min(980px, 96vw) !important; max-width: 96vw !important;
-  height: 86vh; max-height: 86vh; padding: 0 !important; border-radius: 16px !important; overflow: hidden;
-  background: #171a21; }
-.st-key-ai_log { height: calc(86vh - 230px) !important; max-height: none !important; overflow-y: auto !important;
+div[data-baseweb="popover"]:has(.st-key-ai_head) { position: fixed !important; inset: 4vh auto auto 50% !important;
+  transform: translateX(-50%) !important; z-index: 1001 !important; }
+div[data-testid="stPopoverBody"]:has(.st-key-ai_head) { width: min(1000px, 96vw) !important; max-width: 96vw !important;
+  height: 88vh !important; max-height: 88vh !important; padding: 0 !important; border-radius: 16px !important;
+  overflow: hidden !important; background: #171a21; }
+.st-key-ai_log { height: calc(88vh - 250px) !important; max-height: none !important; overflow-y: auto !important;
   scroll-behavior: smooth; padding: 8px 18px; }
 .st-key-ai_log [data-testid="stChatMessage"] { max-width: 78%; font-size: 15.5px; padding: 12px 16px; }
 .st-key-ai_head .ai-back { float: right; font-size: 12.5px; opacity: .9; }
