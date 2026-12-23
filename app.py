@@ -893,7 +893,9 @@ with st.container(key="ai_fab"):
                     st.error(f"Could not reach the NRP models ({type(exc).__name__}).")
                 if models:
                     st.session_state.setdefault("chat", [])
-                    pref = next((m for m in models if "gpt-oss" in m), models[0])
+                    # A smaller, quick model first: it answers in a few seconds and handles these tables well.
+                    pref = next((m for want in ("gemma4-12b", "gemma4-small", "gemma-small", "gemma", "gpt-oss")
+                                 for m in models if m == want), models[0])
                     c1, c2 = st.columns([4, 1.3], vertical_alignment="center")
                     model = c1.selectbox("Model", models, index=models.index(pref), key="nrp_model",
                                          label_visibility="collapsed", help="The models the NRP has running now")
