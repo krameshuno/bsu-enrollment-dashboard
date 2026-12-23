@@ -85,7 +85,8 @@ def term_payload(term: str, info: dict) -> dict | None:
     cd = daily.groupby(["course", "date"])["enrolled"].sum().unstack()
     cd = cd.reindex(columns=dates[-30:])
     course_daily = {c: [_num(v) for v in row] for c, row in cd.iterrows()}
-    mine = en.faculty(daily).groupby("date")["enrolled"].sum()
+    fac = daily.assign(ins=daily["instructor"].fillna("").str.strip()).groupby(["ins", "date"])["enrolled"].sum()
+    fac_names = en.faculty_names(snap)
     payload = {
         "name": term, "slug": en.term_slug(term), "info": {k: _clean(v) for k, v in info.items()},
         "latest": latest, "prev": prev, "week": week if week != latest else None,
@@ -96,7 +97,8 @@ def term_payload(term: str, info: dict) -> dict | None:
                         if week and week != latest else {}),
         "dates": dates, "subj": subj_series, "status": status_series,
         "course_dates": dates[-30:], "course_daily": course_daily,
-        "mine_daily": [_num(mine.get(d, 0)) for d in dates],
+        "fac_names": fac_names,
+        "fac_daily": {n: [_num(fac.get((n, d), 0)) for d in dates] for n in fac_names},
     }
     share = en.university_share(term, hist)
     if len(share):
@@ -166,6 +168,10 @@ PAGE = r"""<!doctype html>
   select { background:#161616; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 10px; font:inherit; }
   .chips { display:flex; flex-wrap:wrap; gap:6px; } .chip { border:1px solid var(--line); border-radius: 14px; padding: 3px 11px; cursor:pointer; user-select:none; font-size:14px; }
   .chip.on { background: var(--blue); border-color: var(--blue); color:#fff; }
+  .faccards { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 10px; margin: 14px 0 6px; }
+  .faccard { text-align:left; background:#161b22; border:1px solid #30363d; border-radius:10px; padding:10px 12px; color:inherit; font:inherit; cursor:pointer; }
+  .faccard b { display:block; margin-bottom:3px; } .faccard span { color:#a8a8a8; font-size:13px; }
+  .faccard:hover { border-color:#78a9ff; } .faccard.on { border-color:#4589ff; background:#0f2a4d; }
   .kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap: 12px; margin: 16px 0; }
   .kpi { background: var(--panel); border-radius: 10px; padding: 12px 16px; } .kpi .l { color: var(--muted); font-size: 13px; }
   .kpi .v { font-size: 32px; font-weight: 600; } .kpi .d { font-size: 13px; color: var(--muted); }
@@ -209,8 +215,8 @@ const TEMPLATE = __TEMPLATE__;
 const C = __COLORS__;
 const SUBJ_COLORS = {ACCT: C.blue, BUIS: C.magenta, ECON: C.gold, FINA: C.purple, INSS: C.orange, DANL: "#009D9A", PHIS: C.gold, PHIT: C.purple};
 const TABS = ["Overview", "Growth", "Courses", "Schedule", "Rooms", "Changes", "All sections",
-              "Compare semesters", "PHIS & PHIT", DATA.faculty, "Data health"];
-let state = {term: DATA.newest || (DATA.terms[0] || {}).name, subjects: Object.keys(DATA.subjects), tab: "Overview", inclWinter: false, inclSummer: false};
+              "Compare semesters", "PHIS & PHIT", "Faculty", "Data health"];
+let state = {term: DATA.newest || (DATA.terms[0] || {}).name, subjects: Object.keys(DATA.subjects), tab: "Overview", fac: null, inclWinter: false, inclSummer: false};
 
 // ---------- formatting ----------
 const nf = new Intl.NumberFormat("en-US");
@@ -570,10 +576,18 @@ const RENDER = {
     add(p, "h2", "PHIS and PHIT sections");
     table(p, secs, [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "st", label: "Status"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Limit", num: true}, {k: "m", label: "Meets"}, {k: "loc", label: "Room"}]);
   },
-  [DATA.faculty](p) {
-    const t = T(), re = new RegExp(DATA.faculty_match, "i"), secs = t.sections.filter(s => re.test(s.ins));
-    add(p, "p", `Every section the class search lists for ${DATA.faculty} in ${t.name}, in any subject.`, "cap");
-    if (!secs.length) { add(p, "div", `No sections listed for ${DATA.faculty} in ${t.name}.`, "note"); return; }
+  "Faculty"(p) {
+    const t = T(), names = t.fac_names || [];
+    add(p, "p", `Every instructor the class search lists for AFISE, PHIS and PHIT sections in ${t.name}. Placeholders such as "Staff" are left out. Click a card to see the details.`, "cap");
+    const re = new RegExp(DATA.faculty_match, "i");
+    if (!names.includes(state.fac)) state.fac = names.find(n => re.test(n)) || names[0];
+    const grid = add(p, "div", "", "faccards");
+    grid.innerHTML = names.map(n => { const x = totals(t.sections.filter(s => (s.ins || "").trim() === n));
+      return `<button class="faccard${n === state.fac ? " on" : ""}" data-n="${esc(n)}"><b>${esc(n)}</b><span>${fmt(x.enrolled)} registrations · ${x.sections} section${x.sections === 1 ? "" : "s"} · ${pct(x.fill)} filled</span></button>`; }).join("");
+    grid.querySelectorAll(".faccard").forEach(b => b.onclick = () => { state.fac = b.dataset.n; p.innerHTML = ""; RENDER["Faculty"](p); });
+    const secs = t.sections.filter(s => (s.ins || "").trim() === state.fac);
+    if (!secs.length) { add(p, "div", `No sections listed for this instructor in ${t.name}.`, "note"); return; }
+    add(p, "h2", state.fac);
     const x = totals(secs), k = add(p, "div", "", "kpis");
     k.innerHTML = [["Registrations", fmt(x.enrolled), "seats taken across these sections"], ["Seats still open", fmt(Math.max(x.capacity - x.enrolled, 0)), "seats left before sections fill"], ["Seats filled", pct(x.fill), `${fmt(x.capacity)} seats`]]
       .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
@@ -591,7 +605,7 @@ const RENDER = {
     add(p, "h2", "Registrations in each class");
     hbar(box(p), ms.map(x => `${x.c}-${x.sec} (${fmt(x.e || 0)}/${fmt(x.cap || 0)})`), ms.map(x => x.e || 0), {colors: ms.map(x => SUBJ_COLORS[x.s] || C.blue), xLabel: "Registrations"});
     add(p, "p", "Each bar is one section, with registrations / seat limit. Cross-listed sections appear as separate bars.", "cap");
-    if (t.dates.length >= 2) { add(p, "h2", "Registrations over time"); line(box(p), t.dates, [{label: "Registrations", color: C.blue, values: t.mine_daily}], {yLabel: "Registrations"}); }
+    if (t.dates.length >= 2) { add(p, "h2", "Registrations over time"); line(box(p), t.dates, [{label: "Registrations", color: C.blue, values: t.fac_daily[state.fac]}], {yLabel: "Registrations"}); }
   },
   "Data health"(p) {
     add(p, "h2", "Collection status"); add(p, "p", "Classes are read from Bowie State's class search every morning and night; a failed collection keeps the last good data and is retried two hours later.", "cap");

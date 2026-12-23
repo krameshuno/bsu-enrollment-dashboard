@@ -172,7 +172,7 @@ def insight() -> str:
 st.info(insight())
 
 tabs = st.tabs(["Overview", "Growth", "Courses", "Schedule", "Rooms", "Changes", "All sections",
-                "Compare semesters", "PHIS & PHIT", config.FACULTY_NAME, "Data health"])
+                "Compare semesters", "PHIS & PHIT", "Faculty", "Data health"])
 upto = en.daily_last(hist[hist["date"] <= as_of])
 n_days = upto["date"].nunique()
 
@@ -694,12 +694,26 @@ with tabs[8]:
 # One faculty member's classes (all subjects, PHIS and PHIT included)
 # ---------------------------------------------------------------------------
 with tabs[9]:
-    mall = en.faculty(hist_all)
-    msnap = en.snapshot(mall, as_of) if len(mall) and as_of in set(mall["date"]) else (en.snapshot(mall) if len(mall) else mall)
-    st.caption(f"Every section the class search lists for {config.FACULTY_NAME} in {term}, in any subject.")
+    all_snap = en.snapshot(hist_all, as_of) if as_of in set(hist_all["date"]) else en.snapshot(hist_all)
+    names = en.faculty_names(all_snap)
+    st.caption(f"Every instructor the class search lists for AFISE, PHIS and PHIT sections in {term}. "
+               "Placeholders such as \"Staff\" are left out. Pick a card's name below to see the details.")
+    per_row = 4
+    for i in range(0, len(names), per_row):
+        cols_f = st.columns(per_row)
+        for col, nm in zip(cols_f, names[i:i + per_row]):
+            ft = en.totals(en.by_instructor(all_snap, nm))
+            with col.container(border=True):
+                st.markdown(f"**{nm}**")
+                st.markdown(f"{ft['enrolled']:,} registrations · {ft['sections']} section{'' if ft['sections'] == 1 else 's'} · {pct(ft['fill'])} filled")
+    default_i = next((i for i, n in enumerate(names) if config.FACULTY_MATCH.lower() in n.lower()), 0)
+    pick = st.selectbox("Faculty member", names, index=default_i if names else None, key="fac_pick")
+    mall = en.by_instructor(hist_all, pick) if pick else hist_all.iloc[0:0]
+    msnap = en.by_instructor(all_snap, pick) if pick else all_snap.iloc[0:0]
     if msnap.empty:
-        st.info(f"No sections listed for {config.FACULTY_NAME} in {term}.")
+        st.info(f"No sections listed for this instructor in {term}.")
     else:
+        st.subheader(pick)
         mt = en.totals(msnap)
         c1, c2, c3 = st.columns(3)
         c1.metric("Registrations", f"{mt['enrolled']:,}",

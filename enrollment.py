@@ -339,6 +339,21 @@ def faculty(df: pd.DataFrame, match: str | None = None) -> pd.DataFrame:
     return df[df["instructor"].fillna("").str.contains(match, case=False)]
 
 
+NOT_FACULTY = ("staff", "to be announced", "tba")
+
+
+def faculty_names(snap: pd.DataFrame) -> list[str]:
+    """Instructors listed in a snapshot (placeholders such as "A Staff" left out), by registrations."""
+    ins = snap["instructor"].fillna("").str.strip()
+    keep = snap[(ins != "") & ~ins.str.lower().str.contains("|".join(NOT_FACULTY))]
+    return (keep.groupby("instructor")["enrolled"].sum().sort_values(ascending=False).index.tolist())
+
+
+def by_instructor(df: pd.DataFrame, name: str) -> pd.DataFrame:
+    """Sections whose listed instructor is exactly this name."""
+    return df[df["instructor"].fillna("").str.strip() == name]
+
+
 def totals(snap: pd.DataFrame) -> dict:
     enrolled = int(snap["enrolled"].fillna(0).sum())
     capacity = int(snap["capacity"].fillna(0).sum())
