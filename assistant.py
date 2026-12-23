@@ -37,7 +37,10 @@ def stream_chat(token: str, model: str, messages: list[dict]):
     """Yield the answer as it is written."""
     with requests.post(f"{NRP_BASE}/chat/completions", stream=True, timeout=180,
                        headers={"Authorization": f"Bearer {token.strip()}", "Content-Type": "application/json"},
-                       json={"model": model, "messages": messages, "stream": True, "temperature": 0.2}) as r:
+                       json={"model": model, "messages": messages, "stream": True, "temperature": 0.2,
+                             # answer directly: no long hidden "thinking" before the reply
+                             "chat_template_kwargs": {"enable_thinking": False, "thinking": False},
+                             "reasoning_effort": "low"}) as r:
         r.raise_for_status()
         for line in r.iter_lines(decode_unicode=True):
             if not line or not line.startswith("data:"):
