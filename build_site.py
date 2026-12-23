@@ -57,7 +57,7 @@ def section_records(snap: pd.DataFrame) -> list[dict]:
             "lv": en.level(r.catalog), "blk": en.time_block(r.meetings), "d": en.meeting_days(r.meetings),
             "sch": en.is_scheduled(r.meetings), "b": building, "r": label,
             "loc": r.location if isinstance(r.location, str) else "", "sess": r.session if isinstance(r.session, str) else "",
-            "mod": en.modality(r),
+            "mod": en.modality(r), "span": en.meeting_span(r.meetings),
         })
     return out
 
@@ -139,6 +139,7 @@ def build() -> str:
         "terms_meta": {t: {k: _clean(v) for k, v in i.items()} for t, i in terms.items()},
         "terms": payload_terms, "last_run": last_run,
         "levels": en.LEVELS, "blocks": en.TIME_BLOCKS, "weekdays": en.WEEKDAYS,
+        "hours": en.HOURS, "hour_labels": [en.hour_label(h) for h in en.HOURS],
     }
     template = (d3charts._TEMPLATE.replace("__THEME__", json.dumps(d3charts.THEME))
                 .replace("__D3_URLS__", json.dumps(d3charts.D3_URLS))
@@ -452,6 +453,32 @@ const RENDER = {
     add(p, "h2", "When classes meet"); add(p, "p", "Registrations by meeting day and start time. Online and to-be-announced sections are left out.", "cap");
     const days = DATA.weekdays.filter(d => secs.some(s => s.d.includes(d)));
     heat(box(p), DATA.blocks, days, DATA.blocks.map(b => days.map(d => sum(secs.filter(s => s.blk === b && s.d.includes(d)).map(s => s.e)))), {legend: "Registrations", rowHeight: 34});
+    {
+      const plan = [...state.subjects.filter(s => DATA.subjects[s]), ...Object.keys(DATA.extra)].filter(s => t.sections.some(x => x.s === s));
+      const all = t.sections.filter(x => plan.includes(x.s) && x.span);
+      const daysP = DATA.weekdays.filter(d => all.some(x => x.d.includes(d)));
+      const grid = (keys, keyOf, day) => keys.map(k => DATA.hours.map(h => sum(all.flatMap(x => x.d.filter(d => !day || d === day)
+        .map(d => (keyOf(x, d) === k && x.span[0] < (h + 1) * 60 && x.span[1] > h * 60) ? 1 : 0)))));
+      add(p, "h2", "When each subject has classes in session");
+      add(p, "p", "Sections meeting in each hour, by subject, with PHIS and PHIT shown for planning (they are not part of the AFISE totals). Each meeting day counts once, so a Mon/Wed/Fri class adds three across the week. Dark cells are the busiest hours: placing a new section away from them, and away from the hours other subjects your students take are busy, keeps overlap low.", "cap");
+      const pick = add(p, "div", "", "cap");
+      pick.innerHTML = "Day " + ["All weekdays", ...daysP].map(d => `<label style="margin-right:10px"><input type="radio" name="sday" value="${d}" ${(state.sday || "All weekdays") === d ? "checked" : ""}> ${d}</label>`).join("");
+      const hb = box(p), busyNote = add(p, "p", "", "cap");
+      const drawH = () => {
+        hb.innerHTML = "";
+        const day = !state.sday || state.sday === "All weekdays" ? null : state.sday;
+        const v = grid(plan, x => x.s, day), keep = DATA.hours.map((_, i) => v.some(r => r[i] > 0));
+        const cols = DATA.hour_labels.filter((_, i) => keep[i]);
+        heat(hb, plan, cols, v.map(r => r.filter((_, i) => keep[i])), {legend: "Sections in session", color: C.purple, rowHeight: 34});
+        busyNote.innerHTML = "Subjects with classes in each hour: " + cols.map((c, j) => `${c} ${v.filter(r => r.filter((_, i) => keep[i])[j] > 0).length}`).join(" · ") + ". Hours where many subjects meet at once are the ones most likely to clash for students taking courses in more than one subject.";
+      };
+      pick.querySelectorAll("input").forEach(i => i.onchange = () => { state.sday = i.value; drawH(); });
+      drawH();
+      add(p, "h2", "Busiest hours across the week");
+      add(p, "p", "All of these subjects together: sections in session by day and hour.", "cap");
+      const dv = grid(daysP, (x, d) => d, null), dk = DATA.hours.map((_, i) => dv.some(r => r[i] > 0));
+      heat(box(p), daysP, DATA.hour_labels.filter((_, i) => dk[i]), dv.map(r => r.filter((_, i) => dk[i])), {legend: "Sections in session", color: C.purple, rowHeight: 34});
+    }
     add(p, "h2", "Meeting days by subject");
     heat(box(p), subj, days, subj.map(su => days.map(d => sum(secs.filter(s => s.s === su && s.d.includes(d)).map(s => s.e)))), {legend: "Registrations", rowHeight: 34});
     add(p, "h2", "Scheduled vs online or to be announced");

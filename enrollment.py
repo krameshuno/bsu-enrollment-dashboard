@@ -485,6 +485,46 @@ def start_hour(meetings) -> float | None:
     return h + int(m.group(2)) / 60
 
 
+_SPAN_RE = re.compile(r"(\d{1,2}):(\d{2})\s*([AP]M)\s*-\s*(\d{1,2}):(\d{2})\s*([AP]M)", re.I)
+HOURS = list(range(8, 22))                         # 8 AM to the 9 PM hour
+
+
+def hour_label(h: int) -> str:
+    return f"{h % 12 or 12} {'AM' if h < 12 else 'PM'}"
+
+
+def meeting_span(meetings) -> tuple[int, int] | None:
+    """Start and end of a meeting in minutes after midnight, e.g. 11:00 AM-11:50 AM -> (660, 710)."""
+    m = _SPAN_RE.search(str(meetings))
+    if not m:
+        return None
+    def mins(h, mi, ap):
+        return (int(h) % 12 + (12 if ap.upper() == "PM" else 0)) * 60 + int(mi)
+    return mins(*m.group(1, 2, 3)), mins(*m.group(4, 5, 6))
+
+
+def hour_grid(snap: pd.DataFrame, rows: list[str], day: str | None = None, by: str = "subject",
+              value: str = "sections") -> pd.DataFrame:
+    """Rows (subjects, or weekdays when by="day") x hour of day: sections in session, counting
+    each meeting day once (a Mon/Wed/Fri class counts three times across the week), or the
+    registrations in those sections when value="enrolled"."""
+    grid = pd.DataFrame(0.0, index=rows, columns=[hour_label(h) for h in HOURS])
+    for r in snap.itertuples():
+        span = meeting_span(r.meetings)
+        if span is None:
+            continue
+        days = [d for d in meeting_days(r.meetings) if day is None or d == day]
+        w = (r.enrolled if pd.notna(r.enrolled) else 0) if value == "enrolled" else 1
+        for d in days:
+            key = d if by == "day" else r.subject
+            if key not in grid.index:
+                continue
+            for h in HOURS:
+                if span[0] < (h + 1) * 60 and span[1] > h * 60:
+                    grid.loc[key, hour_label(h)] += w
+    return grid
+
+
 def time_block(meetings) -> str | None:
     h = start_hour(meetings)
     if h is None:

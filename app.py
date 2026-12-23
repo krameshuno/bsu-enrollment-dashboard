@@ -416,6 +416,34 @@ with tabs[3]:
         heat(list(grid.index), list(grid.columns), grid.values.tolist(), fmt=",.0f",
              legend_label="Registrations", high_color=d3c.BLUE, show_values="all", extremes=False, row_height=34)
 
+    st.subheader("When each subject has classes in session")
+    st.caption("Sections meeting in each hour, by subject, with PHIS and PHIT shown for planning (they are not "
+               "part of the AFISE totals). Each meeting day counts once, so a Mon/Wed/Fri class adds three across "
+               "the week. Dark cells are the busiest hours: placing a new section away from them, and away from "
+               "the hours other subjects your students take are busy, keeps overlap low.")
+    sall = en.snapshot(hist_all, as_of) if as_of in set(hist_all["date"]) else en.snapshot(hist_all)
+    plan_subjects = [s for s in list(subjects) + list(config.EXTRA_SUBJECTS) if s in set(sall["subject"])]
+    sall = sall[sall["subject"].isin(plan_subjects)]
+    days_present = [d for d in en.WEEKDAYS if any(d in en.meeting_days(m) for m in sall["meetings"])]
+    day_pick = st.radio("Day", ["All weekdays"] + days_present, horizontal=True, key="sched_day")
+    hg = en.hour_grid(sall, plan_subjects, None if day_pick == "All weekdays" else day_pick)
+    hg = hg.loc[:, hg.sum() > 0]
+    if hg.size:
+        heat(list(hg.index), list(hg.columns), hg.values.tolist(), fmt=",.0f", legend_label="Sections in session",
+             high_color=d3c.PURPLE, show_values="all", extremes=False, row_height=34)
+        busy = (hg > 0).sum()
+        st.caption("Subjects with classes in each hour: " + " · ".join(f"{h} {int(n)}" for h, n in busy.items()) +
+                   ". Hours where many subjects meet at once are the ones most likely to clash for students "
+                   "taking courses in more than one subject.")
+
+    st.subheader("Busiest hours across the week")
+    st.caption("All of these subjects together: sections in session by day and hour.")
+    dg = en.hour_grid(sall, days_present, by="day")
+    dg = dg.loc[:, dg.sum() > 0]
+    if dg.size:
+        heat(list(dg.index), list(dg.columns), dg.values.tolist(), fmt=",.0f", legend_label="Sections in session",
+             high_color=d3c.PURPLE, show_values="all", extremes=False, row_height=34)
+
     st.subheader("Meeting days by subject")
     days_grid = pd.DataFrame(0.0, index=subj.index, columns=en.WEEKDAYS)
     for r in snap.itertuples():
