@@ -853,6 +853,7 @@ div[data-testid="stPopoverBody"]:has(.st-key-ai_head) { width: min(440px, 94vw) 
 [data-testid="stLayoutWrapper"]:has(> .st-key-ai_log) { flex: 1 1 auto !important; min-height: 0 !important;
   height: auto !important; }
 .st-key-ai_log { height: 100% !important; overscroll-behavior: contain; }
+.st-key-ai_log > * { flex-shrink: 0 !important; }   /* never squeeze messages; scroll instead */
 /* keep every character visible: wrap long words and numbers, let wide tables scroll sideways */
 .st-key-ai_log [data-testid="stChatMessage"], .st-key-ai_log [data-testid="stChatMessageContent"] {
   overflow-wrap: anywhere; word-break: break-word; min-width: 0; }
