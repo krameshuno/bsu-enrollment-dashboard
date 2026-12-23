@@ -731,7 +731,7 @@ function initChat() {
     $("aiHints").innerHTML = chat.length ? "" : HINTS.map(h => `<button type="button">${h}</button>`).join("");
     $("aiHints").querySelectorAll("button").forEach(b => b.onclick = () => ask(b.textContent));
   }
-  function reset() { chat = []; log.innerHTML = ""; bubble("bot", `Hi! Ask me anything about **${state.term}** enrollment: growth, full sections, faculty, schedules or other semesters.`); hints(); }
+  function reset() { chat = []; log.innerHTML = ""; bubble("bot", `Hi! Ask me anything about AFISE enrollment in any semester (now showing **${state.term}**): growth, full sections, faculty, schedules or comparisons.`); hints(); }
   async function loadModels() {
     if (models) return;
     try {
@@ -741,10 +741,16 @@ function initChat() {
     } catch (e) { $("aiModel").innerHTML = "<option>chat unavailable</option>"; models = null; }
   }
   const ctxCache = {};
-  async function ctx() {
-    const slug = T().slug;
-    if (!ctxCache[slug]) ctxCache[slug] = await (await fetch(`ctx/${slug}.txt?v=${encodeURIComponent(DATA.generated)}`)).text();
+  async function one(slug) {
+    if (!ctxCache[slug]) ctxCache[slug] = fetch(`ctx/${slug}.txt?v=${encodeURIComponent(DATA.generated)}`).then(r => r.text()).catch(() => "");
     return ctxCache[slug];
+  }
+  async function ctx() {
+    // Every semester the page tracks, the selected one first, so questions can compare semesters.
+    const cur = T(), others = DATA.terms.filter(t => t.slug !== cur.slug);
+    const texts = await Promise.all([cur, ...others].map(t => one(t.slug)));
+    return `The dashboard currently shows ${cur.name}; questions that name no semester are about it.\n\n` +
+      texts.map((t, i) => `===== ${[cur, ...others][i].name} =====\n${t}`).join("\n\n");
   }
   async function ask(text) {
     text = (text || "").trim();

@@ -964,7 +964,18 @@ with st.container(key="ai_fab"):
                     log.chat_message("user").markdown('<span class="u-msg"></span>' + _html.escape(q),
                                                       unsafe_allow_html=True)
                     snap_ctx = en.snapshot(hist_all, as_of) if as_of in set(hist_all["date"]) else en.snapshot(hist_all)
-                    ctx = assistant.context(term, fmt_day(as_of), snap_ctx, hist_all, terms)
+                    ctx = f"The dashboard currently shows {term}; questions that name no semester are about it.\n\n" + \
+                        f"===== {term} =====\n" + assistant.context(term, fmt_day(as_of), snap_ctx, hist_all, terms)
+                    for _t in sorted(terms, key=en.term_key, reverse=True):
+                        if _t == term or not terms[_t].get("last_snapshot"):
+                            continue
+                        try:
+                            _h = en.load_history(_t)
+                            if len(_h):
+                                ctx += f"\n\n===== {_t} =====\n" + assistant.context(
+                                    _t, fmt_day(_h["date"].max()), en.snapshot(_h), _h, terms)
+                        except Exception:
+                            pass
                     msgs = [{"role": "system", "content": assistant.SYSTEM + "\n\nDATA\n" + ctx}] + \
                            st.session_state["chat"][-10:]
                     with log.chat_message("assistant"):
