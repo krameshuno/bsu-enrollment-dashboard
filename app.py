@@ -833,56 +833,89 @@ st.caption("Source: Bowie State University class search (pcs.bowiestate.edu), re
 # Ask AI: a floating chat on every page, answered by an NRP-hosted LLM
 # ---------------------------------------------------------------------------
 st.markdown("""<style>
-.st-key-ai_fab { position: fixed; right: 28px; bottom: 28px; z-index: 1000; width: auto !important; }
-.st-key-ai_fab button { border-radius: 999px; padding: 10px 18px; background: #0f62fe; color: #fff; border: 0;
-  box-shadow: 0 6px 18px rgba(0,0,0,.45); font-weight: 600; }
-div[data-testid="stPopoverBody"] { width: min(460px, 92vw); max-height: 78vh; }
+.st-key-ai_fab { position: fixed; right: 26px; bottom: 26px; z-index: 1000; width: auto !important; }
+.st-key-ai_fab > div > div > button, .st-key-ai_fab button[data-testid="stPopoverButton"] {
+  border-radius: 999px; padding: 12px 20px; background: linear-gradient(135deg,#4589ff,#0f62fe); color: #fff;
+  border: 0; box-shadow: 0 8px 24px rgba(15,98,254,.45); font-weight: 600; font-size: 15px; }
+div[data-testid="stPopoverBody"] { width: min(520px, 94vw); max-height: 82vh; padding: 0 !important;
+  border-radius: 16px !important; overflow: hidden; }
+.st-key-ai_head { background: linear-gradient(135deg,#0f62fe,#6929c4); padding: 14px 18px 10px; color: #fff; }
+.st-key-ai_head p { margin: 0; color: #fff; }
+.st-key-ai_head .ai-title { font-size: 17px; font-weight: 700; }
+.st-key-ai_head .ai-sub { font-size: 12.5px; opacity: .85; }
+.st-key-ai_body { padding: 6px 14px 12px; }
+.st-key-ai_log { background: #11141a; border-radius: 12px; }
+.st-key-ai_log [data-testid="stChatMessage"] { padding: 8px 12px; border-radius: 14px; margin: 6px 4px;
+  gap: 8px; max-width: 92%; line-height: 1.5; font-size: 14.5px; }
+.st-key-ai_log [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+  background: #0f62fe; color: #fff; margin-left: auto; flex-direction: row-reverse; border-bottom-right-radius: 4px; }
+.st-key-ai_log [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) p { color: #fff; }
+.st-key-ai_log [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) {
+  background: #262a33; border-bottom-left-radius: 4px; }
+.st-key-ai_log [data-testid="stChatMessage"] table { font-size: 13px; }
+.st-key-ai_hints button { border-radius: 999px !important; font-size: 13px !important; padding: 4px 12px !important;
+  background: #1c2b44 !important; color: #a6c8ff !important; border: 1px solid #2f4a7a !important; }
+.ai-empty { text-align: center; color: #a8a8a8; padding: 28px 12px 8px; font-size: 14px; }
+.ai-empty b { color: #e6e6e6; font-size: 15.5px; }
 </style>""", unsafe_allow_html=True)
 _token = ""
 try:
     _token = (st.secrets.get("NRP_LLM_TOKEN", "") or "").strip()
 except Exception:
     _token = ""
+HINTS = ["Which sections are almost full?", "Which subject grew the most this week?",
+         "How does this semester compare with last fall?", "Which hours have the most classes?"]
 with st.container(key="ai_fab"):
     with st.popover("💬 Ask AI"):
-        st.markdown(f"**Ask about {term}**")
-        st.caption(f"Answers come from a model hosted by the National Research Platform, given this dashboard's "
-                   f"data for {term} as of {fmt_day(as_of)}.")
-        if not _token:
-            st.info("The chat is not set up yet: add NRP_LLM_TOKEN to the app's secrets.")
-        else:
-            @st.cache_data(ttl=600, show_spinner=False)
-            def _models(tk: str) -> list[str]:
-                return assistant.list_models(tk)
-            try:
-                models = _models(_token)
-            except Exception as exc:
-                models = []
-                st.error(f"Could not reach the NRP models ({type(exc).__name__}).")
-            if models:
-                pref = next((m for m in models if "gpt-oss" in m), models[0])
-                c1, c2 = st.columns([3, 1])
-                model = c1.selectbox("Model", models, index=models.index(pref), key="nrp_model",
-                                     label_visibility="collapsed")
-                if c2.button("Clear", key="chat_clear"):
-                    st.session_state["chat"] = []
-                st.session_state.setdefault("chat", [])
-                box = st.container(height=360)
-                for m in st.session_state["chat"]:
-                    box.chat_message(m["role"]).markdown(m["content"])
-                q = st.chat_input("Ask a question, e.g. which ECON sections are almost full?", key="chat_q")
-                if q:
-                    st.session_state["chat"].append({"role": "user", "content": q})
-                    box.chat_message("user").markdown(q)
-                    snap_ctx = en.snapshot(hist_all, as_of) if as_of in set(hist_all["date"]) else en.snapshot(hist_all)
-                    ctx = assistant.context(term, fmt_day(as_of), snap_ctx, hist_all, terms)
-                    msgs = [{"role": "system", "content": assistant.SYSTEM + "\n\nDATA\n" + ctx}] + \
-                           st.session_state["chat"][-10:]
-                    with box.chat_message("assistant"):
-                        try:
-                            with st.spinner("Thinking..."):
+        with st.container(key="ai_head"):
+            st.markdown(f'<p class="ai-title">AFISE assistant</p><p class="ai-sub">{term} · data as of '
+                        f'{fmt_day(as_of)} · answers by NRP-hosted models</p>', unsafe_allow_html=True)
+        with st.container(key="ai_body"):
+            if not _token:
+                st.info("The chat is not set up yet: add NRP_LLM_TOKEN to the app's secrets.")
+            else:
+                @st.cache_data(ttl=600, show_spinner=False)
+                def _models(tk: str) -> list[str]:
+                    return assistant.list_models(tk)
+                try:
+                    models = _models(_token)
+                except Exception as exc:
+                    models = []
+                    st.error(f"Could not reach the NRP models ({type(exc).__name__}).")
+                if models:
+                    st.session_state.setdefault("chat", [])
+                    pref = next((m for m in models if "gpt-oss" in m), models[0])
+                    c1, c2 = st.columns([4, 1.3], vertical_alignment="center")
+                    model = c1.selectbox("Model", models, index=models.index(pref), key="nrp_model",
+                                         label_visibility="collapsed", help="The models the NRP has running now")
+                    if c2.button("New chat", key="chat_clear", width="stretch"):
+                        st.session_state["chat"] = []
+                    log = st.container(height=420, key="ai_log")
+                    if not st.session_state["chat"]:
+                        log.markdown('<div class="ai-empty"><b>Ask anything about this semester</b><br>'
+                                     'sections, subjects, faculty, rooms, times and trends</div>',
+                                     unsafe_allow_html=True)
+                        with log.container(key="ai_hints"):
+                            hc = st.columns(2)
+                            for i, h in enumerate(HINTS):
+                                if hc[i % 2].button(h, key=f"hint_{i}", width="stretch"):
+                                    st.session_state["chat_pending"] = h
+                    for m in st.session_state["chat"]:
+                        log.chat_message(m["role"], avatar="🧑" if m["role"] == "user" else "✨").markdown(m["content"])
+                    q = st.chat_input("Message the assistant", key="chat_q") or st.session_state.pop("chat_pending", None)
+                    if q:
+                        st.session_state["chat"].append({"role": "user", "content": q})
+                        log.chat_message("user", avatar="🧑").markdown(q)
+                        snap_ctx = en.snapshot(hist_all, as_of) if as_of in set(hist_all["date"]) else en.snapshot(hist_all)
+                        ctx = assistant.context(term, fmt_day(as_of), snap_ctx, hist_all, terms)
+                        msgs = [{"role": "system", "content": assistant.SYSTEM + "\n\nDATA\n" + ctx}] + \
+                               st.session_state["chat"][-10:]
+                        with log.chat_message("assistant", avatar="✨"):
+                            try:
                                 answer = st.write_stream(assistant.stream_chat(_token, model, msgs))
-                        except Exception as exc:
-                            answer = f"The model did not answer ({type(exc).__name__}). Try again or pick another model."
-                            st.error(answer)
-                    st.session_state["chat"].append({"role": "assistant", "content": str(answer)})
+                            except Exception as exc:
+                                answer = f"The model did not answer ({type(exc).__name__}). Try again or pick another model."
+                                st.error(answer)
+                        st.session_state["chat"].append({"role": "assistant", "content": str(answer)})
+                    st.caption("Registrations count seats, not distinct students. Answers can be wrong; check key "
+                               "numbers on the dashboard.")
