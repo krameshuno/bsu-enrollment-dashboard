@@ -844,8 +844,15 @@ st.markdown("""<style>
 div[data-baseweb="popover"]:has(.st-key-ai_head) { position: fixed !important; inset: auto 24px 84px auto !important;
   transform: none !important; z-index: 1001 !important; }
 div[data-testid="stPopoverBody"]:has(.st-key-ai_head) { width: min(440px, 94vw) !important; max-width: 94vw !important;
-  max-height: calc(100vh - 110px) !important; padding: 0 !important; border-radius: 18px !important;
-  overflow-y: auto !important; background: #1b1d22; border: 1px solid #34373e; box-shadow: 0 16px 48px rgba(0,0,0,.55); }
+  height: min(660px, calc(100vh - 108px)) !important; max-height: none !important; padding: 0 !important;
+  border-radius: 18px !important; overflow: hidden !important; display: flex !important; flex-direction: column;
+  background: #1b1d22; border: 1px solid #34373e; box-shadow: 0 16px 48px rgba(0,0,0,.55); }
+/* one scroll only: the window is a fixed-height column and the conversation takes the space left */
+[data-testid="stVerticalBlock"]:has(> [data-testid="stLayoutWrapper"] > .st-key-ai_log) { height: 100% !important;
+  flex: 1 1 auto; min-height: 0; flex-wrap: nowrap !important; gap: 0 !important; }
+[data-testid="stLayoutWrapper"]:has(> .st-key-ai_log) { flex: 1 1 auto !important; min-height: 0 !important;
+  height: auto !important; }
+.st-key-ai_log { height: 100% !important; overscroll-behavior: contain; }
 /* header */
 .st-key-ai_head { background: #0b57d0; padding: 12px 16px; gap: 2px !important; }
 .st-key-ai_head p { margin: 0; color: #fff; }
@@ -925,7 +932,8 @@ with st.container(key="ai_fab"):
                 if not st.session_state["chat"]:
                     log.markdown('<div class="ai-empty"><span class="big">💬</span><b>Hi! Ask me about this '
                                  'semester.</b><br>Sections, subjects, faculty, rooms, class times and trends.'
-                                 '</div>', unsafe_allow_html=True)
+                                 '<br><br><small>Answers come from NRP-hosted models and can be wrong. '
+                                 'Registrations count seats, not students.</small></div>', unsafe_allow_html=True)
                 for m in st.session_state["chat"]:
                     log.chat_message(m["role"]).markdown(
                         ('<span class="u-msg"></span>' + _html.escape(m["content"])) if m["role"] == "user"
@@ -953,6 +961,3 @@ with st.container(key="ai_fab"):
                             answer = f"The model did not answer ({type(exc).__name__}). Try again or pick another model."
                             st.error(answer)
                     st.session_state["chat"].append({"role": "assistant", "content": str(answer)})
-                with st.container(key="ai_foot"):
-                    st.markdown("Answers come from NRP-hosted models and can be wrong. Registrations count seats, "
-                                "not students.")
