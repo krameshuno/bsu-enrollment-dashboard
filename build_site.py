@@ -85,7 +85,8 @@ def term_payload(term: str, info: dict) -> dict | None:
     cd = daily.groupby(["course", "date"])["enrolled"].sum().unstack()
     cd = cd.reindex(columns=dates[-30:])
     course_daily = {c: [_num(v) for v in row] for c, row in cd.iterrows()}
-    fac = daily.assign(ins=daily["instructor"].fillna("").str.strip()).groupby(["ins", "date"])["enrolled"].sum()
+    fac = daily.assign(ins=daily["instructor"].fillna("").str.strip().where(~en.is_tba(daily["instructor"]), en.TBA)
+                       ).groupby(["ins", "date"])["enrolled"].sum()
     fac_names = en.faculty_names(snap)
     payload = {
         "name": term, "slug": en.term_slug(term), "info": {k: _clean(v) for k, v in info.items()},
@@ -97,7 +98,7 @@ def term_payload(term: str, info: dict) -> dict | None:
                         if week and week != latest else {}),
         "dates": dates, "subj": subj_series, "status": status_series,
         "course_dates": dates[-30:], "course_daily": course_daily,
-        "fac_names": fac_names,
+        "fac_names": fac_names, "tba": en.TBA,
         "fac_daily": {n: [_num(fac.get((n, d), 0)) for d in dates] for n in fac_names},
     }
     share = en.university_share(term, hist)
@@ -578,16 +579,20 @@ const RENDER = {
   },
   "Faculty"(p) {
     const t = T(), names = t.fac_names || [];
-    add(p, "p", `Every instructor the class search lists for AFISE, PHIS and PHIT sections in ${t.name}. Placeholders such as "Staff" are left out. Click a card to see the details.`, "cap");
+    add(p, "p", `Every instructor the class search lists for AFISE, PHIS and PHIT sections in ${t.name}. Sections listed with no named instructor ("Staff", "To Be Announced" or blank) are grouped in the TBA card. Click a card to see the details.`, "cap");
+    const TBA_RE = /staff|to be announced|\btba\b/i, isTba = s => !(s.ins || "").trim() || TBA_RE.test(s.ins);
+    const ofFac = n => t.sections.filter(s => n === t.tba ? isTba(s) : (s.ins || "").trim() === n);
     const re = new RegExp(DATA.faculty_match, "i");
     if (!names.includes(state.fac)) state.fac = names.find(n => re.test(n)) || names[0];
     const grid = add(p, "div", "", "faccards");
-    grid.innerHTML = names.map(n => { const x = totals(t.sections.filter(s => (s.ins || "").trim() === n));
+    grid.innerHTML = names.map(n => { const x = totals(ofFac(n));
       return `<button class="faccard${n === state.fac ? " on" : ""}" data-n="${esc(n)}"><b>${esc(n)}</b><span>${fmt(x.enrolled)} registrations · ${x.sections} section${x.sections === 1 ? "" : "s"} · ${pct(x.fill)} filled</span></button>`; }).join("");
     grid.querySelectorAll(".faccard").forEach(b => b.onclick = () => { state.fac = b.dataset.n; p.innerHTML = ""; RENDER["Faculty"](p); });
-    const secs = t.sections.filter(s => (s.ins || "").trim() === state.fac);
+    const secs = ofFac(state.fac);
     if (!secs.length) { add(p, "div", `No sections listed for this instructor in ${t.name}.`, "note"); return; }
     add(p, "h2", state.fac);
+    if (state.fac === t.tba) { const c = {}; secs.forEach(s => { const k = (s.ins || "").trim() || "(blank)"; c[k] = (c[k] || 0) + 1; });
+      add(p, "p", `<b>${secs.length} sections</b> have no instructor assigned yet: ${Object.entries(c).map(([k, v]) => `${esc(k)} (${v})`).join(", ")}.`); }
     const x = totals(secs), k = add(p, "div", "", "kpis");
     k.innerHTML = [["Registrations", fmt(x.enrolled), "seats taken across these sections"], ["Seats still open", fmt(Math.max(x.capacity - x.enrolled, 0)), "seats left before sections fill"], ["Seats filled", pct(x.fill), `${fmt(x.capacity)} seats`]]
       .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");

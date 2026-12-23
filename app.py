@@ -697,7 +697,8 @@ with tabs[9]:
     all_snap = en.snapshot(hist_all, as_of) if as_of in set(hist_all["date"]) else en.snapshot(hist_all)
     names = en.faculty_names(all_snap)
     st.caption(f"Every instructor the class search lists for AFISE, PHIS and PHIT sections in {term}. "
-               "Placeholders such as \"Staff\" are left out. Pick a card's name below to see the details.")
+               "Sections listed with no named instructor (\"Staff\", \"To Be Announced\" or blank) are grouped in the "
+               "TBA card. Pick a card's name below to see the details.")
     per_row = 4
     for i in range(0, len(names), per_row):
         cols_f = st.columns(per_row)
@@ -714,6 +715,10 @@ with tabs[9]:
         st.info(f"No sections listed for this instructor in {term}.")
     else:
         st.subheader(pick)
+        if pick == en.TBA:
+            labels_tba = msnap["instructor"].fillna("").str.strip().replace("", "(blank)").value_counts()
+            st.markdown(f"**{len(msnap)} sections** have no instructor assigned yet: " +
+                        ", ".join(f"{k} ({v})" for k, v in labels_tba.items()) + ".")
         mt = en.totals(msnap)
         c1, c2, c3 = st.columns(3)
         c1.metric("Registrations", f"{mt['enrolled']:,}",

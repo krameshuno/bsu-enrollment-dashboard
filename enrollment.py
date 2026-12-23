@@ -342,15 +342,27 @@ def faculty(df: pd.DataFrame, match: str | None = None) -> pd.DataFrame:
 NOT_FACULTY = ("staff", "to be announced", "tba")
 
 
+TBA = "TBA (instructor not yet assigned)"
+
+
+def is_tba(ins: pd.Series) -> pd.Series:
+    """True for sections with no named instructor: blank, "A Staff", "To Be Announced" and the like."""
+    i = ins.fillna("").str.strip()
+    return (i == "") | i.str.lower().str.contains("|".join(NOT_FACULTY))
+
+
 def faculty_names(snap: pd.DataFrame) -> list[str]:
-    """Instructors listed in a snapshot (placeholders such as "A Staff" left out), by registrations."""
-    ins = snap["instructor"].fillna("").str.strip()
-    keep = snap[(ins != "") & ~ins.str.lower().str.contains("|".join(NOT_FACULTY))]
-    return (keep.groupby("instructor")["enrolled"].sum().sort_values(ascending=False).index.tolist())
+    """Instructors listed in a snapshot, by registrations; sections with no named instructor
+    are grouped as one TBA entry at the end."""
+    keep = snap[~is_tba(snap["instructor"])]
+    names = keep.groupby("instructor")["enrolled"].sum().sort_values(ascending=False).index.tolist()
+    return names + ([TBA] if is_tba(snap["instructor"]).any() else [])
 
 
 def by_instructor(df: pd.DataFrame, name: str) -> pd.DataFrame:
-    """Sections whose listed instructor is exactly this name."""
+    """Sections whose listed instructor is exactly this name (or every unassigned section for TBA)."""
+    if name == TBA:
+        return df[is_tba(df["instructor"])]
     return df[df["instructor"].fillna("").str.strip() == name]
 
 
