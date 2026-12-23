@@ -1,0 +1,62 @@
+// AFISE dashboard chat relay (Cloudflare Worker, free plan).
+// The Firebase page cannot hold the NRP token or call the NRP API directly (the browser blocks
+// it), so it sends questions here; this Worker adds the token (a Worker secret) and passes the
+// request to NRP's OpenAI-compatible API, streaming the answer back.
+//   GET  /models -> the models NRP has running
+//   POST /chat   -> {model, messages} -> streamed chat completion (server-sent events)
+
+const NRP = "https://ellm.nrp-nautilus.io/v1";
+const ALLOWED = [
+  "https://afise-enrollment.web.app",
+  "https://afise-enrollment.firebaseapp.com",
+  "https://krameshuno.github.io",
+  "https://sriram882004-afise-enrollment-dashboard.static.hf.space",
+  "http://localhost:8765",
+];
+
+function cors(origin) {
+  return {
+    "Access-Control-Allow-Origin": ALLOWED.includes(origin) ? origin : ALLOWED[0],
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Max-Age": "86400",
+    "Vary": "Origin",
+  };
+}
+
+export default {
+  async fetch(request, env) {
+    const origin = request.headers.get("Origin") || "";
+    const h = cors(origin);
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: h });
+    if (!ALLOWED.includes(origin)) return new Response("Not allowed", { status: 403, headers: h });
+    const url = new URL(request.url);
+    const auth = { Authorization: `Bearer ${env.NRP_LLM_TOKEN}` };
+
+    if (url.pathname === "/models" && request.method === "GET") {
+      const r = await fetch(`${NRP}/models`, { headers: auth });
+      const j = await r.json().catch(() => ({}));
+      const ids = (j.data || []).map(m => m.id).sort();
+      return new Response(JSON.stringify(ids), { status: r.ok ? 200 : r.status,
+        headers: { ...h, "Content-Type": "application/json", "Cache-Control": "max-age=300" } });
+    }
+
+    if (url.pathname === "/chat" && request.method === "POST") {
+      let body;
+      try { body = await request.json(); } catch { return new Response("Bad request", { status: 400, headers: h }); }
+      const messages = (body.messages || []).slice(-12);
+      const size = JSON.stringify(messages).length;
+      if (!body.model || !messages.length || size > 120000)
+        return new Response("Bad request", { status: 400, headers: h });
+      const r = await fetch(`${NRP}/chat/completions`, {
+        method: "POST",
+        headers: { ...auth, "Content-Type": "application/json" },
+        body: JSON.stringify({ model: String(body.model), messages, stream: true, temperature: 0.2,
+          chat_template_kwargs: { enable_thinking: false, thinking: false }, reasoning_effort: "low" }),
+      });
+      return new Response(r.body, { status: r.status,
+        headers: { ...h, "Content-Type": "text/event-stream", "Cache-Control": "no-cache" } });
+    }
+    return new Response("Not found", { status: 404, headers: h });
+  },
+};

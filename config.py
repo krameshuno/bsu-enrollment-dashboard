@@ -17,6 +17,7 @@ SEARCH_URL = ("https://pcs.bowiestate.edu/psc/csprdpubsrch/EMPLOYEE/SA/c/"
               "BW_CUSTOM_SR.BW_SSR_CLSRCH_FL.GBL")
 
 APP_URL = os.environ.get("APP_URL", "https://afise-enrollment-dashboard.streamlit.app")
+CHAT_URL = os.environ.get("CHAT_URL", "")   # Cloudflare Worker chat relay for the Firebase page (set once deployed)
 HF_URL = "https://sriram882004-afise-enrollment-dashboard.static.hf.space"   # free copy on Hugging Face
 PAGES_URL = "https://krameshuno.github.io/bsu-enrollment-dashboard/"          # free copy on GitHub Pages
 FIREBASE_URL = "https://afise-enrollment.web.app"                              # free copy on Firebase Hosting

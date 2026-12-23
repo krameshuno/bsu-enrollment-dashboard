@@ -1,0 +1,159 @@
+Semester: Fall 2026. Data as of Tue, Dec 22, 2026.
+
+AFISE totals: 1764 registrations, 2676 seats, 100 sections, 56 courses.
+
+By subject:
+subject,registrations,seats,sections
+ACCT,387,524,19
+BUIS,391,506,18
+DANL,31,100,4
+ECON,511,641,23
+FINA,275,350,14
+INSS,169,555,22
+
+
+PHIS and PHIT (not in AFISE totals):
+subject,registrations,seats,sections
+PHIS,54,150,6
+PHIT,50,100,4
+
+
+Every section (registrations = enrolled):
+subject,course,title,section,instructor,meetings,enrolled,capacity,status,units,format
+ACCT,ACCT 211,Princ Of Accounting I,001,M Yomi,Tue Thu : 12:30 PM-1:45 PM,30,30,Closed,3.0,In person
+ACCT,ACCT 211,Princ Of Accounting I,002,E Osei,Mon Wed Fri : 12:00 PM-12:50 PM,27,30,Open,3.0,In person
+ACCT,ACCT 211,Princ Of Accounting I,003,E Osei,Mon Wed Fri : 1:00 PM-1:50 PM,29,30,Open,3.0,In person
+ACCT,ACCT 211,Princ Of Accounting I,004,E Osei,Tue Thu : 9:30 AM-10:45 AM,28,30,Open,3.0,In person
+ACCT,ACCT 211,Princ Of Accounting I,005,S Manyara,Mon Wed Fri : 9:00 AM-9:50 AM,27,30,Open,3.0,In person
+ACCT,ACCT 212,Princ Of Accounting II,001,S Manyara,Mon Wed Fri : 10:00 AM-10:50 AM,27,30,Open,3.0,In person
+ACCT,ACCT 212,Princ Of Accounting II,002,S Paylor,Mon Wed Fri : 11:00 AM-11:50 AM,33,34,Open,3.0,In person
+ACCT,ACCT 212,Princ Of Accounting II,003,S Manyara,Tue Thu : 11:00 AM-12:15 PM,32,30,Closed,3.0,In person
+ACCT,ACCT 212,Princ Of Accounting II,100,S Manyara,Wed : 5:00 PM-7:30 PM,30,30,Closed,3.0,In person
+ACCT,ACCT 311,Inter Accounting I,001,S Afolabi,Mon Wed Fri : 8:00 AM-8:50 AM,15,25,Open,3.0,In person
+ACCT,ACCT 312,Inter Accounting II,100,F Douglas,Mon : 5:00 PM-7:30 PM,17,25,Open,3.0,In person
+ACCT,ACCT 313,Cost Accounting,001,S Williams,Mon Wed Fri : 11:00 AM-11:50 AM,17,25,Open,3.0,In person
+ACCT,ACCT 315,Income Tax Accounting,001,E Osei,Mon Wed Fri : 10:00 AM-10:50 AM,11,25,Open,3.0,In person
+ACCT,ACCT 411,Advanced Accounting I,001,S Manyara,Mon Wed Fri : 8:00 AM-8:50 AM,9,25,Open,3.0,In person
+ACCT,ACCT 412,Advanced Accounting II,101,S Afolabi,Thu : 5:00 PM-7:30 PM,9,25,Open,3.0,In person
+ACCT,ACCT 413,Gvt & Institutional Acct,001,M Yomi,Tue Thu : 8:00 AM-9:15 AM,8,25,Open,3.0,In person
+ACCT,ACCT 415,Forensic Accounting and Fraud Examination,555,B Dadzie,Wed : 5:00 PM-7:30 PM,14,25,Open,3.0,Online
+ACCT,ACCT 417,Accounting Systems,555,S Akinyele,Tue : 5:00 PM-7:30 PM,14,25,Open,3.0,Online
+ACCT,ACCT 611,Accounting for Decision Making,555,M Yomi,Mon : 5:00 PM-7:30 PM,10,25,Open,3.0,Online
+BUIS,BUIS 260,Computer App In Business,001,H Haughton,Mon Wed Fri : 9:00 AM-9:50 AM,29,30,Open,3.0,In person
+BUIS,BUIS 260,Computer App In Business,002,H Haughton,Mon Wed Fri : 10:00 AM-10:50 AM,26,30,Open,3.0,In person
+BUIS,BUIS 260,Computer App In Business,003,H Haughton,Mon Wed Fri : 11:00 AM-11:50 AM,30,30,Closed,3.0,In person
+BUIS,BUIS 260,Computer App In Business,004,H Haughton,Tue Thu : 9:30 AM-10:45 AM,28,30,Open,3.0,In person
+BUIS,BUIS 260,Computer App In Business,005,A Zenebe,Tue Thu : 11:00 AM-12:15 PM,24,30,Open,3.0,In person
+BUIS,BUIS 305,Fundamentals of Programming and Application Development for Business,101,S Srinivasan,Mon : 5:00 PM-7:30 PM,15,25,Open,3.0,In person
+BUIS,BUIS 360,Infor Systems For Mgmt,001,H Alabsi,Tue Thu : 9:30 AM-10:45 AM,23,30,Open,3.0,In person
+BUIS,BUIS 360,Infor Systems For Mgmt,002,H Haughton,Mon Wed Fri : 1:00 PM-1:50 PM,28,30,Open,3.0,In person
+BUIS,BUIS 360,Infor Systems For Mgmt,003,D Anyiwo,To Be Announced,29,30,Open,3.0,Online
+BUIS,BUIS 360,Infor Systems For Mgmt,555,A Mangle,To Be Announced,29,30,Open,3.0,Online
+BUIS,BUIS 361,Anal Of Buad Info Systs,001,H Alabsi,Tue Thu : 11:00 AM-12:15 PM,21,30,Open,3.0,In person
+BUIS,BUIS 362,Database For Business Approval Required,121,S Srinivasan,To Be Announced,1,1,Closed,3.0,Online
+BUIS,BUIS 367,Prin of Infor Systems Security,001,A Mangle,Tue Thu : 12:30 PM-1:45 PM,26,30,Open,3.0,In person
+BUIS,BUIS 400,Special Topics in Information Systems,555,S Srinivasan,To Be Announced,30,30,Closed,3.0,Online
+BUIS,BUIS 461,Networking and Infrastructure for Business and Organization,001,S Srinivasan,Mon Wed Fri : 12:00 PM-12:50 PM,18,30,Open,3.0,In person
+BUIS,BUIS 462,Decision Science and Analytics,101,R Obeidat,Wed : 5:00 PM-7:30 PM,10,30,Open,3.0,In person
+BUIS,BUIS 463,Digital Business Innovation & Entrepreneurship,001,A Mangle,Tue Thu : 11:00 AM-12:15 PM,21,30,Open,3.0,In person
+BUIS,BUIS 475,Information Systems Proj Mgmt,101,M Sullivan,Thu : 5:00 PM-7:30 PM,3,30,Open,3.0,In person
+DANL,DANL 280,Fundamentals of Data Science and Analytics,001,R Obeidat,Mon Wed Fri : 10:00 AM-10:50 AM,20,25,Open,3.0,In person
+DANL,DANL 340,Visualization and Visual Analytics,001,R Obeidat,Mon Wed Fri : 11:00 AM-11:50 AM,6,25,Open,3.0,In person
+DANL,DANL 480,Big Data Analytics,001,A Zenebe,Tue Thu : 12:30 PM-1:45 PM,3,25,Open,3.0,In person
+DANL,DANL 490,Capstone in Data Analytics,001,R Obeidat,To Be Announced,2,25,Open,3.0,Online
+ECON,ECON 211,Principles of Macroeconomics,001,A Motameni,Tue Thu : 12:30 PM-1:45 PM,34,35,Open,3.0,In person
+ECON,ECON 211,Principles of Macroeconomics,002,L McNeil,Mon Wed Fri : 1:00 PM-1:50 PM,31,33,Open,3.0,In person
+ECON,ECON 211,Principles of Macroeconomics,003,L McNeil,Mon Wed Fri : 11:00 AM-11:50 AM,32,33,Open,3.0,In person
+ECON,ECON 211,Principles of Macroeconomics,004,T Badibanga,Tue Thu : 12:30 PM-1:45 PM,32,33,Open,3.0,In person
+ECON,ECON 211,Principles of Macroeconomics,555,J Mulusa,Mon Wed Fri : 8:00 AM-8:50 AM,34,33,Closed,3.0,Online
+ECON,ECON 212,Prin of Microeconomics,001,K Lare-Lantone,Tue Thu : 12:30 PM-1:45 PM,32,33,Open,3.0,In person
+ECON,ECON 212,Prin of Microeconomics,002,J Mulusa,Mon Wed Fri : 10:00 AM-10:50 AM,33,33,Closed,3.0,In person
+ECON,ECON 212,Prin of Microeconomics,100,E Faux,Wed : 5:00 PM-7:30 PM,30,33,Open,3.0,In person
+ECON,ECON 311,Intermediate Macroeconomics,555,L McNeil,To Be Announced,4,25,Open,3.0,Online
+ECON,ECON 321,"Money, Banking and Financial Markets",001,E Faux,Mon Wed Fri : 2:00 PM-2:50 PM,24,25,Open,3.0,In person
+ECON,ECON 321,"Money, Banking and Financial Markets",002,T Badibanga,Tue Thu : 9:30 AM-10:45 AM,24,25,Open,3.0,In person
+ECON,ECON 321,"Money, Banking and Financial Markets",101,J Mulusa,Mon : 5:00 PM-7:30 PM,4,25,Open,3.0,In person
+ECON,ECON 321,"Money, Banking and Financial Markets",555,"K Lare-Lantone, A Staff",To Be Announced; To Be Announced,37,25,Closed,3.0,Online
+ECON,ECON 351,Bus/Econ Stat I,001,E Faux,Mon Wed Fri : 11:00 AM-11:50 AM,23,25,Open,3.0,In person
+ECON,ECON 351,Bus/Econ Stat I,002,T Badibanga,Tue Thu : 11:00 AM-12:15 PM,24,25,Open,3.0,In person
+ECON,ECON 351,Bus/Econ Stat I,100,L McNeil,Wed : 5:00 PM-7:30 PM,21,25,Open,3.0,In person
+ECON,ECON 363,Economics of Developing Countries,001,L McNeil,Mon Wed Fri : 9:00 AM-9:50 AM,5,25,Open,3.0,In person
+ECON,ECON 422,Public Finance and Budgeting,001,E Faux,Tue Thu : 2:00 PM-3:15 PM,8,25,Open,3.0,In person
+ECON,ECON 423,Monetary And Fiscal Policy,100,K Lare-Lantone,Wed : 5:00 PM-7:30 PM,6,25,Open,3.0,In person
+ECON,ECON 483,Quantitative Methods Dm,001,A Ntembe,Tue Thu : 8:00 AM-9:15 AM,25,25,Closed,3.0,In person
+ECON,ECON 483,Quantitative Methods Dm,002,E Faux,Mon Wed Fri : 10:00 AM-10:50 AM,20,25,Open,3.0,In person
+ECON,ECON 483,Quantitative Methods Dm,100,T Badibanga,Wed : 5:00 PM-7:30 PM,21,25,Open,3.0,In person
+ECON,ECON 522,Public Finance,555,A Ntembe,Wed : 5:00 PM-7:30 PM,7,25,Open,3.0,Online
+FINA,FINA 222,Personal Finance,001,R Duyile,Mon Wed Fri : 8:00 AM-8:50 AM,22,25,Open,3.0,In person
+FINA,FINA 222,Personal Finance,002,T Assefa,Mon Wed Fri : 11:00 AM-11:50 AM,24,25,Open,3.0,In person
+FINA,FINA 222,Personal Finance,003,T Haque Simu,Tue Thu : 9:30 AM-10:45 AM,23,25,Open,3.0,In person
+FINA,FINA 222,Personal Finance,004,T Haque Simu,Tue Thu : 8:00 AM-9:15 AM,21,25,Open,3.0,In person
+FINA,FINA 222,Personal Finance,555,T Haque Simu,Wed : 5:00 PM-7:30 PM,22,25,Open,3.0,In person
+FINA,FINA 222,Personal Finance,556,B Toure,Tue : 5:00 PM-7:30 PM,23,25,Open,3.0,Online
+FINA,FINA 320,Principles Of Finance,001,S Sengupta,Tue Thu : 11:00 AM-12:15 PM,16,25,Open,3.0,In person
+FINA,FINA 320,Principles Of Finance,002,T Assefa,Mon Wed Fri : 10:00 AM-10:50 AM,18,25,Open,3.0,In person
+FINA,FINA 320,Principles Of Finance,003,S Sengupta,Tue Thu : 9:30 AM-10:45 AM,24,25,Open,3.0,In person
+FINA,FINA 323,Small Business Finance and Accounting,555,T Assefa,To Be Announced,25,25,Closed,3.0,Online
+FINA,FINA 421,Corp Finance,100,T Haque Simu,Mon : 5:00 PM-7:30 PM,12,25,Open,3.0,In person
+FINA,FINA 422,Investments,101,S Sengupta,Thu : 5:00 PM-7:30 PM,17,25,Open,3.0,In person
+FINA,FINA 424,Commercial Banking,001,T Assefa,Tue : 5:00 PM-7:30 PM,14,25,Open,3.0,In person
+FINA,FINA 520,Financial Management,555,S Sengupta,Wed : 7:30 PM-9:30 PM,14,25,Open,3.0,Online
+INSS,INSS 400,Introduction to Information Systems,400,A Mangle,To Be Announced,4,25,Open,3.0,Online
+INSS,INSS 400,Introduction to Information Systems,555,A Mangle,To Be Announced,1,25,Open,3.0,Online
+INSS,INSS 405,Intro To Object-Oriented Programming,191,S Srinivasan,Mon : 5:00 PM-7:30 PM,1,25,Open,3.0,In person
+INSS,INSS 515,Principles and Practices of Information Systems Development,191,D Anyiwo,Wed : 5:00 PM-7:30 PM,10,25,Open,3.0,In person
+INSS,INSS 515,Principles and Practices of Information Systems Development,400,D Anyiwo,To Be Announced,16,25,Open,3.0,Online
+INSS,INSS 530,Information Systems In Organizations,555,A Zenebe,To Be Announced,20,30,Open,3.0,Online
+INSS,INSS 538,Data Communication Systems Network,400,S Srinivasan,To Be Announced,11,25,Open,3.0,Online
+INSS,INSS 538,Data Communication Systems Network,555,S Srinivasan,To Be Announced,4,25,Open,3.0,Online
+INSS,INSS 550,Data Management,191,H Alabsi,Tue : 5:00 PM-7:30 PM,14,25,Open,3.0,In person
+INSS,INSS 550,Data Management,400,H Alabsi,To Be Announced,14,25,Open,3.0,Online
+INSS,INSS 558,Health Informatics,400,V Boateng,To Be Announced,3,25,Open,3.0,Online
+INSS,INSS 558,Health Informatics,555,V Boateng,To Be Announced,2,25,Open,3.0,Online
+INSS,INSS 635,Information Systems Security,400,A Mangle,To Be Announced,9,25,Open,3.0,Online
+INSS,INSS 635,Information Systems Security,557,A Mangle,Mon : 5:00 PM-7:30 PM,3,25,Open,3.0,In person
+INSS,INSS 662,Decision Support & Intel Systs,400,R Obeidat,To Be Announced,7,25,Open,3.0,Online
+INSS,INSS 662,Decision Support & Intel Systs,557,R Obeidat,Wed : 5:00 PM-7:30 PM,3,25,Open,3.0,In person
+INSS,INSS 675,Information Systems Project Management,400,M Sullivan,To Be Announced,16,25,Open,3.0,Online
+INSS,INSS 675,Information Systems Project Management,557,M Sullivan,Thu : 5:00 PM-7:30 PM,13,25,Open,3.0,In person
+INSS,INSS 780,Information Systems Practicum,400,A Zenebe,To Be Announced,6,25,Open,3.0,Online
+INSS,INSS 780,Information Systems Practicum,557,A Zenebe,Tue : 5:00 PM-7:30 PM,4,25,Open,3.0,In person
+INSS,INSS 788,Information Systems Practicum II,400,D Anyiwo,To Be Announced,3,25,Open,3.0,Online
+INSS,INSS 788,Information Systems Practicum II,557,D Anyiwo,Mon : 5:00 PM-7:30 PM,5,25,Open,3.0,In person
+PHIS,PHIS 361,Public Health Information Systems Analysis & Design,001,H Alabsi,Tue Thu : 11:00 AM-12:15 PM,21,25,Open,3.0,In person
+PHIS,PHIS 367,Fundamentals of Public and Population Dava Privacy and Security,101,A Mangle,Mon : 5:00 PM-7:30 PM,7,25,Open,3.0,In person
+PHIS,PHIS 410,Public Health & Clinical Classifications systems,001,S Srinivasan,Mon Wed Fri : 11:00 AM-11:50 AM,13,25,Open,3.0,In person
+PHIS,PHIS 475,Public Health Informatics Project Management,555,To Be Announced,To Be Announced,9,25,Open,3.0,Online
+PHIS,PHIS 556,Public Health Informatics,400,V Boateng,To Be Announced,3,25,Open,3.0,Online
+PHIS,PHIS 660,"Security, Privacy, Ethical and Legal Aspects in Public Health Informatics",400,A Mangle,To Be Announced,1,25,Open,3.0,Online
+PHIT,PHIT 285,Intro to Public Health Informatics and Technology,555,J Akwarandu,To Be Announced,7,25,Open,3.0,Online
+PHIT,PHIT 320,Public Health Predictive Analytics,001,R Obeidat,Fri : -; Mon Wed : 12:00 PM-12:50 PM,13,25,Open,3.0,Online
+PHIT,PHIT 480,Big Data and Analytics Public Health,001,A Zenebe,Tue Thu : 12:30 PM-1:45 PM,16,25,Open,3.0,In person
+PHIT,PHIT 485,Special Topics in PHIT,555,S Srinivasan,To Be Announced,14,25,Open,3.0,Online
+
+
+AFISE registrations by collection day:
+2026-12-16: 1765
+2026-12-17: 1764
+2026-12-18: 1764
+2026-12-19: 1764
+2026-12-20: 1764
+2026-12-21: 1764
+2026-12-22: 1764
+
+AFISE registrations by subject and collection day (last 15 days):
+date,ACCT,BUIS,DANL,ECON,FINA,INSS
+2026-12-16,387,391,31,512,275,169
+2026-12-17,387,391,31,511,275,169
+2026-12-18,387,391,31,511,275,169
+2026-12-19,387,391,31,511,275,169
+2026-12-20,387,391,31,511,275,169
+2026-12-21,387,391,31,511,275,169
+2026-12-22,387,391,31,511,275,169
+
+
+Whole university (2026-12-22): 20467 registrations; AFISE share 8.6%. University credit hours 61617, AFISE 5292 (8.6%).
+
+Other semesters on file:
+Winter 2027: 113 AFISE registrations (latest)
+Spring 2027: 1087 AFISE registrations (latest)

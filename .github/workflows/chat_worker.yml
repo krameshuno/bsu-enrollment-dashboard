@@ -1,0 +1,33 @@
+name: Deploy the chat relay (Cloudflare Worker)
+
+# Publishes chat_worker/ to Cloudflare Workers (free plan) and sets its NRP token. Needs the
+# repository secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and NRP_LLM_TOKEN.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["chat_worker/**", ".github/workflows/chat_worker.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Deploy and set the NRP token
+        working-directory: chat_worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NRP_LLM_TOKEN: ${{ secrets.NRP_LLM_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "No Cloudflare token yet; skipping."; exit 0; fi
+          npx --yes wrangler@4 deploy | tee deploy.log
+          printf '%s' "$NRP_LLM_TOKEN" | npx --yes wrangler@4 secret put NRP_LLM_TOKEN
+          grep -o 'https://[^ ]*workers.dev' deploy.log | head -1

@@ -1,0 +1,45 @@
+Semester: Winter 2027. Data as of Wed, Dec 23, 2026.
+
+AFISE totals: 113 registrations, 119 seats, 7 sections, 7 courses.
+
+By subject:
+subject,registrations,seats,sections
+BUIS,14,17,1
+ECON,82,85,5
+FINA,17,17,1
+
+
+Every section (registrations = enrolled):
+subject,course,title,section,instructor,meetings,enrolled,capacity,status,units,format
+BUIS,BUIS 360,Infor Systems For Mgmt,555,S Srinivasan,To Be Announced,14,17,Open,3.0,Online
+ECON,ECON 211,Principles of Macroeconomics,555,L McNeil,To Be Announced,16,17,Open,3.0,Online
+ECON,ECON 212,Prin of Microeconomics,555,E Faux,Mon Tue Wed Thu : 9:00 AM-12:30 PM,17,17,Closed,3.0,Online
+ECON,ECON 321,"Money, Banking and Financial Markets",555,T Badibanga,To Be Announced,11,17,Open,3.0,Online
+ECON,ECON 351,Bus/Econ Stat I,555,T Badibanga,To Be Announced,18,17,Closed,3.0,Online
+ECON,ECON 483,Quantitative Methods Dm,555,A Ntembe,To Be Announced,20,17,Closed,3.0,Online
+FINA,FINA 320,Principles Of Finance,400,S Sengupta,To Be Announced,17,17,Closed,3.0,Online
+
+
+AFISE registrations by collection day:
+2026-12-18: 111
+2026-12-19: 111
+2026-12-20: 111
+2026-12-21: 112
+2026-12-22: 113
+2026-12-23: 113
+
+AFISE registrations by subject and collection day (last 15 days):
+date,BUIS,ECON,FINA
+2026-12-18,13,81,17
+2026-12-19,13,81,17
+2026-12-20,13,81,17
+2026-12-21,13,82,17
+2026-12-22,14,82,17
+2026-12-23,14,82,17
+
+
+Whole university (2026-12-23): 739 registrations; AFISE share 15.3%. University credit hours 2296, AFISE 339 (14.8%).
+
+Other semesters on file:
+Fall 2026: 1765 AFISE registrations (final)
+Spring 2027: 1087 AFISE registrations (latest)

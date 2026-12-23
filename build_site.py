@@ -62,6 +62,19 @@ def section_records(snap: pd.DataFrame) -> list[dict]:
     return out
 
 
+def _write_ctx(term, latest, snap, hist):
+    """Save the chat's data context for this semester (fetched by the page only when someone asks)."""
+    import assistant
+    try:
+        day = pd.Timestamp(latest).strftime("%a, %b %-d, %Y")
+        txt = assistant.context(term, day, snap, hist, en.load_terms())
+    except Exception as e:  # the chat must never break the page build
+        txt = f"(context unavailable: {e})"
+    d = OUT.parent / "ctx"
+    d.mkdir(exist_ok=True)
+    (d / f"{en.term_slug(term)}.txt").write_text(txt[:110000])
+
+
 def term_payload(term: str, info: dict) -> dict | None:
     hist = en.load_history(term)
     if hist.empty:
@@ -70,6 +83,7 @@ def term_payload(term: str, info: dict) -> dict | None:
     prev = en.previous_day(hist, latest)
     week = en.day_on_or_before(hist, (pd.Timestamp(latest) - pd.Timedelta(days=7)).strftime("%Y-%m-%d"))
     snap = en.snapshot(hist, latest)
+    _write_ctx(term, latest, snap, hist)
     daily = en.daily_last(hist)
     dates = sorted(daily["date"].unique())
     by = daily.groupby(["date", "subject"])[["enrolled", "capacity"]].sum()
@@ -138,7 +152,7 @@ def build() -> str:
         "waiting": sorted([t for t, i in terms.items() if en.tracked(t) and not i.get("available")], key=en.term_key),
         "terms_meta": {t: {k: _clean(v) for k, v in i.items()} for t, i in terms.items()},
         "terms": payload_terms, "last_run": last_run,
-        "app_url_chat": config.APP_URL, "levels": en.LEVELS, "blocks": en.TIME_BLOCKS, "weekdays": en.WEEKDAYS,
+        "app_url_chat": config.APP_URL, "chat_url": getattr(config, "CHAT_URL", ""), "system": __import__("assistant").SYSTEM, "levels": en.LEVELS, "blocks": en.TIME_BLOCKS, "weekdays": en.WEEKDAYS,
         "hours": en.HOURS, "hour_labels": [en.hour_label(h) for h in en.HOURS],
     }
     template = (d3charts._TEMPLATE.replace("__THEME__", json.dumps(d3charts.THEME))
@@ -681,9 +695,122 @@ function init() {
   renderAll();
 }
 init();
-document.body.insertAdjacentHTML("beforeend", `<a class="ai-fab" href="${DATA.app_url_chat}" target="_blank" rel="noopener" title="Opens the full dashboard, where the chat runs">💬 Ask AI</a>`);
+initChat();
+function initChat() {
+  const fab = DATA.chat_url ? "" : ` href="${DATA.app_url_chat}" target="_blank" rel="noopener"`;
+  document.body.insertAdjacentHTML("beforeend", `<a class="ai-fab" id="aiFab"${fab}>💬 Ask AI</a>
+<div class="ai-pop" id="aiPop" hidden>
+  <div class="ai-head"><div><b>Ask about AFISE enrollment</b><div class="ai-sub">NRP open models · answers use this page's data · Esc to close</div></div><button id="aiX" title="Close">✕</button></div>
+  <div class="ai-tools"><select id="aiModel"><option>loading models…</option></select><button id="aiNew">✎ New chat</button></div>
+  <div class="ai-log" id="aiLog"></div>
+  <div class="ai-hints" id="aiHints"></div>
+  <form class="ai-comp" id="aiForm"><textarea id="aiQ" rows="1" placeholder="Message"></textarea><button id="aiSend" title="Send">➤</button></form>
+</div>`);
+  if (!DATA.chat_url) return;
+  const $ = id => document.getElementById(id), pop = $("aiPop"), log = $("aiLog"), q = $("aiQ");
+  const HINTS = ["Which subject grew most this week?", "Which sections are almost full?", "Compare with last semester", "How many TBA sections?"];
+  let chat = [], busy = false, models = null;
+  const PREF = ["gemma4-12b", "gemma4-small", "gemma-small", "gemma", "gpt-oss"];
+  function esc(t) { return String(t).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+  function md(t) {
+    let h = esc(t);
+    h = h.replace(/```([\s\S]*?)```/g, (m, c) => `<pre>${c}</pre>`);
+    h = h.replace(/^\s*\|(.+)\|\s*$/gm, l => "<tr>" + l.trim().slice(1, -1).split("|").map(c => /^\s*:?-{2,}:?\s*$/.test(c) ? "" : `<td>${c.trim()}</td>`).join("") + "</tr>");
+    h = h.replace(/(<tr>(?:<\/?td>|[^])*?<\/tr>\n?)+/g, m => `<table>${m.replace(/<tr><\/tr>\n?/g, "")}</table>`);
+    h = h.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>");
+    h = h.replace(/^#{1,4}\s*(.+)$/gm, "<b>$1</b>").replace(/^\s*[-*]\s+(.+)$/gm, "• $1");
+    return h.replace(/\n/g, "<br>").replace(/<\/table><br>/g, "</table>");
+  }
+  function bubble(role, text) {
+    const d = document.createElement("div");
+    d.className = "ai-msg " + (role === "user" ? "me" : "bot");
+    d.innerHTML = role === "user" ? esc(text) : md(text);
+    log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+  }
+  function hints() {
+    $("aiHints").innerHTML = chat.length ? "" : HINTS.map(h => `<button type="button">${h}</button>`).join("");
+    $("aiHints").querySelectorAll("button").forEach(b => b.onclick = () => ask(b.textContent));
+  }
+  function reset() { chat = []; log.innerHTML = ""; bubble("bot", `Hi! Ask me anything about **${state.term}** enrollment: growth, full sections, faculty, schedules or other semesters.`); hints(); }
+  async function loadModels() {
+    if (models) return;
+    try {
+      models = await (await fetch(DATA.chat_url + "/models")).json();
+      const best = PREF.find(m => models.includes(m)) || models[0];
+      $("aiModel").innerHTML = models.map(m => `<option${m === best ? " selected" : ""}>${m}</option>`).join("");
+    } catch (e) { $("aiModel").innerHTML = "<option>chat unavailable</option>"; models = null; }
+  }
+  const ctxCache = {};
+  async function ctx() {
+    const slug = T().slug;
+    if (!ctxCache[slug]) ctxCache[slug] = await (await fetch(`ctx/${slug}.txt?v=${encodeURIComponent(DATA.generated)}`)).text();
+    return ctxCache[slug];
+  }
+  async function ask(text) {
+    text = (text || "").trim();
+    if (!text || busy) return;
+    busy = true; $("aiSend").disabled = true; q.value = ""; q.style.height = "";
+    chat.push({ role: "user", content: text }); bubble("user", text); hints();
+    const out = bubble("bot", ""); out.innerHTML = '<span class="ai-dots"><i></i><i></i><i></i></span>';
+    let answer = "";
+    try {
+      const sys = DATA.system + "\n\nDATA\n" + await ctx();
+      const r = await fetch(DATA.chat_url + "/chat", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ model: $("aiModel").value, messages: [{ role: "system", content: sys }, ...chat.slice(-8)] }) });
+      if (!r.ok) throw new Error("the model service answered " + r.status);
+      const rd = r.body.getReader(), dec = new TextDecoder(); let buf = "";
+      for (;;) {
+        const { done, value } = await rd.read(); if (done) break;
+        buf += dec.decode(value, { stream: true });
+        const lines = buf.split("\n"); buf = lines.pop();
+        for (const l of lines) {
+          if (!l.startsWith("data:")) continue;
+          const p = l.slice(5).trim(); if (p === "[DONE]") continue;
+          try { const dl = JSON.parse(p).choices?.[0]?.delta?.content; if (dl) { answer += dl; out.innerHTML = md(answer); log.scrollTop = log.scrollHeight; } } catch (e) {}
+        }
+      }
+      if (!answer) answer = "_The model returned no answer. Try another model._";
+    } catch (e) { answer = "Sorry, I couldn't reach the model (" + e.message + "). Try again or pick another model."; }
+    out.innerHTML = md(answer); chat.push({ role: "assistant", content: answer });
+    busy = false; $("aiSend").disabled = false; log.scrollTop = log.scrollHeight; q.focus();
+  }
+  const open = v => { pop.hidden = !v; if (v) { loadModels(); if (!log.children.length) reset(); q.focus(); } };
+  $("aiFab").onclick = e => { e.preventDefault(); open(pop.hidden); };
+  $("aiX").onclick = () => open(false);
+  $("aiNew").onclick = reset;
+  document.addEventListener("keydown", e => { if (e.key === "Escape") open(false); });
+  $("aiForm").onsubmit = e => { e.preventDefault(); ask(q.value); };
+  q.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(q.value); } });
+  q.addEventListener("input", () => { q.style.height = ""; q.style.height = Math.min(q.scrollHeight, 120) + "px"; });
+}
 </script>
-<style>.ai-fab{position:fixed;right:28px;bottom:28px;z-index:1000;background:#0f62fe;color:#fff;padding:11px 18px;border-radius:999px;font-weight:600;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.45)}</style>
+<style>
+.ai-fab{position:fixed;right:28px;bottom:28px;z-index:1001;background:#0f62fe;color:#fff;padding:11px 18px;border-radius:999px;font-weight:600;text-decoration:none;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.ai-pop{position:fixed;right:24px;bottom:84px;z-index:1000;width:min(460px,calc(100vw - 32px));height:min(660px,calc(100vh - 108px));display:flex;flex-direction:column;background:#161616;color:#f4f4f4;border:1px solid #393939;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.55);overflow:hidden;font-size:14.5px}
+.ai-pop[hidden]{display:none}
+.ai-head{display:flex;justify-content:space-between;align-items:flex-start;padding:14px 16px 8px}
+.ai-sub{font-size:12px;color:#a8a8a8;margin-top:2px}
+.ai-head button{background:none;border:0;color:#c6c6c6;font-size:16px;cursor:pointer}
+.ai-tools{display:flex;gap:8px;padding:0 16px 10px;border-bottom:1px solid #2a2a2a}
+.ai-tools select{flex:1;background:#262626;color:#f4f4f4;border:1px solid #393939;border-radius:8px;padding:6px}
+.ai-tools button,.ai-hints button{background:#262626;color:#f4f4f4;border:1px solid #393939;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px}
+.ai-log{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:14px 14px 6px;display:flex;flex-direction:column;gap:8px}
+.ai-msg{max-width:84%;padding:9px 13px;border-radius:18px;line-height:1.45;overflow-wrap:anywhere;flex-shrink:0}
+.ai-msg.me{align-self:flex-end;background:#0f62fe;color:#fff;border-bottom-right-radius:5px;white-space:pre-wrap}
+.ai-msg.bot{align-self:flex-start;background:#2a2a2a;border-bottom-left-radius:5px}
+.ai-msg table{border-collapse:collapse;margin:6px 0;font-size:13px;display:block;overflow-x:auto}
+.ai-msg td{border:1px solid #444;padding:3px 7px}
+.ai-msg pre{white-space:pre-wrap;background:#1c1c1c;padding:6px;border-radius:6px}
+.ai-hints{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}
+.ai-comp{display:flex;gap:8px;align-items:flex-end;padding:10px 12px 12px;border-top:1px solid #2a2a2a}
+.ai-comp textarea{flex:1;resize:none;background:#262626;color:#f4f4f4;border:1px solid #393939;border-radius:18px;padding:9px 14px;font:inherit;max-height:120px}
+.ai-comp button{background:#0f62fe;color:#fff;border:0;border-radius:50%;width:38px;height:38px;cursor:pointer}
+.ai-comp button:disabled{opacity:.5}
+.ai-dots i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#a8a8a8;animation:aid 1s infinite}
+.ai-dots i:nth-child(2){animation-delay:.15s}.ai-dots i:nth-child(3){animation-delay:.3s}
+@keyframes aid{0%,80%,100%{opacity:.3}40%{opacity:1}}
+</style>
+
 </body></html>
 """
 
