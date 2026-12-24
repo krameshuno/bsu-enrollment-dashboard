@@ -47,7 +47,7 @@ Spring 2027,ART,404,1327,1,Lecture,Mon Wed : 10:30 AM-11:45 AM,3.0,0,25
 Spring 2027,ART,405,1328,101,Lecture,Mon Wed : 1:00 PM-2:15 PM,3.0,10,18
 Spring 2027,ART,453,1329,555,Lecture,Mon Wed : 9:00 AM-10:50 AM,3.0,5,25
 Spring 2027,ART,491,2181,555,Studio,To Be Announced,1.0,4,25
-Spring 2027,ART,498,2369,555,Studio,Mon : 4:00 PM-7:40 PM,3.0,5,20
+Spring 2027,ART,498,2369,555,Studio,Mon : 4:00 PM-7:40 PM,3.0,6,20
 Spring 2027,BIOL,101,2579,1,Lecture/Lab,Wed : 10:00 AM-11:50 AM; Tue Thu : 9:00 AM-10:15 AM,4.0,6,26
 Spring 2027,BIOL,101,1956,400,Lecture/Lab,To Be Announced,4.0,48,50
 Spring 2027,BIOL,101,1957,555,Lecture/Lab,To Be Announced,4.0,50,50
@@ -61,7 +61,7 @@ Spring 2027,BIOL,102,2322,6,Lecture/Lab,Thu : 4:30 PM-6:00 PM; Tue : 4:30 PM-7:0
 Spring 2027,BIOL,102,1964,101,Lecture/Lab,Tue : 5:00 PM-6:50 PM; Mon Wed : 5:00 PM-6:15 PM,4.0,25,25
 Spring 2027,BIOL,102,2323,400,Lecture/Lab,To Be Announced,4.0,0,25
 Spring 2027,BIOL,103,1965,1,Lecture/Lab,Thu : 8:30 AM-10:30 AM; Mon Wed : 12:00 PM-1:15 PM,4.0,8,25
-Spring 2027,BIOL,103,1966,2,Lecture/Lab,Thu : 12:00 PM-1:50 PM; Mon Wed : 1:25 PM-2:40 PM,4.0,21,25
+Spring 2027,BIOL,103,1966,2,Lecture/Lab,Thu : 12:00 PM-1:50 PM; Mon Wed : 1:25 PM-2:40 PM,4.0,22,25
 Spring 2027,BIOL,103,1967,101,Lecture/Lab,Thu : 5:00 PM-6:50 PM; Mon Wed : 5:00 PM-6:15 PM,4.0,12,25
 Spring 2027,BIOL,105,1968,1,Lecture/Lab,Thu : 10:30 AM-12:20 PM; Tue : 10:30 AM-1:00 PM,4.0,7,25
 Spring 2027,BIOL,105,1969,2,Lecture/Lab,Thu : 5:00 PM-6:50 PM; Wed : 10:30 AM-1:00 PM,4.0,12,25
@@ -71,7 +71,7 @@ Spring 2027,BIOL,203,1971,556,Lecture,To Be Announced,3.0,40,40
 Spring 2027,BIOL,203,1972,557,Lecture,To Be Announced,3.0,40,40
 Spring 2027,BIOL,203,1973,558,Lecture,To Be Announced,3.0,39,40
 Spring 2027,BIOL,209,1974,1,Lecture/Lab,Wed : 12:30 PM-2:20 PM; Tue Thu : 11:00 AM-12:15 PM,4.0,13,25
-Spring 2027,BIOL,209,1975,2,Lecture/Lab,Wed : 2:45 PM-4:35 PM; Tue Thu : 12:30 PM-1:45 PM,4.0,24,25
+Spring 2027,BIOL,209,1975,2,Lecture/Lab,Wed : 2:45 PM-4:35 PM; Tue Thu : 12:30 PM-1:45 PM,4.0,23,25
 Spring 2027,BIOL,209,1976,3,Lecture/Lab,Fri : 3:00 PM-4:50 PM; Mon Wed : 3:15 PM-4:30 PM,4.0,14,25
 Spring 2027,BIOL,210,1977,555,Lecture/Lab,To Be Announced,4.0,4,25
 Spring 2027,BIOL,301,1978,555,Lecture,To Be Announced,3.0,16,30
@@ -529,7 +529,7 @@ Spring 2027,FINA,421,2107,1,Lecture,Thu : 5:00 PM-7:30 PM,3.0,4,25
 Spring 2027,FINA,422,2108,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,5,25
 Spring 2027,FINA,424,2109,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,7,25
 Spring 2027,FINA,520,2096,555,Lecture,Thu : 7:30 PM-10:00 PM,3.0,6,25
-Spring 2027,FREN,101,1796,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,13,25
+Spring 2027,FREN,101,1796,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,14,25
 Spring 2027,FREN,102,1797,1,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,5,25
 Spring 2027,FREN,202,1798,555,Lecture,Tue : 5:00 PM-7:30 PM,3.0,2,25
 Spring 2027,FRSE,101,1136,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,39,40
@@ -671,7 +671,7 @@ Spring 2027,MATH,127,2410,1,Lecture,Tue Thu : 3:30 PM-4:50 PM,3.0,1,25
 Spring 2027,MATH,127,1832,3,Lecture,Mon Wed : 12:30 PM-1:50 PM,3.0,2,25
 Spring 2027,MATH,127,2417,171,Lecture,Tue Thu : 5:00 PM-7:40 PM,3.0,0,25
 Spring 2027,MATH,127,1840,187,Lecture,To Be Announced; Mon Wed : 12:30 PM-1:50 PM,3.0,3,25
-Spring 2027,MATH,127,1833,555,Lecture,To Be Announced,3.0,4,25
+Spring 2027,MATH,127,1833,555,Lecture,To Be Announced,3.0,5,25
 Spring 2027,MATH,127,1842,556,Lecture,To Be Announced,3.0,5,25
 Spring 2027,MATH,128,1844,171,Lecture,Mon Wed : 2:00 PM-4:40 PM,3.0,5,25
 Spring 2027,MATH,129,1845,171,Lecture,Mon Wed : 5:00 PM-8:20 PM,4.0,12,25
@@ -705,7 +705,7 @@ Spring 2027,MGMT,101,1055,5,Lecture,Tue Thu : 11:00 AM-12:00 PM,3.0,30,30
 Spring 2027,MGMT,101,1057,8,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,30,30
 Spring 2027,MGMT,101,1058,9,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,9,30
 Spring 2027,MGMT,241,1059,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,31,30
-Spring 2027,MGMT,241,1060,101,Lecture,Mon Wed Fri : 5:00 PM-5:50 PM,3.0,12,30
+Spring 2027,MGMT,241,1060,101,Lecture,Mon Wed Fri : 5:00 PM-5:50 PM,3.0,13,30
 Spring 2027,MGMT,241,1061,102,Lecture,Mon Wed : 8:00 AM-10:50 AM,3.0,14,30
 Spring 2027,MGMT,241,1062,555,Lecture,To Be Announced,3.0,30,30
 Spring 2027,MGMT,256,1063,1,Lecture,Tue Thu : 5:00 PM-7:50 PM,3.0,16,30
