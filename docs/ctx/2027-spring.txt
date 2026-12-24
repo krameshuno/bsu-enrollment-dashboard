@@ -155,7 +155,7 @@ date,ACCT,BUIS,DANL,ECON,FINA,INSS
 2026-12-23,274,242,32,337,134,68
 
 
-Whole university (2026-12-23): 12846 registrations; AFISE share 8.5%. University credit hours 39164, AFISE 3261 (8.3%).
+Whole university (2026-12-23): 12849 registrations; AFISE share 8.5%. University credit hours 39173, AFISE 3261 (8.3%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
