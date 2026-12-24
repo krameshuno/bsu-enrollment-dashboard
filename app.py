@@ -727,7 +727,10 @@ with tabs[8]:
 # ---------------------------------------------------------------------------
 with tabs[9]:
     all_snap = en.snapshot(hist_all, as_of) if as_of in set(hist_all["date"]) else en.snapshot(hist_all)
-    names = en.faculty_names(all_snap)
+    # Only the subjects picked above; PHIS and PHIT are included while every AFISE subject is picked.
+    _keep = set(subjects) | (set(config.EXTRA_SUBJECTS) if set(config.SUBJECTS) <= set(subjects) else set())
+    all_snap = all_snap[all_snap["subject"].isin(_keep)]
+    names = en.faculty_names(all_snap) if len(all_snap) else []
     st.caption(f"Every instructor the class search lists for AFISE, PHIS and PHIT sections in {term}. "
                "Sections listed with no named instructor (\"Staff\", \"To Be Announced\" or blank) are grouped in the "
                "TBA card. Pick a card's name below to see the details.")
@@ -743,7 +746,7 @@ with tabs[9]:
                 st.caption(" · ".join(f"{v} {k.lower()}" for k, v in mc.items()))
     default_i = next((i for i, n in enumerate(names) if config.FACULTY_MATCH.lower() in n.lower()), 0)
     pick = st.selectbox("Faculty member", names, index=default_i if names else None, key="fac_pick")
-    mall = en.by_instructor(hist_all, pick) if pick else hist_all.iloc[0:0]
+    mall = en.by_instructor(hist_all[hist_all["subject"].isin(_keep)], pick) if pick else hist_all.iloc[0:0]
     msnap = en.by_instructor(all_snap, pick) if pick else all_snap.iloc[0:0]
     if msnap.empty:
         st.info(f"No sections listed for this instructor in {term}.")

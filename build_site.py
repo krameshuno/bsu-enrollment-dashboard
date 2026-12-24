@@ -622,10 +622,13 @@ const RENDER = {
     table(p, secs, [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "ins2", label: "Instructor"}, {k: "st", label: "Status"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Limit", num: true}, {k: "m", label: "Meets"}, {k: "loc", label: "Room"}]);
   },
   "Faculty"(p) {
-    const t = T(), names = t.fac_names || [];
+    const t = T(), allSel = Object.keys(DATA.subjects).every(x => state.subjects.includes(x));
+    // Only the subjects picked above; PHIS and PHIT are included while every AFISE subject is picked.
+    const inSel = s => state.subjects.includes(s.s) || (allSel && DATA.extra[s.s]);
     add(p, "p", `Every instructor the class search lists for AFISE, PHIS and PHIT sections in ${t.name}. Sections listed with no named instructor ("Staff", "To Be Announced" or blank) are grouped in the TBA card. Click a card to see the details.`, "cap");
     const TBA_RE = /staff|to be announced|\btba\b/i, isTba = s => !(s.ins || "").trim() || TBA_RE.test(s.ins);
-    const ofFac = n => t.sections.filter(s => n === t.tba ? isTba(s) : (s.ins || "").trim() === n);
+    const ofFac = n => t.sections.filter(s => inSel(s) && (n === t.tba ? isTba(s) : (s.ins || "").trim() === n));
+    const names = (t.fac_names || []).filter(n => ofFac(n).length);
     const re = new RegExp(DATA.faculty_match, "i");
     if (!names.includes(state.fac)) state.fac = names.find(n => re.test(n)) || names[0];
     const grid = add(p, "div", "", "faccards");
