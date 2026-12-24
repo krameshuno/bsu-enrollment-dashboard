@@ -58,6 +58,39 @@ def _answers(token: str, model: str) -> bool:
         return False
 
 
+def university_schedule(term: str) -> list[str]:
+    """The University schedule tab as text: sections in session by day and hour for every subject."""
+    usec = en.load_university_sections(term)
+    if usec.empty:
+        return []
+    ug, order = en.university_groups(usec)
+    timed = ug[ug["meetings"].map(lambda m: en.meeting_span(m) is not None)]
+    days = [d for d in en.WEEKDAYS if any(d in en.meeting_days(m) for m in timed["meetings"])]
+    per_day = {d: int(sum(d in en.meeting_days(m) for m in timed["meetings"])) for d in days}
+    dg = en.hour_grid(timed, days, by="day")
+    dg = dg.loc[:, dg.sum() > 0]
+    gg = en.hour_grid(timed, order, by="group")
+    gg = gg.loc[:, gg.sum() > 0]
+    gd = pd.DataFrame({d: [int(sum(d in en.meeting_days(m) for m in timed[timed["group"] == g]["meetings"]))
+                           for g in order] for d in days}, index=order)
+    tot = dg.sum()
+    af = gg.loc[en.UNI_AFISE] if en.UNI_AFISE in gg.index else tot * 0
+    share = (af.reindex(tot.index).fillna(0) / tot.replace(0, 1) * 100).round(1)
+    busiest = max(per_day, key=per_day.get) if per_day else ""
+    return [
+        f"UNIVERSITY SCHEDULE TAB ({term}, every subject at Bowie State, latest collection): "
+        f"{usec['class_nbr'].nunique()} sections in {usec['subject'].nunique()} subjects; "
+        f"{timed['class_nbr'].nunique()} have set meeting times, the rest are online or to be announced.",
+        "University sections meeting on each weekday (precomputed; a Mon/Wed class counts on both days): " +
+        ", ".join(f"{d} {n}" for d, n in per_day.items()) + f". The busiest day is {busiest}.",
+        "University sections in session by day and hour (precomputed):\n" + dg.astype(int).to_csv(),
+        "Sections meeting on each weekday by subject group (AFISE is one group; precomputed):\n" + gd.to_csv(),
+        "Sections in session by subject group and hour, all weekdays together (precomputed):\n" + gg.astype(int).to_csv(),
+        "AFISE share of university sections in session, by hour (percent): " +
+        ", ".join(f"{h} {v}%" for h, v in share.items()) + ".",
+    ]
+
+
 def list_models(token: str) -> list[str]:
     """NRP chat models that answer right now (all listed models if none pass the test)."""
     from concurrent.futures import ThreadPoolExecutor
@@ -131,6 +164,18 @@ def context(term: str, as_of: str, snap_all: pd.DataFrame, hist_all: pd.DataFram
                                           courses=("course", lambda x: ", ".join(sorted(set(x)))))
     lines.append("AFISE instructors ranked by registrations (precomputed; TBA sections excluded):\n" +
                  ins.sort_values("registrations", ascending=False).to_csv())
+    # Every instructor across all the dashboard's subjects (AFISE plus PHIS and PHIT), as on the Faculty tab
+    allsec = snap_all.assign(format=[en.modality(r) for r in snap_all.itertuples()])
+    allsec = allsec[~en.is_tba(allsec["instructor"])]
+    if len(allsec):
+        fa = allsec.groupby("instructor").agg(registrations=("enrolled", "sum"), sections=("class_nbr", "nunique"),
+                                              online=("format", lambda x: int((x == "Online").sum())),
+                                              in_person=("format", lambda x: int((x == "In person").sum())),
+                                              subjects=("subject", lambda x: ", ".join(sorted(set(x)))),
+                                              courses=("course", lambda x: ", ".join(sorted(set(x)))))
+        lines.append("Faculty tab: every instructor across AFISE, PHIS and PHIT (precomputed; use this for questions "
+                     "about one instructor's total load or all their classes):\n" +
+                     fa.sort_values("registrations", ascending=False).to_csv())
     ex = en.extra(snap_all)
     if len(ex):
         lines.append("PHIS and PHIT (not in AFISE totals):\n" +
@@ -156,6 +201,7 @@ def context(term: str, as_of: str, snap_all: pd.DataFrame, hist_all: pd.DataFram
     subj = en.daily_last(en.afise(hist_all)).groupby(["date", "subject"])["enrolled"].sum().unstack(fill_value=0)
     if len(subj) >= 2:
         lines.append("AFISE registrations by subject and collection day (last 15 days):\n" + subj.tail(15).to_csv())
+    lines += university_schedule(term)
     share = en.university_share(term, hist_all)
     if len(share):
         r = share.iloc[-1]
