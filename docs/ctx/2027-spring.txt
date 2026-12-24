@@ -1,12 +1,12 @@
 Semester: Spring 2027. Data as of Thu, Dec 24, 2026. Classes run 2027-01-25 to 2027-05-10.
 
-AFISE totals: 1087 registrations, 2525 seats, 101 sections, 54 courses.
+AFISE totals: 1086 registrations, 2525 seats, 101 sections, 54 courses.
 
-Open sections 84, closed (full) sections 17, seats still open 1438, fill 43.0%, average registrations per section 10.8.
+Open sections 85, closed (full) sections 16, seats still open 1439, fill 43.0%, average registrations per section 10.8.
 
 By subject (precomputed; use these instead of adding up rows):
 subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
-ACCT,274,500,20,6,2,18,0,54.8,226
+ACCT,273,500,20,5,2,18,0,54.6,227
 BUIS,242,325,13,5,3,9,0,74.5,83
 DANL,32,75,3,0,0,2,2,42.7,43
 ECON,337,700,28,6,5,23,10,48.1,363
@@ -19,13 +19,13 @@ Sections by format: In person 65, Online 29, Hybrid 7. Sections with no instruct
 Undergraduate (course numbers below 500) and graduate (500 and above):
 level,registrations,sections
 Graduate,81,24
-Undergraduate,1006,77
+Undergraduate,1005,77
 
 
 Courses ranked by registrations (precomputed):
 course,title,registrations,seats,sections
 ECON 211,Principles of Macroeconomics,104,150,6
-ACCT 212,Princ Of Accounting II,98,100,4
+ACCT 212,Princ Of Accounting II,97,100,4
 ACCT 211,Princ Of Accounting I,90,125,5
 ECON 212,Prin of Microeconomics,77,75,3
 BUIS 360,Infor Systems For Mgmt,70,75,3
@@ -83,7 +83,7 @@ INSS 785,Special Topics,0,50,2
 AFISE instructors ranked by registrations (precomputed; TBA sections excluded):
 instructor,registrations,sections,online,courses
 H Haughton,88,4,0,"BUIS 260, BUIS 360"
-E Osei,84,4,0,"ACCT 211, ACCT 212, ACCT 312"
+E Osei,83,4,0,"ACCT 211, ACCT 212, ACCT 312"
 H Alabsi,62,3,2,"BUIS 360, INSS 540"
 A Mangle,58,7,5,"BUIS 463, INSS 573, INSS 778"
 L McNeil,56,4,0,"ECON 211, ECON 341, ECON 351, ECON 422"
@@ -127,7 +127,7 @@ ACCT,ACCT 211,Princ Of Accounting I,003,S Paylor,Mon Wed Fri : 11:00 AM-11:50 AM
 ACCT,ACCT 211,Princ Of Accounting I,004,S Manyara,Mon Wed Fri : 10:00 AM-10:50 AM,TBA,10,25,,Open,3.0,In person
 ACCT,ACCT 211,Princ Of Accounting I,005,S Manyara,Tue : 8:00 AM-10:30 AM,TBA,5,25,,Open,3.0,In person
 ACCT,ACCT 212,Princ Of Accounting II,001,S Manyara,Mon Wed Fri : 12:00 PM-12:50 PM,TBA,23,25,,Open,3.0,In person
-ACCT,ACCT 212,Princ Of Accounting II,002,E Osei,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,25,25,,Closed,3.0,In person
+ACCT,ACCT 212,Princ Of Accounting II,002,E Osei,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,24,25,,Open,3.0,In person
 ACCT,ACCT 212,Princ Of Accounting II,003,E Osei,Tue Thu : 12:30 PM-1:45 PM,TBA,25,25,,Closed,3.0,In person
 ACCT,ACCT 212,Princ Of Accounting II,004,B Mcneal,Mon Wed Fri : 9:00 AM-9:50 AM,TBA,25,25,,Closed,3.0,In person
 ACCT,ACCT 311,Inter Accounting I,100,F Douglas,Tue : 5:00 PM-7:30 PM,TBA,6,25,,Open,3.0,In person
@@ -247,7 +247,7 @@ AFISE registrations by collection day:
 2026-12-21: 1085
 2026-12-22: 1086
 2026-12-23: 1087
-2026-12-24: 1087
+2026-12-24: 1086
 
 AFISE registrations by subject and collection day (last 15 days):
 date,ACCT,BUIS,DANL,ECON,FINA,INSS
@@ -259,10 +259,10 @@ date,ACCT,BUIS,DANL,ECON,FINA,INSS
 2026-12-21,273,241,32,336,135,68
 2026-12-22,274,242,32,336,134,68
 2026-12-23,274,242,32,337,134,68
-2026-12-24,274,242,32,337,134,68
+2026-12-24,273,242,32,337,134,68
 
 
-Whole university (2026-12-24): 12866 registrations; AFISE share 8.4%. University credit hours 39226, AFISE 3261 (8.3%).
+Whole university (2026-12-24): 12866 registrations; AFISE share 8.4%. University credit hours 39226, AFISE 3258 (8.3%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
