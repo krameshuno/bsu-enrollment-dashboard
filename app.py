@@ -1031,8 +1031,8 @@ with st.container(key="ai_fab"):
                         try:
                             _h = en.load_history(_t)
                             if len(_h):
-                                ctx += f"\n\n===== {_t} =====\n" + assistant.context(
-                                    _t, fmt_day(_h["date"].max()), en.snapshot(_h), _h, terms)
+                                ctx += f"\n\n===== {_t} (summary) =====\n" + assistant.context(
+                                    _t, fmt_day(_h["date"].max()), en.snapshot(_h), _h, terms, full=False)
                         except Exception:
                             pass
                     msgs = [{"role": "system", "content": assistant.SYSTEM + "\n\nDATA\n" + ctx}] + \

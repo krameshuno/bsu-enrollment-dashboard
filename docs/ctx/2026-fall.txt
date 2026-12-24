@@ -122,7 +122,37 @@ PHIS,54,150,6
 PHIT,50,100,4
 
 
-Every section (registrations = enrolled; location is the room; waitlist is students waiting):
+Rooms by number of sections (precomputed): On-Line Course 31, Business & Grad Studies-L2206 13, Business & Grad Studies-L2212 12, Business & Grad Studies-L2216 8, Business and Grad Studies-3209 6, Not listed 5, Business and Grad Studies-2211 4, Business & Grad Studies-L3216 4, Business & Grad Studies-L3212 4, Business and Grad Studies-2209 4, Business and Grad Studies-3215 4, Off-Campus 2, Business and Grad Studies-2215 2, Business and Grad Studies-3211 2, Martin Luther King Jr Ctr 3309 2
+
+Students on waitlists across all sections: 0.
+
+AFISE registrations by collection day:
+2026-12-16: 1765
+2026-12-17: 1764
+2026-12-18: 1764
+2026-12-19: 1764
+2026-12-20: 1764
+2026-12-21: 1764
+2026-12-22: 1764
+
+AFISE registrations by subject and collection day (last 15 days):
+date,ACCT,BUIS,DANL,ECON,FINA,INSS
+2026-12-16,387,391,31,512,275,169
+2026-12-17,387,391,31,511,275,169
+2026-12-18,387,391,31,511,275,169
+2026-12-19,387,391,31,511,275,169
+2026-12-20,387,391,31,511,275,169
+2026-12-21,387,391,31,511,275,169
+2026-12-22,387,391,31,511,275,169
+
+
+Whole university (2026-12-22): 20467 registrations; AFISE share 8.6%. University credit hours 61617, AFISE 5292 (8.6%).
+
+Other semesters on file:
+Winter 2027: 114 AFISE registrations (latest)
+Spring 2027: 1086 AFISE registrations (latest)
+
+Fall 2026 every section (registrations = enrolled; location is the room; waitlist is students waiting):
 subject,course,title,section,instructor,meetings,location,enrolled,capacity,waitlist,status,units,format
 ACCT,ACCT 211,Princ Of Accounting I,001,M Yomi,Tue Thu : 12:30 PM-1:45 PM,Business & Grad Studies-L2212,30,30,,Closed,3.0,In person
 ACCT,ACCT 211,Princ Of Accounting I,002,E Osei,Mon Wed Fri : 12:00 PM-12:50 PM,Business & Grad Studies-L2206,27,30,,Open,3.0,In person
@@ -234,34 +264,3 @@ PHIT,PHIT 285,Intro to Public Health Informatics and Technology,555,J Akwarandu,
 PHIT,PHIT 320,Public Health Predictive Analytics,001,R Obeidat,Fri : -; Mon Wed : 12:00 PM-12:50 PM,Business and Grad Studies-3211; On-Line Course,13,25,,Open,3.0,Online
 PHIT,PHIT 480,Big Data and Analytics Public Health,001,A Zenebe,Tue Thu : 12:30 PM-1:45 PM,Not listed,16,25,,Open,3.0,In person
 PHIT,PHIT 485,Special Topics in PHIT,555,S Srinivasan,To Be Announced,On-Line Course,14,25,,Open,3.0,Online
-
-
-Rooms by number of sections (precomputed): On-Line Course 31, Business & Grad Studies-L2206 13, Business & Grad Studies-L2212 12, Business & Grad Studies-L2216 8, Business and Grad Studies-3209 6, Not listed 5, Business and Grad Studies-2211 4, Business & Grad Studies-L3216 4, Business & Grad Studies-L3212 4, Business and Grad Studies-2209 4, Business and Grad Studies-3215 4, Off-Campus 2, Business and Grad Studies-2215 2, Business and Grad Studies-3211 2, Martin Luther King Jr Ctr 3309 2
-
-Students on waitlists across all sections: 0.
-
-AFISE registrations by collection day:
-2026-12-16: 1765
-2026-12-17: 1764
-2026-12-18: 1764
-2026-12-19: 1764
-2026-12-20: 1764
-2026-12-21: 1764
-2026-12-22: 1764
-
-AFISE registrations by subject and collection day (last 15 days):
-date,ACCT,BUIS,DANL,ECON,FINA,INSS
-2026-12-16,387,391,31,512,275,169
-2026-12-17,387,391,31,511,275,169
-2026-12-18,387,391,31,511,275,169
-2026-12-19,387,391,31,511,275,169
-2026-12-20,387,391,31,511,275,169
-2026-12-21,387,391,31,511,275,169
-2026-12-22,387,391,31,511,275,169
-
-
-Whole university (2026-12-22): 20467 registrations; AFISE share 8.6%. University credit hours 61617, AFISE 5292 (8.6%).
-
-Other semesters on file:
-Winter 2027: 114 AFISE registrations (latest)
-Spring 2027: 1086 AFISE registrations (latest)

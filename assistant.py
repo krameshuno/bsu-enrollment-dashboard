@@ -127,7 +127,10 @@ def stream_chat(token: str, model: str, messages: list[dict]):
                 yield delta["content"]
 
 
-def context(term: str, as_of: str, snap_all: pd.DataFrame, hist_all: pd.DataFrame, terms: dict) -> str:
+def context(term: str, as_of: str, snap_all: pd.DataFrame, hist_all: pd.DataFrame, terms: dict,
+            full: bool = True) -> str:
+    """full=False leaves out the long per-section and per-day tables (used for semesters other than the
+    one on screen, so the model is not swamped)."""
     """A compact, text version of what the dashboard shows for one semester."""
     a = en.afise(snap_all)
     t = en.totals(a)
@@ -186,8 +189,8 @@ def context(term: str, as_of: str, snap_all: pd.DataFrame, hist_all: pd.DataFram
             "waitlist", "status", "units"]
     sec = snap_all[[c for c in cols if c in snap_all]].copy()
     sec["format"] = [en.modality(r) for r in snap_all.itertuples()]
-    lines.append("Every section (registrations = enrolled; location is the room; waitlist is students waiting):\n" +
-                 sec.to_csv(index=False))
+    section_table = (f"{term} every section (registrations = enrolled; location is the room; waitlist is "
+                     f"students waiting):\n" + sec.to_csv(index=False))
     if "location" in snap_all:
         rooms = snap_all[snap_all["location"].fillna("").str.strip() != ""].groupby("location")["class_nbr"].nunique()
         if len(rooms):
@@ -201,8 +204,10 @@ def context(term: str, as_of: str, snap_all: pd.DataFrame, hist_all: pd.DataFram
                      "\n".join(f"{d}: {int(v)}" for d, v in daily.tail(30).items()))
     subj = en.daily_last(en.afise(hist_all)).groupby(["date", "subject"])["enrolled"].sum().unstack(fill_value=0)
     if len(subj) >= 2:
-        lines.append("AFISE registrations by subject and collection day (last 15 days):\n" + subj.tail(15).to_csv())
-    lines += university_schedule(term)
+        if full:
+            lines.append("AFISE registrations by subject and collection day (last 15 days):\n" + subj.tail(15).to_csv())
+    if full:
+        lines += university_schedule(term)
     share = en.university_share(term, hist_all)
     if len(share):
         r = share.iloc[-1]
@@ -221,4 +226,6 @@ def context(term: str, as_of: str, snap_all: pd.DataFrame, hist_all: pd.DataFram
             others.append(f"{tm}: {info['enrolled']} AFISE registrations (latest)")
     if others:
         lines.append("Other semesters on file:\n" + "\n".join(others))
+    if full:
+        lines.append(section_table)    # last: the long raw list, after every precomputed table
     return "\n\n".join(lines)

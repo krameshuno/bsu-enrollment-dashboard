@@ -39,15 +39,14 @@ L McNeil,16,1,1,ECON 211
 S Srinivasan,14,1,1,BUIS 360
 
 
-Every section (registrations = enrolled; location is the room; waitlist is students waiting):
-subject,course,title,section,instructor,meetings,location,enrolled,capacity,waitlist,status,units,format
-BUIS,BUIS 360,Infor Systems For Mgmt,555,S Srinivasan,To Be Announced,On-Line Course,14,17,,Open,3.0,Online
-ECON,ECON 211,Principles of Macroeconomics,555,L McNeil,To Be Announced,TBA,16,17,,Open,3.0,Online
-ECON,ECON 212,Prin of Microeconomics,555,E Faux,Mon Tue Wed Thu : 9:00 AM-12:30 PM,TBA,17,17,,Closed,3.0,Online
-ECON,ECON 321,"Money, Banking and Financial Markets",555,T Badibanga,To Be Announced,TBA,12,17,,Open,3.0,Online
-ECON,ECON 351,Bus/Econ Stat I,555,T Badibanga,To Be Announced,TBA,18,17,,Closed,3.0,Online
-ECON,ECON 483,Quantitative Methods Dm,555,A Ntembe,To Be Announced,TBA,20,17,,Closed,3.0,Online
-FINA,FINA 320,Principles Of Finance,400,S Sengupta,To Be Announced,TBA,17,17,,Closed,3.0,Online
+Winter 2027 Faculty tab: every instructor across AFISE, PHIS and PHIT (precomputed; use this for questions about one instructor's total load or all their classes):
+instructor,registrations,sections,online,in_person,subjects,courses
+T Badibanga,30,2,2,0,ECON,"ECON 321, ECON 351"
+A Ntembe,20,1,1,0,ECON,ECON 483
+E Faux,17,1,1,0,ECON,ECON 212
+S Sengupta,17,1,1,0,FINA,FINA 320
+L McNeil,16,1,1,0,ECON,ECON 211
+S Srinivasan,14,1,1,0,BUIS,BUIS 360
 
 
 Rooms by number of sections (precomputed): TBA 6, On-Line Course 1
@@ -79,3 +78,13 @@ Whole university (2026-12-24): 741 registrations; AFISE share 15.4%. University 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
 Spring 2027: 1086 AFISE registrations (latest)
+
+Winter 2027 every section (registrations = enrolled; location is the room; waitlist is students waiting):
+subject,course,title,section,instructor,meetings,location,enrolled,capacity,waitlist,status,units,format
+BUIS,BUIS 360,Infor Systems For Mgmt,555,S Srinivasan,To Be Announced,On-Line Course,14,17,,Open,3.0,Online
+ECON,ECON 211,Principles of Macroeconomics,555,L McNeil,To Be Announced,TBA,16,17,,Open,3.0,Online
+ECON,ECON 212,Prin of Microeconomics,555,E Faux,Mon Tue Wed Thu : 9:00 AM-12:30 PM,TBA,17,17,,Closed,3.0,Online
+ECON,ECON 321,"Money, Banking and Financial Markets",555,T Badibanga,To Be Announced,TBA,12,17,,Open,3.0,Online
+ECON,ECON 351,Bus/Econ Stat I,555,T Badibanga,To Be Announced,TBA,18,17,,Closed,3.0,Online
+ECON,ECON 483,Quantitative Methods Dm,555,A Ntembe,To Be Announced,TBA,20,17,,Closed,3.0,Online
+FINA,FINA 320,Principles Of Finance,400,S Sengupta,To Be Announced,TBA,17,17,,Closed,3.0,Online

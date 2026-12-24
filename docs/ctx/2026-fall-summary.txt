@@ -1,0 +1,177 @@
+Semester: Fall 2026. Data as of Tue, Dec 22, 2026. Classes run 2026-08-24 to 2026-12-08.
+
+AFISE totals: 1764 registrations, 2676 seats, 100 sections, 56 courses.
+
+Open sections 89, closed (full) sections 11, seats still open 912, fill 65.9%, average registrations per section 17.6.
+
+Fall 2026 by subject (precomputed; use these instead of adding up rows):
+subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
+ACCT,387,524,19,3,3,16,0,73.9,137
+BUIS,391,506,18,3,4,14,0,77.3,115
+DANL,31,100,4,0,1,3,0,31.0,69
+ECON,511,641,23,4,4,19,1,79.7,130
+FINA,275,350,14,1,3,11,0,78.6,75
+INSS,169,555,22,0,14,8,0,30.5,386
+
+
+Sections by format: In person 71, Online 29. Sections with no instructor assigned (TBA, Staff or blank): 1.
+
+Fall 2026 undergraduate (course numbers below 500) and graduate (500 and above):
+level,registrations,sections
+Graduate,194,22
+Undergraduate,1570,78
+
+
+Fall 2026 courses ranked by registrations (precomputed):
+course,title,registrations,seats,sections
+ECON 211,Principles of Macroeconomics,163,167,5
+ACCT 211,Princ Of Accounting I,141,150,5
+BUIS 260,Computer App In Business,137,150,5
+FINA 222,Personal Finance,135,150,6
+ACCT 212,Princ Of Accounting II,122,124,4
+BUIS 360,Infor Systems For Mgmt,109,120,4
+ECON 212,Prin of Microeconomics,95,99,3
+ECON 321,"Money, Banking and Financial Markets",89,100,4
+ECON 351,Bus/Econ Stat I,68,75,3
+ECON 483,Quantitative Methods Dm,66,75,3
+FINA 320,Principles Of Finance,58,75,3
+BUIS 400,Special Topics in Information Systems,30,30,1
+INSS 675,Information Systems Project Management,29,50,2
+INSS 550,Data Management,28,50,2
+INSS 515,Principles and Practices of Information Systems Development,26,50,2
+BUIS 367,Prin of Infor Systems Security,26,30,1
+FINA 323,Small Business Finance and Accounting,25,25,1
+BUIS 463,Digital Business Innovation & Entrepreneurship,21,30,1
+BUIS 361,Anal Of Buad Info Systs,21,30,1
+DANL 280,Fundamentals of Data Science and Analytics,20,25,1
+INSS 530,Information Systems In Organizations,20,30,1
+BUIS 461,Networking and Infrastructure for Business and Organization,18,30,1
+ACCT 313,Cost Accounting,17,25,1
+ACCT 312,Inter Accounting II,17,25,1
+FINA 422,Investments,17,25,1
+INSS 538,Data Communication Systems Network,15,50,2
+ACCT 311,Inter Accounting I,15,25,1
+BUIS 305,Fundamentals of Programming and Application Development for Business,15,25,1
+ACCT 417,Accounting Systems,14,25,1
+ACCT 415,Forensic Accounting and Fraud Examination,14,25,1
+FINA 424,Commercial Banking,14,25,1
+FINA 520,Financial Management,14,25,1
+FINA 421,Corp Finance,12,25,1
+INSS 635,Information Systems Security,12,50,2
+ACCT 315,Income Tax Accounting,11,25,1
+INSS 780,Information Systems Practicum,10,50,2
+ACCT 611,Accounting for Decision Making,10,25,1
+BUIS 462,Decision Science and Analytics,10,30,1
+INSS 662,Decision Support & Intel Systs,10,50,2
+ACCT 411,Advanced Accounting I,9,25,1
+ACCT 412,Advanced Accounting II,9,25,1
+INSS 788,Information Systems Practicum II,8,50,2
+ACCT 413,Gvt & Institutional Acct,8,25,1
+ECON 422,Public Finance and Budgeting,8,25,1
+ECON 522,Public Finance,7,25,1
+ECON 423,Monetary And Fiscal Policy,6,25,1
+DANL 340,Visualization and Visual Analytics,6,25,1
+INSS 400,Introduction to Information Systems,5,50,2
+INSS 558,Health Informatics,5,50,2
+ECON 363,Economics of Developing Countries,5,25,1
+ECON 311,Intermediate Macroeconomics,4,25,1
+BUIS 475,Information Systems Proj Mgmt,3,30,1
+DANL 480,Big Data Analytics,3,25,1
+DANL 490,Capstone in Data Analytics,2,25,1
+BUIS 362,Database For Business Approval Required,1,1,1
+INSS 405,Intro To Object-Oriented Programming,1,25,1
+
+
+Fall 2026 AFISE instructors ranked by registrations (precomputed; TBA sections excluded):
+instructor,registrations,sections,online,courses
+H Haughton,141,5,0,"BUIS 260, BUIS 360"
+S Manyara,125,5,0,"ACCT 211, ACCT 212, ACCT 411"
+E Faux,105,5,0,"ECON 212, ECON 321, ECON 351, ECON 422, ECON 483"
+T Badibanga,101,4,0,"ECON 211, ECON 321, ECON 351, ECON 483"
+E Osei,95,4,0,"ACCT 211, ACCT 315"
+A Mangle,93,7,4,"BUIS 360, BUIS 367, BUIS 463, INSS 400, INSS 635"
+L McNeil,93,5,1,"ECON 211, ECON 311, ECON 351, ECON 363"
+T Assefa,81,4,1,"FINA 222, FINA 320, FINA 323, FINA 424"
+S Srinivasan,80,7,4,"BUIS 305, BUIS 362, BUIS 400, BUIS 461, INSS 405, INSS 538"
+T Haque Simu,78,4,0,"FINA 222, FINA 421"
+H Alabsi,72,4,1,"BUIS 360, BUIS 361, INSS 550"
+S Sengupta,71,4,1,"FINA 320, FINA 422, FINA 520"
+J Mulusa,71,3,1,"ECON 211, ECON 212, ECON 321"
+D Anyiwo,63,5,3,"BUIS 360, INSS 515, INSS 788"
+A Zenebe,57,5,2,"BUIS 260, DANL 480, INSS 530, INSS 780"
+R Obeidat,48,6,2,"BUIS 462, DANL 280, DANL 340, DANL 490, INSS 662"
+M Yomi,48,3,1,"ACCT 211, ACCT 413, ACCT 611"
+K Lare-Lantone,38,2,0,"ECON 212, ECON 423"
+A Motameni,34,1,0,ECON 211
+S Paylor,33,1,0,ACCT 212
+M Sullivan,32,3,1,"BUIS 475, INSS 675"
+A Ntembe,32,2,1,"ECON 483, ECON 522"
+S Afolabi,24,2,0,"ACCT 311, ACCT 412"
+B Toure,23,1,1,FINA 222
+R Duyile,22,1,0,FINA 222
+F Douglas,17,1,0,ACCT 312
+S Williams,17,1,0,ACCT 313
+B Dadzie,14,1,1,ACCT 415
+S Akinyele,14,1,1,ACCT 417
+V Boateng,5,2,2,INSS 558
+
+
+Fall 2026 Faculty tab: every instructor across AFISE, PHIS and PHIT (precomputed; use this for questions about one instructor's total load or all their classes):
+instructor,registrations,sections,online,in_person,subjects,courses
+H Haughton,141,5,0,5,BUIS,"BUIS 260, BUIS 360"
+S Manyara,125,5,0,5,ACCT,"ACCT 211, ACCT 212, ACCT 411"
+S Srinivasan,107,9,5,4,"BUIS, INSS, PHIS, PHIT","BUIS 305, BUIS 362, BUIS 400, BUIS 461, INSS 405, INSS 538, PHIS 410, PHIT 485"
+E Faux,105,5,0,5,ECON,"ECON 212, ECON 321, ECON 351, ECON 422, ECON 483"
+T Badibanga,101,4,0,4,ECON,"ECON 211, ECON 321, ECON 351, ECON 483"
+A Mangle,101,9,5,4,"BUIS, INSS, PHIS","BUIS 360, BUIS 367, BUIS 463, INSS 400, INSS 635, PHIS 367, PHIS 660"
+E Osei,95,4,0,4,ACCT,"ACCT 211, ACCT 315"
+L McNeil,93,5,1,4,ECON,"ECON 211, ECON 311, ECON 351, ECON 363"
+H Alabsi,93,5,1,4,"BUIS, INSS, PHIS","BUIS 360, BUIS 361, INSS 550, PHIS 361"
+T Assefa,81,4,1,3,FINA,"FINA 222, FINA 320, FINA 323, FINA 424"
+T Haque Simu,78,4,0,4,FINA,"FINA 222, FINA 421"
+A Zenebe,73,6,2,4,"BUIS, DANL, INSS, PHIT","BUIS 260, DANL 480, INSS 530, INSS 780, PHIT 480"
+S Sengupta,71,4,1,3,FINA,"FINA 320, FINA 422, FINA 520"
+J Mulusa,71,3,1,2,ECON,"ECON 211, ECON 212, ECON 321"
+D Anyiwo,63,5,3,2,"BUIS, INSS","BUIS 360, INSS 515, INSS 788"
+R Obeidat,61,7,3,4,"BUIS, DANL, INSS, PHIT","BUIS 462, DANL 280, DANL 340, DANL 490, INSS 662, PHIT 320"
+M Yomi,48,3,1,2,ACCT,"ACCT 211, ACCT 413, ACCT 611"
+K Lare-Lantone,38,2,0,2,ECON,"ECON 212, ECON 423"
+A Motameni,34,1,0,1,ECON,ECON 211
+S Paylor,33,1,0,1,ACCT,ACCT 212
+A Ntembe,32,2,1,1,ECON,"ECON 483, ECON 522"
+M Sullivan,32,3,1,2,"BUIS, INSS","BUIS 475, INSS 675"
+S Afolabi,24,2,0,2,ACCT,"ACCT 311, ACCT 412"
+B Toure,23,1,1,0,FINA,FINA 222
+R Duyile,22,1,0,1,FINA,FINA 222
+F Douglas,17,1,0,1,ACCT,ACCT 312
+S Williams,17,1,0,1,ACCT,ACCT 313
+S Akinyele,14,1,1,0,ACCT,ACCT 417
+B Dadzie,14,1,1,0,ACCT,ACCT 415
+V Boateng,8,3,3,0,"INSS, PHIS","INSS 558, PHIS 556"
+J Akwarandu,7,1,1,0,PHIT,PHIT 285
+
+
+PHIS and PHIT (not in AFISE totals):
+subject,registrations,seats,sections
+PHIS,54,150,6
+PHIT,50,100,4
+
+
+Rooms by number of sections (precomputed): On-Line Course 31, Business & Grad Studies-L2206 13, Business & Grad Studies-L2212 12, Business & Grad Studies-L2216 8, Business and Grad Studies-3209 6, Not listed 5, Business and Grad Studies-2211 4, Business & Grad Studies-L3216 4, Business & Grad Studies-L3212 4, Business and Grad Studies-2209 4, Business and Grad Studies-3215 4, Off-Campus 2, Business and Grad Studies-2215 2, Business and Grad Studies-3211 2, Martin Luther King Jr Ctr 3309 2
+
+Students on waitlists across all sections: 0.
+
+AFISE registrations by collection day:
+2026-12-16: 1765
+2026-12-17: 1764
+2026-12-18: 1764
+2026-12-19: 1764
+2026-12-20: 1764
+2026-12-21: 1764
+2026-12-22: 1764
+
+Whole university (2026-12-22): 20467 registrations; AFISE share 8.6%. University credit hours 61617, AFISE 5292 (8.6%).
+
+Other semesters on file:
+Winter 2027: 114 AFISE registrations (latest)
+Spring 2027: 1086 AFISE registrations (latest)

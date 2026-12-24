@@ -74,6 +74,11 @@ def _write_ctx(term, latest, snap, hist):
     d = OUT.parent / "ctx"
     d.mkdir(exist_ok=True)
     (d / f"{en.term_slug(term)}.txt").write_text(txt[:110000])
+    try:
+        short = assistant.context(term, day, snap, hist, en.load_terms(), full=False)
+    except Exception as e:
+        short = f"(summary unavailable: {e})"
+    (d / f"{en.term_slug(term)}-summary.txt").write_text(short[:40000])
 
 
 def term_payload(term: str, info: dict) -> dict | None:
@@ -798,7 +803,8 @@ function initChat() {
   async function ctx() {
     // Every semester the page tracks, the selected one first, so questions can compare semesters.
     const cur = T(), others = DATA.terms.filter(t => t.slug !== cur.slug);
-    const texts = await Promise.all([cur, ...others].map(t => one(t.slug)));
+    // The semester on screen in full; the others as summaries, so the model is not swamped.
+    const texts = await Promise.all([one(cur.slug), ...others.map(t => one(t.slug + "-summary"))]);
     return `The dashboard currently shows ${cur.name}; questions that name no semester are about it.\n\n` +
       texts.map((t, i) => `===== ${[cur, ...others][i].name} =====\n${t}`).join("\n\n");
   }

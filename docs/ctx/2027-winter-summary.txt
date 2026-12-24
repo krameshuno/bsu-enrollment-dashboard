@@ -1,0 +1,69 @@
+Semester: Winter 2027. Data as of Thu, Dec 24, 2026. Classes run 2027-01-04 to 2027-01-22.
+
+AFISE totals: 114 registrations, 119 seats, 7 sections, 7 courses.
+
+Open sections 3, closed (full) sections 4, seats still open 5, fill 95.8%, average registrations per section 16.3.
+
+Winter 2027 by subject (precomputed; use these instead of adding up rows):
+subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
+BUIS,14,17,1,0,1,0,0,82.4,3
+ECON,83,85,5,3,5,0,0,97.6,2
+FINA,17,17,1,1,1,0,0,100.0,0
+
+
+Sections by format: Online 7. Sections with no instructor assigned (TBA, Staff or blank): 0.
+
+Winter 2027 undergraduate (course numbers below 500) and graduate (500 and above):
+level,registrations,sections
+Undergraduate,114,7
+
+
+Winter 2027 courses ranked by registrations (precomputed):
+course,title,registrations,seats,sections
+ECON 483,Quantitative Methods Dm,20,17,1
+ECON 351,Bus/Econ Stat I,18,17,1
+ECON 212,Prin of Microeconomics,17,17,1
+FINA 320,Principles Of Finance,17,17,1
+ECON 211,Principles of Macroeconomics,16,17,1
+BUIS 360,Infor Systems For Mgmt,14,17,1
+ECON 321,"Money, Banking and Financial Markets",12,17,1
+
+
+Winter 2027 AFISE instructors ranked by registrations (precomputed; TBA sections excluded):
+instructor,registrations,sections,online,courses
+T Badibanga,30,2,2,"ECON 321, ECON 351"
+A Ntembe,20,1,1,ECON 483
+E Faux,17,1,1,ECON 212
+S Sengupta,17,1,1,FINA 320
+L McNeil,16,1,1,ECON 211
+S Srinivasan,14,1,1,BUIS 360
+
+
+Winter 2027 Faculty tab: every instructor across AFISE, PHIS and PHIT (precomputed; use this for questions about one instructor's total load or all their classes):
+instructor,registrations,sections,online,in_person,subjects,courses
+T Badibanga,30,2,2,0,ECON,"ECON 321, ECON 351"
+A Ntembe,20,1,1,0,ECON,ECON 483
+E Faux,17,1,1,0,ECON,ECON 212
+S Sengupta,17,1,1,0,FINA,FINA 320
+L McNeil,16,1,1,0,ECON,ECON 211
+S Srinivasan,14,1,1,0,BUIS,BUIS 360
+
+
+Rooms by number of sections (precomputed): TBA 6, On-Line Course 1
+
+Students on waitlists across all sections: 0.
+
+AFISE registrations by collection day:
+2026-12-18: 111
+2026-12-19: 111
+2026-12-20: 111
+2026-12-21: 112
+2026-12-22: 113
+2026-12-23: 114
+2026-12-24: 114
+
+Whole university (2026-12-24): 740 registrations; AFISE share 15.4%. University credit hours 2299, AFISE 342 (14.9%).
+
+Other semesters on file:
+Fall 2026: 1765 AFISE registrations (final)
+Spring 2027: 1086 AFISE registrations (latest)
