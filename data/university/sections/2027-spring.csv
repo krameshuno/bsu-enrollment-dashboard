@@ -3,7 +3,7 @@ Spring 2027,ACCT,211,1823,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,25,25
 Spring 2027,ACCT,211,1826,2,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,25,25
 Spring 2027,ACCT,211,1827,3,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,25,25
 Spring 2027,ACCT,211,1866,4,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,10,25
-Spring 2027,ACCT,211,1867,5,Lecture,Tue : 8:00 AM-10:30 AM,3.0,5,25
+Spring 2027,ACCT,211,1867,5,Lecture,Tue : 8:00 AM-10:30 AM,3.0,6,25
 Spring 2027,ACCT,212,1868,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,23,25
 Spring 2027,ACCT,212,1877,2,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,24,25
 Spring 2027,ACCT,212,1883,3,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,25,25
@@ -252,11 +252,11 @@ Spring 2027,COUN,762,2298,192,Lecture,Thu : 4:55 PM-7:25 PM,3.0,7,20
 Spring 2027,COUN,762,2248,243,Lecture,Thu : 4:55 PM-9:55 PM,3.0,4,20
 Spring 2027,COUN,780,2266,191,Lecture,Tue : 4:55 PM-7:25 PM,3.0,14,20
 Spring 2027,COUN,799,2438,555,Examination,Sat : 9:00 AM-2:00 PM,0.0,11,25
-Spring 2027,COUN,836,2300,191,Practicum,Thu : 4:55 PM-7:25 PM,3.0,5,20
+Spring 2027,COUN,836,2300,191,Practicum,Thu : 4:55 PM-7:25 PM,3.0,6,20
 Spring 2027,COUN,837,2282,191,Lecture,Wed : 4:55 PM-7:25 PM,3.0,10,12
 Spring 2027,COUN,840,2250,191,Lecture,Mon : 4:55 PM-7:25 PM,3.0,11,20
 Spring 2027,COUN,843,2299,191,Lecture,Thu : 4:55 PM-7:25 PM,3.0,17,20
-Spring 2027,COUN,861,2267,191,Laboratory,Tue : 7:35 PM-10:05 PM,3.0,4,12
+Spring 2027,COUN,861,2267,191,Laboratory,Tue : 7:35 PM-10:05 PM,3.0,5,12
 Spring 2027,CRJU,201,1521,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,18,25
 Spring 2027,CRJU,201,1528,401,Lecture,To Be Announced,3.0,2,25
 Spring 2027,CRJU,201,1520,555,Lecture,To Be Announced,3.0,17,25
@@ -578,7 +578,7 @@ Spring 2027,HIST,115,2010,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,24,25
 Spring 2027,HIST,115,2011,2,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,15,25
 Spring 2027,HIST,115,2012,3,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,24,25
 Spring 2027,HIST,115,2013,4,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,25,25
-Spring 2027,HIST,115,2484,5,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,25,25
+Spring 2027,HIST,115,2484,5,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,24,25
 Spring 2027,HIST,115,2015,555,Lecture,To Be Announced,3.0,29,30
 Spring 2027,HIST,115,2571,556,Lecture,To Be Announced,3.0,30,30
 Spring 2027,HIST,115,2016,560,Lecture,Mon : 5:00 PM-7:30 PM,3.0,30,30
@@ -699,7 +699,7 @@ Spring 2027,MATH,155,1922,101,Lecture,Thu : 5:00 PM-7:30 PM,3.0,14,30
 Spring 2027,MATH,155,1875,556,Lecture,To Be Announced,3.0,25,25
 Spring 2027,MATH,215,1879,2,Lecture,Tue Thu : 11:00 AM-12:40 PM,4.0,3,25
 Spring 2027,MATH,215,1882,181,Lecture,To Be Announced; Tue Thu : -,4.0,3,25
-Spring 2027,MGMT,101,1002,2,Lecture,Mon Wed : 8:00 AM-10:50 AM,3.0,29,30
+Spring 2027,MGMT,101,1002,2,Lecture,Mon Wed : 8:00 AM-10:50 AM,3.0,30,30
 Spring 2027,MGMT,101,1054,3,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,30,30
 Spring 2027,MGMT,101,1055,5,Lecture,Tue Thu : 11:00 AM-12:00 PM,3.0,30,30
 Spring 2027,MGMT,101,1057,8,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,30,30
@@ -820,7 +820,7 @@ Spring 2027,MUSA,426,1701,101,Studio,To Be Announced,1.0,2,15
 Spring 2027,MUSA,454,1572,555,Studio,To Be Announced,1.0,2,15
 Spring 2027,MUSA,474,1571,555,Studio,Mon : 1:00 PM-2:00 PM,1.0,0,12
 Spring 2027,MUSC,101,1413,101,Lecture/Lab,Mon Wed : 2:00 PM-3:50 PM,3.0,18,20
-Spring 2027,MUSC,110,1414,1,Lecture/Lab,Tue Thu : 9:30 AM-11:20 AM,3.0,18,17
+Spring 2027,MUSC,110,1414,1,Lecture/Lab,Tue Thu : 9:30 AM-11:20 AM,3.0,19,17
 Spring 2027,MUSC,146,1416,555,Lecture,Thu : 11:00 AM-1:50 PM,3.0,8,17
 Spring 2027,MUSC,156,1417,1,Lecture,Tue Thu : 9:00 AM-10:50 AM,3.0,6,17
 Spring 2027,MUSC,157,1419,101,Laboratory,Mon Wed : 2:00 PM-3:15 PM,2.0,8,35
@@ -1104,7 +1104,7 @@ Spring 2027,THEA,403,2572,2,Lecture,Tue Thu : 11:30 AM-12:15 PM,3.0,1,17
 Spring 2027,THEA,406,1357,101,Lecture,Mon Wed : 1:00 PM-2:50 PM,3.0,9,17
 Spring 2027,THEA,408,1358,171,Laboratory,Fri : 9:30 AM-1:20 PM,3.0,6,17
 Spring 2027,THEA,461,2368,555,Lecture,To Be Announced,3.0,1,10
-Spring 2027,VCDM,219,1366,171,Lecture,To Be Announced,0.0,29,25
+Spring 2027,VCDM,219,1366,171,Lecture,To Be Announced,0.0,30,25
 Spring 2027,VCDM,220,1405,101,Lecture/Lab,Fri : 1:00 PM-4:20 PM,3.0,7,18
 Spring 2027,VCDM,230,1368,1,Studio,Mon Wed : 9:00 AM-10:50 AM,3.0,10,18
 Spring 2027,VCDM,230,1367,101,Studio,Tue : 5:00 PM-8:40 PM,3.0,12,18
@@ -1136,4 +1136,4 @@ Spring 2027,VCDM,490,1589,555,Lecture,Thu : 10:00 AM-11:15 AM; Tue : 10:00 AM-11
 Spring 2027,VCDM,491,1400,555,Studio,To Be Announced,1.0,13,18
 Spring 2027,VCDM,497,1402,555,Studio,Fri : 9:00 AM-12:20 PM,3.0,16,18
 Spring 2027,VCDM,498,2574,181,,To Be Announced,,1,5
-Spring 2027,VCDM,498,1403,555,,Mon : 4:00 PM-7:40 PM,,5,18
+Spring 2027,VCDM,498,1403,555,,Mon : 4:00 PM-7:40 PM,,6,18
