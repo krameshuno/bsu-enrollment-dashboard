@@ -1,0 +1,1139 @@
+term,subject,catalog,class_nbr,section,component,meetings,units,enrolled,capacity
+Spring 2027,ACCT,211,1823,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,25,25
+Spring 2027,ACCT,211,1826,2,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,25,25
+Spring 2027,ACCT,211,1827,3,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,25,25
+Spring 2027,ACCT,211,1866,4,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,10,25
+Spring 2027,ACCT,211,1867,5,Lecture,Tue : 8:00 AM-10:30 AM,3.0,5,25
+Spring 2027,ACCT,212,1868,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,23,25
+Spring 2027,ACCT,212,1877,2,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,25,25
+Spring 2027,ACCT,212,1883,3,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,25,25
+Spring 2027,ACCT,212,1884,4,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,25,25
+Spring 2027,ACCT,311,2028,100,Lecture,Tue : 5:00 PM-7:30 PM,3.0,6,25
+Spring 2027,ACCT,312,2029,1,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,9,25
+Spring 2027,ACCT,315,2031,100,Lecture,Thu : 5:00 PM-7:30 PM,3.0,7,25
+Spring 2027,ACCT,316,2032,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,13,25
+Spring 2027,ACCT,411,2033,100,Lecture,Wed : 5:00 PM-7:30 PM,3.0,8,25
+Spring 2027,ACCT,412,2034,1,Lecture,Thu : 10:00 AM-12:30 PM,3.0,6,25
+Spring 2027,ACCT,413,2142,100,Lecture,Thu : 5:00 PM-7:30 PM,3.0,10,25
+Spring 2027,ACCT,416,2035,1,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,7,25
+Spring 2027,ACCT,417,2036,555,Lecture,Mon : 7:30 PM-10:00 PM,3.0,5,25
+Spring 2027,ACCT,418,2037,1,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,8,25
+Spring 2027,ACCT,611,2038,555,Lecture,Mon : 7:30 PM-10:00 PM,3.0,7,25
+Spring 2027,ANTH,102,1514,555,Lecture,To Be Announced,3.0,25,25
+Spring 2027,ARMI,225,2532,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,0,25
+Spring 2027,ART,101,1305,1,Studio,Mon Wed : 9:00 AM-10:50 AM,3.0,9,19
+Spring 2027,ART,101,1307,101,Studio,Tue Thu : 5:00 PM-6:50 PM,3.0,19,19
+Spring 2027,ART,101,2567,171,Studio,To Be Announced,3.0,0,1
+Spring 2027,ART,102,1308,1,Studio,Fri : 10:00 AM-1:40 PM,3.0,16,20
+Spring 2027,ART,110,1310,1,Studio,Mon Wed : 12:00 PM-1:50 PM,3.0,13,20
+Spring 2027,ART,110,2245,2,Studio,Tue Thu : 12:00 PM-1:50 PM,3.0,15,19
+Spring 2027,ART,111,1312,1,Studio,Mon Wed : 10:00 AM-11:50 AM,3.0,12,20
+Spring 2027,ART,111,1313,2,Studio,Tue Thu : 12:00 PM-1:50 PM,3.0,7,20
+Spring 2027,ART,111,2568,171,Studio,To Be Announced,3.0,0,1
+Spring 2027,ART,200,1315,1,Lecture,Tue Thu : 10:00 AM-11:15 AM,3.0,11,25
+Spring 2027,ART,202,1316,101,Studio,Mon Wed : 2:00 PM-3:50 PM,3.0,20,20
+Spring 2027,ART,250,1317,101,Studio,Mon Wed : 3:00 PM-4:50 PM,3.0,13,20
+Spring 2027,ART,251,1318,1,Studio,Tue Thu : 12:00 PM-1:50 PM,3.0,21,25
+Spring 2027,ART,251,1319,2,Studio,Mon Wed : 12:00 PM-1:50 PM,3.0,14,25
+Spring 2027,ART,299,1320,555,Lecture,To Be Announced,3.0,26,30
+Spring 2027,ART,299,1321,556,Lecture,To Be Announced,3.0,30,30
+Spring 2027,ART,302,1322,555,Lecture,To Be Announced,3.0,30,30
+Spring 2027,ART,310,1323,101,Studio,Wed : 4:00 PM-7:20 PM,3.0,16,20
+Spring 2027,ART,312,1324,555,Lecture/Lab,Wed : 12:00 PM-1:50 PM; Mon : -,3.0,8,20
+Spring 2027,ART,312,2578,556,Lecture/Lab,To Be Announced,3.0,0,2
+Spring 2027,ART,320,1325,101,Studio,Thu : 5:00 PM-8:40 PM,3.0,16,20
+Spring 2027,ART,342,1326,555,Studio,Thu : 9:00 AM-10:50 AM; Tue : 9:00 AM-10:50 AM,3.0,4,20
+Spring 2027,ART,404,1327,1,Lecture,Mon Wed : 10:30 AM-11:45 AM,3.0,0,25
+Spring 2027,ART,405,1328,101,Lecture,Mon Wed : 1:00 PM-2:15 PM,3.0,10,18
+Spring 2027,ART,453,1329,555,Lecture,Mon Wed : 9:00 AM-10:50 AM,3.0,5,25
+Spring 2027,ART,491,2181,555,Studio,To Be Announced,1.0,4,25
+Spring 2027,ART,498,2369,555,Studio,Mon : 4:00 PM-7:40 PM,3.0,5,20
+Spring 2027,BIOL,101,2579,1,Lecture/Lab,Wed : 10:00 AM-11:50 AM; Tue Thu : 9:00 AM-10:15 AM,4.0,6,26
+Spring 2027,BIOL,101,1956,400,Lecture/Lab,To Be Announced,4.0,48,50
+Spring 2027,BIOL,101,1957,555,Lecture/Lab,To Be Announced,4.0,50,50
+Spring 2027,BIOL,101,1958,557,Lecture/Lab,To Be Announced,4.0,50,50
+Spring 2027,BIOL,102,1959,1,Lecture/Lab,Tue : 10:30 AM-12:20 PM; Mon Wed : 10:00 AM-11:15 AM,4.0,22,25
+Spring 2027,BIOL,102,1960,2,Lecture/Lab,Thu : 10:00 AM-11:50 AM; Mon Wed : 10:00 AM-11:15 AM,4.0,24,25
+Spring 2027,BIOL,102,1961,3,Lecture/Lab,Fri : 1:00 PM-2:50 PM; Tue Thu : 9:30 AM-10:45 AM,4.0,8,25
+Spring 2027,BIOL,102,1962,4,Lecture/Lab,Wed : 1:00 PM-2:50 PM; Tue Thu : 9:30 AM-10:45 AM,4.0,25,25
+Spring 2027,BIOL,102,1963,5,Lecture/Lab,Tue : 12:00 PM-1:50 PM; Mon Wed : 11:00 AM-12:15 PM,4.0,6,25
+Spring 2027,BIOL,102,2322,6,Lecture/Lab,Thu : 4:30 PM-6:00 PM; Tue : 4:30 PM-7:00 PM,4.0,1,25
+Spring 2027,BIOL,102,1964,101,Lecture/Lab,Tue : 5:00 PM-6:50 PM; Mon Wed : 5:00 PM-6:15 PM,4.0,25,25
+Spring 2027,BIOL,102,2323,400,Lecture/Lab,To Be Announced,4.0,0,25
+Spring 2027,BIOL,103,1965,1,Lecture/Lab,Thu : 8:30 AM-10:30 AM; Mon Wed : 12:00 PM-1:15 PM,4.0,8,25
+Spring 2027,BIOL,103,1966,2,Lecture/Lab,Thu : 12:00 PM-1:50 PM; Mon Wed : 1:25 PM-2:40 PM,4.0,21,25
+Spring 2027,BIOL,103,1967,101,Lecture/Lab,Thu : 5:00 PM-6:50 PM; Mon Wed : 5:00 PM-6:15 PM,4.0,12,25
+Spring 2027,BIOL,105,1968,1,Lecture/Lab,Thu : 10:30 AM-12:20 PM; Tue : 10:30 AM-1:00 PM,4.0,7,25
+Spring 2027,BIOL,105,1969,2,Lecture/Lab,Thu : 5:00 PM-6:50 PM; Wed : 10:30 AM-1:00 PM,4.0,12,25
+Spring 2027,BIOL,107,2418,200,Lecture/Lab,Sat : 9:30 AM-2:00 PM,4.0,0,25
+Spring 2027,BIOL,203,1970,555,Lecture,To Be Announced,3.0,40,40
+Spring 2027,BIOL,203,1971,556,Lecture,To Be Announced,3.0,40,40
+Spring 2027,BIOL,203,1972,557,Lecture,To Be Announced,3.0,40,40
+Spring 2027,BIOL,203,1973,558,Lecture,To Be Announced,3.0,39,40
+Spring 2027,BIOL,209,1974,1,Lecture/Lab,Wed : 12:30 PM-2:20 PM; Tue Thu : 11:00 AM-12:15 PM,4.0,13,25
+Spring 2027,BIOL,209,1975,2,Lecture/Lab,Wed : 2:45 PM-4:35 PM; Tue Thu : 12:30 PM-1:45 PM,4.0,24,25
+Spring 2027,BIOL,209,1976,3,Lecture/Lab,Fri : 3:00 PM-4:50 PM; Mon Wed : 3:15 PM-4:30 PM,4.0,14,25
+Spring 2027,BIOL,210,1977,555,Lecture/Lab,To Be Announced,4.0,4,25
+Spring 2027,BIOL,301,1978,555,Lecture,To Be Announced,3.0,16,30
+Spring 2027,BIOL,303,1979,1,Lecture/Lab,Thu : 9:00 AM-11:00 AM; Tue : 9:00 AM-11:30 AM,4.0,25,25
+Spring 2027,BIOL,309,1980,1,Lecture/Lab,Wed : 12:00 PM-2:00 PM; Tue Wed : 9:00 AM-10:15 AM,4.0,14,25
+Spring 2027,BIOL,309,1981,2,Lecture/Lab,Fri : 12:30 PM-2:30 PM; Tue Thu : 11:30 AM-12:45 PM,4.0,6,25
+Spring 2027,BIOL,310,2039,1,Lecture/Lab,Wed : 3:00 PM-4:50 PM; Mon Fri : 1:20 PM-2:40 PM,4.0,9,25
+Spring 2027,BUAD,350,2110,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,12,25
+Spring 2027,BUAD,350,2111,2,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,15,25
+Spring 2027,BUAD,350,2112,3,Lecture,Tue : 5:00 PM-7:30 PM,3.0,15,25
+Spring 2027,BUAD,398,2425,1,Field Studies,To Be Announced,3.0,1,1
+Spring 2027,BUAD,398,2426,2,Field Studies,To Be Announced,3.0,0,1
+Spring 2027,BUIS,260,2143,1,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,16,25
+Spring 2027,BUIS,260,2144,2,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,25,25
+Spring 2027,BUIS,260,2145,121,Lecture,Mon : 5:00 PM-7:30 PM,3.0,22,25
+Spring 2027,BUIS,305,2146,1,Lecture,Tue Thu : 1:00 PM-2:15 PM,3.0,5,25
+Spring 2027,BUIS,360,2147,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,25,25
+Spring 2027,BUIS,360,2148,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,20,25
+Spring 2027,BUIS,360,2149,555,Lecture,To Be Announced,3.0,25,25
+Spring 2027,BUIS,362,2150,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,19,25
+Spring 2027,BUIS,400,2151,555,Lecture,To Be Announced,3.0,26,25
+Spring 2027,BUIS,462,2152,1,Lecture,Wed : 5:00 PM-7:30 PM,3.0,6,25
+Spring 2027,BUIS,463,2153,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,11,25
+Spring 2027,BUIS,463,2155,555,Lecture,To Be Announced,3.0,25,25
+Spring 2027,BUIS,475,2156,121,Lecture,Tue : 5:00 PM-7:30 PM,3.0,17,25
+Spring 2027,CAAS,101,1226,2,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,17,25
+Spring 2027,CAAS,101,1225,170,Lecture,Mon Wed : 9:00 AM-11:50 AM,3.0,8,25
+Spring 2027,CAAS,101,1243,555,Lecture,To Be Announced,3.0,25,25
+Spring 2027,CAAS,230,1239,100,Lecture,Tue : 5:00 PM-7:30 PM,3.0,11,25
+Spring 2027,CAAS,250,1240,555,Lecture,To Be Announced,3.0,25,25
+Spring 2027,CAAS,270,1241,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,4,25
+Spring 2027,CAAS,282,1471,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,15,25
+Spring 2027,CAAS,282,1473,2,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,23,25
+Spring 2027,CAAS,302,1477,100,Lecture,Thu : 5:00 PM-7:30 PM,3.0,8,25
+Spring 2027,CAAS,340,1478,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,6,25
+Spring 2027,CAAS,351,1479,1,Lecture,Tue Thu : 8:00 AM-9:15 AM,3.0,17,25
+Spring 2027,CAAS,354,1480,180,Lecture,Mon Wed : 9:00 AM-11:50 AM,3.0,10,25
+Spring 2027,CAAS,360,1481,100,Lecture,Mon : 5:00 PM-7:30 PM,3.0,12,25
+Spring 2027,CAAS,424,1482,555,Seminar,Wed : 5:00 AM-7:30 AM,3.0,16,25
+Spring 2027,CAAS,450,1485,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,2,25
+Spring 2027,CHEM,105,1987,555,Lecture/Lab,Thu : 1:00 PM-1:50 PM; Mon Wed : 10:00 AM-11:15 AM,4.0,13,25
+Spring 2027,CHEM,107,2080,1,Lecture,Fri : 2:00 PM-4:00 PM; Thu Fri : 10:00 AM-11:15 AM,4.0,28,25
+Spring 2027,CHEM,107,2081,2,Lecture,Thu : 10:00 AM-12:00 PM; Tue Thu : 8:30 AM-9:45 AM,4.0,26,25
+Spring 2027,CHEM,107,2580,3,Lecture,Wed : 10:00 AM-12:30 PM; Tue Wed : 3:30 PM-4:45 PM,4.0,24,25
+Spring 2027,CHEM,107,2057,101,Lecture,Thu : 6:00 PM-8:00 PM; Mon Wed : 6:00 PM-7:15 PM,4.0,26,25
+Spring 2027,CHEM,107,2540,102,Lecture,Tue : 6:00 PM-8:00 PM; Mon Wed : 6:00 PM-7:15 PM,4.0,25,25
+Spring 2027,CHEM,107,2469,555,Lecture,To Be Announced; Tue Thu : 5:00 PM-6:15 PM,4.0,27,27
+Spring 2027,CHEM,108,2066,1,Lecture,Tue : 9:00 AM-11:00 AM; Tue Thu : 11:00 AM-12:15 PM,4.0,15,25
+Spring 2027,CHEM,108,2067,2,Lecture,Thu : 9:00 AM-11:00 AM; Tue Thu : 11:00 AM-12:15 PM,4.0,7,25
+Spring 2027,CHEM,108,2068,101,Lecture,Wed : 5:00 PM-7:30 PM; Mon : 5:00 PM-7:00 PM,4.0,23,25
+Spring 2027,CHEM,201,2069,1,Lecture,Tue : 8:05 AM-11:00 AM; Mon Wed : 8:05 AM-9:20 AM,4.0,24,25
+Spring 2027,CHEM,201,2070,2,Lecture,Thu : 8:05 AM-11:00 AM; Mon Wed : 8:05 AM-9:20 AM,4.0,7,25
+Spring 2027,CHEM,202,2079,1,Lecture,Thu Fri : 12:00 PM-1:15 PM; Tue : 12:00 PM-2:00 PM,4.0,27,27
+Spring 2027,CHEM,301,2071,1,Lecture,Wed Fri : 8:30 AM-9:50 AM,3.0,5,25
+Spring 2027,CHEM,302,2072,101,Lecture/Lab,Wed : 5:00 PM-7:10 PM; Tue : 5:00 PM-7:30 PM,4.0,1,25
+Spring 2027,CHEM,305,2073,1,Lecture/Lab,Wed : 12:00 PM-2:30 PM; Wed Fri : 10:00 AM-11:15 AM,4.0,3,25
+Spring 2027,CHEM,309,2082,1,Lecture/Lab,Wed : 9:00 AM-11:10 AM; Mon : 9:00 AM-11:30 AM,4.0,25,25
+Spring 2027,CHEM,311,2074,101,Lecture,Tue : 5:30 PM-8:00 PM,2.0,5,25
+Spring 2027,CHEM,402,2075,1,Lecture,Tue Thu : 1:00 PM-2:15 PM,3.0,2,25
+Spring 2027,CHEM,405,2076,1,Lecture,Tue Wed : 12:00 PM-12:50 PM,2.0,0,25
+Spring 2027,CHEM,406,2077,555,,To Be Announced,,1,10
+Spring 2027,CHEM,420,2078,101,Laboratory,Mon Wed : 5:00 PM-6:50 PM,2.0,2,25
+Spring 2027,COES,655,2276,191,Lecture/Lab,Wed : 4:55 PM-7:25 PM,3.0,9,20
+Spring 2027,COES,670,2277,191,Lecture,Wed : 7:35 PM-10:05 PM,3.0,9,20
+Spring 2027,COES,685,2293,191,Lecture,Thu : 4:55 PM-7:25 PM,3.0,8,20
+Spring 2027,COES,715,2491,191,Lecture,Fri : 4:55 PM-7:25 PM,3.0,0,1
+Spring 2027,COES,745,2278,191,Lecture,Wed : 4:55 PM-7:25 PM,3.0,8,20
+Spring 2027,COES,840,2295,191,Lecture,Thu : 7:35 PM-10:05 PM,3.0,7,20
+Spring 2027,COES,870,2292,191,Lecture,Thu : 7:35 PM-10:05 PM,3.0,6,20
+Spring 2027,COES,875,2261,191,Lecture,Tue : 4:55 PM-7:25 PM,3.0,5,20
+Spring 2027,COES,880,2349,191,Lecture,Tue : 4:55 PM-7:25 PM,3.0,4,12
+Spring 2027,COES,885,2262,191,Lecture,Tue : 7:35 PM-10:05 PM,3.0,4,20
+Spring 2027,COMM,101,1266,1,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,25,25
+Spring 2027,COMM,101,1267,2,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,25,25
+Spring 2027,COMM,101,1268,3,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,25,25
+Spring 2027,COMM,101,1269,4,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,23,25
+Spring 2027,COMM,101,1270,5,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,25,25
+Spring 2027,COMM,101,1271,6,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,25,25
+Spring 2027,COMM,101,1272,7,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,24,25
+Spring 2027,COMM,101,1273,8,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,25,25
+Spring 2027,COMM,101,1274,9,Lecture,Mon Wed Fri : 3:00 PM-3:50 PM,3.0,22,25
+Spring 2027,COMM,101,1352,10,Lecture,Mon Wed : 12:00 PM-1:20 PM,3.0,25,25
+Spring 2027,COMM,101,1518,12,Lecture,Tue Thu : 10:00 AM-11:20 AM,3.0,25,25
+Spring 2027,COMM,101,1539,101,Lecture,Mon Tue Thu : 5:00 PM-5:50 PM,3.0,20,25
+Spring 2027,COMM,101,1540,171,Lecture,Tue Thu : 5:00 PM-7:30 PM,3.0,11,25
+Spring 2027,COMM,101,1541,181,Lecture,Tue Thu : 5:00 PM-7:30 PM,3.0,5,25
+Spring 2027,COMM,101,1203,555,Lecture,To Be Announced,3.0,25,25
+Spring 2027,COMM,103,1519,1,Lecture,Tue Thu : 12:00 PM-1:20 PM,3.0,25,25
+Spring 2027,COMM,103,1522,2,Lecture,Tue Thu : 2:00 PM-3:20 PM,3.0,25,25
+Spring 2027,COMM,103,1264,3,Lecture,Wed Fri : 11:00 AM-12:20 PM,3.0,14,25
+Spring 2027,COMM,103,1542,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,20,25
+Spring 2027,COMM,103,2308,555,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,25,25
+Spring 2027,COMM,205,1703,1,Lecture,Mon : 2:00 PM-4:30 PM,3.0,14,25
+Spring 2027,COMM,240,1278,1,Lecture,Mon : 11:00 AM-1:30 PM,3.0,8,25
+Spring 2027,COMM,240,1204,555,Lecture,To Be Announced,3.0,23,25
+Spring 2027,COMM,248,1360,1,Studio,Wed : 11:00 AM-1:30 PM,3.0,25,25
+Spring 2027,COMM,311,1244,555,Lecture,To Be Announced,3.0,19,25
+Spring 2027,COMM,324,1205,555,Lecture,To Be Announced,3.0,25,25
+Spring 2027,COMM,331,1354,1,Studio,Tue : 11:30 AM-2:00 PM,3.0,22,25
+Spring 2027,COMM,331,2462,555,Studio,To Be Announced,3.0,0,1
+Spring 2027,COMM,334,1338,1,Lecture,Wed : 11:00 AM-1:30 PM,3.0,7,25
+Spring 2027,COMM,336,1265,555,Laboratory,Tue : 5:00 PM-7:30 PM,3.0,10,25
+Spring 2027,COMM,341,1279,1,Lecture,Mon : 2:00 PM-4:30 PM,3.0,15,25
+Spring 2027,COMM,341,1523,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,8,25
+Spring 2027,COMM,419,1263,1,Lecture,Wed : 2:00 PM-4:30 PM,3.0,16,25
+Spring 2027,COMM,421,1359,1,Lecture,Mon : 10:00 AM-12:30 PM,3.0,18,25
+Spring 2027,COMM,423,1280,1,Lecture,Wed : 11:00 AM-1:30 PM,3.0,26,25
+Spring 2027,COMM,424,1261,1,Laboratory,Tue Thu : 11:00 AM-12:20 PM,3.0,11,25
+Spring 2027,COMM,425,1362,1,Studio,Tue : 10:00 AM-12:30 PM,3.0,6,25
+Spring 2027,COMM,429,1356,1,Lecture,Thu : 11:30 AM-2:00 PM,3.0,15,25
+Spring 2027,COMM,429,2463,555,Lecture,To Be Announced,3.0,1,1
+Spring 2027,COMM,438,1262,555,Lecture,To Be Announced,3.0,19,25
+Spring 2027,COMM,497,1363,1,Studio,Tue Thu : 10:00 AM-11:20 AM,3.0,10,25
+Spring 2027,COSC,107,1155,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,5,25
+Spring 2027,COSC,107,1156,2,Lecture,Mon Wed : 11:00 AM-12:15 PM,3.0,7,25
+Spring 2027,COSC,107,1157,400,Lecture,To Be Announced,3.0,0,25
+Spring 2027,COSC,110,1158,1,Lecture/Lab,Mon Wed : 8:40 AM-9:55 AM,3.0,16,25
+Spring 2027,COSC,110,1159,2,Lecture/Lab,Tue Thu : 8:40 AM-9:55 AM,3.0,17,25
+Spring 2027,COSC,110,1160,3,Lecture/Lab,Mon Wed : 2:45 PM-4:00 PM,3.0,20,25
+Spring 2027,COSC,110,1161,4,Lecture/Lab,Tue Thu : 3:15 PM-4:30 PM,3.0,25,25
+Spring 2027,COSC,110,1162,5,Lecture/Lab,Wed : 5:10 PM-7:40 PM,3.0,24,25
+Spring 2027,COSC,110,1163,6,Lecture/Lab,Mon Wed : 8:40 AM-9:55 AM,3.0,2,25
+Spring 2027,COSC,110,1164,7,Lecture/Lab,Tue Thu : 8:40 AM-9:55 AM,3.0,2,25
+Spring 2027,COSC,110,1165,8,Lecture/Lab,Tue Thu : 3:15 PM-4:30 PM,3.0,9,25
+Spring 2027,COSC,110,1166,9,Lecture/Lab,Sat : 11:00 AM-1:30 PM,3.0,25,25
+Spring 2027,COSC,110,1167,10,Lecture/Lab,Mon Wed : 2:45 PM-4:00 PM,3.0,14,25
+Spring 2027,COSC,110,1168,11,Lecture/Lab,Mon Wed : 8:40 AM-9:55 AM,3.0,3,25
+Spring 2027,COSC,110,1169,12,Lecture/Lab,Tue Thu : 11:00 AM-12:15 PM,3.0,25,25
+Spring 2027,COSC,110,1170,13,Lecture/Lab,Tue Thu : 11:30 AM-12:45 PM,3.0,9,25
+Spring 2027,COSC,111,1171,1,Lecture,Tue Thu : 12:45 PM-2:00 PM,3.0,15,25
+Spring 2027,COSC,112,1172,1,Lecture/Lab,Mon Wed : 1:00 PM-3:05 PM,4.0,12,25
+Spring 2027,COSC,112,1173,2,Lecture/Lab,Mon Wed : 5:00 PM-7:05 PM,4.0,1,25
+Spring 2027,COSC,112,1174,3,Lecture/Lab,Tue Thu : 5:00 PM-7:05 PM,4.0,5,25
+Spring 2027,COSC,112,1175,101,Lecture/Lab,Mon Wed : 1:00 PM-3:05 PM,4.0,13,25
+Spring 2027,COSC,112,1176,102,Lecture/Lab,Tue Thu : 10:00 AM-12:05 PM,4.0,5,25
+Spring 2027,COSC,112,1182,400,Lecture/Lab,To Be Announced,4.0,3,25
+Spring 2027,COSC,113,1177,1,Lecture/Lab,Tue Thu : 9:55 AM-12:00 PM,4.0,14,25
+Spring 2027,COSC,113,1179,2,Lecture/Lab,Mon Wed : 5:00 PM-7:05 PM,4.0,3,25
+Spring 2027,COSC,113,2320,3,Lecture/Lab,Tue Thu : 4:00 PM-6:05 PM,4.0,0,25
+Spring 2027,COSC,113,1181,400,Lecture/Lab,To Be Announced,4.0,3,25
+Spring 2027,COSC,173,2327,1,Lecture/Lab,Mon Wed : 11:00 AM-12:15 PM,4.0,3,25
+Spring 2027,COSC,173,2328,400,Lecture/Lab,To Be Announced,4.0,1,25
+Spring 2027,COSC,208,1189,1,Lecture,Mon Wed : 12:30 PM-1:45 PM,3.0,12,25
+Spring 2027,COSC,208,1190,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,18,25
+Spring 2027,COSC,208,2436,400,Lecture,To Be Announced,3.0,1,25
+Spring 2027,COSC,209,1194,1,Lecture,Mon Wed : 11:00 AM-12:15 PM,3.0,19,25
+Spring 2027,COSC,211,1193,1,Lecture,Mon Wed : 1:00 PM-2:15 PM,3.0,11,25
+Spring 2027,COSC,214,1332,1,Lecture/Lab,Mon Wed : 1:00 PM-3:05 PM,4.0,12,25
+Spring 2027,COSC,214,1333,2,Lecture/Lab,Mon Wed : 9:30 AM-11:35 AM,4.0,13,25
+Spring 2027,COSC,214,1334,400,Lecture/Lab,To Be Announced,4.0,0,25
+Spring 2027,COSC,215,1575,1,Lecture/Lab,Mon Wed : 8:40 AM-9:55 AM,3.0,10,25
+Spring 2027,COSC,245,1578,1,Lecture,Tue Thu : 12:45 PM-2:00 PM,3.0,26,25
+Spring 2027,COSC,245,1579,2,Lecture,Wed : 5:00 PM-7:30 PM,3.0,4,25
+Spring 2027,COSC,245,1581,400,Lecture,To Be Announced,3.0,2,25
+Spring 2027,COSC,284,1583,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,25,25
+Spring 2027,COSC,284,2546,2,Lecture,Thu : 5:00 PM-7:30 PM,3.0,11,25
+Spring 2027,COSC,284,1585,400,Lecture,To Be Announced,3.0,3,25
+Spring 2027,COSC,309,2329,1,Lecture/Lab,Tue Thu : 10:00 AM-11:15 AM,3.0,4,25
+Spring 2027,COSC,309,2330,400,Lecture/Lab,To Be Announced,3.0,0,25
+Spring 2027,COSC,311,2457,1,Lecture,Mon Wed : 3:30 PM-4:45 PM,3.0,5,25
+Spring 2027,COSC,315,1587,101,Lecture/Lab,Thu : 5:00 PM-7:30 PM,3.0,3,25
+Spring 2027,COSC,317,2331,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,4,25
+Spring 2027,COSC,317,2332,400,Lecture,To Be Announced,3.0,0,25
+Spring 2027,COUN,502,2246,191,Lecture,Mon : 4:55 PM-7:25 PM,3.0,3,20
+Spring 2027,COUN,603,2264,191,Lecture,Tue : 4:55 PM-7:25 PM,3.0,10,20
+Spring 2027,COUN,608,2296,191,Lecture,Thu : 7:35 PM-10:05 PM,3.0,19,19
+Spring 2027,COUN,608,2531,192,Lecture,Thu : 7:35 PM-10:05 PM,3.0,11,20
+Spring 2027,COUN,610,2263,192,Lecture,Tue : 4:55 PM-7:25 PM,3.0,19,20
+Spring 2027,COUN,633,2265,191,Lecture,Tue : 4:55 PM-7:25 PM,3.0,11,20
+Spring 2027,COUN,702,2247,191,Lecture,Mon : 7:35 PM-10:05 PM,3.0,5,20
+Spring 2027,COUN,706,2279,191,Laboratory,Wed : 4:55 PM-7:25 PM,3.0,20,20
+Spring 2027,COUN,731,2249,191,Lecture,Mon : 4:55 PM-7:25 PM,3.0,6,10
+Spring 2027,COUN,731,2280,192,Lecture,Wed : 7:35 PM-10:05 PM,3.0,10,10
+Spring 2027,COUN,732,2281,191,Lecture,Wed : 4:55 PM-7:25 PM,3.0,20,20
+Spring 2027,COUN,734,2297,191,Lecture,Thu : 4:55 PM-7:25 PM,3.0,25,20
+Spring 2027,COUN,762,2241,191,Lecture,Mon : 4:55 PM-7:25 PM,3.0,20,20
+Spring 2027,COUN,762,2298,192,Lecture,Thu : 4:55 PM-7:25 PM,3.0,7,20
+Spring 2027,COUN,762,2248,243,Lecture,Thu : 4:55 PM-9:55 PM,3.0,4,20
+Spring 2027,COUN,780,2266,191,Lecture,Tue : 4:55 PM-7:25 PM,3.0,14,20
+Spring 2027,COUN,799,2438,555,Examination,Sat : 9:00 AM-2:00 PM,0.0,11,25
+Spring 2027,COUN,836,2300,191,Practicum,Thu : 4:55 PM-7:25 PM,3.0,5,20
+Spring 2027,COUN,837,2282,191,Lecture,Wed : 4:55 PM-7:25 PM,3.0,10,12
+Spring 2027,COUN,840,2250,191,Lecture,Mon : 4:55 PM-7:25 PM,3.0,11,20
+Spring 2027,COUN,843,2299,191,Lecture,Thu : 4:55 PM-7:25 PM,3.0,17,20
+Spring 2027,COUN,861,2267,191,Laboratory,Tue : 7:35 PM-10:05 PM,3.0,4,12
+Spring 2027,CRJU,201,1521,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,18,25
+Spring 2027,CRJU,201,1528,401,Lecture,To Be Announced,3.0,2,25
+Spring 2027,CRJU,201,1520,555,Lecture,To Be Announced,3.0,17,25
+Spring 2027,CRJU,202,1525,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,11,25
+Spring 2027,CRJU,202,1532,402,Lecture,To Be Announced,3.0,0,25
+Spring 2027,CRJU,202,1524,555,Lecture,To Be Announced,3.0,14,25
+Spring 2027,CRJU,203,2427,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,17,30
+Spring 2027,CRJU,203,2431,401,Lecture,To Be Announced,3.0,4,15
+Spring 2027,CRJU,203,2432,555,Lecture,To Be Announced,3.0,15,15
+Spring 2027,CRJU,204,1534,1,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,17,25
+Spring 2027,CRJU,204,2433,402,Lecture,To Be Announced,3.0,7,15
+Spring 2027,CRJU,204,2434,555,Lecture,To Be Announced,3.0,20,20
+Spring 2027,CRJU,301,1536,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,10,25
+Spring 2027,CRJU,302,1543,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,5,25
+Spring 2027,CRJU,312,1643,400,Lecture,Mon Wed Fri : 4:00 PM-4:50 PM,3.0,2,25
+Spring 2027,CRJU,312,1642,555,Lecture,Mon Wed Fri : 4:00 PM-4:50 PM,3.0,16,25
+Spring 2027,CRJU,316,1544,1,Lecture,Mon Wed Fri : 3:00 PM-3:50 PM,3.0,24,25
+Spring 2027,CRJU,321,1549,401,Lecture,To Be Announced,3.0,2,25
+Spring 2027,CRJU,321,1548,555,Lecture,To Be Announced,3.0,12,25
+Spring 2027,CRJU,322,1553,402,Lecture,To Be Announced,3.0,1,25
+Spring 2027,CRJU,322,1552,555,Lecture,To Be Announced,3.0,8,25
+Spring 2027,CRJU,323,1625,402,Lecture,To Be Announced,3.0,2,25
+Spring 2027,CRJU,323,1624,555,Lecture,To Be Announced,3.0,6,25
+Spring 2027,CRJU,324,1626,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,14,25
+Spring 2027,CRJU,325,1627,1,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,8,25
+Spring 2027,CRJU,326,1628,101,Lecture,Thu : 5:00 PM-7:30 PM,3.0,6,17
+Spring 2027,CRJU,327,1629,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,18,25
+Spring 2027,CRJU,327,2569,402,Lecture,To Be Announced,3.0,0,25
+Spring 2027,CRJU,328,1631,402,Lecture,To Be Announced,3.0,8,8
+Spring 2027,CRJU,328,1630,555,Lecture,To Be Announced,3.0,26,25
+Spring 2027,CRJU,340,1633,400,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,1,25
+Spring 2027,CRJU,340,1632,555,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,12,25
+Spring 2027,CRJU,403,1636,1,Lecture/Lab,Tue Thu : 9:30 AM-10:45 AM,3.0,5,17
+Spring 2027,CRJU,403,1635,401,Lecture/Lab,To Be Announced,3.0,10,13
+Spring 2027,CRJU,403,1634,555,Lecture/Lab,To Be Announced,3.0,23,25
+Spring 2027,CRJU,405,1637,1,Lecture/Lab,Tue Thu : 11:00 AM-12:15 PM,3.0,10,17
+Spring 2027,CRJU,406,1638,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,6,25
+Spring 2027,CRJU,408,1640,401,Lecture,To Be Announced,3.0,0,25
+Spring 2027,CRJU,408,1639,555,Lecture,To Be Announced,3.0,9,25
+Spring 2027,CRJU,411,1645,401,Lecture,Sat : 10:00 AM-12:30 PM,3.0,1,10
+Spring 2027,CRJU,411,2428,555,Lecture,Sat : 10:00 AM-12:30 PM,3.0,3,25
+Spring 2027,CRJU,412,1646,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,17,25
+Spring 2027,CRJU,415,1648,400,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,2,25
+Spring 2027,CRJU,415,1647,556,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,14,25
+Spring 2027,CRJU,418,1650,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,38,40
+Spring 2027,CRJU,418,1649,402,Lecture,To Be Announced,3.0,5,25
+Spring 2027,CRTL,510,1135,510,Lecture,To Be Announced,3.0,0,25
+Spring 2027,CRTL,520,2499,191,Lecture,To Be Announced,3.0,0,25
+Spring 2027,CRTL,530,1679,181,Lecture,Tue Thu : 5:00 PM-7:30 PM,3.0,2,25
+Spring 2027,CRTL,530,2500,191,Lecture,Tue Thu : 5:00 PM-7:30 PM,3.0,0,25
+Spring 2027,CRTL,550,1680,181,Lecture,Mon Wed : 5:00 PM-7:30 PM,3.0,3,25
+Spring 2027,CRTL,650,1681,184,Lecture,Mon Wed : 5:00 PM-7:30 PM,3.0,0,25
+Spring 2027,CRTL,650,2501,191,Lecture,Mon Wed : 5:00 PM-7:30 PM,3.0,4,25
+Spring 2027,CRTL,680,1682,184,Lecture,Mon Wed : 5:00 PM-7:30 PM,3.0,0,25
+Spring 2027,CRTL,680,2498,191,Lecture,Mon Wed : 5:00 PM-7:30 PM,3.0,3,25
+Spring 2027,CRTL,690,1699,400,Lecture,To Be Announced,3.0,0,25
+Spring 2027,CRTL,690,2502,400,Lecture,To Be Announced,3.0,3,25
+Spring 2027,CTEC,111,1199,170,Lecture,Tue Thu : 9:00 AM-11:30 AM,3.0,18,25
+Spring 2027,CTEC,111,1200,171,Lecture,Mon Wed : 8:00 AM-10:30 AM,3.0,11,25
+Spring 2027,CTEC,111,1201,172,Lecture,Tue Thu : 8:00 AM-10:30 AM,3.0,7,25
+Spring 2027,CTEC,111,2562,180,Lecture,Mon Wed : 5:15 PM-7:45 PM,3.0,4,25
+Spring 2027,CTEC,111,1659,181,Lecture,Tue Thu : 9:00 AM-11:30 AM,3.0,9,25
+Spring 2027,CTEC,114,1202,170,Lecture,Mon Wed : 4:00 PM-6:30 PM,3.0,11,25
+Spring 2027,CTEC,114,2547,171,Lecture,Tue Thu : 4:00 PM-6:30 PM,3.0,0,25
+Spring 2027,CTEC,114,1661,180,Lecture,Tue Thu : 4:00 PM-6:30 PM,3.0,4,25
+Spring 2027,CTEC,114,2564,181,Lecture,Tue Thu : 5:15 PM-7:45 PM,3.0,0,25
+Spring 2027,CTEC,120,1349,170,Lecture/Lab,To Be Announced; Fri : 5:00 PM-8:15 PM; Mon Wed Thu Fri : 5:00 PM-7:00 PM,4.0,10,25
+Spring 2027,CTEC,120,1662,180,Lecture/Lab,Tue : 5:00 PM-7:15 PM; Mon Wed Thu Fri : 5:00 PM-7:00 PM,4.0,5,25
+Spring 2027,CTEC,125,1277,170,Lecture,Mon Wed : 11:00 AM-1:30 PM,3.0,12,25
+Spring 2027,CTEC,125,1487,180,Lecture,Mon Wed : 11:00 AM-1:30 PM,3.0,3,25
+Spring 2027,CTEC,128,1355,170,Lecture,Tue Thu : 11:00 AM-1:30 PM,3.0,16,25
+Spring 2027,CTEC,128,1465,180,Lecture,Tue Thu : 11:00 AM-1:30 PM,3.0,7,25
+Spring 2027,CTEC,214,1365,170,Lecture/Lab,Thu : 7:00 PM-9:05 PM; Tue Thu : 10:00 AM-2:00 PM,4.0,2,25
+Spring 2027,CTEC,214,1546,180,Lecture/Lab,Thu : 7:00 PM-9:05 PM; Tue Thu : 12:00 PM-4:00 PM,4.0,5,25
+Spring 2027,CTEC,220,1372,170,Lecture/Lab,To Be Announced; Fri : 11:00 AM-2:30 PM; Mon Wed : 11:00 AM-3:00 PM,4.0,10,25
+Spring 2027,CTEC,220,1665,180,Lecture/Lab,Fri : 11:00 AM-2:30 PM; Mon Wed : 11:00 AM-3:00 PM,4.0,2,25
+Spring 2027,CTEC,222,1375,555,Lecture,Tue Thu : 7:00 PM-9:30 PM,3.0,15,25
+Spring 2027,CTEC,226,1666,180,Lecture,Tue Thu : 12:00 PM-2:30 PM,3.0,4,25
+Spring 2027,CTEC,226,1380,555,Lecture,Tue Thu : 7:00 PM-9:30 PM,3.0,4,25
+Spring 2027,CTEC,230,1382,170,Lecture/Lab,Fri : 11:00 AM-2:30 PM; Mon Wed Fri : 11:00 AM-1:40 PM,4.0,4,25
+Spring 2027,CTEC,230,1669,180,Lecture/Lab,Fri : 5:00 PM-8:16 PM; Mon Wed Fri : 4:00 PM-6:40 PM,4.0,12,25
+Spring 2027,CTEC,293,1383,170,Lecture,Mon Wed : 11:00 AM-1:30 PM,3.0,8,25
+Spring 2027,CTEC,294,1392,170,Lecture,Mon Wed : 4:00 PM-6:30 PM,3.0,8,25
+Spring 2027,CTEC,294,1670,180,Lecture,Mon Wed : 4:00 PM-6:30 PM,3.0,1,25
+Spring 2027,CTEC,298,1397,170,Lecture,Tue Thu : 12:00 PM-2:30 PM,3.0,4,25
+Spring 2027,CTEC,300,1399,555,Lecture,Mon Wed : 7:00 PM-9:30 PM,3.0,8,25
+Spring 2027,CTEC,302,1404,170,Lecture,Tue Thu : 11:00 AM-1:30 PM,3.0,3,25
+Spring 2027,CTEC,302,1901,180,Lecture,Tue Thu : 4:00 PM-6:30 PM,3.0,6,25
+Spring 2027,CTEC,305,1406,170,Lecture,Tue Thu : 11:00 AM-1:30 PM,3.0,7,25
+Spring 2027,CTEC,305,1902,180,Lecture,Tue Thu : 11:00 AM-1:30 PM,3.0,6,25
+Spring 2027,CTEC,324,1408,555,Lecture,Mon Wed : 7:00 PM-9:30 PM,3.0,7,25
+Spring 2027,CTEC,335,1411,170,Lecture,Tue Thu : 12:00 PM-2:30 PM,3.0,13,25
+Spring 2027,CTEC,335,1904,180,Lecture,Tue Thu : 12:00 PM-2:30 PM,3.0,8,25
+Spring 2027,CTEC,345,1907,180,Lecture,Mon Wed : 7:00 PM-9:30 PM,3.0,5,25
+Spring 2027,CTEC,345,1415,555,Lecture,Tue Thu : 7:35 PM-10:05 PM,3.0,15,25
+Spring 2027,CTEC,350,1418,170,Lecture,Mon Wed : 12:00 PM-2:30 PM,3.0,11,25
+Spring 2027,CTEC,350,1909,180,Lecture,Mon Wed : 4:00 PM-6:30 PM,3.0,11,25
+Spring 2027,DANL,280,2157,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,24,25
+Spring 2027,DANL,340,2158,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,7,25
+Spring 2027,DANL,480,2159,121,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,1,25
+Spring 2027,ECED,301,1664,5,Lecture,Mon Wed : 3:00 PM-4:20 PM,3.0,5,25
+Spring 2027,ECED,301,2472,500,Lecture,Tue : 5:00 PM-7:30 PM,3.0,0,25
+Spring 2027,ECED,305,2526,556,Lecture,To Be Announced,3.0,1,5
+Spring 2027,ECED,314,2527,556,Lecture,To Be Announced,3.0,0,5
+Spring 2027,ECED,316,2528,556,Practicum,To Be Announced,1.0,1,5
+Spring 2027,ECED,327,2440,192,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,2,25
+Spring 2027,ECED,327,1533,500,Lecture,Mon : 5:00 PM-7:30 PM,3.0,3,25
+Spring 2027,ECED,401,1689,192,Lecture,Wed : 2:00 PM-4:30 PM,6.0,9,25
+Spring 2027,ECED,401,2445,500,Lecture,Wed : 5:00 PM-7:30 PM,6.0,19,25
+Spring 2027,ECON,211,2116,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,25,25
+Spring 2027,ECON,211,2117,2,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,25,25
+Spring 2027,ECON,211,2118,3,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,16,25
+Spring 2027,ECON,211,2119,4,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,24,25
+Spring 2027,ECON,211,2120,5,Lecture,Mon Wed Fri : 8:00 AM-8:50 AM,3.0,8,25
+Spring 2027,ECON,211,2536,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,6,25
+Spring 2027,ECON,212,2121,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,26,25
+Spring 2027,ECON,212,2122,2,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,26,25
+Spring 2027,ECON,212,2123,100,Lecture,Wed : 5:00 PM-7:30 PM,3.0,25,25
+Spring 2027,ECON,311,2124,555,Lecture,To Be Announced,3.0,4,25
+Spring 2027,ECON,312,2125,555,Lecture,To Be Announced,3.0,5,25
+Spring 2027,ECON,321,2126,1,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,10,25
+Spring 2027,ECON,321,2127,2,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,11,25
+Spring 2027,ECON,321,2128,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,1,25
+Spring 2027,ECON,321,2366,102,Lecture,Mon : 5:00 PM-7:30 PM,3.0,0,25
+Spring 2027,ECON,321,2129,555,Lecture,To Be Announced,3.0,19,25
+Spring 2027,ECON,341,2130,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,12,25
+Spring 2027,ECON,351,2131,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,9,25
+Spring 2027,ECON,351,2132,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,17,25
+Spring 2027,ECON,351,2133,100,Lecture,Tue : 5:00 PM-7:30 PM,3.0,12,25
+Spring 2027,ECON,422,2134,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,7,25
+Spring 2027,ECON,423,2135,100,Lecture,Thu : 5:00 PM-7:30 PM,3.0,3,25
+Spring 2027,ECON,483,2136,1,Lecture,Tue Thu : 8:00 AM-9:15 AM,3.0,9,25
+Spring 2027,ECON,483,2137,2,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,5,25
+Spring 2027,ECON,483,2138,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,3,25
+Spring 2027,ECON,483,2139,555,Lecture,To Be Announced,3.0,25,25
+Spring 2027,ECON,493,2140,1,Lecture/Lab,Tue Thu : 12:30 PM-1:45 PM,3.0,3,25
+Spring 2027,ECON,522,2141,555,Lecture,To Be Announced,3.0,1,25
+Spring 2027,EDAD,801,2209,200,Lecture,Sat : 9:00 AM-2:30 PM,3.0,6,20
+Spring 2027,EDAD,801,2210,255,Lecture,Sat : 9:00 AM-2:30 PM,3.0,2,20
+Spring 2027,EDAD,810,2193,200,Lecture/Lab,Tue : 6:00 PM-9:00 PM,3.0,3,20
+Spring 2027,EDAD,810,2194,201,Lecture/Lab,Thu : 6:00 PM-9:00 PM,3.0,0,20
+Spring 2027,EDAD,820,2195,209,Lecture,Wed : 5:00 PM-10:30 PM,3.0,20,20
+Spring 2027,EDAD,820,2196,275,Lecture,Thu : 5:00 PM-10:30 PM,3.0,3,25
+Spring 2027,EDAD,825,2201,209,Lecture,Wed : 5:00 PM-10:30 PM,3.0,11,20
+Spring 2027,EDAD,830,2187,200,Lecture,Mon : 5:00 PM-10:30 PM,3.0,9,20
+Spring 2027,EDAD,830,2215,206,Lecture,Thu : 5:00 PM-10:30 PM,3.0,5,20
+Spring 2027,EDAD,835,2212,401,Lecture/Lab,Thu : 6:00 PM-9:00 PM,3.0,20,20
+Spring 2027,EDAD,835,2197,500,Lecture/Lab,Tue : 6:00 PM-9:00 PM,3.0,14,20
+Spring 2027,EDAD,840,2452,400,Lecture,Mon : 5:00 AM-10:30 PM,3.0,7,25
+Spring 2027,EDAD,843,2217,400,Lecture,Wed : 5:00 PM-10:30 PM,3.0,8,15
+Spring 2027,EDAD,845,2200,250,Lecture,Tue : 5:00 PM-10:30 PM,3.0,17,25
+Spring 2027,EDAD,845,2211,255,Lecture,Thu : 5:00 PM-10:30 PM,3.0,3,25
+Spring 2027,EDAD,850,2208,400,Lecture,Sat : 5:00 AM-2:00 PM,3.0,11,20
+Spring 2027,EDAD,899,2216,400,Lecture,Sat : 1:30 PM-3:30 PM,0.0,30,30
+Spring 2027,EDAD,900,2186,400,Lecture/Lab,Mon : 6:00 PM-9:00 PM,3.0,3,20
+Spring 2027,EDAD,900,2188,401,Lecture/Lab,Tue : 6:00 PM-9:00 PM,3.0,7,25
+Spring 2027,EDAD,900,2189,402,Lecture/Lab,Wed : 6:00 PM-9:00 PM,3.0,9,25
+Spring 2027,EDAD,900,2190,403,Lecture/Lab,Wed : 6:00 PM-9:00 PM,3.0,20,20
+Spring 2027,EDAD,900,2191,555,Lecture/Lab,Fri : 5:00 PM-8:00 PM,3.0,1,15
+Spring 2027,EDAD,910,2198,400,Lecture,Tue : 6:00 PM-9:00 PM,3.0,5,20
+Spring 2027,EDAD,910,2199,401,Lecture,Thu : 6:00 PM-9:00 PM,3.0,10,20
+Spring 2027,EDAD,920,2430,299,Lecture,Fri : 6:00 PM-7:00 PM,3.0,4,25
+Spring 2027,EDAD,920,2192,557,Lecture,Tue : 6:00 PM-9:00 PM,3.0,1,20
+Spring 2027,EDAD,925,2202,400,Lecture,Wed : 6:00 PM-9:00 PM,3.0,14,20
+Spring 2027,EDAD,925,2213,401,Lecture,Sat : 9:00 AM-12:00 PM,3.0,25,25
+Spring 2027,EDAD,950,2182,400,Thesis Research,Mon : 6:00 PM-9:00 PM,3.0,4,18
+Spring 2027,EDAD,950,2183,401,Thesis Research,Mon : 6:00 PM-9:00 PM,3.0,16,18
+Spring 2027,EDAD,950,2184,402,Thesis Research,Mon : 6:00 PM-9:00 PM,3.0,5,18
+Spring 2027,EDAD,950,2205,404,Thesis Research,Thu : 4:30 PM-7:30 PM,3.0,25,25
+Spring 2027,EDAD,950,2206,405,Thesis Research,Thu : 7:30 PM-10:30 PM,3.0,12,25
+Spring 2027,EDAD,950,2207,555,Thesis Research,Sat : 9:00 AM-12:00 PM,3.0,0,15
+Spring 2027,EDAD,951,2203,400,Continuance,Thu : 6:00 PM-9:00 PM,1.0,9,18
+Spring 2027,EDAD,951,2204,401,Continuance,Sat : 9:00 AM-12:00 PM,1.0,14,18
+Spring 2027,EDUC,101,1530,192,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,35,35
+Spring 2027,EDUC,101,2460,400,Lecture,Tue : 5:00 PM-7:30 PM,3.0,0,25
+Spring 2027,EDUC,201,2454,192,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,13,30
+Spring 2027,EDUC,201,2461,401,Lecture,Thu : 5:00 PM-7:30 PM,3.0,1,25
+Spring 2027,EDUC,242,1683,500,Lecture,Wed : 5:00 PM-7:30 PM,3.0,8,25
+Spring 2027,EDUC,311,1531,311,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,15,30
+Spring 2027,EDUC,314,2522,556,Lecture,To Be Announced,3.0,1,5
+Spring 2027,EDUC,316,2442,192,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,14,30
+Spring 2027,EDUC,320,2570,191,Lecture,To Be Announced,1.0,0,30
+Spring 2027,EDUC,402,1622,402,Lecture,Wed : 5:00 PM-7:30 PM,3.0,1,25
+Spring 2027,EDUC,501,1684,400,Lecture,Tue : 5:00 PM-7:30 PM,3.0,8,25
+Spring 2027,EDUC,507,2301,181,Lecture,Thu : 5:00 PM-10:00 PM,3.0,3,20
+Spring 2027,EDUC,507,2283,192,Lecture,Wed : 4:55 PM-7:25 PM,3.0,13,20
+Spring 2027,EDUC,507,1678,243,Lecture,Mon : 4:55 PM-9:55 PM,3.0,4,20
+Spring 2027,EDUC,507,2458,556,Lecture,Mon Wed : 5:00 PM-7:30 PM,3.0,7,20
+Spring 2027,EDUC,543,1677,181,Lecture/Lab,Mon Wed : 5:00 PM-7:30 PM,3.0,5,25
+Spring 2027,EDUC,601,2459,193,Lecture,Tue : 5:00 PM-7:30 PM,3.0,5,25
+Spring 2027,EDUC,706,2251,191,Laboratory,Mon : 4:55 PM-7:25 PM,3.0,14,20
+Spring 2027,EDUC,706,2239,243,Laboratory,Thu : 4:55 PM-9:55 PM,3.0,3,25
+Spring 2027,EDUC,807,1685,404,Seminar,Thu : 5:00 PM-7:30 PM,6.0,2,25
+Spring 2027,EDUC,808,1686,405,Seminar,Thu : 12:00 AM-12:30 AM,6.0,1,25
+Spring 2027,ELEC,128,2565,200,,To Be Announced,,0,5
+Spring 2027,ELEC,129,2566,200,,To Be Announced,,0,5
+Spring 2027,ELEC,131,2435,1,,To Be Announced,,2,25
+Spring 2027,ELED,301,1660,192,Lecture,Mon Wed : 3:00 PM-4:20 PM,3.0,15,25
+Spring 2027,ELED,304,1276,555,Lecture,To Be Announced,3.0,0,1
+Spring 2027,ELED,304,2521,556,Lecture,To Be Announced,3.0,0,5
+Spring 2027,ELED,314,2524,556,Lecture,To Be Announced,3.0,0,5
+Spring 2027,ELED,316,2525,556,Practicum,To Be Announced,1.0,0,5
+Spring 2027,ELED,401,2448,192,Lecture,Wed : 2:00 PM-4:30 PM,12.0,8,25
+Spring 2027,ELED,401,1690,400,Lecture,Wed : 5:00 PM-7:30 PM,12.0,2,25
+Spring 2027,ENGL,101,1706,1,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,25,25
+Spring 2027,ENGL,101,1707,2,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,23,25
+Spring 2027,ENGL,101,1735,3,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,23,25
+Spring 2027,ENGL,101,1736,4,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,3,25
+Spring 2027,ENGL,101,1737,5,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,11,25
+Spring 2027,ENGL,101,1738,6,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,2,25
+Spring 2027,ENGL,101,1739,7,Lecture,Mon Wed Fri : 3:00 PM-3:50 PM,3.0,5,25
+Spring 2027,ENGL,101,1740,8,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,21,25
+Spring 2027,ENGL,101,1741,9,Lecture,Mon Wed Fri : 11:00 AM-12:50 PM,3.0,1,25
+Spring 2027,ENGL,101,1746,10,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,4,25
+Spring 2027,ENGL,101,1227,555,Lecture,To Be Announced,3.0,23,25
+Spring 2027,ENGL,101,1751,556,Lecture,To Be Announced,3.0,3,25
+Spring 2027,ENGL,101,1757,557,Lecture,To Be Announced,3.0,4,25
+Spring 2027,ENGL,101,1747,560,Lecture,To Be Announced,3.0,8,25
+Spring 2027,ENGL,101,1752,575,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,9,25
+Spring 2027,ENGL,101,1753,576,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,3,25
+Spring 2027,ENGL,101,1754,577,Lecture,Tue Thu : 2:00 PM-3:20 PM,3.0,8,25
+Spring 2027,ENGL,102,1708,1,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,24,25
+Spring 2027,ENGL,102,1709,2,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,23,25
+Spring 2027,ENGL,102,1710,3,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,25,25
+Spring 2027,ENGL,102,1711,4,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,24,25
+Spring 2027,ENGL,102,1712,5,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,13,25
+Spring 2027,ENGL,102,1713,6,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,22,25
+Spring 2027,ENGL,102,1714,7,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,25,25
+Spring 2027,ENGL,102,1715,8,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,25,25
+Spring 2027,ENGL,102,1716,9,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,24,25
+Spring 2027,ENGL,102,1717,10,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,25,25
+Spring 2027,ENGL,102,1718,11,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,25,25
+Spring 2027,ENGL,102,1719,12,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,25,25
+Spring 2027,ENGL,102,1720,13,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,18,25
+Spring 2027,ENGL,102,1721,14,Lecture,Tue Thu : 8:00 AM-9:20 AM,3.0,25,25
+Spring 2027,ENGL,102,1722,15,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,24,25
+Spring 2027,ENGL,102,1724,16,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,25,25
+Spring 2027,ENGL,102,1726,17,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,11,25
+Spring 2027,ENGL,102,1727,18,Lecture,Mon Wed Fri : 1:00 PM-2:50 PM,3.0,7,25
+Spring 2027,ENGL,102,1728,19,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,25,25
+Spring 2027,ENGL,102,1729,20,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,11,25
+Spring 2027,ENGL,102,1730,21,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,24,25
+Spring 2027,ENGL,102,1731,22,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,25,25
+Spring 2027,ENGL,102,1732,23,Lecture,Tue Thu : 3:30 PM-4:50 PM,3.0,15,25
+Spring 2027,ENGL,102,2456,24,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,10,25
+Spring 2027,ENGL,102,1733,101,Lecture,Mon Wed : 5:00 PM-6:20 PM,3.0,4,25
+Spring 2027,ENGL,102,1734,102,Lecture,Tue Thu : 5:00 PM-6:20 PM,3.0,5,25
+Spring 2027,ENGL,102,2489,103,Lecture,Sat : 12:00 PM-2:30 PM,3.0,4,25
+Spring 2027,ENGL,102,1742,555,Lecture,To Be Announced,3.0,25,25
+Spring 2027,ENGL,102,1743,575,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,18,25
+Spring 2027,ENGL,102,1744,576,Lecture,Mon Wed Fri : 3:00 PM-3:50 PM,3.0,16,25
+Spring 2027,ENGL,102,1745,577,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,20,25
+Spring 2027,ENGL,102,1748,578,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,22,25
+Spring 2027,ENGL,102,1749,579,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,17,25
+Spring 2027,ESAS,828,2219,400,Seminar,Thu : 7:30 PM-9:30 PM,2.0,1,10
+Spring 2027,ESAS,858,2218,400,Practicum,Wed : 5:00 PM-7:00 PM,2.0,2,10
+Spring 2027,ESOL,546,1345,400,Lecture,Tue : 5:00 PM-7:30 PM,3.0,7,25
+Spring 2027,ESOL,641,1347,400,Lecture,Thu : 5:00 PM-7:30 PM,3.0,4,25
+Spring 2027,FINA,222,2097,1,Lecture,Mon Wed Fri : 8:00 AM-8:50 AM,3.0,3,25
+Spring 2027,FINA,222,2098,2,Lecture,Tue Thu : 8:00 AM-9:15 AM,3.0,6,25
+Spring 2027,FINA,222,2100,3,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,16,25
+Spring 2027,FINA,222,2099,555,Lecture,Fri : 5:00 PM-7:30 PM,3.0,14,25
+Spring 2027,FINA,320,2104,2,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,14,25
+Spring 2027,FINA,320,2101,3,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,10,25
+Spring 2027,FINA,320,2103,4,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,12,25
+Spring 2027,FINA,320,2105,100,Lecture,Mon : 5:00 PM-7:30 PM,3.0,6,25
+Spring 2027,FINA,320,2367,102,Lecture,To Be Announced,3.0,9,25
+Spring 2027,FINA,323,2106,555,Lecture,To Be Announced,3.0,22,25
+Spring 2027,FINA,421,2107,1,Lecture,Thu : 5:00 PM-7:30 PM,3.0,4,25
+Spring 2027,FINA,422,2108,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,5,25
+Spring 2027,FINA,424,2109,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,7,25
+Spring 2027,FINA,520,2096,555,Lecture,Thu : 7:30 PM-10:00 PM,3.0,6,25
+Spring 2027,FREN,101,1796,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,13,25
+Spring 2027,FREN,102,1797,1,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,5,25
+Spring 2027,FREN,202,1798,555,Lecture,Tue : 5:00 PM-7:30 PM,3.0,2,25
+Spring 2027,FRSE,101,1136,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,39,40
+Spring 2027,FRSE,101,1137,555,Lecture,To Be Announced,3.0,22,50
+Spring 2027,GEOG,101,1914,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,15,25
+Spring 2027,GEOG,101,1915,2,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,7,25
+Spring 2027,GEOG,101,1916,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,14,25
+Spring 2027,GEOG,101,1917,555,Lecture,To Be Announced,3.0,30,30
+Spring 2027,GEOG,211,1920,555,Lecture,To Be Announced,3.0,4,25
+Spring 2027,GEOG,220,1921,555,Lecture,To Be Announced,3.0,7,25
+Spring 2027,GOVT,130,1944,1,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,16,25
+Spring 2027,GOVT,130,1945,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,9,25
+Spring 2027,GOVT,140,1946,1,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,11,25
+Spring 2027,GOVT,240,1947,555,Lecture,To Be Announced,3.0,10,25
+Spring 2027,GOVT,283,1950,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,11,25
+Spring 2027,GOVT,300,1948,555,Lecture,To Be Announced,3.0,20,25
+Spring 2027,GOVT,316,2538,575,Lecture,Thu : 5:00 PM-7:30 PM,3.0,2,25
+Spring 2027,GOVT,318,1949,1,Lecture,Wed : 10:00 AM-12:30 PM,3.0,3,25
+Spring 2027,GOVT,320,1951,101,Lecture,Fri : 5:00 PM-7:30 PM,3.0,10,25
+Spring 2027,GOVT,391,1953,1,Lecture,Wed : 5:00 PM-7:30 PM,3.0,6,25
+Spring 2027,GOVT,463,1954,101,Lecture,Thu : 5:00 PM-7:30 PM,3.0,7,25
+Spring 2027,GOVT,483,1955,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,4,25
+Spring 2027,HEED,102,1651,1,Lecture,Mon : 9:00 AM-11:30 AM,3.0,25,25
+Spring 2027,HEED,102,1652,2,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,25,25
+Spring 2027,HEED,102,1653,3,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,25,25
+Spring 2027,HEED,102,1654,4,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,25,25
+Spring 2027,HEED,102,1655,5,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,25,25
+Spring 2027,HEED,102,1656,6,Lecture,Tue : 11:00 AM-1:30 PM,3.0,24,25
+Spring 2027,HEED,102,1657,7,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,26,25
+Spring 2027,HEED,102,2363,8,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,25,25
+Spring 2027,HEED,102,2466,9,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,25,25
+Spring 2027,HEED,102,2364,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,25,25
+Spring 2027,HEED,200,2365,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,25,25
+Spring 2027,HIST,110,1988,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,6,25
+Spring 2027,HIST,111,1989,555,Lecture,To Be Announced,3.0,25,25
+Spring 2027,HIST,114,2001,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,25,25
+Spring 2027,HIST,114,2002,2,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,25,25
+Spring 2027,HIST,114,2003,3,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,25,25
+Spring 2027,HIST,114,2004,4,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,25,25
+Spring 2027,HIST,114,2005,5,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,25,25
+Spring 2027,HIST,114,2006,6,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,25,25
+Spring 2027,HIST,114,2007,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,25,25
+Spring 2027,HIST,114,2008,555,Lecture,To Be Announced,3.0,32,30
+Spring 2027,HIST,114,2009,575,Lecture,Mon Wed : 7:30 PM-9:50 PM,3.0,28,30
+Spring 2027,HIST,115,2010,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,24,25
+Spring 2027,HIST,115,2011,2,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,15,25
+Spring 2027,HIST,115,2012,3,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,24,25
+Spring 2027,HIST,115,2013,4,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,25,25
+Spring 2027,HIST,115,2484,5,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,25,25
+Spring 2027,HIST,115,2015,555,Lecture,To Be Announced,3.0,29,30
+Spring 2027,HIST,115,2571,556,Lecture,To Be Announced,3.0,30,30
+Spring 2027,HIST,115,2016,560,Lecture,Mon : 5:00 PM-7:30 PM,3.0,30,30
+Spring 2027,HIST,115,2017,561,Lecture,Tue : 5:00 PM-7:30 PM,3.0,30,30
+Spring 2027,HIST,115,2018,575,Lecture,Mon Wed : 7:30 PM-9:50 PM,3.0,1,30
+Spring 2027,HIST,201,2019,575,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,11,25
+Spring 2027,HIST,202,2020,555,Lecture,To Be Announced,3.0,18,25
+Spring 2027,HIST,240,2021,575,Lecture,Thu : 5:00 PM-7:30 PM,3.0,3,25
+Spring 2027,HIST,307,2023,555,Lecture,To Be Announced,3.0,5,25
+Spring 2027,HIST,331,2024,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,5,25
+Spring 2027,HIST,461,2025,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,6,25
+Spring 2027,HIST,497,2026,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,2,25
+Spring 2027,HIST,498,2027,575,Lecture,Mon : 5:00 PM-7:30 PM,3.0,3,25
+Spring 2027,HSAM,200,1488,1,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,6,25
+Spring 2027,HSAM,202,1489,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,6,25
+Spring 2027,HSAM,300,1490,555,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,8,25
+Spring 2027,HSAM,302,1491,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,9,25
+Spring 2027,HSAM,306,1492,1,Lecture,Tue : 5:00 PM-7:30 PM,3.0,9,25
+Spring 2027,HSAM,310,1493,1,Lecture,Thu : 5:00 PM-7:30 PM,3.0,4,25
+Spring 2027,HSAM,312,1494,1,Lecture,Fri : 5:00 PM-7:30 PM,3.0,7,25
+Spring 2027,HSAM,314,1495,1,Lecture,Tue Thu : 3:00 PM-4:20 PM,3.0,8,25
+Spring 2027,HSAM,400,1496,1,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,4,25
+Spring 2027,HSAM,402,1497,1,Lecture,Wed : 5:00 PM-7:30 PM,3.0,4,25
+Spring 2027,HSAM,490,1498,1,Field Studies,Fri : 2:00 PM-4:30 PM,7.0,3,25
+Spring 2027,HURD,601,1095,191,Discussion,Tue : 5:00 PM-10:00 PM,3.0,5,25
+Spring 2027,HURD,690,1096,191,Lecture,Mon : 5:00 PM-10:00 PM,3.0,3,25
+Spring 2027,HURD,732,1097,192,Lecture,Thu : 5:00 PM-10:00 PM,3.0,2,25
+Spring 2027,HURD,736,1098,191,Lecture,Wed : 5:00 PM-10:00 PM,3.0,2,25
+Spring 2027,HURD,741,2581,192,Lecture,Tue : 5:00 PM-10:00 PM,3.0,0,25
+Spring 2027,HURD,748,1099,192,Lecture,Wed : 5:00 PM-10:00 PM,3.0,3,25
+Spring 2027,HURD,764,1100,191,Lecture,Wed : 5:00 PM-10:00 PM,3.0,1,25
+Spring 2027,HURD,765,1101,192,Lecture,Thu : 5:00 PM-10:00 PM,3.0,0,25
+Spring 2027,HURD,774,1102,191,Lecture,To Be Announced,3.0,1,25
+Spring 2027,HURD,783,1103,191,Lecture,Mon : 5:00 PM-10:00 PM,3.0,1,25
+Spring 2027,HURD,785,1104,192,Lecture,To Be Announced,3.0,0,25
+Spring 2027,HURD,787,1105,192,Lecture,Wed : 5:00 PM-10:00 PM,3.0,0,25
+Spring 2027,HURD,789,1106,191,Lecture,Wed : 5:00 PM-10:00 PM,3.0,1,25
+Spring 2027,HURD,791,1107,191,Lecture,To Be Announced,3.0,0,25
+Spring 2027,HURD,799,1108,191,Examination,To Be Announced,0.0,3,25
+Spring 2027,HURD,806,1109,191,Lecture/Lab,Tue : 5:00 PM-10:00 PM,3.0,4,25
+Spring 2027,HURD,880,1110,192,Lecture,Tue : 5:00 PM-10:00 PM,3.0,0,25
+Spring 2027,IDIS,215,1455,555,Lecture,To Be Announced,3.0,10,20
+Spring 2027,IDIS,215,1456,556,Lecture,To Be Announced,3.0,1,20
+Spring 2027,IDIS,215,1457,557,Lecture,To Be Announced,3.0,18,20
+Spring 2027,IDIS,215,1458,558,Lecture,To Be Announced,3.0,1,20
+Spring 2027,IDIS,240,1459,555,Lecture,To Be Announced,3.0,20,20
+Spring 2027,IDIS,240,1460,556,Lecture,To Be Announced,3.0,20,20
+Spring 2027,IDIS,240,1461,557,Lecture,To Be Announced,3.0,6,20
+Spring 2027,IDIS,240,1462,558,Lecture,To Be Announced,3.0,20,20
+Spring 2027,IDIS,460,1463,555,Lecture,To Be Announced,3.0,9,20
+Spring 2027,IDIS,460,1464,556,Lecture,To Be Announced,3.0,11,20
+Spring 2027,INSS,400,2554,400,Lecture,To Be Announced,3.0,1,25
+Spring 2027,INSS,400,2162,555,Lecture,To Be Announced,3.0,0,25
+Spring 2027,INSS,515,2163,191,Lecture,Wed : 5:00 PM-7:30 PM,3.0,3,25
+Spring 2027,INSS,515,2555,400,Lecture,To Be Announced,3.0,2,25
+Spring 2027,INSS,540,2165,191,Lecture,Mon : 5:00 PM-7:30 PM,3.0,1,25
+Spring 2027,INSS,540,2164,400,Lecture,To Be Announced,3.0,17,25
+Spring 2027,INSS,573,2166,191,Lecture,Thu : 5:00 PM-7:30 PM,3.0,9,25
+Spring 2027,INSS,573,2167,400,Lecture,To Be Announced,3.0,12,25
+Spring 2027,INSS,573,2168,555,Lecture,To Be Announced,3.0,0,25
+Spring 2027,INSS,662,2556,400,Lecture,To Be Announced,3.0,2,25
+Spring 2027,INSS,662,2169,562,Lecture,Wed : 5:00 PM-7:30 PM,3.0,1,25
+Spring 2027,INSS,675,2170,191,Lecture,Tue : 5:00 PM-7:30 PM,3.0,4,25
+Spring 2027,INSS,675,2557,400,Lecture,To Be Announced,3.0,1,25
+Spring 2027,INSS,725,2171,400,Lecture,To Be Announced,3.0,5,25
+Spring 2027,INSS,725,2172,555,Lecture,To Be Announced,3.0,1,25
+Spring 2027,INSS,778,2173,400,Lecture,To Be Announced,3.0,0,25
+Spring 2027,INSS,778,2174,555,Lecture,To Be Announced,3.0,1,25
+Spring 2027,INSS,780,2175,191,Lecture,Tue : 5:00 PM-7:30 PM,3.0,0,25
+Spring 2027,INSS,780,2176,400,Lecture,To Be Announced,3.0,1,25
+Spring 2027,INSS,785,2177,400,Lecture,To Be Announced,3.0,0,25
+Spring 2027,INSS,785,2178,555,Lecture,To Be Announced,3.0,0,25
+Spring 2027,INSS,788,2180,191,Lecture,Tue : 5:00 PM-7:30 PM,3.0,2,25
+Spring 2027,INSS,788,2179,400,Lecture,To Be Announced,3.0,5,25
+Spring 2027,JAPN,101,1799,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,7,25
+Spring 2027,JAPN,102,1800,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,5,25
+Spring 2027,JAPN,202,1801,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,0,25
+Spring 2027,MATH,125,2411,1,Lecture/Lab,Mon Wed : 8:00 AM-9:20 AM,3.0,1,25
+Spring 2027,MATH,125,1822,2,Lecture/Lab,Mon Wed : 9:30 AM-10:50 AM,3.0,3,25
+Spring 2027,MATH,125,1810,3,Lecture/Lab,Tue Thu : 11:00 AM-12:20 PM,3.0,9,25
+Spring 2027,MATH,125,2415,4,Lecture/Lab,Mon Wed : 3:30 PM-4:50 PM,3.0,6,25
+Spring 2027,MATH,125,1811,5,Lecture/Lab,Tue Thu : 9:30 AM-10:50 AM,3.0,2,25
+Spring 2027,MATH,125,1812,101,Lecture/Lab,Tue : 5:00 PM-7:40 PM,3.0,5,25
+Spring 2027,MATH,125,2416,171,Lecture/Lab,Mon Wed : 5:00 PM-7:40 PM,3.0,0,25
+Spring 2027,MATH,125,1818,183,Lecture/Lab,To Be Announced; Mon Wed : 2:00 PM-3:20 PM,3.0,3,25
+Spring 2027,MATH,125,1817,185,Lecture/Lab,Tue Thu : 11:00 AM-12:20 PM; To Be Announced,3.0,4,25
+Spring 2027,MATH,125,1821,555,Lecture/Lab,To Be Announced,3.0,16,25
+Spring 2027,MATH,125,1820,556,Lecture/Lab,To Be Announced,3.0,5,30
+Spring 2027,MATH,127,2410,1,Lecture,Tue Thu : 3:30 PM-4:50 PM,3.0,1,25
+Spring 2027,MATH,127,1832,3,Lecture,Mon Wed : 12:30 PM-1:50 PM,3.0,2,25
+Spring 2027,MATH,127,2417,171,Lecture,Tue Thu : 5:00 PM-7:40 PM,3.0,0,25
+Spring 2027,MATH,127,1840,187,Lecture,To Be Announced; Mon Wed : 12:30 PM-1:50 PM,3.0,3,25
+Spring 2027,MATH,127,1833,555,Lecture,To Be Announced,3.0,4,25
+Spring 2027,MATH,127,1842,556,Lecture,To Be Announced,3.0,5,25
+Spring 2027,MATH,128,1844,171,Lecture,Mon Wed : 2:00 PM-4:40 PM,3.0,5,25
+Spring 2027,MATH,129,1845,171,Lecture,Mon Wed : 5:00 PM-8:20 PM,4.0,12,25
+Spring 2027,MATH,141,2407,1,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,2,25
+Spring 2027,MATH,141,1846,2,Lecture,Mon Wed : 9:30 AM-10:50 AM,3.0,0,25
+Spring 2027,MATH,141,1847,3,Lecture,Mon Wed : 2:00 PM-3:20 PM,3.0,10,25
+Spring 2027,MATH,141,1848,4,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,5,25
+Spring 2027,MATH,141,2409,5,Lecture,Tue Thu : 8:00 AM-9:20 AM,3.0,2,25
+Spring 2027,MATH,141,2412,7,Lecture,Mon Wed : 12:30 PM-1:50 PM,3.0,2,25
+Spring 2027,MATH,141,1850,171,Lecture,Mon : 5:00 PM-7:40 PM,3.0,1,25
+Spring 2027,MATH,141,1851,181,Lecture,Tue Thu : 12:30 PM-1:50 PM; To Be Announced,3.0,7,25
+Spring 2027,MATH,141,1853,182,Lecture,To Be Announced; Mon Wed : 9:30 AM-10:50 AM,3.0,0,25
+Spring 2027,MATH,141,1854,184,Lecture,To Be Announced; Mon Wed : 11:00 AM-12:20 PM,3.0,0,30
+Spring 2027,MATH,141,1857,188,Lecture,Tue Thu : 5:00 PM-7:50 PM,3.0,8,25
+Spring 2027,MATH,141,2575,200,Lecture,Mon Tue Wed Thu Fri : 7:30 AM-8:55 AM,3.0,0,25
+Spring 2027,MATH,141,1849,555,Lecture,To Be Announced,3.0,6,25
+Spring 2027,MATH,141,1858,556,Lecture,To Be Announced,3.0,3,25
+Spring 2027,MATH,142,1860,1,Lecture,Mon Wed : 2:00 PM-3:20 PM,3.0,23,30
+Spring 2027,MATH,142,1861,2,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,22,30
+Spring 2027,MATH,142,1863,181,Lecture,Mon : 5:00 PM-7:30 PM,3.0,19,30
+Spring 2027,MATH,150,1869,1,Lecture,Mon Wed : 3:00 PM-4:40 PM,4.0,2,25
+Spring 2027,MATH,155,1870,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,13,30
+Spring 2027,MATH,155,1871,2,Lecture,Mon Wed : 11:00 AM-12:20 PM,3.0,26,30
+Spring 2027,MATH,155,1922,101,Lecture,Thu : 5:00 PM-7:30 PM,3.0,14,30
+Spring 2027,MATH,155,1875,556,Lecture,To Be Announced,3.0,25,25
+Spring 2027,MATH,215,1879,2,Lecture,Tue Thu : 11:00 AM-12:40 PM,4.0,3,25
+Spring 2027,MATH,215,1882,181,Lecture,To Be Announced; Tue Thu : -,4.0,3,25
+Spring 2027,MGMT,101,1002,2,Lecture,Mon Wed : 8:00 AM-10:50 AM,3.0,29,30
+Spring 2027,MGMT,101,1054,3,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,30,30
+Spring 2027,MGMT,101,1055,5,Lecture,Tue Thu : 11:00 AM-12:00 PM,3.0,30,30
+Spring 2027,MGMT,101,1057,8,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,30,30
+Spring 2027,MGMT,101,1058,9,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,9,30
+Spring 2027,MGMT,241,1059,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,31,30
+Spring 2027,MGMT,241,1060,101,Lecture,Mon Wed Fri : 5:00 PM-5:50 PM,3.0,12,30
+Spring 2027,MGMT,241,1061,102,Lecture,Mon Wed : 8:00 AM-10:50 AM,3.0,14,30
+Spring 2027,MGMT,241,1062,555,Lecture,To Be Announced,3.0,30,30
+Spring 2027,MGMT,256,1063,1,Lecture,Tue Thu : 5:00 PM-7:50 PM,3.0,16,30
+Spring 2027,MGMT,256,1064,2,Lecture,Mon Wed : 12:00 PM-2:50 PM,3.0,27,30
+Spring 2027,MGMT,256,2423,101,Lecture,To Be Announced,3.0,1,1
+Spring 2027,MGMT,256,1065,555,Lecture,To Be Announced,3.0,30,30
+Spring 2027,MGMT,344,1066,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,13,30
+Spring 2027,MGMT,344,1067,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,5,30
+Spring 2027,MGMT,344,2424,101,Lecture,To Be Announced,3.0,1,1
+Spring 2027,MGMT,344,1068,102,Lecture,Mon Wed : 11:00 AM-11:50 AM,3.0,9,30
+Spring 2027,MGMT,344,1069,555,Lecture,To Be Announced,3.0,25,30
+Spring 2027,MGMT,345,1070,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,30,30
+Spring 2027,MGMT,347,1071,1,Lecture,Mon Wed Fri : 5:00 PM-5:50 PM,3.0,12,30
+Spring 2027,MGMT,352,1073,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,4,30
+Spring 2027,MGMT,371,1074,555,Lecture,To Be Announced,3.0,29,30
+Spring 2027,MGMT,440,1075,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,32,32
+Spring 2027,MGMT,440,1076,555,Lecture,To Be Announced,3.0,32,32
+Spring 2027,MGMT,441,1077,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,8,30
+Spring 2027,MGMT,442,1078,101,Lecture,To Be Announced,3.0,30,30
+Spring 2027,MGMT,465,1079,1,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,2,30
+Spring 2027,MGMT,472,1080,1,Lecture,To Be Announced,3.0,30,30
+Spring 2027,MGMT,480,1081,1,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,11,30
+Spring 2027,MGMT,480,1082,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,26,30
+Spring 2027,MGMT,480,1083,555,Lecture,To Be Announced,3.0,30,30
+Spring 2027,MGMT,501,1111,101,Lecture,Tue : 5:30 PM-8:00 PM,3.0,2,25
+Spring 2027,MGMT,511,1112,101,Lecture,Wed : 5:30 PM-8:00 PM,3.0,2,25
+Spring 2027,MGMT,541,1113,191,Lecture,To Be Announced,3.0,7,25
+Spring 2027,MGMT,544,1114,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,3,25
+Spring 2027,MGMT,544,2576,102,Lecture,Tue : 5:00 PM-10:00 PM,3.0,4,25
+Spring 2027,MGMT,571,1115,101,Lecture,To Be Announced,3.0,11,25
+Spring 2027,MGMT,584,1116,101,Lecture,Mon : 5:30 PM-8:00 PM,3.0,11,25
+Spring 2027,MGMT,585,1117,191,Lecture,Thu : 5:00 PM-10:00 PM,3.0,7,25
+Spring 2027,MGMT,640,1118,191,Lecture,Fri : 5:00 PM-10:00 PM,3.0,10,25
+Spring 2027,MGMT,649,1119,192,Seminar,Fri : 5:00 PM-10:00 PM,3.0,8,25
+Spring 2027,MGMT,652,1120,192,Lecture,Tue Thu : 5:00 PM-7:30 PM,3.0,7,25
+Spring 2027,MGMT,677,1121,101,Lecture,Wed : 5:30 PM-8:00 PM,3.0,5,25
+Spring 2027,MGMT,741,2321,1,Lecture,Thu : 5:30 PM-8:00 PM,3.0,3,25
+Spring 2027,MHCO,650,2304,191,Lecture,Thu : 4:55 PM-7:25 PM,3.0,20,20
+Spring 2027,MHCO,671,2268,191,Lecture,Tue : 7:35 PM-10:05 PM,3.0,6,20
+Spring 2027,MHCO,700,2284,191,Lecture,Wed : 7:35 PM-10:05 PM,3.0,12,20
+Spring 2027,MHCO,701,2285,191,Lecture,Wed : 4:55 PM-7:25 PM,3.0,13,20
+Spring 2027,MHCO,744,2252,191,Lecture,Mon : 7:35 PM-10:05 PM,3.0,20,20
+Spring 2027,MHCO,799,2439,555,Examination,Sat : 9:00 AM-2:00 PM,0.0,7,25
+Spring 2027,MHCO,806,2269,191,Lecture,Tue : 4:55 PM-7:25 PM,3.0,2,12
+Spring 2027,MHCO,833,2303,191,Lecture,Thu : 4:55 PM-7:25 PM,3.0,14,20
+Spring 2027,MHCO,836,2305,191,Lecture,Thu : 7:35 PM-10:05 PM,3.0,7,12
+Spring 2027,MHCO,850,2294,191,Lecture,Thu : 4:55 PM-7:25 PM,3.0,10,20
+Spring 2027,MHCO,858,2286,191,Lecture,Wed : 4:55 PM-7:25 PM,3.0,7,12
+Spring 2027,MISC,102,1385,1,Lecture,Tue : 8:00 AM-9:20 AM,1.0,17,30
+Spring 2027,MISC,106,1390,1,Laboratory,Fri : 5:50 AM-8:20 AM,1.0,9,25
+Spring 2027,MISC,202,1396,1,Lecture,Tue Thu : 9:00 AM-10:20 AM,2.0,26,30
+Spring 2027,MISC,206,1401,1,Laboratory,Fri : 6:00 AM-12:00 PM,1.0,17,25
+Spring 2027,MISC,302,1407,1,Lecture,Tue Thu : 9:20 AM-10:40 AM,3.0,19,25
+Spring 2027,MISC,306,1409,1,Laboratory,Fri : 5:50 AM-12:00 PM,1.0,10,25
+Spring 2027,MISC,402,1410,1,Lecture,Tue Thu : 9:50 AM-11:10 AM,3.0,17,25
+Spring 2027,MISC,406,1412,1,Laboratory,Fri : 5:50 AM-12:00 PM,1.0,14,25
+Spring 2027,MKTG,231,1085,101,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,31,30
+Spring 2027,MKTG,231,1995,102,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,30,30
+Spring 2027,MKTG,231,1086,103,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,30,30
+Spring 2027,MKTG,334,1996,555,Lecture,To Be Announced,3.0,26,30
+Spring 2027,MKTG,335,1090,555,Lecture,To Be Announced,3.0,18,30
+Spring 2027,MKTG,337,1091,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,10,30
+Spring 2027,MKTG,341,1997,101,Lecture,Mon Wed Fri : 1:00 PM-3:50 PM,3.0,12,30
+Spring 2027,MKTG,350,1998,101,Lecture,Tue Thu : 10:00 AM-12:50 PM,3.0,5,25
+Spring 2027,MKTG,420,1093,101,Lecture,To Be Announced,3.0,30,30
+Spring 2027,MKTG,430,1094,555,Lecture,To Be Announced,3.0,11,30
+Spring 2027,MKTG,431,2000,101,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,7,30
+Spring 2027,MKTG,438,1999,555,Lecture,To Be Announced,3.0,6,30
+Spring 2027,MKTG,538,1123,192,Lecture,Wed : 5:00 PM-10:00 PM,3.0,7,25
+Spring 2027,MUSA,102,1687,101,Studio,Wed Fri : 6:00 PM-7:20 PM,1.0,8,10
+Spring 2027,MUSA,104,1582,101,Laboratory,Mon : 7:00 PM-8:20 PM,1.0,2,25
+Spring 2027,MUSA,106,1545,101,Laboratory,Mon Wed : 5:00 PM-6:25 PM,1.0,7,80
+Spring 2027,MUSA,108,1547,101,Laboratory,Tue Wed Thu Fri : 6:00 PM-8:00 PM,1.0,12,80
+Spring 2027,MUSA,110,1550,1,Laboratory,To Be Announced,0.0,15,15
+Spring 2027,MUSA,116,1688,101,Studio,Mon : 6:00 PM-8:00 PM,1.0,6,25
+Spring 2027,MUSA,120,1551,101,Laboratory,To Be Announced,1.0,9,80
+Spring 2027,MUSA,126,1691,1,Studio,To Be Announced,1.0,7,12
+Spring 2027,MUSA,135,1693,101,Laboratory,Mon : 6:00 PM-8:00 PM,1.0,1,10
+Spring 2027,MUSA,145,1554,101,Studio,Mon : 7:00 PM-8:30 PM,1.0,5,25
+Spring 2027,MUSA,154,1555,1,Studio,To Be Announced,1.0,2,15
+Spring 2027,MUSA,156,1694,1,Studio,To Be Announced,1.0,5,15
+Spring 2027,MUSA,164,1556,1,Studio,Mon : 12:00 PM-1:00 PM,1.0,4,15
+Spring 2027,MUSA,174,1557,101,Studio,Mon : 1:00 PM-2:00 PM,1.0,0,15
+Spring 2027,MUSA,178,2464,1,Studio,Mon : 11:00 AM-11:50 AM,1.0,2,25
+Spring 2027,MUSA,204,1580,101,Laboratory,Mon : 7:00 PM-8:20 PM,1.0,2,25
+Spring 2027,MUSA,206,1558,101,Laboratory,Mon Wed : 5:00 PM-6:25 PM,1.0,1,25
+Spring 2027,MUSA,208,1559,101,Laboratory,Tue Wed Thu Fri : 6:00 PM-8:00 PM,1.0,7,80
+Spring 2027,MUSA,210,1560,101,Laboratory,To Be Announced,0.0,6,18
+Spring 2027,MUSA,254,1561,1,Studio,To Be Announced,1.0,1,15
+Spring 2027,MUSA,264,1562,555,Studio,Mon : 12:00 PM-1:00 PM,1.0,0,15
+Spring 2027,MUSA,272,1695,1,Studio,To Be Announced,1.0,2,10
+Spring 2027,MUSA,274,1563,555,Studio,Mon : 1:00 PM-2:00 PM,1.0,0,15
+Spring 2027,MUSA,302,1696,101,Studio,Wed Fri : 6:00 PM-7:20 PM,1.0,2,10
+Spring 2027,MUSA,302,2559,555,Studio,To Be Announced,1.0,0,1
+Spring 2027,MUSA,306,1564,101,Laboratory,Mon Wed : 5:00 PM-6:25 PM,1.0,1,12
+Spring 2027,MUSA,306,2563,555,Laboratory,To Be Announced,1.0,1,1
+Spring 2027,MUSA,308,1565,101,Laboratory,Tue Wed Thu Fri : 6:00 PM-8:00 PM,1.0,2,80
+Spring 2027,MUSA,308,2560,555,Laboratory,To Be Announced,1.0,1,1
+Spring 2027,MUSA,310,2477,555,Laboratory,To Be Announced,0.0,3,1
+Spring 2027,MUSA,326,1700,101,Studio,To Be Announced,1.0,4,15
+Spring 2027,MUSA,345,1566,101,Studio,Mon : 7:00 PM-8:30 PM,1.0,1,25
+Spring 2027,MUSA,354,1567,555,Studio,To Be Announced,1.0,1,15
+Spring 2027,MUSA,393,1584,101,Lecture/Lab,Wed Fri : 6:00 PM-7:20 PM,2.0,4,25
+Spring 2027,MUSA,404,1576,101,Laboratory,Mon : 7:00 PM-8:20 PM,1.0,4,25
+Spring 2027,MUSA,406,1568,101,Laboratory,Mon Wed : 5:00 PM-6:25 PM,1.0,2,25
+Spring 2027,MUSA,406,2480,102,Laboratory,Mon Wed Fri : 3:00 PM-3:50 PM,1.0,0,1
+Spring 2027,MUSA,408,1569,101,Laboratory,Tue Wed Thu Fri : 6:00 PM-8:00 PM,1.0,3,80
+Spring 2027,MUSA,410,1570,555,Laboratory,To Be Announced,0.0,4,18
+Spring 2027,MUSA,411,1574,555,Laboratory,To Be Announced,0.0,3,2
+Spring 2027,MUSA,412,1573,555,Laboratory,To Be Announced,0.0,4,4
+Spring 2027,MUSA,426,1701,101,Studio,To Be Announced,1.0,2,15
+Spring 2027,MUSA,454,1572,555,Studio,To Be Announced,1.0,2,15
+Spring 2027,MUSA,474,1571,555,Studio,Mon : 1:00 PM-2:00 PM,1.0,0,12
+Spring 2027,MUSC,101,1413,101,Lecture/Lab,Mon Wed : 2:00 PM-3:50 PM,3.0,18,20
+Spring 2027,MUSC,110,1414,1,Lecture/Lab,Tue Thu : 9:30 AM-11:20 AM,3.0,18,17
+Spring 2027,MUSC,146,1416,555,Lecture,Thu : 11:00 AM-1:50 PM,3.0,8,17
+Spring 2027,MUSC,156,1417,1,Lecture,Tue Thu : 9:00 AM-10:50 AM,3.0,6,17
+Spring 2027,MUSC,157,1419,101,Laboratory,Mon Wed : 2:00 PM-3:15 PM,2.0,8,35
+Spring 2027,MUSC,211,1421,1,Lecture/Lab,Tue Thu : 12:00 PM-1:50 PM,3.0,11,14
+Spring 2027,MUSC,212,1422,1,Laboratory,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,6,15
+Spring 2027,MUSC,256,1423,1,Lecture,Tue Thu : 12:00 PM-1:50 PM,3.0,3,17
+Spring 2027,MUSC,302,1425,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,27,30
+Spring 2027,MUSC,302,1424,101,Lecture,Tue Thu : 1:00 PM-2:15 PM,3.0,23,35
+Spring 2027,MUSC,312,1426,101,Lecture/Lab,Mon Wed : 5:00 PM-6:50 PM,3.0,4,17
+Spring 2027,MUSC,345,1427,555,Lecture,Tue Thu : 3:00 PM-4:50 PM,3.0,33,35
+Spring 2027,MUSC,408,1428,101,Lecture,Tue : 2:00 PM-5:00 PM,3.0,12,17
+Spring 2027,MUSC,409,2577,101,Studio,Mon Wed : 3:00 PM-4:30 PM,3.0,0,17
+Spring 2027,MUSC,411,1429,101,Lecture/Lab,Mon Wed : 1:00 PM-2:50 PM,3.0,7,17
+Spring 2027,MUSC,499,1430,181,Lecture,To Be Announced,3.0,2,1
+Spring 2027,NURS,202,1282,1,Lecture,Mon : 9:00 AM-11:30 AM,2.0,0,30
+Spring 2027,NURS,202,1283,2,Lecture,Mon : 11:00 AM-1:30 PM,2.0,0,30
+Spring 2027,NURS,202,1284,3,Lecture,Mon : 2:00 PM-4:30 PM,2.0,0,30
+Spring 2027,NURS,205,1206,1,Lecture,Tue : 8:00 AM-9:30 AM; Tue : 9:30 AM-11:00 AM,3.0,0,23
+Spring 2027,NURS,205,1207,2,Lecture,Tue : 8:00 AM-9:30 AM; Tue : 9:30 AM-11:00 AM,3.0,0,23
+Spring 2027,NURS,205,1208,3,Lecture,Tue : 11:00 AM-12:30 PM; Tue : 12:30 PM-2:00 PM,3.0,0,23
+Spring 2027,NURS,205,1209,4,Lecture,Tue : 11:00 AM-12:30 PM; Tue : 12:30 PM-2:00 PM,3.0,0,23
+Spring 2027,NURS,206,1285,1,Lecture,Mon : 9:00 AM-11:30 AM,3.0,0,30
+Spring 2027,NURS,206,1286,2,Lecture,Mon : 12:30 PM-3:00 PM,3.0,0,30
+Spring 2027,NURS,206,1287,3,Lecture,Mon : 3:00 PM-5:30 PM,3.0,0,30
+Spring 2027,NURS,207,1210,1,Laboratory,To Be Announced,2.0,0,6
+Spring 2027,NURS,207,1211,2,Laboratory,To Be Announced,2.0,0,6
+Spring 2027,NURS,207,1212,3,Laboratory,To Be Announced,2.0,0,6
+Spring 2027,NURS,207,1213,4,Laboratory,To Be Announced,2.0,0,6
+Spring 2027,NURS,207,1214,5,Laboratory,To Be Announced,2.0,0,6
+Spring 2027,NURS,207,1215,6,Laboratory,To Be Announced,2.0,0,6
+Spring 2027,NURS,207,1216,7,Laboratory,To Be Announced,2.0,0,6
+Spring 2027,NURS,207,1217,8,Laboratory,To Be Announced,2.0,0,6
+Spring 2027,NURS,207,1218,9,Laboratory,To Be Announced,2.0,0,6
+Spring 2027,NURS,207,1219,10,Laboratory,To Be Announced,2.0,0,6
+Spring 2027,NURS,207,1220,11,Laboratory,To Be Announced,2.0,0,6
+Spring 2027,NURS,207,1221,12,Laboratory,To Be Announced,2.0,0,6
+Spring 2027,NURS,207,1222,13,Laboratory,To Be Announced,2.0,0,6
+Spring 2027,NURS,207,1223,14,Laboratory,To Be Announced,2.0,0,6
+Spring 2027,NURS,207,1224,15,Laboratory,To Be Announced,2.0,0,6
+Spring 2027,NURS,320,1195,555,Lecture,Wed : 5:00 PM-6:30 PM,3.0,0,20
+Spring 2027,NURS,320,1196,556,Lecture,To Be Announced,3.0,19,22
+Spring 2027,NURS,320,1288,557,Lecture,To Be Announced,3.0,10,22
+Spring 2027,NURS,320,2495,558,Lecture,To Be Announced,3.0,11,25
+Spring 2027,NURS,346,1289,1,Lecture,Tue : 8:30 AM-11:00 AM,3.0,0,30
+Spring 2027,NURS,346,1290,2,Lecture,Tue : 11:30 AM-2:00 PM,3.0,0,30
+Spring 2027,NURS,346,1291,3,Lecture,Tue : 11:30 AM-2:00 PM,3.0,0,30
+Spring 2027,NURS,347,1298,1,Lecture,Mon : 8:30 AM-11:00 AM,3.0,10,30
+Spring 2027,ORGC,502,1526,191,Lecture,Mon : 5:00 PM-10:30 PM,3.0,1,25
+Spring 2027,ORGC,504,1258,555,Lecture,Tue : 5:00 PM-7:30 PM,3.0,2,25
+Spring 2027,ORGC,522,1281,191,Lecture,Wed : 5:00 PM-7:30 PM,3.0,5,25
+Spring 2027,ORGC,538,1705,191,Lecture,Wed : 5:00 PM-7:30 PM,3.0,6,25
+Spring 2027,ORGC,607,1259,171,Lecture,Wed : 5:00 PM-10:30 PM,3.0,1,25
+Spring 2027,ORGC,611,1257,171,Lecture,Tue : 5:00 PM-10:30 PM,3.0,8,25
+Spring 2027,ORGC,612,1529,191,Lecture,To Be Announced,3.0,4,25
+Spring 2027,ORGC,631,1527,191,Lecture,Thu : 5:00 PM-10:30 PM,3.0,5,25
+Spring 2027,ORGC,635,1260,191,Lecture,Thu : 5:00 PM-7:30 PM,3.0,2,25
+Spring 2027,ORGC,701,1251,181,Lecture,Tue : 5:00 PM-10:30 PM,3.0,6,25
+Spring 2027,ORGC,799,1250,555,Examination,To Be Announced,0.0,6,25
+Spring 2027,ORGC,810,1242,171,Practicum,To Be Announced,3.0,5,25
+Spring 2027,ORGC,815,1704,191,Thesis Research,Tue : 5:00 PM-7:30 PM,3.0,1,25
+Spring 2027,PHED,103,1663,101,Lecture,Fri : 5:00 PM-6:00 PM,1.0,4,25
+Spring 2027,PHED,190,2094,101,Lecture,Fri : 5:00 PM-6:00 PM,1.0,30,30
+Spring 2027,PHIL,101,1925,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,18,25
+Spring 2027,PHIL,101,1926,2,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,10,25
+Spring 2027,PHIL,101,1927,3,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,19,25
+Spring 2027,PHIL,101,1928,4,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,23,25
+Spring 2027,PHIL,103,1930,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,25,25
+Spring 2027,PHIL,103,1931,2,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,25,25
+Spring 2027,PHIL,103,1932,3,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,25,25
+Spring 2027,PHIL,103,1933,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,24,25
+Spring 2027,PHIL,103,1934,555,Lecture,To Be Announced,3.0,30,30
+Spring 2027,PHIL,215,1936,575,Lecture,Tue : 5:00 PM-7:30 PM,3.0,13,25
+Spring 2027,PHIL,300,1938,555,Lecture,To Be Announced,3.0,19,25
+Spring 2027,PHIS,305,1509,1,Lecture/Lab,Tue Thu : 1:00 PM-2:15 PM,3.0,8,30
+Spring 2027,PHIS,361,1511,101,Lecture,Thu : 5:00 PM-7:30 PM,3.0,5,25
+Spring 2027,PHIS,362,1510,1,Lecture/Lab,Tue Thu : 11:00 AM-12:15 PM,3.0,11,25
+Spring 2027,PHIS,367,2161,1,Lecture/Lab,Tue Thu : 12:30 PM-1:45 PM,3.0,11,25
+Spring 2027,PHIS,410,1512,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,9,25
+Spring 2027,PHIS,475,1513,101,Lecture/Lab,Mon : 5:00 PM-7:30 PM,3.0,2,25
+Spring 2027,PHIS,656,2255,400,Lecture,To Be Announced,3.0,0,25
+Spring 2027,PHIT,285,2160,180,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,10,25
+Spring 2027,PHIT,480,2490,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,0,25
+Spring 2027,PHIT,485,2095,555,Lecture,To Be Announced,3.0,2,25
+Spring 2027,PHSC,100,2063,555,Lecture/Lab,To Be Announced,4.0,65,65
+Spring 2027,PHSC,101,2065,1,Lecture/Lab,To Be Announced; Mon Wed : 10:00 AM-11:15 AM,4.0,25,25
+Spring 2027,PHSC,101,2064,555,Lecture/Lab,To Be Announced,4.0,66,65
+Spring 2027,PHSS,200,1501,1,Lecture,Mon Wed Fri : 6:00 PM-6:50 PM,3.0,5,25
+Spring 2027,PHSS,300,1502,1,Lecture,Mon Wed Fri : 4:00 PM-4:50 PM,3.0,5,25
+Spring 2027,PHSS,310,1503,101,Lecture,Tue : 5:30 PM-8:00 PM,3.0,12,25
+Spring 2027,PHSS,350,1504,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,8,25
+Spring 2027,PHSS,406,1505,555,Lecture,To Be Announced,3.0,7,25
+Spring 2027,PHSS,420,1506,1,Lecture,To Be Announced,3.0,8,25
+Spring 2027,PHSS,450,1507,1,Lecture,Tue Thu : 9:00 AM-10:20 AM,3.0,3,25
+Spring 2027,PHSS,490,1508,1,Field Studies,Thu : 5:00 PM-7:30 PM,4.0,4,25
+Spring 2027,PHYS,251,2061,1,Lecture,Thu : 5:00 PM-7:00 PM; Tue : 5:00 PM-7:30 PM,4.0,25,25
+Spring 2027,PHYS,252,2058,101,Lecture,Mon Wed : 2:20 PM-4:20 PM,4.0,18,25
+Spring 2027,PHYS,271,2059,1,Lecture,Tue Thu : 9:00 AM-11:10 AM,4.0,15,25
+Spring 2027,PHYS,272,2062,1,Lecture,To Be Announced,4.0,4,25
+Spring 2027,PHYS,353,2060,1,Lecture/Lab,Tue Thu : 11:20 AM-1:30 PM,4.0,4,25
+Spring 2027,PPEC,160,1940,555,Lecture,To Be Announced,3.0,18,25
+Spring 2027,PSYC,101,1026,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,30,30
+Spring 2027,PSYC,101,1027,2,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,30,30
+Spring 2027,PSYC,101,1028,3,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,18,30
+Spring 2027,PSYC,101,1043,4,Lecture,Tue Thu : 8:00 AM-9:15 AM,3.0,29,30
+Spring 2027,PSYC,101,1044,5,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,30,30
+Spring 2027,PSYC,101,1483,6,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,30,30
+Spring 2027,PSYC,101,1484,101,Lecture,Thu : 5:00 PM-7:30 PM,3.0,16,30
+Spring 2027,PSYC,101,2419,200,Lecture,Tue : 2:00 PM-4:30 PM,3.0,0,20
+Spring 2027,PSYC,101,1676,555,Lecture,To Be Announced,3.0,21,25
+Spring 2027,PSYC,200,1029,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,20,30
+Spring 2027,PSYC,200,1045,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,16,30
+Spring 2027,PSYC,202,1030,180,Lecture,Mon Wed : 11:00 AM-1:50 PM,3.0,20,30
+Spring 2027,PSYC,202,1046,555,Lecture,To Be Announced,3.0,23,25
+Spring 2027,PSYC,204,1031,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,28,30
+Spring 2027,PSYC,204,1032,2,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,31,30
+Spring 2027,PSYC,205,1033,1,Lecture/Lab,Wed : 5:00 PM-6:30 PM; Tue : 5:00 PM-7:30 PM,4.0,9,30
+Spring 2027,PSYC,205,1486,2,Lecture/Lab,Mon Wed : 2:00 PM-3:50 PM,4.0,30,30
+Spring 2027,PSYC,210,1470,555,Lecture,To Be Announced,3.0,23,25
+Spring 2027,PSYC,215,1148,555,Lecture,Tue Thu : 3:30 PM-4:45 PM,3.0,21,25
+Spring 2027,PSYC,302,1034,170,Lecture,Mon Wed : 10:00 AM-12:50 PM,3.0,18,30
+Spring 2027,PSYC,302,1047,555,Lecture,To Be Announced,3.0,22,25
+Spring 2027,PSYC,307,1035,1,Lecture,Tue Thu : 8:00 AM-9:20 AM,3.0,8,30
+Spring 2027,PSYC,307,1048,555,Lecture,To Be Announced,3.0,23,25
+Spring 2027,PSYC,308,1036,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,15,30
+Spring 2027,PSYC,308,1049,555,Lecture,To Be Announced,3.0,24,25
+Spring 2027,PSYC,311,1037,180,Lecture,Mon Wed : 11:00 AM-1:50 PM,3.0,12,30
+Spring 2027,PSYC,311,1050,555,Lecture,To Be Announced,3.0,22,25
+Spring 2027,PSYC,312,1191,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,22,22
+Spring 2027,PSYC,340,1039,1,Laboratory,Tue Thu : 9:30 AM-10:50 AM,3.0,27,30
+Spring 2027,PSYC,340,1051,101,Laboratory,Thu : 5:00 PM-7:30 PM,3.0,15,30
+Spring 2027,PSYC,360,1133,1,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,19,30
+Spring 2027,PSYC,370,1147,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,4,30
+Spring 2027,PSYC,398,2486,555,Field Studies,To Be Announced,6.0,1,25
+Spring 2027,PSYC,404,1040,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,13,30
+Spring 2027,PSYC,404,1052,555,Lecture,To Be Announced,3.0,20,25
+Spring 2027,PSYC,407,1698,170,Lecture,Mon Wed : 11:00 AM-1:50 PM,3.0,22,30
+Spring 2027,PSYC,410,1623,555,Lecture,Wed : 5:00 PM-7:30 PM,3.0,24,25
+Spring 2027,PSYC,415,1041,1,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,21,30
+Spring 2027,PSYC,415,1605,555,Lecture,To Be Announced,3.0,23,25
+Spring 2027,PSYC,421,1723,555,,To Be Announced,,2,5
+Spring 2027,PSYC,431,1042,1,Lecture,Wed : 5:00 PM-7:30 PM,4.0,17,17
+Spring 2027,PSYC,431,1053,555,Lecture,To Be Announced,4.0,19,17
+Spring 2027,PSYC,441,1725,555,Practicum,To Be Announced,3.0,0,25
+Spring 2027,PSYC,502,2287,191,Lecture,Wed : 4:55 PM-7:25 PM,3.0,5,20
+Spring 2027,PSYC,502,2231,243,Lecture,Tue : 4:55 PM-9:55 PM,3.0,0,25
+Spring 2027,PSYC,608,2288,191,Lecture,Wed : 7:35 PM-10:05 PM,3.0,13,20
+Spring 2027,PSYC,608,2229,243,Lecture,Mon : 4:55 PM-9:55 PM,3.0,6,25
+Spring 2027,PSYC,614,2289,191,Lecture,Wed : 4:55 PM-7:25 PM,3.0,16,20
+Spring 2027,PSYC,614,2232,243,Lecture,Tue : 4:55 PM-9:55 PM,3.0,1,25
+Spring 2027,PUAD,502,1124,101,Lecture,Tue : 5:30 PM-8:00 PM,3.0,3,25
+Spring 2027,PUAD,524,1125,101,Lecture,Wed : 5:30 PM-8:00 PM,3.0,8,25
+Spring 2027,PUAD,601,1126,101,Lecture,Thu : 5:30 PM-8:00 PM,3.0,2,25
+Spring 2027,PUAD,605,1127,192,Lecture,Tue : 5:00 PM-10:00 PM,3.0,5,25
+Spring 2027,PUAD,630,1128,101,Lecture,Mon : 5:30 PM-8:00 PM,3.0,5,25
+Spring 2027,PUAD,704,1129,191,Lecture,Wed : 5:30 PM-8:00 PM,3.0,3,25
+Spring 2027,PUAD,710,1130,101,Seminar,Thu : 5:30 PM-8:00 PM,3.0,4,25
+Spring 2027,PUAD,799,1132,191,Examination,To Be Announced,0.0,9,25
+Spring 2027,RLIT,544,1138,544,Lecture,Wed : 5:00 PM-7:30 PM,3.0,15,25
+Spring 2027,RLIT,545,1141,545,Lecture,Thu : 5:00 PM-7:30 PM,3.0,8,25
+Spring 2027,RLIT,603,1144,603,Lecture,Tue : 5:00 AM-6:00 AM,3.0,14,25
+Spring 2027,RLIT,633,1142,633,Lecture,Tue : -,3.0,10,25
+Spring 2027,RLIT,646,1139,646,Lecture,Wed : -,3.0,14,25
+Spring 2027,RLIT,647,1140,647,Lecture,Thu : -,3.0,7,25
+Spring 2027,RLIT,650,1145,650,Lecture,Wed : -,3.0,5,25
+Spring 2027,RLIT,653,1143,400,Lecture,To Be Announced,3.0,17,25
+Spring 2027,RLIT,751,1146,751,Lecture,Tue : -,3.0,19,25
+Spring 2027,SCED,401,1692,192,Lecture,Wed : 2:00 PM-4:30 PM,12.0,4,25
+Spring 2027,SCED,401,2447,500,Lecture,Wed : 5:00 PM-7:30 PM,12.0,0,25
+Spring 2027,SOCI,101,1615,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,27,25
+Spring 2027,SOCI,101,1618,3,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,25,25
+Spring 2027,SOCI,101,1619,4,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,25,25
+Spring 2027,SOCI,101,1620,100,Lecture,Mon : 5:00 PM-7:30 PM,3.0,25,25
+Spring 2027,SOCI,101,1621,101,Lecture,Thu : 5:00 PM-7:30 PM,3.0,25,25
+Spring 2027,SOCI,101,1590,555,Lecture,To Be Announced,3.0,25,25
+Spring 2027,SOCI,101,1592,556,Lecture,To Be Announced,3.0,25,25
+Spring 2027,SOCI,198,1603,555,Field Studies,To Be Announced,12.0,0,10
+Spring 2027,SOCI,203,1604,100,Lecture,Wed : 5:00 PM-7:30 PM,3.0,17,25
+Spring 2027,SOCI,209,1606,100,Lecture,Tue : 5:00 PM-7:30 PM,3.0,14,25
+Spring 2027,SOCI,211,2399,200,Lecture,Mon : 5:00 PM-7:30 PM,3.0,0,25
+Spring 2027,SOCI,275,1516,555,Lecture,To Be Announced,3.0,6,25
+Spring 2027,SOCI,298,1608,555,Field Studies,To Be Announced,12.0,0,10
+Spring 2027,SOCI,302,2397,200,Lecture,Wed : 5:00 PM-7:30 PM,3.0,0,25
+Spring 2027,SOCI,307,1609,555,Lecture,To Be Announced,3.0,10,25
+Spring 2027,SOCI,309,1517,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,25,25
+Spring 2027,SOCI,309,1537,555,Lecture,To Be Announced,3.0,26,25
+Spring 2027,SOCI,310,1616,100,Lecture,Tue : 5:00 PM-7:30 PM,3.0,1,25
+Spring 2027,SOCI,310,1607,555,Lecture,To Be Announced,3.0,25,25
+Spring 2027,SOCI,311,2398,200,Lecture,Tue : 5:00 PM-7:30 PM,3.0,0,25
+Spring 2027,SOCI,312,1610,100,Lecture,Thu : 5:00 PM-7:30 PM,3.0,14,25
+Spring 2027,SOCI,398,1614,555,Field Studies,To Be Announced,6.0,0,10
+Spring 2027,SOCI,400,1611,100,Practicum,Wed : 5:00 PM-7:30 PM,3.0,27,25
+Spring 2027,SOCI,400,2468,200,Practicum,Wed : 2:00 PM-4:30 PM,3.0,0,25
+Spring 2027,SOCI,408,1515,180,Lecture,Tue Thu : 11:00 AM-1:50 PM,3.0,6,25
+Spring 2027,SOCI,412,1601,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,11,25
+Spring 2027,SOCI,412,1602,2,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,9,25
+Spring 2027,SOCI,413,1612,1,Lecture/Lab,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,12,25
+Spring 2027,SOCI,413,1613,555,Lecture/Lab,To Be Announced,3.0,25,25
+Spring 2027,SOWK,200,1003,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,18,20
+Spring 2027,SOWK,200,1004,555,Lecture,Tue : 5:00 PM-7:30 PM,3.0,14,25
+Spring 2027,SOWK,202,1007,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,16,17
+Spring 2027,SOWK,202,1008,100,Lecture,Tue : 5:00 PM-7:30 PM,3.0,15,17
+Spring 2027,SOWK,300,1010,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,10,17
+Spring 2027,SOWK,300,1011,100,Lecture,Mon : 5:00 PM-7:30 PM,3.0,7,17
+Spring 2027,SOWK,300,1012,555,Lecture,To Be Announced,3.0,17,30
+Spring 2027,SOWK,302,1013,100,Lecture,Tue : 5:00 PM-7:30 PM,3.0,3,17
+Spring 2027,SOWK,303,2470,555,Lecture,To Be Announced,3.0,8,15
+Spring 2027,SOWK,306,1014,555,Lecture,To Be Announced,3.0,19,17
+Spring 2027,SOWK,309,1015,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,3,17
+Spring 2027,SOWK,309,1016,555,Lecture,To Be Announced,3.0,17,17
+Spring 2027,SOWK,312,1017,555,Lecture,To Be Announced,3.0,18,17
+Spring 2027,SOWK,316,1018,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,0,17
+Spring 2027,SOWK,400,1019,1,Lecture/Lab,Tue Thu : 12:30 PM-1:45 PM,3.0,16,17
+Spring 2027,SOWK,400,1020,100,Lecture/Lab,Thu : 5:00 PM-7:30 PM,3.0,11,17
+Spring 2027,SOWK,403,1021,100,Lecture/Lab,Thu : 5:30 PM-7:00 PM,5.0,13,15
+Spring 2027,SOWK,403,1022,101,Lecture/Lab,Thu : 7:00 PM-8:30 PM,5.0,13,15
+Spring 2027,SOWK,407,1023,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,7,17
+Spring 2027,SOWK,407,1024,555,Lecture,To Be Announced,3.0,17,17
+Spring 2027,SPAN,101,1783,1,Lecture,Mon Wed Fri : 4:00 PM-4:50 PM,3.0,15,25
+Spring 2027,SPAN,101,1784,2,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,13,25
+Spring 2027,SPAN,101,1785,3,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,5,25
+Spring 2027,SPAN,101,1786,4,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,14,25
+Spring 2027,SPAN,101,1787,575,Lecture,Tue Thu : 7:00 PM-8:20 PM,3.0,19,25
+Spring 2027,SPAN,101,1788,576,Lecture,Mon Wed : 12:00 PM-1:20 PM,3.0,25,25
+Spring 2027,SPAN,102,1789,1,Lecture,Mon Wed Fri : 3:00 PM-3:50 PM,3.0,11,25
+Spring 2027,SPAN,102,1790,575,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,19,25
+Spring 2027,SPAN,201,1791,1,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,7,25
+Spring 2027,SPAN,201,1792,575,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,7,25
+Spring 2027,SPAN,202,1793,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,4,25
+Spring 2027,SPAN,202,1794,555,Lecture,To Be Announced,3.0,7,25
+Spring 2027,SPED,401,2446,192,Lecture,Wed : 2:00 PM-4:30 PM,6.0,9,25
+Spring 2027,SPED,401,1394,400,Lecture,Wed : 5:00 PM-7:30 PM,6.0,18,25
+Spring 2027,SPED,403,2443,192,Lecture,Tue Thu : 10:00 AM-11:20 AM,3.0,6,25
+Spring 2027,SPED,403,2444,500,Lecture,Mon : 5:00 PM-7:30 PM,3.0,4,25
+Spring 2027,SPED,406,2113,500,Lecture,Wed : 5:00 PM-7:30 PM,2.0,15,25
+Spring 2027,SPED,407,1667,4,Lecture,Mon Wed : 10:00 AM-11:20 AM,3.0,8,25
+Spring 2027,SPED,407,2114,403,Lecture,Tue : 5:00 PM-7:30 PM,3.0,9,25
+Spring 2027,SPED,409,2115,192,Lecture,Tue Thu : 11:45 AM-1:05 PM,3.0,10,25
+Spring 2027,SPED,409,1668,500,Lecture,Thu : 5:00 PM-7:30 PM,3.0,6,25
+Spring 2027,SPED,511,2226,191,Lecture,Mon : 7:30 PM-10:00 PM,3.0,18,25
+Spring 2027,SPED,522,2318,191,Lecture,Tue : 7:30 PM-10:00 PM,3.0,12,25
+Spring 2027,SPED,649,2319,191,Lecture,Tue : 5:00 PM-7:30 PM,3.0,15,25
+Spring 2027,SPED,715,2223,191,Practicum,Mon : 7:35 PM-10:05 PM,3.0,11,25
+Spring 2027,SPED,715,2224,192,Practicum,Tue : 5:00 PM-7:30 PM,3.0,17,25
+Spring 2027,SPED,730,2221,191,Lecture,Wed : 5:00 PM-7:00 PM,3.0,23,25
+Spring 2027,SPED,730,2220,192,Lecture,Mon : 5:00 PM-7:30 PM,3.0,8,25
+Spring 2027,SPED,730,2222,193,Lecture,Mon : 5:00 PM-7:30 PM,3.0,16,25
+Spring 2027,SPM,101,1152,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,15,20
+Spring 2027,SPM,101,1658,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,11,25
+Spring 2027,SPM,203,1178,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,23,25
+Spring 2027,SPM,210,1153,1,Lecture,Mon Wed Fri : 11:00 PM-11:50 PM,3.0,7,18
+Spring 2027,SPM,210,1154,2,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,9,18
+Spring 2027,SPM,303,1134,1,Lecture,Mon : 11:00 AM-1:30 PM,3.0,20,20
+Spring 2027,SPM,305,1180,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,14,20
+Spring 2027,SPM,310,1183,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,17,20
+Spring 2027,SPM,313,1150,1,Independent Study,Tue Thu : 11:00 AM-12:15 PM,2.0,20,20
+Spring 2027,SPM,315,1187,1,Lecture,Wed : 11:00 AM-1:30 PM,3.0,13,25
+Spring 2027,SPM,325,1185,1,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,15,25
+Spring 2027,SPM,405,1151,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,21,25
+Spring 2027,SPM,410,1184,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,21,25
+Spring 2027,SPM,451,1149,555,Field Studies,Sun Mon Tue Wed Thu Fri Sat : -,12.0,12,17
+Spring 2027,SPSY,608,2306,191,Practicum,Thu : 4:55 PM-7:25 PM,3.0,6,20
+Spring 2027,SPSY,701,2275,191,Lecture,Tue : 4:55 PM-7:25 PM,3.0,6,20
+Spring 2027,SPSY,703,2259,191,Lecture,Mon : 4:55 PM-7:25 PM,3.0,6,20
+Spring 2027,SPSY,801,2537,191,Lecture,Fri : 4:55 AM-7:25 AM,3.0,1,1
+Spring 2027,SPSY,807,2307,191,Lecture,Thu : 4:55 PM-7:25 PM,3.0,5,12
+Spring 2027,THEA,103,2422,181,Lecture,Tue : 5:00 PM-7:30 PM; Tue : 5:00 PM-7:30 PM,3.0,18,17
+Spring 2027,THEA,105,1331,555,Lecture,Tue Thu : 1:00 PM-2:20 PM,3.0,20,18
+Spring 2027,THEA,110,1336,1,Lecture,Tue Thu : 10:00 AM-11:15 AM,3.0,18,18
+Spring 2027,THEA,200,1337,101,Lecture,Mon Wed : 3:00 PM-4:15 PM,3.0,12,18
+Spring 2027,THEA,206,2420,171,Studio,Fri : 1:30 PM-5:20 PM,3.0,5,25
+Spring 2027,THEA,231,1340,555,Lecture,Tue Thu : 11:30 AM-12:50 PM,3.0,3,17
+Spring 2027,THEA,250,1339,101,Lecture,Mon Wed : 4:00 PM-5:50 PM,3.0,6,17
+Spring 2027,THEA,251,1341,1,Lecture,Mon Wed : 11:00 AM-12:50 PM,3.0,4,17
+Spring 2027,THEA,252,1342,101,Lecture,Tue Thu : 6:30 PM-8:20 PM,3.0,5,17
+Spring 2027,THEA,261,1343,181,Lecture/Lab,To Be Announced,3.0,4,4
+Spring 2027,THEA,302,1344,555,Lecture,Wed : 3:00 PM-4:40 PM,2.0,3,17
+Spring 2027,THEA,305,2573,1,Lecture,Fri : 10:00 AM-1:50 PM,3.0,0,17
+Spring 2027,THEA,306,2421,181,Studio,Fri : 1:30 PM-5:20 PM,3.0,2,25
+Spring 2027,THEA,310,1346,1,Lecture,Tue Thu : 9:00 AM-10:40 AM,3.0,10,17
+Spring 2027,THEA,403,2572,2,Lecture,Tue Thu : 11:30 AM-12:15 PM,3.0,1,17
+Spring 2027,THEA,406,1357,101,Lecture,Mon Wed : 1:00 PM-2:50 PM,3.0,9,17
+Spring 2027,THEA,408,1358,171,Laboratory,Fri : 9:30 AM-1:20 PM,3.0,6,17
+Spring 2027,THEA,461,2368,555,Lecture,To Be Announced,3.0,1,10
+Spring 2027,VCDM,219,1366,171,Lecture,To Be Announced,0.0,29,25
+Spring 2027,VCDM,220,1405,101,Lecture/Lab,Fri : 1:00 PM-4:20 PM,3.0,7,18
+Spring 2027,VCDM,230,1368,1,Studio,Mon Wed : 9:00 AM-10:50 AM,3.0,10,18
+Spring 2027,VCDM,230,1367,101,Studio,Tue : 5:00 PM-8:40 PM,3.0,12,18
+Spring 2027,VCDM,231,1369,1,Studio,Mon Wed : 11:00 AM-12:50 PM,3.0,16,18
+Spring 2027,VCDM,231,1370,2,Studio,Sat : 10:00 AM-1:20 PM,3.0,4,18
+Spring 2027,VCDM,270,1371,1,Lecture,Mon Wed : 12:00 PM-1:50 PM,3.0,0,11
+Spring 2027,VCDM,321,1432,555,Studio,Thu : 12:00 PM-1:50 PM; Tue : 12:00 PM-1:50 PM,3.0,16,17
+Spring 2027,VCDM,340,1373,101,Studio,Wed : 4:00 PM-7:50 PM,3.0,19,20
+Spring 2027,VCDM,341,2326,101,Studio,Mon Wed : 1:30 PM-3:20 PM,3.0,11,18
+Spring 2027,VCDM,361,1433,555,Studio,Tue Thu : 12:00 PM-1:50 PM,3.0,9,18
+Spring 2027,VCDM,365,1374,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,8,18
+Spring 2027,VCDM,367,1376,101,Lecture,Tue : 6:00 PM-8:30 PM,3.0,18,18
+Spring 2027,VCDM,370,1377,555,Lecture,Wed : 5:00 PM-7:30 PM,3.0,14,15
+Spring 2027,VCDM,375,1378,1,Studio,Mon Wed : 10:00 AM-11:50 AM,3.0,3,10
+Spring 2027,VCDM,392,1381,555,Lecture,Mon : 6:00 PM-8:30 PM,3.0,18,17
+Spring 2027,VCDM,394,1434,555,Lecture,Thu : 5:00 PM-7:30 PM,3.0,21,21
+Spring 2027,VCDM,397,1431,1,Studio,Tue Thu : 10:00 AM-11:50 AM,3.0,18,18
+Spring 2027,VCDM,397,2400,555,Studio,Thu : 12:00 PM-1:50 PM; Tue : 12:00 PM-1:50 PM,3.0,0,18
+Spring 2027,VCDM,407,2370,555,Lecture,Thu : 5:00 PM-7:30 PM,3.0,22,22
+Spring 2027,VCDM,410,1386,555,Studio,Mon Wed : 2:00 PM-3:15 PM,3.0,16,18
+Spring 2027,VCDM,419,1387,181,Lecture,To Be Announced,0.0,21,22
+Spring 2027,VCDM,451,1388,555,Lecture,Tue : 5:00 PM-7:30 PM,3.0,6,18
+Spring 2027,VCDM,465,1389,555,Studio,Tue Thu : 10:00 AM-11:50 AM,3.0,1,18
+Spring 2027,VCDM,470,1391,555,Lecture,Mon : 5:00 PM-7:30 PM,3.0,13,18
+Spring 2027,VCDM,470,1393,556,Lecture,Thu : 11:00 AM-1:50 PM; Mon : 11:00 AM-1:50 PM,3.0,6,18
+Spring 2027,VCDM,475,1395,555,Lecture,Mon Wed : 12:00 PM-1:15 PM,3.0,10,18
+Spring 2027,VCDM,486,1398,1,Lecture,Mon Wed : 2:00 PM-3:50 PM,3.0,5,10
+Spring 2027,VCDM,490,1589,555,Lecture,Thu : 10:00 AM-11:15 AM; Tue : 10:00 AM-11:15 AM,3.0,6,18
+Spring 2027,VCDM,491,1400,555,Studio,To Be Announced,1.0,13,18
+Spring 2027,VCDM,497,1402,555,Studio,Fri : 9:00 AM-12:20 PM,3.0,16,18
+Spring 2027,VCDM,498,2574,181,,To Be Announced,,1,5
+Spring 2027,VCDM,498,1403,555,,Mon : 4:00 PM-7:40 PM,,5,18
