@@ -28,6 +28,11 @@ SYSTEM = (
     "means status Closed. Count or add up rows in the section table when needed and answer from it rather "
     "than saying the data is missing. Only when the data truly cannot answer a question, say so plainly. "
     "Be concise, and give numbers with their semester and as-of time. "
+    "Answer for the semester the dashboard currently shows unless the question names another semester or asks for a "
+    "comparison. For counts, totals, rankings and percentages, read them from the precomputed tables (By subject, "
+    "Courses ranked, Instructors ranked, Sections by format, Rooms, Undergraduate and graduate) instead of adding up "
+    "rows yourself. If a question is about the dashboard but the data does not contain the answer, say that the "
+    "dashboard's data does not include it; never use the refusal sentence for that. "
     "SCOPE: anything about this dashboard's data is in scope and must be answered from the data: "
     "registrations, enrollment, students, seats, fill rates, open or full sections, classes, sections, courses, "
     "subjects (ACCT, BUIS, ECON, FINA, INSS, DANL, PHIS, PHIT), instructors and TBA sections, online or in-person "
@@ -77,19 +82,53 @@ def context(term: str, as_of: str, snap_all: pd.DataFrame, hist_all: pd.DataFram
              (f" Classes run {_i['first_class_day']} to {_i['last_class_day']}." if _i.get("first_class_day") else ""),
              f"AFISE totals: {t['enrolled']} registrations, {t['capacity']} seats, {t['sections']} sections, "
              f"{t['courses']} courses."]
+    a = a.assign(format=[en.modality(r) for r in a.itertuples()], tba=en.is_tba(a["instructor"]).values,
+                 level=[("Graduate" if str(en.level(c)).startswith("Graduate") else "Undergraduate")
+                        for c in a["catalog"]])
+    lines.append(f"Open sections {t['open']}, closed (full) sections {t['closed']}, seats still open "
+                 f"{max(t['capacity'] - t['enrolled'], 0)}, fill {t['fill'] * 100:.1f}%, average registrations "
+                 f"per section {t['enrolled'] / max(t['sections'], 1):.1f}.")
     by = a.groupby("subject").agg(registrations=("enrolled", "sum"), seats=("capacity", "sum"),
-                                  sections=("class_nbr", "nunique"))
-    lines.append("By subject:\n" + by.to_csv())
+                                  sections=("class_nbr", "nunique"), closed=("status", lambda x: int((x == "Closed").sum())),
+                                  online=("format", lambda x: int((x == "Online").sum())),
+                                  in_person=("format", lambda x: int((x == "In person").sum())),
+                                  tba_sections=("tba", "sum"))
+    by["fill_pct"] = (by["registrations"] / by["seats"] * 100).round(1)
+    by["seats_open"] = (by["seats"] - by["registrations"]).clip(lower=0)
+    lines.append("By subject (precomputed; use these instead of adding up rows):\n" + by.to_csv())
+    fm = a["format"].value_counts()
+    lines.append("Sections by format: " + ", ".join(f"{k} {v}" for k, v in fm.items()) +
+                 f". Sections with no instructor assigned (TBA, Staff or blank): {int(a['tba'].sum())}.")
+    lv = a.groupby("level").agg(registrations=("enrolled", "sum"), sections=("class_nbr", "nunique"))
+    lines.append("Undergraduate (course numbers below 500) and graduate (500 and above):\n" + lv.to_csv())
+    crs = a.groupby(["course", "title"]).agg(registrations=("enrolled", "sum"), seats=("capacity", "sum"),
+                                             sections=("class_nbr", "nunique")).reset_index()
+    crs = crs.sort_values("registrations", ascending=False)
+    lines.append("Courses ranked by registrations (precomputed):\n" + crs.to_csv(index=False))
+    named = a[~a["tba"]]
+    ins = named.groupby("instructor").agg(registrations=("enrolled", "sum"), sections=("class_nbr", "nunique"),
+                                          online=("format", lambda x: int((x == "Online").sum())),
+                                          courses=("course", lambda x: ", ".join(sorted(set(x)))))
+    lines.append("AFISE instructors ranked by registrations (precomputed; TBA sections excluded):\n" +
+                 ins.sort_values("registrations", ascending=False).to_csv())
     ex = en.extra(snap_all)
     if len(ex):
         lines.append("PHIS and PHIT (not in AFISE totals):\n" +
                      ex.groupby("subject").agg(registrations=("enrolled", "sum"), seats=("capacity", "sum"),
                                                sections=("class_nbr", "nunique")).to_csv())
-    cols = ["subject", "course", "title", "section", "instructor", "meetings", "enrolled", "capacity",
-            "status", "units"]
+    cols = ["subject", "course", "title", "section", "instructor", "meetings", "location", "enrolled", "capacity",
+            "waitlist", "status", "units"]
     sec = snap_all[[c for c in cols if c in snap_all]].copy()
     sec["format"] = [en.modality(r) for r in snap_all.itertuples()]
-    lines.append("Every section (registrations = enrolled):\n" + sec.to_csv(index=False))
+    lines.append("Every section (registrations = enrolled; location is the room; waitlist is students waiting):\n" +
+                 sec.to_csv(index=False))
+    if "location" in snap_all:
+        rooms = snap_all[snap_all["location"].fillna("").str.strip() != ""].groupby("location")["class_nbr"].nunique()
+        if len(rooms):
+            lines.append("Rooms by number of sections (precomputed): " + ", ".join(
+                f"{k} {v}" for k, v in rooms.sort_values(ascending=False).head(15).items()))
+    wl = int(pd.to_numeric(snap_all.get("waitlist", pd.Series(dtype=float)), errors="coerce").fillna(0).sum())
+    lines.append(f"Students on waitlists across all sections: {wl}.")
     daily = en.daily_last(en.afise(hist_all)).groupby("date")["enrolled"].sum()
     if len(daily) >= 2:
         lines.append("AFISE registrations by collection day:\n" +

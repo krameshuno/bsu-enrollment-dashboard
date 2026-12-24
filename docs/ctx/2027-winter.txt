@@ -2,23 +2,57 @@ Semester: Winter 2027. Data as of Thu, Dec 24, 2026. Classes run 2027-01-04 to 2
 
 AFISE totals: 114 registrations, 119 seats, 7 sections, 7 courses.
 
-By subject:
-subject,registrations,seats,sections
-BUIS,14,17,1
-ECON,83,85,5
-FINA,17,17,1
+Open sections 3, closed (full) sections 4, seats still open 5, fill 95.8%, average registrations per section 16.3.
+
+By subject (precomputed; use these instead of adding up rows):
+subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
+BUIS,14,17,1,0,1,0,0,82.4,3
+ECON,83,85,5,3,5,0,0,97.6,2
+FINA,17,17,1,1,1,0,0,100.0,0
 
 
-Every section (registrations = enrolled):
-subject,course,title,section,instructor,meetings,enrolled,capacity,status,units,format
-BUIS,BUIS 360,Infor Systems For Mgmt,555,S Srinivasan,To Be Announced,14,17,Open,3.0,Online
-ECON,ECON 211,Principles of Macroeconomics,555,L McNeil,To Be Announced,16,17,Open,3.0,Online
-ECON,ECON 212,Prin of Microeconomics,555,E Faux,Mon Tue Wed Thu : 9:00 AM-12:30 PM,17,17,Closed,3.0,Online
-ECON,ECON 321,"Money, Banking and Financial Markets",555,T Badibanga,To Be Announced,12,17,Open,3.0,Online
-ECON,ECON 351,Bus/Econ Stat I,555,T Badibanga,To Be Announced,18,17,Closed,3.0,Online
-ECON,ECON 483,Quantitative Methods Dm,555,A Ntembe,To Be Announced,20,17,Closed,3.0,Online
-FINA,FINA 320,Principles Of Finance,400,S Sengupta,To Be Announced,17,17,Closed,3.0,Online
+Sections by format: Online 7. Sections with no instructor assigned (TBA, Staff or blank): 0.
 
+Undergraduate (course numbers below 500) and graduate (500 and above):
+level,registrations,sections
+Undergraduate,114,7
+
+
+Courses ranked by registrations (precomputed):
+course,title,registrations,seats,sections
+ECON 483,Quantitative Methods Dm,20,17,1
+ECON 351,Bus/Econ Stat I,18,17,1
+ECON 212,Prin of Microeconomics,17,17,1
+FINA 320,Principles Of Finance,17,17,1
+ECON 211,Principles of Macroeconomics,16,17,1
+BUIS 360,Infor Systems For Mgmt,14,17,1
+ECON 321,"Money, Banking and Financial Markets",12,17,1
+
+
+AFISE instructors ranked by registrations (precomputed; TBA sections excluded):
+instructor,registrations,sections,online,courses
+T Badibanga,30,2,2,"ECON 321, ECON 351"
+A Ntembe,20,1,1,ECON 483
+E Faux,17,1,1,ECON 212
+S Sengupta,17,1,1,FINA 320
+L McNeil,16,1,1,ECON 211
+S Srinivasan,14,1,1,BUIS 360
+
+
+Every section (registrations = enrolled; location is the room; waitlist is students waiting):
+subject,course,title,section,instructor,meetings,location,enrolled,capacity,waitlist,status,units,format
+BUIS,BUIS 360,Infor Systems For Mgmt,555,S Srinivasan,To Be Announced,On-Line Course,14,17,,Open,3.0,Online
+ECON,ECON 211,Principles of Macroeconomics,555,L McNeil,To Be Announced,TBA,16,17,,Open,3.0,Online
+ECON,ECON 212,Prin of Microeconomics,555,E Faux,Mon Tue Wed Thu : 9:00 AM-12:30 PM,TBA,17,17,,Closed,3.0,Online
+ECON,ECON 321,"Money, Banking and Financial Markets",555,T Badibanga,To Be Announced,TBA,12,17,,Open,3.0,Online
+ECON,ECON 351,Bus/Econ Stat I,555,T Badibanga,To Be Announced,TBA,18,17,,Closed,3.0,Online
+ECON,ECON 483,Quantitative Methods Dm,555,A Ntembe,To Be Announced,TBA,20,17,,Closed,3.0,Online
+FINA,FINA 320,Principles Of Finance,400,S Sengupta,To Be Announced,TBA,17,17,,Closed,3.0,Online
+
+
+Rooms by number of sections (precomputed): TBA 6, On-Line Course 1
+
+Students on waitlists across all sections: 0.
 
 AFISE registrations by collection day:
 2026-12-18: 111
