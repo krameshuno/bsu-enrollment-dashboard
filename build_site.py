@@ -85,6 +85,14 @@ def term_payload(term: str, info: dict) -> dict | None:
     week = en.day_on_or_before(hist, (pd.Timestamp(latest) - pd.Timedelta(days=7)).strftime("%Y-%m-%d"))
     snap = en.snapshot(hist, latest)
     _write_ctx(term, latest, snap, hist)
+    uni_sched = None
+    usec = en.load_university_sections(term)
+    if len(usec):
+        ug, uorder = en.university_groups(usec)
+        timed = [[r.group, en.meeting_days(r.meetings), en.meeting_span(r.meetings)] for r in ug.itertuples()
+                 if en.meeting_span(r.meetings) is not None]
+        uni_sched = {"order": uorder, "rows": timed, "n_all": int(usec["class_nbr"].nunique()),
+                     "n_subjects": int(usec["subject"].nunique()), "afise": en.UNI_AFISE}
     daily = en.daily_last(hist)
     dates = sorted(daily["date"].unique())
     by = daily.groupby(["date", "subject"])[["enrolled", "capacity"]].sum()
@@ -105,6 +113,7 @@ def term_payload(term: str, info: dict) -> dict | None:
                        ).groupby(["ins", "date"])["enrolled"].sum()
     fac_names = en.faculty_names(snap)
     payload = {
+        "uni_sched": uni_sched,
         "name": term, "slug": en.term_slug(term), "info": {k: _clean(v) for k, v in info.items()},
         "latest": latest, "prev": prev, "week": week if week != latest else None,
         "sections": section_records(snap),
@@ -233,7 +242,7 @@ const DATA = JSON.parse(document.getElementById("data").textContent);
 const TEMPLATE = __TEMPLATE__;
 const C = __COLORS__;
 const SUBJ_COLORS = {ACCT: C.blue, BUIS: C.magenta, ECON: C.gold, FINA: C.purple, INSS: C.orange, DANL: "#009D9A", PHIS: C.gold, PHIT: C.purple};
-const TABS = ["Overview", "Growth", "Courses", "Schedule", "Rooms", "Changes", "All sections",
+const TABS = ["Overview", "Growth", "Courses", "Schedule", "University schedule", "Rooms", "Changes", "All sections",
               "Compare semesters", "PHIS & PHIT", "Faculty", "Data health"];
 let state = {term: DATA.newest || (DATA.terms[0] || {}).name, subjects: Object.keys(DATA.subjects), tab: "Overview", fac: null, inclWinter: false, inclSummer: false};
 
@@ -499,6 +508,40 @@ const RENDER = {
     add(p, "h2", "Scheduled vs online or to be announced");
     const modes = ["Scheduled meetings", "Online or to be announced"];
     heat(box(p), subj, modes, subj.map(su => [sum(secs.filter(s => s.s === su && s.sch).map(s => s.e)), sum(secs.filter(s => s.s === su && !s.sch).map(s => s.e))]), {legend: "Registrations", color: C.gold, rowHeight: 34});
+  },
+  "University schedule"(p) {
+    const t = T(), u = t.uni_sched;
+    if (!u) { add(p, "div", `University meeting times for ${t.name} fill in after the next all-subjects collection (it runs every hour and takes a while to read every subject).`, "note"); return; }
+    const rows = u.rows, nTimed = rows.length, nAf = rows.filter(r => r[0] === u.afise).length;
+    const k = add(p, "div", "", "kpis");
+    k.innerHTML = [["University sections", fmt(u.n_all), `${u.n_subjects} subjects`], ["With set meeting times", fmt(nTimed), `${fmt(u.n_all - nTimed)} online or to be announced`], ["AFISE share of timed sections", (nAf / Math.max(nTimed, 1) * 100).toFixed(1) + "%", `${nAf} AFISE sections`]]
+      .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+    const grid = (keys, keyOf, day) => keys.map(key => DATA.hours.map(h => sum(rows.flatMap(x => x[1].filter(d => !day || d === day)
+      .map(d => (keyOf(x, d) === key && x[2][0] < (h + 1) * 60 && x[2][1] > h * 60) ? 1 : 0)))));
+    add(p, "h2", "When each subject has classes in session");
+    add(p, "p", "Every subject at Bowie State. AFISE (ACCT, BUIS, DANL, ECON, FINA and INSS) is one row; the 15 other subjects with the most timed sections have their own rows and the rest are grouped. Each meeting day counts once, so a Mon/Wed/Fri class adds three across the week. This view is for planning only; the Schedule tab keeps the AFISE detail.", "cap");
+    const days = DATA.weekdays.filter(d => rows.some(x => x[1].includes(d)));
+    const pick = add(p, "div", "", "cap");
+    pick.innerHTML = "Day " + ["All weekdays", ...days].map(d => `<label style="margin-right:10px"><input type="radio" name="uday" value="${d}" ${(state.uday || "All weekdays") === d ? "checked" : ""}> ${d}</label>`).join("");
+    const hb = box(p);
+    const drawU = () => {
+      hb.innerHTML = "";
+      const day = !state.uday || state.uday === "All weekdays" ? null : state.uday;
+      const v = grid(u.order, x => x[0], day), keep = DATA.hours.map((_, i) => v.some(r => r[i] > 0));
+      heat(hb, u.order, DATA.hour_labels.filter((_, i) => keep[i]), v.map(r => r.filter((_, i) => keep[i])), {legend: "Sections in session", color: C.purple, rowHeight: 30});
+    };
+    pick.querySelectorAll("input").forEach(i => i.onchange = () => { state.uday = i.value; drawU(); });
+    drawU();
+    add(p, "h2", "Busiest hours across the week");
+    add(p, "p", "The whole university: sections in session by day and hour.", "cap");
+    const dv = grid(days, (x, d) => d, null), dk = DATA.hours.map((_, i) => dv.some(r => r[i] > 0));
+    heat(box(p), days, DATA.hour_labels.filter((_, i) => dk[i]), dv.map(r => r.filter((_, i) => dk[i])), {legend: "Sections in session", color: C.purple, rowHeight: 34});
+    add(p, "h2", "AFISE's share of the classes in session, by hour");
+    add(p, "p", "Of all university sections meeting in each hour across the week, the percent that are AFISE. Hours where AFISE's share is low but the university is busy are where AFISE students are most likely to have classes in other subjects.", "cap");
+    const tot = grid(["all"], () => "all", null)[0], af = grid([u.afise], x => x[0], null)[0];
+    const hk = DATA.hours.map((_, i) => tot[i] > 0);
+    heat(box(p), ["AFISE share (%)"], DATA.hour_labels.filter((_, i) => hk[i]), [af.map((v, i) => +(v / Math.max(tot[i], 1) * 100).toFixed(1)).filter((_, i) => hk[i])], {legend: "AFISE share of sections in session (%)", color: C.gold, rowHeight: 34});
+    add(p, "p", "University sections in session across the week: " + DATA.hour_labels.map((l, i) => hk[i] ? `${l} ${tot[i]}` : "").filter(Boolean).join(" · ") + ".", "cap");
   },
   "Rooms"(p) {
     const t = T(), secs = afiseSections(t);

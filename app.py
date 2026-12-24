@@ -174,7 +174,7 @@ def insight() -> str:
 
 st.info(insight())
 
-tabs = st.tabs(["Overview", "Growth", "Courses", "Schedule", "Rooms", "Changes", "All sections",
+tabs = st.tabs(["Overview", "Growth", "Courses", "Schedule", "University schedule", "Rooms", "Changes", "All sections",
                 "Compare semesters", "PHIS & PHIT", "Faculty", "Data health"])
 upto = en.daily_last(hist[hist["date"] <= as_of])
 n_days = upto["date"].nunique()
@@ -465,9 +465,64 @@ with tabs[3]:
          legend_label="Registrations", high_color=d3c.GOLD, show_values="all", extremes=False, row_height=34)
 
 # ---------------------------------------------------------------------------
-# Rooms: which buildings and rooms are used, and when
+# University schedule: when every subject at Bowie State has classes in session (all subjects,
+# collected with the university totals), with AFISE shown as one group
 # ---------------------------------------------------------------------------
 with tabs[4]:
+    usec = en.load_university_sections(term)
+    if usec.empty:
+        st.info(f"University meeting times for {term} fill in after the next all-subjects collection "
+                "(it runs every hour and takes a while to read every subject).")
+    else:
+        ug, uorder = en.university_groups(usec)
+        timed = ug[ug["meetings"].map(lambda m: en.meeting_span(m) is not None)]
+        n_all, n_timed = usec["class_nbr"].nunique(), timed["class_nbr"].nunique()
+        n_af = timed[timed["group"] == en.UNI_AFISE]["class_nbr"].nunique()
+        c1, c2, c3 = st.columns(3)
+        c1.metric("University sections", f"{n_all:,}", f"{usec['subject'].nunique()} subjects", delta_color="off")
+        c2.metric("With set meeting times", f"{n_timed:,}", f"{n_all - n_timed:,} online or to be announced",
+                  delta_color="off")
+        c3.metric("AFISE share of timed sections", f"{n_af / max(n_timed, 1) * 100:.1f}%", f"{n_af} AFISE sections",
+                  delta_color="off")
+        st.subheader("When each subject has classes in session")
+        st.caption("Every subject at Bowie State. AFISE (ACCT, BUIS, DANL, ECON, FINA and INSS) is one row; the 15 "
+                   "other subjects with the most timed sections have their own rows and the rest are grouped. Each "
+                   "meeting day counts once, so a Mon/Wed/Fri class adds three across the week. This view is for "
+                   "planning only; the Schedule tab keeps the AFISE detail.")
+        udays = [d for d in en.WEEKDAYS if any(d in en.meeting_days(m) for m in timed["meetings"])]
+        uday = st.radio("Day", ["All weekdays"] + udays, horizontal=True, key="uni_sched_day")
+        ugrid = en.hour_grid(timed, uorder, None if uday == "All weekdays" else uday, by="group")
+        ugrid = ugrid.loc[:, ugrid.sum() > 0]
+        if ugrid.size:
+            heat(list(ugrid.index), list(ugrid.columns), ugrid.values.tolist(), fmt=",.0f",
+                 legend_label="Sections in session", high_color=d3c.PURPLE, show_values="all", extremes=False,
+                 row_height=30)
+        st.subheader("Busiest hours across the week")
+        st.caption("The whole university: sections in session by day and hour.")
+        udg = en.hour_grid(timed, udays, by="day")
+        udg = udg.loc[:, udg.sum() > 0]
+        if udg.size:
+            heat(list(udg.index), list(udg.columns), udg.values.tolist(), fmt=",.0f",
+                 legend_label="Sections in session", high_color=d3c.PURPLE, show_values="all", extremes=False,
+                 row_height=34)
+        st.subheader("AFISE's share of the classes in session, by hour")
+        st.caption("Of all university sections meeting in each hour across the week, the percent that are AFISE. "
+                   "Hours where AFISE's share is low but the university is busy are where AFISE students are most "
+                   "likely to have classes in other subjects.")
+        tot = en.hour_grid(timed.assign(group="all"), ["all"], by="group").iloc[0]
+        af = en.hour_grid(timed, [en.UNI_AFISE], by="group").iloc[0]
+        keep_h = [h for h in tot.index if tot[h] > 0]
+        if keep_h:
+            heat(["AFISE share (%)"], keep_h, [[round(af[h] / tot[h] * 100, 1) for h in keep_h]], fmt=",.1f",
+                 legend_label="AFISE share of sections in session (%)", high_color=d3c.GOLD, show_values="all",
+                 extremes=False, row_height=34)
+            st.caption("University sections in session across the week: " +
+                       " · ".join(f"{h} {int(tot[h])}" for h in keep_h) + ".")
+
+# ---------------------------------------------------------------------------
+# Rooms: which buildings and rooms are used, and when
+# ---------------------------------------------------------------------------
+with tabs[5]:
     if snap["building"].isna().all():
         st.info("Rooms are read from each class's details starting with the next collection "
                 "(every morning and night). This view fills in then.")
@@ -557,7 +612,7 @@ with tabs[4]:
 # ---------------------------------------------------------------------------
 # Changes
 # ---------------------------------------------------------------------------
-with tabs[5]:
+with tabs[6]:
     if not prev_day:
         st.info("Changes appear after the second collection.")
     else:
@@ -592,7 +647,7 @@ with tabs[5]:
 # ---------------------------------------------------------------------------
 # All sections
 # ---------------------------------------------------------------------------
-with tabs[6]:
+with tabs[7]:
     table = snap.copy()
     table["Fill"] = table["enrolled"] / table["capacity"].where(table["capacity"] > 0)
     for label, base in (("Change (day)", prev if prev_day else None), ("Change (week)", week)):
@@ -613,7 +668,7 @@ with tabs[6]:
 # ---------------------------------------------------------------------------
 # Compare semesters
 # ---------------------------------------------------------------------------
-with tabs[7]:
+with tabs[8]:
     st.subheader("Registrations by subject in each semester")
     st.caption("A registration is one seat taken in one section, so a student taking three of these courses "
                "counts three times. The public class search does not show how many distinct students there "
@@ -685,7 +740,7 @@ with tabs[7]:
 # ---------------------------------------------------------------------------
 # PHIS and PHIT: shown on their own, never added to the AFISE numbers
 # ---------------------------------------------------------------------------
-with tabs[8]:
+with tabs[9]:
     xall = en.extra(hist_all)
     xsnap = en.snapshot(xall, as_of) if len(xall) and as_of in set(xall["date"]) else (en.snapshot(xall) if len(xall) else xall)
     st.caption("Public Health Informatics (PHIS) and Public Health Informatics and Technology (PHIT). "
@@ -725,7 +780,7 @@ with tabs[8]:
 # ---------------------------------------------------------------------------
 # One faculty member's classes (all subjects, PHIS and PHIT included)
 # ---------------------------------------------------------------------------
-with tabs[9]:
+with tabs[10]:
     all_snap = en.snapshot(hist_all, as_of) if as_of in set(hist_all["date"]) else en.snapshot(hist_all)
     # Only the subjects picked above; PHIS and PHIT are included while every AFISE subject is picked.
     _keep = set(subjects) | (set(config.EXTRA_SUBJECTS) if set(config.SUBJECTS) <= set(subjects) else set())
@@ -804,7 +859,7 @@ with tabs[9]:
 # ---------------------------------------------------------------------------
 # Data health
 # ---------------------------------------------------------------------------
-with tabs[10]:
+with tabs[11]:
     st.subheader("Collection status")
     st.caption("Classes are read from Bowie State's class search every morning and night; a failed "
                "collection keeps the last good data and is retried two hours later.")

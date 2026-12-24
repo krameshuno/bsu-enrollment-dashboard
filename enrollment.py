@@ -516,7 +516,7 @@ def hour_grid(snap: pd.DataFrame, rows: list[str], day: str | None = None, by: s
         days = [d for d in meeting_days(r.meetings) if day is None or d == day]
         w = (r.enrolled if pd.notna(r.enrolled) else 0) if value == "enrolled" else 1
         for d in days:
-            key = d if by == "day" else r.subject
+            key = d if by == "day" else getattr(r, by)
             if key not in grid.index:
                 continue
             for h in HOURS:
@@ -604,6 +604,33 @@ def load_university(term: str) -> pd.DataFrame:
     if not path.exists():
         return pd.DataFrame(columns=["date", "term", "subject", "sections", "enrolled", "capacity"])
     return pd.read_csv(path)
+
+
+def load_university_sections(term: str) -> pd.DataFrame:
+    """The latest copy of every section in the university (all subjects) with its meeting times.
+    Empty until an all-subjects collection that records meeting times has run for the term."""
+    path = config.DATA_DIR / "university" / "sections" / f"{term_slug(term)}.csv"
+    if not path.exists():
+        return pd.DataFrame(columns=["term", "subject", "catalog", "class_nbr", "section", "component",
+                                     "meetings", "units", "enrolled", "capacity"])
+    return pd.read_csv(path, dtype={"class_nbr": str, "catalog": str, "section": str})
+
+
+UNI_AFISE = "AFISE (all six subjects)"
+UNI_OTHER = "All other subjects"
+
+
+def university_groups(secs: pd.DataFrame, top: int = 15) -> tuple[pd.DataFrame, list[str]]:
+    """Rows for the university schedule: AFISE as one group, the busiest other subjects by
+    sections with set meeting times, and the rest as one group. Returns the sections with a
+    "group" column and the row order."""
+    s = secs.copy()
+    timed = s[s["meetings"].map(lambda m: meeting_span(m) is not None)]
+    others = timed[~timed["subject"].isin(config.SUBJECTS)]["subject"].value_counts()
+    keep = list(others.index[:top])
+    s["group"] = [UNI_AFISE if x in config.SUBJECTS else (x if x in keep else UNI_OTHER) for x in s["subject"]]
+    order = [UNI_AFISE] + keep + ([UNI_OTHER] if len(others) > top else [])
+    return s, order
 
 
 def university_share(term: str, hist: pd.DataFrame) -> pd.DataFrame:

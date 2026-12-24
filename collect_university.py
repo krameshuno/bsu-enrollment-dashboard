@@ -7,6 +7,9 @@ that GitHub Actions runs side by side every hour; combine merges them.
     python collect_university.py --shard 0 --shards 6     writes university_shard_0.csv
     python collect_university.py --combine shard_dir      adds today's totals to data/university/
 
+data/university/sections/<year>-<season>.csv holds the latest copy of every section with its
+meeting times (for the University schedule tab).
+
 data/university/<year>-<season>.csv has one row per subject per day: date, term, subject,
 sections, enrolled, capacity, credit_hours (seats x course units). It is kept apart from the AFISE files; the dashboard only
 compares the two.
@@ -85,11 +88,14 @@ def collect_shard(shard: int, shards: int, out: Path) -> int:
                         except Exception:
                             c.dismiss_message(page)
                     rows.append({"term": term, "subject": subject, "class_nbr": row["class_nbr"],
+                                 "catalog": row.get("catalog"), "section": row.get("section"),
+                                 "component": row.get("component"), "meetings": row.get("meetings"),
                                  "units": row.get("units"),
                                  "enrolled": info.get("enrolled"), "capacity": info.get("capacity")})
                 print(f"  {subject}: {len(seen)} sections")
         browser.close()
-    pd.DataFrame(rows, columns=["term", "subject", "class_nbr", "units", "enrolled", "capacity"]).to_csv(out, index=False)
+    pd.DataFrame(rows, columns=["term", "subject", "class_nbr", "catalog", "section", "component", "meetings",
+                                "units", "enrolled", "capacity"]).to_csv(out, index=False)
     return 0
 
 
@@ -104,6 +110,15 @@ def combine(shard_dir: str) -> int:
     units = pd.to_numeric(df.get("units"), errors="coerce").fillna(3.0) if "units" in df else 3.0
     df["credit_hours"] = pd.to_numeric(df["enrolled"], errors="coerce").fillna(0) * units
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    # The latest copy of every section with its meeting times, for the University schedule tab
+    # (overwritten each run; the daily totals below keep the history).
+    if "meetings" in df:
+        (OUT_DIR / "sections").mkdir(exist_ok=True)
+        for term, g in df.groupby("term"):
+            keep = [c for c in ["term", "subject", "catalog", "class_nbr", "section", "component", "meetings",
+                                "units", "enrolled", "capacity"] if c in g]
+            g[keep].sort_values(["subject", "catalog", "section"]).to_csv(
+                OUT_DIR / "sections" / f"{en.term_slug(term)}.csv", index=False)
     for term, g in df.groupby("term"):
         day = (g.groupby("subject").agg(sections=("class_nbr", "nunique"), enrolled=("enrolled", "sum"),
                                         capacity=("capacity", "sum"),
