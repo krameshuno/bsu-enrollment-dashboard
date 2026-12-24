@@ -46,11 +46,31 @@ export default {
     const auth = { Authorization: `Bearer ${env.NRP_LLM_TOKEN}` };
 
     if (url.pathname === "/models" && request.method === "GET") {
+      // Only models that answer a tiny test right now; the list is cached for an hour.
+      const cache = caches.default, key = new Request("https://afise-chat.internal/models-working-v1");
+      const hit = await cache.match(key);
+      if (hit) return new Response(await hit.text(), { headers: { ...h, "Content-Type": "application/json" } });
       const r = await fetch(`${NRP}/models`, { headers: auth });
       const j = await r.json().catch(() => ({}));
-      const ids = (j.data || []).map(m => m.id).sort();
-      return new Response(JSON.stringify(ids), { status: r.ok ? 200 : r.status,
-        headers: { ...h, "Content-Type": "application/json", "Cache-Control": "max-age=300" } });
+      const ids = (j.data || []).map(m => m.id).filter(id => !/embed|rerank|whisper|tts|vision-only/i.test(id)).sort();
+      const probe = async id => {
+        const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
+        try {
+          const pr = await fetch(`${NRP}/chat/completions`, { method: "POST", signal: ctl.signal,
+            headers: { ...auth, "Content-Type": "application/json" },
+            body: JSON.stringify({ model: id, messages: [{ role: "user", content: "Reply with the word OK." }],
+              max_tokens: 20, temperature: 0, chat_template_kwargs: { enable_thinking: false, thinking: false },
+              reasoning_effort: "low" }) });
+          if (!pr.ok) return null;
+          const pj = await pr.json().catch(() => ({}));
+          const txt = pj.choices?.[0]?.message?.content || "";
+          return txt.trim() ? id : null;
+        } catch (e) { return null; } finally { clearTimeout(t); }
+      };
+      const ok = (await Promise.all(ids.map(probe))).filter(Boolean);
+      const body = JSON.stringify(ok.length ? ok : ids);
+      if (ok.length) await cache.put(key, new Response(body, { headers: { "Cache-Control": "max-age=3600" } }));
+      return new Response(body, { status: r.ok ? 200 : r.status, headers: { ...h, "Content-Type": "application/json" } });
     }
 
     if (url.pathname === "/chat" && request.method === "POST") {

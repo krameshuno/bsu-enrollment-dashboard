@@ -9,6 +9,7 @@ compact text summary of the semester on screen, so answers come from the dashboa
 from __future__ import annotations
 
 import json
+import re
 
 import pandas as pd
 import requests
@@ -44,10 +45,29 @@ SYSTEM = (
     "enrollment dashboard.\"")
 
 
+def _answers(token: str, model: str) -> bool:
+    """True if the model replies to a tiny test right now."""
+    try:
+        r = requests.post(f"{NRP_BASE}/chat/completions", timeout=15,
+                          headers={"Authorization": f"Bearer {token.strip()}", "Content-Type": "application/json"},
+                          json={"model": model, "messages": [{"role": "user", "content": "Reply with the word OK."}],
+                                "max_tokens": 20, "temperature": 0, "reasoning_effort": "low",
+                                "chat_template_kwargs": {"enable_thinking": False, "thinking": False}})
+        return r.ok and bool(((r.json().get("choices") or [{}])[0].get("message") or {}).get("content", "").strip())
+    except Exception:
+        return False
+
+
 def list_models(token: str) -> list[str]:
+    """NRP chat models that answer right now (all listed models if none pass the test)."""
+    from concurrent.futures import ThreadPoolExecutor
     r = requests.get(f"{NRP_BASE}/models", headers={"Authorization": f"Bearer {token.strip()}"}, timeout=20)
     r.raise_for_status()
-    return sorted(m["id"] for m in r.json().get("data", []))
+    ids = sorted(m["id"] for m in r.json().get("data", [])
+                 if not re.search(r"embed|rerank|whisper|tts", m["id"], re.I))
+    with ThreadPoolExecutor(max_workers=12) as ex:
+        ok = [m for m, good in zip(ids, ex.map(lambda m: _answers(token, m), ids)) if good]
+    return ok or ids
 
 
 def stream_chat(token: str, model: str, messages: list[dict]):

@@ -748,7 +748,7 @@ function initChat() {
   document.body.insertAdjacentHTML("beforeend", `<a class="ai-fab" id="aiFab"${fab}>💬 Ask AI</a>
 <div class="ai-pop" id="aiPop" hidden>
   <div class="ai-head"><div><b>Ask about AFISE enrollment</b><div class="ai-sub">NRP open models · answers use this page's data · Esc to close</div></div><button id="aiX" title="Close">✕</button></div>
-  <div class="ai-tools"><select id="aiModel"><option>loading models…</option></select><button id="aiNew">✎ New chat</button></div>
+  <div class="ai-tools"><select id="aiModel"><option>checking which models work…</option></select><button id="aiNew">✎ New chat</button></div>
   <div class="ai-log" id="aiLog"></div>
   <div class="ai-hints" id="aiHints"></div>
   <form class="ai-comp" id="aiForm"><textarea id="aiQ" rows="1" placeholder="Message"></textarea><button id="aiSend" title="Send">➤</button></form>
