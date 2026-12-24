@@ -4,7 +4,7 @@ AFISE totals: 1764 registrations, 2676 seats, 100 sections, 56 courses.
 
 Open sections 89, closed (full) sections 11, seats still open 912, fill 65.9%, average registrations per section 17.6.
 
-Fall 2026 by subject (precomputed; use these instead of adding up rows):
+By subject (precomputed; use these instead of adding up rows):
 subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
 ACCT,387,524,19,3,3,16,0,73.9,137
 BUIS,391,506,18,3,4,14,0,77.3,115
@@ -16,13 +16,13 @@ INSS,169,555,22,0,14,8,0,30.5,386
 
 Sections by format: In person 71, Online 29. Sections with no instructor assigned (TBA, Staff or blank): 1.
 
-Fall 2026 undergraduate (course numbers below 500) and graduate (500 and above):
+Undergraduate (course numbers below 500) and graduate (500 and above):
 level,registrations,sections
 Graduate,194,22
 Undergraduate,1570,78
 
 
-Fall 2026 courses ranked by registrations (precomputed):
+Courses ranked by registrations (precomputed):
 course,title,registrations,seats,sections
 ECON 211,Principles of Macroeconomics,163,167,5
 ACCT 211,Princ Of Accounting I,141,150,5
@@ -82,7 +82,7 @@ BUIS 362,Database For Business Approval Required,1,1,1
 INSS 405,Intro To Object-Oriented Programming,1,25,1
 
 
-Fall 2026 AFISE instructors ranked by registrations (precomputed; TBA sections excluded):
+AFISE instructors ranked by registrations (precomputed; TBA sections excluded):
 instructor,registrations,sections,online,courses
 H Haughton,141,5,0,"BUIS 260, BUIS 360"
 S Manyara,125,5,0,"ACCT 211, ACCT 212, ACCT 411"
@@ -114,41 +114,6 @@ S Williams,17,1,0,ACCT 313
 B Dadzie,14,1,1,ACCT 415
 S Akinyele,14,1,1,ACCT 417
 V Boateng,5,2,2,INSS 558
-
-
-Fall 2026 Faculty tab: every instructor across AFISE, PHIS and PHIT (precomputed; use this for questions about one instructor's total load or all their classes):
-instructor,registrations,sections,online,in_person,subjects,courses
-H Haughton,141,5,0,5,BUIS,"BUIS 260, BUIS 360"
-S Manyara,125,5,0,5,ACCT,"ACCT 211, ACCT 212, ACCT 411"
-S Srinivasan,107,9,5,4,"BUIS, INSS, PHIS, PHIT","BUIS 305, BUIS 362, BUIS 400, BUIS 461, INSS 405, INSS 538, PHIS 410, PHIT 485"
-E Faux,105,5,0,5,ECON,"ECON 212, ECON 321, ECON 351, ECON 422, ECON 483"
-T Badibanga,101,4,0,4,ECON,"ECON 211, ECON 321, ECON 351, ECON 483"
-A Mangle,101,9,5,4,"BUIS, INSS, PHIS","BUIS 360, BUIS 367, BUIS 463, INSS 400, INSS 635, PHIS 367, PHIS 660"
-E Osei,95,4,0,4,ACCT,"ACCT 211, ACCT 315"
-L McNeil,93,5,1,4,ECON,"ECON 211, ECON 311, ECON 351, ECON 363"
-H Alabsi,93,5,1,4,"BUIS, INSS, PHIS","BUIS 360, BUIS 361, INSS 550, PHIS 361"
-T Assefa,81,4,1,3,FINA,"FINA 222, FINA 320, FINA 323, FINA 424"
-T Haque Simu,78,4,0,4,FINA,"FINA 222, FINA 421"
-A Zenebe,73,6,2,4,"BUIS, DANL, INSS, PHIT","BUIS 260, DANL 480, INSS 530, INSS 780, PHIT 480"
-S Sengupta,71,4,1,3,FINA,"FINA 320, FINA 422, FINA 520"
-J Mulusa,71,3,1,2,ECON,"ECON 211, ECON 212, ECON 321"
-D Anyiwo,63,5,3,2,"BUIS, INSS","BUIS 360, INSS 515, INSS 788"
-R Obeidat,61,7,3,4,"BUIS, DANL, INSS, PHIT","BUIS 462, DANL 280, DANL 340, DANL 490, INSS 662, PHIT 320"
-M Yomi,48,3,1,2,ACCT,"ACCT 211, ACCT 413, ACCT 611"
-K Lare-Lantone,38,2,0,2,ECON,"ECON 212, ECON 423"
-A Motameni,34,1,0,1,ECON,ECON 211
-S Paylor,33,1,0,1,ACCT,ACCT 212
-A Ntembe,32,2,1,1,ECON,"ECON 483, ECON 522"
-M Sullivan,32,3,1,2,"BUIS, INSS","BUIS 475, INSS 675"
-S Afolabi,24,2,0,2,ACCT,"ACCT 311, ACCT 412"
-B Toure,23,1,1,0,FINA,FINA 222
-R Duyile,22,1,0,1,FINA,FINA 222
-F Douglas,17,1,0,1,ACCT,ACCT 312
-S Williams,17,1,0,1,ACCT,ACCT 313
-S Akinyele,14,1,1,0,ACCT,ACCT 417
-B Dadzie,14,1,1,0,ACCT,ACCT 415
-V Boateng,8,3,3,0,"INSS, PHIS","INSS 558, PHIS 556"
-J Akwarandu,7,1,1,0,PHIT,PHIT 285
 
 
 PHIS and PHIT (not in AFISE totals):
