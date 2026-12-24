@@ -1,4 +1,4 @@
-Semester: Winter 2027. Data as of Wed, Dec 23, 2026.
+Semester: Winter 2027. Data as of Thu, Dec 24, 2026.
 
 AFISE totals: 114 registrations, 119 seats, 7 sections, 7 courses.
 
@@ -27,6 +27,7 @@ AFISE registrations by collection day:
 2026-12-21: 112
 2026-12-22: 113
 2026-12-23: 114
+2026-12-24: 114
 
 AFISE registrations by subject and collection day (last 15 days):
 date,BUIS,ECON,FINA
@@ -36,6 +37,7 @@ date,BUIS,ECON,FINA
 2026-12-21,13,82,17
 2026-12-22,14,82,17
 2026-12-23,14,83,17
+2026-12-24,14,83,17
 
 
 Whole university (2026-12-24): 739 registrations; AFISE share 15.4%. University credit hours 2296, AFISE 342 (14.9%).
