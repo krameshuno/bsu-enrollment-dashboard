@@ -1,12 +1,12 @@
 Semester: Spring 2027. Data as of Thu, Dec 24, 2026. Classes run 2027-01-25 to 2027-05-10.
 
-AFISE totals: 1086 registrations, 2525 seats, 101 sections, 54 courses.
+AFISE totals: 1087 registrations, 2525 seats, 101 sections, 54 courses.
 
-Open sections 85, closed (full) sections 16, seats still open 1439, fill 43.0%, average registrations per section 10.8.
+Open sections 85, closed (full) sections 16, seats still open 1438, fill 43.0%, average registrations per section 10.8.
 
 Spring 2027 by subject (precomputed; use these instead of adding up rows):
 subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
-ACCT,273,500,20,5,2,18,0,54.6,227
+ACCT,274,500,20,5,2,18,0,54.8,226
 BUIS,242,325,13,5,3,9,0,74.5,83
 DANL,32,75,3,0,0,2,2,42.7,43
 ECON,337,700,28,6,5,23,10,48.1,363
@@ -19,14 +19,14 @@ Sections by format: In person 65, Online 29, Hybrid 7. Sections with no instruct
 Spring 2027 undergraduate (course numbers below 500) and graduate (500 and above):
 level,registrations,sections
 Graduate,81,24
-Undergraduate,1005,77
+Undergraduate,1006,77
 
 
 Spring 2027 courses ranked by registrations (precomputed):
 course,title,registrations,seats,sections
 ECON 211,Principles of Macroeconomics,104,150,6
 ACCT 212,Princ Of Accounting II,97,100,4
-ACCT 211,Princ Of Accounting I,90,125,5
+ACCT 211,Princ Of Accounting I,91,125,5
 ECON 212,Prin of Microeconomics,77,75,3
 BUIS 360,Infor Systems For Mgmt,70,75,3
 BUIS 260,Computer App In Business,63,75,3
@@ -91,7 +91,7 @@ T Badibanga,55,4,0,"ECON 211, ECON 321, ECON 351, ECON 483"
 B Mcneal,51,4,0,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
 S Srinivasan,50,5,3,"BUIS 305, BUIS 362, BUIS 400, INSS 785"
 E Faux,49,4,0,"ECON 212, ECON 321, ECON 351, ECON 483"
-S Manyara,46,4,0,"ACCT 211, ACCT 212, ACCT 411"
+S Manyara,47,4,0,"ACCT 211, ACCT 212, ACCT 411"
 J Mulusa,42,2,0,"ECON 211, ECON 212"
 T Assefa,39,3,1,"FINA 320, FINA 323, FINA 424"
 S Sengupta,37,4,1,"FINA 320, FINA 422, FINA 520"
@@ -124,7 +124,7 @@ L McNeil,56,4,0,4,ECON,"ECON 211, ECON 341, ECON 351, ECON 422"
 T Badibanga,55,4,0,4,ECON,"ECON 211, ECON 321, ECON 351, ECON 483"
 B Mcneal,51,4,0,4,ACCT,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
 E Faux,49,4,0,4,ECON,"ECON 212, ECON 321, ECON 351, ECON 483"
-S Manyara,46,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 411"
+S Manyara,47,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 411"
 J Mulusa,42,2,0,2,ECON,"ECON 211, ECON 212"
 T Assefa,39,3,1,2,FINA,"FINA 320, FINA 323, FINA 424"
 S Sengupta,37,4,1,2,FINA,"FINA 320, FINA 422, FINA 520"
@@ -165,9 +165,9 @@ AFISE registrations by collection day:
 2026-12-21: 1085
 2026-12-22: 1086
 2026-12-23: 1087
-2026-12-24: 1086
+2026-12-24: 1087
 
-Whole university (2026-12-24): 12871 registrations; AFISE share 8.4%. University credit hours 39242, AFISE 3258 (8.3%).
+Whole university (2026-12-24): 12871 registrations; AFISE share 8.4%. University credit hours 39242, AFISE 3261 (8.3%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
