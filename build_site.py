@@ -53,6 +53,7 @@ def section_records(snap: pd.DataFrame) -> list[dict]:
             "s": r.subject, "cat": str(r.catalog), "c": r.course, "t": r.title, "sec": str(r.section),
             "n": str(r.class_nbr), "st": r.status or "", "u": _num(r.units), "m": r.meetings if isinstance(r.meetings, str) else "",
             "ins": r.instructor if isinstance(r.instructor, str) else "",
+            "ins2": "TBA" if en.is_tba(pd.Series([r.instructor])).iloc[0] else r.instructor,
             "e": _num(r.enrolled), "cap": _num(r.capacity),
             "lv": en.level(r.catalog), "blk": en.time_block(r.meetings), "d": en.meeting_days(r.meetings),
             "sch": en.is_scheduled(r.meetings), "b": building, "r": label,
@@ -618,7 +619,7 @@ const RENDER = {
     if (t.dates.length >= 2) { add(p, "h2", "PHIS and PHIT registrations over time");
       line(box(p), t.dates, Object.keys(DATA.extra).filter(s => t.subj[s]).map(s => ({label: s, color: SUBJ_COLORS[s], values: t.subj[s].e, annotate: "latest"})), {yLabel: "Registrations"}); }
     add(p, "h2", "PHIS and PHIT sections");
-    table(p, secs, [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "st", label: "Status"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Limit", num: true}, {k: "m", label: "Meets"}, {k: "loc", label: "Room"}]);
+    table(p, secs, [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "ins2", label: "Instructor"}, {k: "st", label: "Status"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Limit", num: true}, {k: "m", label: "Meets"}, {k: "loc", label: "Room"}]);
   },
   "Faculty"(p) {
     const t = T(), names = t.fac_names || [];

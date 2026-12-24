@@ -718,8 +718,9 @@ with tabs[8]:
                                                "values": xser[s].tolist(), "annotate": "latest"} for s in xser.columns],
                            fmt=",.0f", date_format="%b %-d", y_label="Registrations")
         st.subheader("PHIS and PHIT sections")
-        st.dataframe(xsnap[["course", "section", "title", "status", "enrolled", "capacity", "meetings", "location"]]
-                     .rename(columns=str.capitalize), hide_index=True, width="stretch")
+        _xt = xsnap.assign(instructor=xsnap["instructor"].where(~en.is_tba(xsnap["instructor"]), "TBA"))
+        st.dataframe(_xt[["course", "section", "title", "instructor", "status", "enrolled", "capacity", "meetings",
+                          "location"]].rename(columns=str.capitalize), hide_index=True, width="stretch")
 
 # ---------------------------------------------------------------------------
 # One faculty member's classes (all subjects, PHIS and PHIT included)
