@@ -4,7 +4,7 @@ AFISE totals: 1086 registrations, 2525 seats, 101 sections, 54 courses.
 
 Open sections 85, closed (full) sections 16, seats still open 1439, fill 43.0%, average registrations per section 10.8.
 
-By subject (precomputed; use these instead of adding up rows):
+Spring 2027 by subject (precomputed; use these instead of adding up rows):
 subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
 ACCT,273,500,20,5,2,18,0,54.6,227
 BUIS,242,325,13,5,3,9,0,74.5,83
@@ -16,13 +16,13 @@ INSS,68,575,23,0,16,5,7,11.8,507
 
 Sections by format: In person 65, Online 29, Hybrid 7. Sections with no instructor assigned (TBA, Staff or blank): 20.
 
-Undergraduate (course numbers below 500) and graduate (500 and above):
+Spring 2027 undergraduate (course numbers below 500) and graduate (500 and above):
 level,registrations,sections
 Graduate,81,24
 Undergraduate,1005,77
 
 
-Courses ranked by registrations (precomputed):
+Spring 2027 courses ranked by registrations (precomputed):
 course,title,registrations,seats,sections
 ECON 211,Principles of Macroeconomics,104,150,6
 ACCT 212,Princ Of Accounting II,97,100,4
@@ -80,7 +80,7 @@ INSS 780,Information Systems Practicum,1,50,2
 INSS 785,Special Topics,0,50,2
 
 
-AFISE instructors ranked by registrations (precomputed; TBA sections excluded):
+Spring 2027 AFISE instructors ranked by registrations (precomputed; TBA sections excluded):
 instructor,registrations,sections,online,courses
 H Haughton,88,4,0,"BUIS 260, BUIS 360"
 E Osei,83,4,0,"ACCT 211, ACCT 212, ACCT 312"
@@ -113,7 +113,7 @@ S Akinyele,5,1,1,ACCT 417
 R Duyile,3,1,0,FINA 222
 
 
-Faculty tab: every instructor across AFISE, PHIS and PHIT (precomputed; use this for questions about one instructor's total load or all their classes):
+Spring 2027 Faculty tab: every instructor across AFISE, PHIS and PHIT (precomputed; use this for questions about one instructor's total load or all their classes):
 instructor,registrations,sections,online,in_person,subjects,courses
 H Haughton,88,4,0,4,BUIS,"BUIS 260, BUIS 360"
 E Osei,83,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 312"

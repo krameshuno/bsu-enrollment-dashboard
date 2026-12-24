@@ -30,7 +30,8 @@ SYSTEM = (
     "than saying the data is missing. Only when the data truly cannot answer a question, say so plainly. "
     "Be concise, and give numbers with their semester and as-of time. "
     "Answer for the semester the dashboard currently shows unless the question names another semester or asks for a "
-    "comparison. For counts, totals, rankings and percentages, read them from the precomputed tables (By subject, "
+    "comparison, and always name the semester your numbers come from. Every table is labelled with its semester; "
+    "take numbers only from the tables of the semester you are answering about. For counts, totals, rankings and percentages, read them from the precomputed tables (By subject, "
     "Courses ranked, Instructors ranked, Sections by format, Rooms, Undergraduate and graduate) instead of adding up "
     "rows yourself. If a question is about the dashboard but the data does not contain the answer, say that the "
     "dashboard's data does not include it; never use the refusal sentence for that. "
@@ -148,21 +149,21 @@ def context(term: str, as_of: str, snap_all: pd.DataFrame, hist_all: pd.DataFram
                                   tba_sections=("tba", "sum"))
     by["fill_pct"] = (by["registrations"] / by["seats"] * 100).round(1)
     by["seats_open"] = (by["seats"] - by["registrations"]).clip(lower=0)
-    lines.append("By subject (precomputed; use these instead of adding up rows):\n" + by.to_csv())
+    lines.append(f"{term} by subject (precomputed; use these instead of adding up rows):\n" + by.to_csv())
     fm = a["format"].value_counts()
     lines.append("Sections by format: " + ", ".join(f"{k} {v}" for k, v in fm.items()) +
                  f". Sections with no instructor assigned (TBA, Staff or blank): {int(a['tba'].sum())}.")
     lv = a.groupby("level").agg(registrations=("enrolled", "sum"), sections=("class_nbr", "nunique"))
-    lines.append("Undergraduate (course numbers below 500) and graduate (500 and above):\n" + lv.to_csv())
+    lines.append(f"{term} undergraduate (course numbers below 500) and graduate (500 and above):\n" + lv.to_csv())
     crs = a.groupby(["course", "title"]).agg(registrations=("enrolled", "sum"), seats=("capacity", "sum"),
                                              sections=("class_nbr", "nunique")).reset_index()
     crs = crs.sort_values("registrations", ascending=False)
-    lines.append("Courses ranked by registrations (precomputed):\n" + crs.to_csv(index=False))
+    lines.append(f"{term} courses ranked by registrations (precomputed):\n" + crs.to_csv(index=False))
     named = a[~a["tba"]]
     ins = named.groupby("instructor").agg(registrations=("enrolled", "sum"), sections=("class_nbr", "nunique"),
                                           online=("format", lambda x: int((x == "Online").sum())),
                                           courses=("course", lambda x: ", ".join(sorted(set(x)))))
-    lines.append("AFISE instructors ranked by registrations (precomputed; TBA sections excluded):\n" +
+    lines.append(f"{term} AFISE instructors ranked by registrations (precomputed; TBA sections excluded):\n" +
                  ins.sort_values("registrations", ascending=False).to_csv())
     # Every instructor across all the dashboard's subjects (AFISE plus PHIS and PHIT), as on the Faculty tab
     allsec = snap_all.assign(format=[en.modality(r) for r in snap_all.itertuples()])
@@ -173,7 +174,7 @@ def context(term: str, as_of: str, snap_all: pd.DataFrame, hist_all: pd.DataFram
                                               in_person=("format", lambda x: int((x == "In person").sum())),
                                               subjects=("subject", lambda x: ", ".join(sorted(set(x)))),
                                               courses=("course", lambda x: ", ".join(sorted(set(x)))))
-        lines.append("Faculty tab: every instructor across AFISE, PHIS and PHIT (precomputed; use this for questions "
+        lines.append(f"{term} Faculty tab: every instructor across AFISE, PHIS and PHIT (precomputed; use this for questions "
                      "about one instructor's total load or all their classes):\n" +
                      fa.sort_values("registrations", ascending=False).to_csv())
     ex = en.extra(snap_all)
