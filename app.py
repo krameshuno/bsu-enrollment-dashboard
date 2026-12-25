@@ -1137,17 +1137,18 @@ try:
     _token = (st.secrets.get("NRP_LLM_TOKEN", "") or "").strip()
 except Exception:
     _token = ""
-HINTS = ["Almost-full sections", "Biggest growth this week", "Compare with last fall", "Busiest class hours",
-         "Online vs in person"]
-HINT_Q = {"Almost-full sections": "Which sections are almost full?",
-          "Biggest growth this week": "Which subject grew the most this week?",
-          "Compare with last fall": "How does this semester compare with last fall?",
-          "Busiest class hours": "Which hours have the most classes?",
-          "Online vs in person": "How many sections are online and how many in person, by subject?"}
+HINT_Q = {"Nursing registrations": "How many students are registered in Nursing?",
+          "Almost-full classes": "Which classes are almost full?",
+          "AFISE share": "What share of the university is AFISE?",
+          "Who teaches COSC 112?": "Who teaches COSC 112?",
+          "Most credit hours": "Which subjects have the most credit hours?"}
+HINTS = list(HINT_Q)
+NRP_MODELS = {"gemma4-12b": "Gemma 4 12B (recommended) · NRP", "qwen3-small": "Qwen 3 (fastest) · NRP",
+              "gpt-oss": "GPT-OSS · NRP"}
 with st.container(key="ai_fab"):
     with st.popover("💬 Ask AI"):
         with st.container(key="ai_head"):
-            st.markdown(f'<p class="ai-title">AFISE assistant</p><p class="ai-sub">{term} · data as of '
+            st.markdown(f'<p class="ai-title">Ask about AFISE or university enrollment</p><p class="ai-sub">{term} · data as of '
                         f'{fmt_day(as_of)} · Esc to close</p>', unsafe_allow_html=True)
         if not _token:
             st.info("The chat is not set up yet: add NRP_LLM_TOKEN to the app's secrets.")
@@ -1156,17 +1157,17 @@ with st.container(key="ai_fab"):
             def _models(tk: str) -> list[str]:
                 return assistant.list_models(tk)
             try:
-                models = _models(_token)
+                models = [m for m in NRP_MODELS if m in set(_models(_token))]
             except Exception as exc:
                 models = []
                 st.error(f"Could not reach the NRP models ({type(exc).__name__}).")
             if models:
                 st.session_state.setdefault("chat", [])
-                pref = next((m for want in ("gemma4-12b", "gemma4-small", "gemma-small", "gemma", "gpt-oss")
-                             for m in models if m == want), models[0])
+                pref = models[0]
                 with st.container(key="ai_tools"):
                     c1, c2 = st.columns([3, 1.2], vertical_alignment="center", gap="small")
                     model = c1.selectbox("Model", models, index=models.index(pref), key="nrp_model",
+                                         format_func=lambda m: NRP_MODELS.get(m, m),
                                          label_visibility="collapsed", help="NRP-hosted models running now")
                     if c2.button("✎ New chat", key="chat_clear", width="stretch"):
                         st.session_state["chat"] = []
@@ -1175,10 +1176,12 @@ with st.container(key="ai_fab"):
                 except TypeError:
                     log = st.container(height=290, key="ai_log")
                 if not st.session_state["chat"]:
-                    log.markdown('<div class="ai-empty"><span class="big">💬</span><b>Hi! Ask me about this '
-                                 'semester.</b><br>Sections, subjects, faculty, rooms, class times and trends.'
-                                 '<br><br><small>Answers come from NRP-hosted models and can be wrong. '
-                                 'Registrations count seats, not students.</small></div>', unsafe_allow_html=True)
+                    log.markdown('<div class="ai-empty"><span class="big">💬</span><b>Hi! Ask me anything about '
+                                 f'university enrollment at Bowie State</b> (now showing {term}): any subject, the '
+                                 'AFISE programs, full classes, instructors, schedules or comparisons with other '
+                                 'semesters.<br>Just type a question in everyday words, or tap a suggestion below.'
+                                 '<br><br><small>AI models hosted free by the National Research Platform (NRP). '
+                                 'Answers can be wrong. Registrations count seats, not students.</small></div>', unsafe_allow_html=True)
                 for m in st.session_state["chat"]:
                     log.chat_message(m["role"]).markdown(
                         ('<span class="u-msg"></span>' + _html.escape(m["content"])) if m["role"] == "user"

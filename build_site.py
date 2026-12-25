@@ -1324,7 +1324,7 @@ function initChat() {
     $("aiHints").innerHTML = chat.length ? "" : HINTS.map(h => `<button type="button">${h}</button>`).join("");
     $("aiHints").querySelectorAll("button").forEach(b => b.onclick = () => ask(b.textContent));
   }
-  function reset() { chat = []; log.innerHTML = ""; bubble("bot", `Hi! I can answer questions about **class enrollment at Bowie State**: the AFISE programs or **any subject at the university** (now showing **${state.term}**).\n\nJust type a question in everyday words, the way you would ask a colleague. For example: how many students take a subject, which classes are full, who teaches a course, or how a semester compares with the last one. Tap a suggestion below to try one.`); hints(); }
+  function reset() { chat = []; log.innerHTML = ""; bubble("bot", `Hi! Ask me anything about **university enrollment at Bowie State** in any semester (now showing **${state.term}**): any subject, the AFISE programs, full classes, instructors, schedules or comparisons.\n\nJust type a question in everyday words, the way you would ask a colleague, or tap a suggestion below.`); hints(); }
   let modelsReady = null;   // one shared check, so a question asked early waits for it
   function loadModels() {
     if (!modelsReady) modelsReady = (async () => {
