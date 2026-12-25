@@ -115,7 +115,7 @@ Spring 2027,CAAS,450,1485,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,2,25
 Spring 2027,CHEM,105,1987,555,Lecture/Lab,Thu : 1:00 PM-1:50 PM; Mon Wed : 10:00 AM-11:15 AM,4.0,13,25
 Spring 2027,CHEM,107,2080,1,Lecture,Fri : 2:00 PM-4:00 PM; Thu Fri : 10:00 AM-11:15 AM,4.0,28,25
 Spring 2027,CHEM,107,2081,2,Lecture,Thu : 10:00 AM-12:00 PM; Tue Thu : 8:30 AM-9:45 AM,4.0,26,25
-Spring 2027,CHEM,107,2580,3,Lecture,Wed : 10:00 AM-12:30 PM; Tue Wed : 3:30 PM-4:45 PM,4.0,24,25
+Spring 2027,CHEM,107,2580,3,Lecture,Wed : 10:00 AM-12:30 PM; Tue Wed : 3:30 PM-4:45 PM,4.0,25,25
 Spring 2027,CHEM,107,2057,101,Lecture,Thu : 6:00 PM-8:00 PM; Mon Wed : 6:00 PM-7:15 PM,4.0,26,25
 Spring 2027,CHEM,107,2540,102,Lecture,Tue : 6:00 PM-8:00 PM; Mon Wed : 6:00 PM-7:15 PM,4.0,25,25
 Spring 2027,CHEM,107,2469,555,Lecture,To Be Announced; Tue Thu : 5:00 PM-6:15 PM,4.0,27,27
@@ -191,7 +191,7 @@ Spring 2027,COSC,107,1157,400,Lecture,To Be Announced,3.0,0,25
 Spring 2027,COSC,110,1158,1,Lecture/Lab,Mon Wed : 8:40 AM-9:55 AM,3.0,16,25
 Spring 2027,COSC,110,1159,2,Lecture/Lab,Tue Thu : 8:40 AM-9:55 AM,3.0,17,25
 Spring 2027,COSC,110,1160,3,Lecture/Lab,Mon Wed : 2:45 PM-4:00 PM,3.0,20,25
-Spring 2027,COSC,110,1161,4,Lecture/Lab,Tue Thu : 3:15 PM-4:30 PM,3.0,25,25
+Spring 2027,COSC,110,1161,4,Lecture/Lab,Tue Thu : 3:15 PM-4:30 PM,3.0,24,25
 Spring 2027,COSC,110,1162,5,Lecture/Lab,Wed : 5:10 PM-7:40 PM,3.0,24,25
 Spring 2027,COSC,110,1163,6,Lecture/Lab,Mon Wed : 8:40 AM-9:55 AM,3.0,2,25
 Spring 2027,COSC,110,1164,7,Lecture/Lab,Tue Thu : 8:40 AM-9:55 AM,3.0,2,25
@@ -490,7 +490,7 @@ Spring 2027,ENGL,102,1716,9,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,24,25
 Spring 2027,ENGL,102,1717,10,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,25,25
 Spring 2027,ENGL,102,1718,11,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,25,25
 Spring 2027,ENGL,102,1719,12,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,25,25
-Spring 2027,ENGL,102,1720,13,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,18,25
+Spring 2027,ENGL,102,1720,13,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,19,25
 Spring 2027,ENGL,102,1721,14,Lecture,Tue Thu : 8:00 AM-9:20 AM,3.0,25,25
 Spring 2027,ENGL,102,1722,15,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,24,25
 Spring 2027,ENGL,102,1724,16,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,25,25
@@ -887,7 +887,7 @@ Spring 2027,PHIL,101,1925,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,18,25
 Spring 2027,PHIL,101,1926,2,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,10,25
 Spring 2027,PHIL,101,1927,3,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,19,25
 Spring 2027,PHIL,101,1928,4,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,23,25
-Spring 2027,PHIL,103,1930,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,25,25
+Spring 2027,PHIL,103,1930,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,24,25
 Spring 2027,PHIL,103,1931,2,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,25,25
 Spring 2027,PHIL,103,1932,3,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,25,25
 Spring 2027,PHIL,103,1933,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,24,25
