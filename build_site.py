@@ -723,7 +723,7 @@ const RENDER = {
     add(p, "p", `The whole university: every subject with classes this semester, from the all-subjects collection on ${u.date}. For AFISE on its own, use the AFISE tabs.`, "cap");
     const reg = S(rows.map(r => r.e)), cap = S(rows.map(r => r.cap));
     const k = add(p, "div", "", "kpis");
-    k.innerHTML = [["Total subjects", rows.length, "every subject with classes this semester"],
+    k.innerHTML = [["Subject areas offered", rows.length, "course prefixes (BIOL, COSC, ...) with classes this semester"],
       ["Total registrations", fmt(reg), "seats taken in every section"],
       ["Total credit hours", fmt(S(rows.map(r => r.ch))), "seats taken x course units"],
       ["Total seats filled", Math.round(reg / Math.max(cap, 1) * 100) + "%", `${fmt(reg)} of ${fmt(cap)} seats in ${fmt(S(rows.map(r => r.sec)))} sections`]]
