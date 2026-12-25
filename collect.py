@@ -179,7 +179,7 @@ def search_subject(page: Page, subject: str) -> list[str]:
     body = page.inner_text("body")
     expected = en.parse_count(body)
     rows = page.locator("tr[id^='DESCR100$0_row_']")
-    for _ in range(20):                          # long lists load more as you scroll or "See More"
+    for _ in range(40):                          # long lists load more as you scroll or "See More"
         if rows.count() >= expected:
             break
         try:
@@ -188,10 +188,25 @@ def search_subject(page: Page, subject: str) -> list[str]:
             page.mouse.wheel(0, 4000)
         except Exception:
             pass
+        # The search shows 50 results at a time. Its "See more" link loads the next 50, and it is often
+        # hidden from view, so call the link's own action directly rather than clicking it.
         more = page.locator("a[id^='PTS_SEEMORE']")
-        if more.count() and more.first.is_visible():
-            more.first.click()
-        settle(page, 1000)
+        if more.count():
+            before = rows.count()
+            try:
+                if more.first.is_visible():
+                    more.first.click()
+                else:
+                    page.evaluate("id => submitAction_win0(document.win0, id)", more.first.get_attribute("id"))
+            except Exception:
+                pass
+            settle(page, 1000)
+            for _ in range(40):                  # wait for the next batch of rows to arrive
+                if rows.count() > before:
+                    break
+                page.wait_for_timeout(500)
+        else:
+            settle(page, 1000)
     if rows.count() < expected:
         print(f"  {subject}: page says {expected} results but shows {rows.count()}")
         snap(page, f"short-{subject}")

@@ -252,6 +252,8 @@ PAGE = r"""<!doctype html>
   .insight { background: #1d2a44; border-left: 4px solid var(--blue); padding: 12px 16px; border-radius: 6px; color: #DDE6FF; }
   .tabs { border-bottom: 1px solid var(--line); margin-top: 22px; position: sticky; top: 0; background: var(--bg); z-index: 5; padding-top: 6px; }
   .grow { display: flex; flex-wrap: wrap; gap: 8px; } .srow { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 6px; }
+  .subjrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+  .subjrow .sl { font-size: 13px; color: var(--muted); font-weight: 600; }
   .gtab { padding: 8px 16px; border-radius: 18px; cursor: pointer; border: 1px solid var(--line); color: var(--muted); font-weight: 600; }
   .gtab.on { background: var(--blue); border-color: var(--blue); color: #fff; } .gtab .gn { font-size: 11px; opacity: .8; margin-left: 4px; }
   .tab { padding: 10px 14px; cursor: pointer; color: var(--muted); border-bottom: 2px solid transparent; }
@@ -311,7 +313,7 @@ PAGE = r"""<!doctype html>
   <p class="live" id="live-status" role="status">Latest enrollment checked …</p>
   <div class="controls">
     <div><label for="term">Semester</label><select id="term"></select></div>
-    <div><label>Subjects</label><div class="chips" id="subjects"></div></div>
+
     <div class="cap" id="meta"></div>
   </div>
   <div class="kpis" id="kpis"></div>
@@ -535,7 +537,8 @@ const RENDER = {
   "Overview"(p) {
     const t = T(), secs = afiseSections(t), subj = bySubject(secs, Object.keys(DATA.subjects));
     add(p, "h2", "AFISE within the whole university");
-    if (!t.uni) add(p, "p", "University-wide registrations are collected every hour; they will appear here after the first collection for this semester.", "cap");
+    if (!t.uni) { add(p, "p", "University-wide registrations are collected every hour; they will appear here after the first collection for this semester.", "cap");
+      glanceTable(p, t, subj, "Every AFISE subject at a glance"); }
     else {
       const u = t.uni, k = u.dates.length - 1, sel = selAfise(), lab = afiseLabel(sel), all6 = sel.length === AFISE_CODES.length;
       // AFISE totals follow the subject selection: only the selected subjects count as AFISE here
@@ -557,10 +560,12 @@ const RENDER = {
           .map(([l, v, d], i) => `<div class="kpi${i ? " hl" : ""}"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join("");
         hbar(box(p), [lab, "Rest of the university"], [ach[k], u.uni_ch[k] - ach[k]], {colors: [C.gold, "#6f6f6f"], xLabel: "Student credit hours", rowHeight: 34});
       }
+      // Every selected AFISE subject in one table, right after the share and credit hours; click one for its classes
+      glanceTable(p, t, subj, "Every AFISE subject at a glance");
       if (u.dates.length >= 2) line(box(p), u.dates, [{label: "Share of registrations", color: C.gold, values: sh},
         ...(chs && chs.some(v => v != null) ? [{label: "Share of credit hours", color: C.magenta, values: chs}] : [])],
         {yLabel: `${lab} share of the university`, fmt: ".1f", suffix: "%", height: 260});
-      if (!all6) add(p, "p", `Only the selected subjects (${sel.join(", ")}) count as AFISE above; the other AFISE subjects count toward the rest of the university. Choose subjects with the buttons at the top.`, "cap");
+      if (!all6) add(p, "p", `Only the selected subjects (${sel.join(", ")}) count as AFISE above; the other AFISE subjects count toward the rest of the university. Choose subjects with the AFISE subject buttons above the tabs.`, "cap");
       add(p, "p", "University registrations count every seat taken in every section in the class search, the same measure as the AFISE numbers. They are collected separately and never added to AFISE totals; PHIS and PHIT count toward the university, not AFISE.", "cap");
     }
     const [a, b] = cols2(p);
@@ -572,8 +577,6 @@ const RENDER = {
     add(d, "h2", "Sections by status");
     const sts = ["Open", "Wait List", "Closed"].filter(st => secs.some(s => s.st === st));
     heat(box(d), subj.map(r => r.s), sts, subj.map(r => sts.map(st => secs.filter(s => s.s === r.s && s.st === st).length)), {fmt: ".0f", legend: "Sections", color: C.purple, rowHeight: 34});
-    // Every selected AFISE subject in one table; click one for its classes
-    glanceTable(p, t, subj, "Every AFISE subject at a glance");
   },
   "Growth"(p) {
     const t = T(), subs = state.subjects.filter(s => t.subj[s]);
@@ -725,10 +728,10 @@ const RENDER = {
     add(p, "p", `Every subject at Bowie State, PHIS and PHIT included (tagged), from the all-subjects collection on ${u.date}. The AFISE subjects you select at the top (${sel.join(", ") || "none"}) are listed too, highlighted in gold. Shares are of the whole university's registrations and credit hours, so the subjects shown add up to less than 100%. AFISE numbers here come from the same all-subjects collection, so they can differ slightly from the hourly AFISE count.`, "cap");
     const reg = S(others.map(r => r.e)), cap = S(others.map(r => r.cap));
     const k = add(p, "div", "", "kpis");
-    k.innerHTML = [["Other subjects", others.length, "outside AFISE, PHIS and PHIT included"],
-      ["Their registrations", fmt(reg), S(others.map(r => r.rs)).toFixed(1) + "% of the university"],
-      ["Their credit hours", fmt(S(others.map(r => r.ch))), S(others.map(r => r.cs)).toFixed(1) + "% of the university"],
-      ["Their seats filled", Math.round(reg / Math.max(cap, 1) * 100) + "%", fmt(S(others.map(r => r.sec))) + " sections"]]
+    k.innerHTML = [["Non-AFISE subjects", others.length, "every subject outside AFISE, PHIS and PHIT included"],
+      ["Non-AFISE registrations", fmt(reg), S(others.map(r => r.rs)).toFixed(1) + "% of the university"],
+      ["Non-AFISE credit hours", fmt(S(others.map(r => r.ch))), S(others.map(r => r.cs)).toFixed(1) + "% of the university"],
+      ["Non-AFISE seats filled", Math.round(reg / Math.max(cap, 1) * 100) + "%", fmt(S(others.map(r => r.sec))) + " sections"]]
       .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
     if (mine.length) {
       const k2 = add(p, "div", "", "kpis"), me = S(mine.map(r => r.e)), mc = S(mine.map(r => r.cap));
@@ -742,7 +745,7 @@ const RENDER = {
     const n50 = (() => { let c = 0, n = 0; for (const r of byE) { c += r.e; n++; if (c >= reg / 2) break; } return n; })();
     const rankOf = s => rows.slice().sort((a, b) => b.e - a.e).findIndex(r => r.s === s) + 1;
     const ins = add(p, "div", "", "insight");
-    ins.innerHTML = `<b>Largest:</b> ${top5.map(r => `${esc(r.s)} (${fmt(r.e)})`).join(", ")}; these five hold ${top5Share.toFixed(0)}% of the other subjects' registrations, and ${n50} of ${others.length} subjects hold half.` +
+    ins.innerHTML = `<b>Largest:</b> ${top5.map(r => `${esc(r.s)} (${fmt(r.e)})`).join(", ")}; these five hold ${top5Share.toFixed(0)}% of non-AFISE registrations, and ${n50} of ${others.length} subjects hold half.` +
       (full.length ? `<br><b>Fullest</b> (5+ sections): ${full.slice(0, 3).map(r => `${esc(r.s)} ${Math.round(r.f)}%`).join(", ")}. <b>Most empty seats:</b> ${full.slice(-3).reverse().map(r => `${esc(r.s)} ${Math.round(r.f)}%`).join(", ")}.` : "") +
       (mine.length ? `<br><b>${esc(lab)}:</b> ${mine.slice().sort((a, b) => b.e - a.e).map(r => `${esc(r.s)} ranks #${rankOf(r.s)} of ${rows.length} with ${fmt(r.e)} (${r.rs.toFixed(1)}%)`).join("; ")}.` : "");
     add(p, "h2", "Every subject at a glance");
@@ -1062,17 +1065,22 @@ const GROUPS = [
 ];
 const groupOf = name => (GROUPS.find(([, ts]) => ts.includes(name)) || GROUPS[0])[0];
 const lastIn = {};                     // the last tab used in each group, so switching back returns to it
+// AFISE subject buttons sit right under the group buttons, for the groups that use them (built once, kept across redraws)
+const SUBJROW = h("div", {class: "subjrow"},
+  `<span class="sl">AFISE subjects</span><div class="chips" id="subjects"></div><span class="muted">Click to include or leave out a subject.</span>`);
 function renderTabs() {
   const tabs = document.getElementById("tabs"), panes = document.getElementById("panes");
   tabs.innerHTML = ""; panes.innerHTML = "";
   const gRow = h("div", {class: "grow"}), sRow = h("div", {class: "srow"});
-  tabs.append(gRow, sRow);
+  const subjRow = SUBJROW;
+  tabs.append(gRow, subjRow, sRow);
   const paneOf = {};
   TABS.forEach(name => { const pane = h("div", {class: "pane"}); paneOf[name] = pane; panes.appendChild(pane); });
   const show = name => {
     state.tab = name; const g = groupOf(name); lastIn[g] = name;
     const list = GROUPS.find(([k]) => k === g)[1];
     gRow.querySelectorAll(".gtab").forEach(x => x.classList.toggle("on", x.dataset.g === g));
+    subjRow.style.display = g === "Data health" ? "none" : "";
     sRow.innerHTML = "";
     list.forEach(n => { const tb = h("div", {class: "tab" + (n === name ? " on" : "")}, esc(n)); tb.onclick = () => show(n); sRow.appendChild(tb); });
     sRow.style.display = list.length > 1 ? "" : "none";
@@ -1091,7 +1099,7 @@ function init() {
   const sel = document.getElementById("term");
   DATA.terms.forEach(t => sel.appendChild(h("option", {value: t.name}, esc(t.name + (t.name === DATA.newest ? " (newest)" : "")))));
   sel.value = state.term; sel.onchange = () => { state.term = sel.value; renderAll(); };
-  const chips = document.getElementById("subjects");
+  const chips = SUBJROW.querySelector("#subjects");
   Object.entries(DATA.subjects).forEach(([code, name]) => { const c = h("span", {class: "chip on", title: name}, code);
     c.onclick = () => { const on = state.subjects.includes(code); if (on && state.subjects.length === 1) return;
       state.subjects = on ? state.subjects.filter(s => s !== code) : Object.keys(DATA.subjects).filter(s => s === code || state.subjects.includes(s));
