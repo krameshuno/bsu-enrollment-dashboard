@@ -22,6 +22,8 @@ import os
 import sys
 from pathlib import Path
 
+import itertools
+
 import pandas as pd
 
 import config
@@ -66,7 +68,8 @@ def collect_shard(shard: int, shards: int, out: Path) -> int:
             print(f"{term}: {len(subjects)} subjects, this shard reads {len(mine)}")
             for subject in mine:
                 try:
-                    texts = c.search_subject(page, subject)
+                    pages = c.result_pages(page, subject)
+                    first = next(pages, [])
                 except Exception as exc:
                     print(f"  {subject}: skipped ({exc})")
                     page.goto(config.SEARCH_URL, wait_until="domcontentloaded", timeout=90_000)
@@ -74,7 +77,7 @@ def collect_shard(shard: int, shards: int, out: Path) -> int:
                     c.choose_term(page, term)
                     continue
                 seen = set()
-                for i, text in enumerate(texts):
+                for i, text in ((i, t) for texts in itertools.chain([first], pages) for i, t in enumerate(texts)):
                     row = en.parse_result_row(text)
                     if not row or row["subject"] != subject or row["class_nbr"] in seen:
                         continue

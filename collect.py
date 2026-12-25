@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import os
+import itertools
 import re
 import sys
 import time
@@ -176,49 +177,57 @@ def search_subject(page: Page, subject: str) -> list[str]:
             snap(page, f"search-{subject}")
             raise RuntimeError(f"The {subject} search did not show {subject} classes.")
         return []
-    body = page.inner_text("body")
-    expected = en.parse_count(body)
     rows = page.locator("tr[id^='DESCR100$0_row_']")
-    for _ in range(40):                          # long lists load more as you scroll or "See More"
-        if rows.count() >= expected:
-            break
+    page.wait_for_timeout(300)
+    return [rows.nth(i).inner_text() for i in range(rows.count())]
+
+
+def result_count(page: Page) -> int:
+    """How many results the search says it found (all pages together)."""
+    return en.parse_count(page.inner_text("body"))
+
+
+def next_results_page(page: Page) -> list[str] | None:
+    """Go to the next page of results (the search shows 50 a page) and return its rows' text,
+    or None on the last page. Row numbers restart at 0 on each page, so a section is opened by
+    its number on the page it is on."""
+    rows = page.locator("tr[id^='DESCR100$0_row_']")
+    if not rows.count():
+        return None
+    nxt = page.evaluate("""() => {
+        const links = [...document.querySelectorAll("a[id^='BW_RSLT_NAV_WK_SEARCH_CONDITION2']")];
+        const ok = links.filter(a => !/disabled/.test(a.className + ' ' + (a.parentElement && a.parentElement.className)));
+        return ok.length ? ok[ok.length - 1].id : null;
+    }""")
+    if not nxt:
+        return None
+    first = rows.first.inner_text()
+    submit(page, nxt)
+    for _ in range(60):                          # wait for the next page's rows to replace these
         try:
-            rows.last.scroll_into_view_if_needed(timeout=5_000)
-            page.mouse.move(640, 500)
-            page.mouse.wheel(0, 4000)
+            if rows.count() and rows.first.inner_text() != first:
+                break
         except Exception:
             pass
-        # The search shows 50 results at a time. Its "See more" link loads the next 50, and it is often
-        # hidden from view, so call the link's own action directly rather than clicking it.
-        more = page.locator("a[id^='PTS_SEEMORE']")
-        if more.count():
-            before = rows.count()
-            try:
-                if more.first.is_visible():
-                    more.first.click()
-                else:
-                    page.evaluate("id => submitAction_win0(document.win0, id)", more.first.get_attribute("id"))
-            except Exception:
-                pass
-            settle(page, 1000)
-            for _ in range(40):                  # wait for the next batch of rows to arrive
-                if rows.count() > before:
-                    break
-                page.wait_for_timeout(500)
-        else:
-            settle(page, 1000)
-    if rows.count() < expected:
-        print(f"  {subject}: page says {expected} results but shows {rows.count()}")
-        snap(page, f"short-{subject}")
-        info = page.evaluate("""() => ({
-            ids: [...document.querySelectorAll("tr[id*='_row_']")].map(r => r.id).slice(-6),
-            more: [...document.querySelectorAll("a[id^='PTS_SEEMORE']")].map(a => a.id + ':' + (a.offsetParent !== null)),
-            pager: [...document.querySelectorAll("a,button,span[onclick],div[onclick]")].filter(e =>
-                !/DRILLOUT/.test(e.id||'') && /next|prev|page|ptpg|nav|more|last|first/i.test((e.id||'') + (e.title||'') + (e.getAttribute('aria-label')||'') + (e.className||'')))
-                .map(e => `${e.tagName}#${e.id} t=${e.title||e.getAttribute('aria-label')||''} h=${(e.getAttribute('href')||e.getAttribute('onclick')||'').slice(0,90)}`).slice(0, 25),
-            tail: document.body.innerText.slice(-400)})""")
-        print(f"  debug: {info}")
+        page.wait_for_timeout(500)
+    else:
+        return None
+    settle(page, 500)
     return [rows.nth(i).inner_text() for i in range(rows.count())]
+
+
+def result_pages(page: Page, subject: str):
+    """Every page of results for one subject: yields each page's rows while that page is showing."""
+    texts = search_subject(page, subject)
+    expected, seen = result_count(page), 0
+    while texts:
+        yield texts
+        seen += len(texts)
+        if expected and seen >= expected:
+            return
+        texts = next_results_page(page)
+    if expected and seen < expected:
+        print(f"  {subject}: the search found {expected} results but only {seen} could be read")
 
 
 def read_enrollment(page: Page, index: int, class_nbr: str) -> dict:
@@ -283,12 +292,13 @@ def collect_term(page: Page, term: str) -> list[dict] | None:
     sections = []
     for subject in config.ALL_SUBJECTS:
         try:
-            rows = search_subject(page, subject)
+            pages = result_pages(page, subject)
+            first = next(pages, [])
         except Exception as exc:
             print(f"{term} {subject}: {exc}")
             raise
-        print(f"{term} {subject}: {len(rows)} sections")
-        for i, text in enumerate(rows):
+        print(f"{term} {subject}: {result_count(page)} results")
+        for i, text in ((i, t) for texts in itertools.chain([first], pages) for i, t in enumerate(texts)):
             row = en.parse_result_row(text)
             if row is None:
                 print(f"  could not read row {i}: {text[:80]!r}")
