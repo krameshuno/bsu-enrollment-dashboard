@@ -88,7 +88,29 @@ with_data = sorted([t for t, i in terms.items() if i.get("last_snapshot")], key=
 
 st.title("AFISE dashboard")
 st.caption("Accounting, Business Information Systems, Economics, Finance, and Information Systems "
-           "sections from Bowie State's public class search, collected every morning and night.")
+           "sections from Bowie State's public class search, checked every hour.")
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def _last_check():
+    """Time of the last successful hourly check (GitHub Actions), cached five minutes."""
+    import requests
+    try:
+        r = requests.get("https://api.github.com/repos/krameshuno/bsu-enrollment-dashboard/actions/workflows/"
+                         "update_enrollment.yml/runs?per_page=1&status=success", timeout=8)
+        return r.json()["workflow_runs"][0]["updated_at"]
+    except Exception:
+        return None
+
+
+_lc = _last_check()
+if _lc:
+    _t = pd.Timestamp(_lc).tz_convert("America/New_York")
+    _fresh = (pd.Timestamp.now(tz="UTC") - pd.Timestamp(_lc)) < pd.Timedelta(hours=2)
+    st.markdown(f'<p style="margin:-8px 0 8px;color:#A8A8A8;font-size:0.85rem">'
+                f'<span style="color:{"#24a148" if _fresh else "#6f6f6f"};margin-right:6px">●</span>'
+                f'Latest enrollment checked {_t.strftime("%b %-d, %-I:%M %p")} · Bowie State class search</p>',
+                unsafe_allow_html=True)
 
 if not with_data:
     st.info("No enrollment has been collected yet. The first collection runs every morning.")

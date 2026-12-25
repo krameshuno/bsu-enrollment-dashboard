@@ -207,6 +207,9 @@ PAGE = r"""<!doctype html>
   .wrap { max-width: 1200px; margin: 0 auto; padding: 28px 24px 60px; }
   h1 { font-size: 38px; margin: 0 0 4px; } h2 { font-size: 22px; margin: 30px 0 6px; } h3 { font-size: 17px; margin: 18px 0 4px; }
   .sub, .cap { color: var(--muted); font-size: 14px; } .cap { margin: 0 0 6px; }
+  .live { margin: 6px 0 0; color: var(--muted); font-size: 0.85rem; }
+  .live.on::before { content: "●"; color: #24a148; margin-right: 6px; }
+  .live.off::before { content: "●"; color: #6f6f6f; margin-right: 6px; }
   .controls { display:flex; flex-wrap:wrap; gap:14px 22px; align-items:flex-end; margin: 18px 0 8px; padding: 14px 16px; background: var(--panel); border-radius: 10px; }
   .controls label { display:block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
   select { background:#161616; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 10px; font:inherit; }
@@ -241,7 +244,8 @@ PAGE = r"""<!doctype html>
 </style></head>
 <body><div class="wrap">
   <h1>AFISE dashboard</h1>
-  <div class="sub">Accounting, Business Information Systems, Economics, Finance, and Information Systems sections from Bowie State's public class search, collected every morning and night.</div>
+  <div class="sub">Accounting, Business Information Systems, Economics, Finance, and Information Systems sections from Bowie State's public class search, checked every hour.</div>
+  <p class="live" id="live-status" role="status">Latest enrollment checked …</p>
   <div class="controls">
     <div><label for="term">Semester</label><select id="term"></select></div>
     <div><label>Subjects</label><div class="chips" id="subjects"></div></div>
@@ -776,6 +780,26 @@ function init() {
   renderAll();
 }
 init();
+
+// "● Latest enrollment checked …": the time of the last successful hourly check, read from GitHub
+// (the page itself republishes only when enrollment changes). Green within two hours, gray otherwise.
+(async function liveStatus() {
+  const el = document.getElementById("live-status");
+  if (!el) return;
+  const show = (when, ok) => {
+    const t = new Date(when).toLocaleString("en-US", {timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit"});
+    el.textContent = `Latest enrollment checked ${t} · Bowie State class search`;
+    el.className = "live " + (ok ? "on" : "off");
+    el.title = ok ? "Checked within the last two hours" : "No successful check in the last two hours";
+  };
+  try {
+    const r = await fetch("https://api.github.com/repos/krameshuno/bsu-enrollment-dashboard/actions/workflows/update_enrollment.yml/runs?per_page=1&status=success");
+    const run = (await r.json()).workflow_runs?.[0];
+    if (!run) throw new Error("no run");
+    show(run.updated_at, Date.now() - new Date(run.updated_at) < 2 * 3600 * 1000);
+  } catch (e) { show(DATA.generated_iso || Date.now(), false); }
+  setTimeout(liveStatus, 5 * 60 * 1000);   // refresh the line every five minutes
+})();
 initChat();
 function initChat() {
   const fab = DATA.chat_url ? "" : ` href="${DATA.app_url_chat}" target="_blank" rel="noopener"`;
