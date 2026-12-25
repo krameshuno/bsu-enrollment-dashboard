@@ -142,9 +142,11 @@ _lc = _last_check()
 if _lc:
     _t = pd.Timestamp(_lc).tz_convert("America/New_York")
     _fresh = (pd.Timestamp.now(tz="UTC") - pd.Timestamp(_lc)) < pd.Timedelta(hours=2)
+    _now = pd.Timestamp.now(tz="America/New_York")
+    _next = (_now.floor("min").replace(minute=50) + (pd.Timedelta(hours=1) if _now.minute >= 50 else pd.Timedelta(0))).strftime("%-I:%M %p")
     st.markdown(f'<p style="margin:-8px 0 8px;color:#A8A8A8;font-size:0.85rem">'
                 f'<span style="color:{"#24a148" if _fresh else "#6f6f6f"};margin-right:6px">●</span>'
-                f'Latest enrollment checked {_t.strftime("%b %-d, %-I:%M %p")} · Bowie State class search</p>',
+                f'Latest enrollment checked {_t.strftime("%b %-d, %-I:%M %p")} · next check about {_next} (every hour) · Bowie State class search</p>',
                 unsafe_allow_html=True)
 
 if not with_data:

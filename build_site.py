@@ -250,7 +250,10 @@ PAGE = r"""<!doctype html>
   .kpi { background: var(--panel); border-radius: 10px; padding: 12px 16px; } .kpi .l { color: var(--muted); font-size: 13px; }
   .kpi .v { font-size: 32px; font-weight: 600; } .kpi .d { font-size: 13px; color: var(--muted); }
   .insight { background: #1d2a44; border-left: 4px solid var(--blue); padding: 12px 16px; border-radius: 6px; color: #DDE6FF; }
-  .tabs { display:flex; flex-wrap:wrap; gap: 2px; border-bottom: 1px solid var(--line); margin-top: 22px; position: sticky; top: 0; background: var(--bg); z-index: 5; }
+  .tabs { border-bottom: 1px solid var(--line); margin-top: 22px; position: sticky; top: 0; background: var(--bg); z-index: 5; padding-top: 6px; }
+  .grow { display: flex; flex-wrap: wrap; gap: 8px; } .srow { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 6px; }
+  .gtab { padding: 8px 16px; border-radius: 18px; cursor: pointer; border: 1px solid var(--line); color: var(--muted); font-weight: 600; }
+  .gtab.on { background: var(--blue); border-color: var(--blue); color: #fff; } .gtab .gn { font-size: 11px; opacity: .8; margin-left: 4px; }
   .tab { padding: 10px 14px; cursor: pointer; color: var(--muted); border-bottom: 2px solid transparent; }
   .tab.on { color: var(--blue); border-bottom-color: var(--blue); }
   .pane { display:none; } .pane.on { display:block; }
@@ -1037,17 +1040,37 @@ const RENDER = {
 };
 
 // ---------- wiring ----------
+// Tabs come in groups: pick a group (AFISE, University, PHIS & PHIT, Data health), then one of its tabs
+const GROUPS = [
+  ["AFISE", ["Overview", "Growth", "Courses", "Schedule", "Rooms", "Changes", "All sections", "Compare semesters", "AFISE Faculty"]],
+  ["University", ["University enrollment", "Subject group", "University schedule"]],
+  ["PHIS & PHIT", ["PHIS & PHIT"]],
+  ["Data health", ["Data health"]],
+];
+const groupOf = name => (GROUPS.find(([, ts]) => ts.includes(name)) || GROUPS[0])[0];
+const lastIn = {};                     // the last tab used in each group, so switching back returns to it
 function renderTabs() {
   const tabs = document.getElementById("tabs"), panes = document.getElementById("panes");
   tabs.innerHTML = ""; panes.innerHTML = "";
-  TABS.forEach(name => {
-    const tab = h("div", {class: "tab" + (name === state.tab ? " on" : "")}, esc(name));
-    const pane = h("div", {class: "pane" + (name === state.tab ? " on" : "")});
-    tab.onclick = () => { state.tab = name; [...tabs.children].forEach(x => x.classList.toggle("on", x === tab));
-      [...panes.children].forEach(x => x.classList.toggle("on", x === pane)); if (!pane.dataset.done) { RENDER[name](pane); pane.dataset.done = 1; } };
-    tabs.appendChild(tab); panes.appendChild(pane);
-    if (name === state.tab) { RENDER[name](pane); pane.dataset.done = 1; }
+  const gRow = h("div", {class: "grow"}), sRow = h("div", {class: "srow"});
+  tabs.append(gRow, sRow);
+  const paneOf = {};
+  TABS.forEach(name => { const pane = h("div", {class: "pane"}); paneOf[name] = pane; panes.appendChild(pane); });
+  const show = name => {
+    state.tab = name; const g = groupOf(name); lastIn[g] = name;
+    const list = GROUPS.find(([k]) => k === g)[1];
+    gRow.querySelectorAll(".gtab").forEach(x => x.classList.toggle("on", x.dataset.g === g));
+    sRow.innerHTML = "";
+    list.forEach(n => { const tb = h("div", {class: "tab" + (n === name ? " on" : "")}, esc(n)); tb.onclick = () => show(n); sRow.appendChild(tb); });
+    sRow.style.display = list.length > 1 ? "" : "none";
+    Object.entries(paneOf).forEach(([n, pn]) => pn.classList.toggle("on", n === name));
+    const pane = paneOf[name]; if (!pane.dataset.done) { RENDER[name](pane); pane.dataset.done = 1; }
+  };
+  GROUPS.forEach(([g, list]) => {
+    const b = h("div", {class: "gtab", "data-g": g}, esc(g) + (list.length > 1 ? ` <span class="gn">${list.length}</span>` : ""));
+    b.onclick = () => show(lastIn[g] || list[0]); gRow.appendChild(b);
   });
+  show(TABS.includes(state.tab) ? state.tab : "Overview");
 }
 function renderAll() { renderHeader(); renderTabs(); }
 function init() {
@@ -1072,7 +1095,9 @@ init();
   if (!el) return;
   const show = (when, ok) => {
     const t = new Date(when).toLocaleString("en-US", {timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit"});
-    el.textContent = `Latest enrollment checked ${t} · Bowie State class search`;
+    const nx = new Date(); nx.setSeconds(0, 0); if (nx.getMinutes() >= 50) nx.setHours(nx.getHours() + 1); nx.setMinutes(50);
+    const nt = nx.toLocaleTimeString("en-US", {timeZone: "America/New_York", hour: "numeric", minute: "2-digit"});
+    el.textContent = `Latest enrollment checked ${t} · next check about ${nt} (every hour) · Bowie State class search`;
     el.className = "live " + (ok ? "on" : "off");
     el.title = ok ? "Checked within the last two hours" : "No successful check in the last two hours";
   };
