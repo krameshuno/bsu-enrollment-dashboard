@@ -1287,19 +1287,23 @@ init();
 initChat();
 function initChat() {
   const fab = DATA.chat_url ? "" : ` href="${DATA.app_url_chat}" target="_blank" rel="noopener"`;
-  document.body.insertAdjacentHTML("beforeend", `<a class="ai-fab" id="aiFab"${fab}>💬 Ask AI</a>
+  document.body.insertAdjacentHTML("beforeend", `<a class="ai-fab" id="aiFab" title="Ask a question about enrollment"${fab}><span class="ai-fi">💬</span><span class="ai-ft">Ask AI</span></a>
+<div class="ai-nudge" id="aiNudge" hidden>Have a question about enrollment? <b>Ask AI</b> in plain words. <button id="aiNudgeX" aria-label="Dismiss">✕</button></div>
 <div class="ai-pop" id="aiPop" hidden>
-  <div class="ai-head"><div><b>Ask about AFISE enrollment</b><div class="ai-sub">NRP open models · answers use this page's data · Esc to close</div></div><button id="aiX" title="Close">✕</button></div>
+  <div class="ai-head"><div><b>Ask about AFISE or university enrollment</b><div class="ai-sub">Answers come from this page's data · Esc to close</div></div><button id="aiX" title="Close">✕</button></div>
   <div class="ai-tools"><select id="aiModel"><option>checking which models work…</option></select><button id="aiNew">✎ New chat</button></div>
   <div class="ai-log" id="aiLog"></div>
   <div class="ai-hints" id="aiHints"></div>
-  <form class="ai-comp" id="aiForm"><textarea id="aiQ" rows="1" placeholder="Message"></textarea><button id="aiSend" title="Send">➤</button></form>
+  <form class="ai-comp" id="aiForm"><textarea id="aiQ" rows="1" placeholder="Type your question, e.g. How many students take Nursing?"></textarea><button id="aiSend" title="Send">➤</button></form>
+  <div class="ai-foot">AI models hosted free by the <a href="https://nationalresearchplatform.org/" target="_blank" rel="noopener">National Research Platform (NRP)</a>. Answers can be wrong; check important numbers on the page.</div>
 </div>`);
   if (!DATA.chat_url) return;
   const $ = id => document.getElementById(id), pop = $("aiPop"), log = $("aiLog"), q = $("aiQ");
-  const HINTS = ["Which subject grew most this week?", "Which sections are almost full?", "Compare with last semester", "How many TBA sections?"];
+  const HINTS = ["How many students are registered in Nursing?", "Which classes are almost full?", "What share of the university is AFISE?",
+    "Who teaches COSC 112?", "Which subjects have the most credit hours?", "Compare AFISE with last semester"];
   let chat = [], busy = false, models = null;
-  const PREF = ["gemma4-12b", "gemma4-small", "gemma-small", "gemma", "gpt-oss"];
+  const PREF = ["gemma4-12b", "qwen3-small", "gpt-oss"];
+  const NAMES = {"gemma4-12b": "Gemma 4 12B (recommended)", "qwen3-small": "Qwen 3 (fastest)", "gpt-oss": "GPT-OSS"};
   function esc(t) { return String(t).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
   function md(t) {
     let h = esc(t);
@@ -1320,14 +1324,14 @@ function initChat() {
     $("aiHints").innerHTML = chat.length ? "" : HINTS.map(h => `<button type="button">${h}</button>`).join("");
     $("aiHints").querySelectorAll("button").forEach(b => b.onclick = () => ask(b.textContent));
   }
-  function reset() { chat = []; log.innerHTML = ""; bubble("bot", `Hi! Ask me anything about AFISE enrollment in any semester (now showing **${state.term}**): growth, full sections, faculty, schedules or comparisons.`); hints(); }
+  function reset() { chat = []; log.innerHTML = ""; bubble("bot", `Hi! I can answer questions about **class enrollment at Bowie State**: the AFISE programs or **any subject at the university** (now showing **${state.term}**).\n\nJust type a question in everyday words, the way you would ask a colleague. For example: how many students take a subject, which classes are full, who teaches a course, or how a semester compares with the last one. Tap a suggestion below to try one.`); hints(); }
   let modelsReady = null;   // one shared check, so a question asked early waits for it
   function loadModels() {
     if (!modelsReady) modelsReady = (async () => {
       try {
         models = await (await fetch(DATA.chat_url + "/models")).json();
         const best = PREF.find(m => models.includes(m)) || models[0];
-        $("aiModel").innerHTML = models.map(m => `<option${m === best ? " selected" : ""}>${m}</option>`).join("");
+        $("aiModel").innerHTML = models.map(m => `<option value="${m}"${m === best ? " selected" : ""}>${NAMES[m] || m} · NRP</option>`).join("");
       } catch (e) { $("aiModel").innerHTML = "<option>chat unavailable</option>"; models = null; modelsReady = null; }
     })();
     return modelsReady;
@@ -1395,7 +1399,11 @@ function initChat() {
     busy = false; $("aiSend").disabled = false; log.scrollTop = log.scrollHeight; q.focus();
   }
   const open = v => { pop.hidden = !v; if (v) { loadModels(); if (!log.children.length) reset(); q.focus(); } };
-  $("aiFab").onclick = e => { e.preventDefault(); open(pop.hidden); };
+  $("aiFab").onclick = e => { e.preventDefault(); $("aiNudge").hidden = true; open(pop.hidden); };
+  // A one-time hint for first-time visitors, so they know they can ask questions
+  try { if (!localStorage.getItem("aiNudged")) { setTimeout(() => { if (pop.hidden) $("aiNudge").hidden = false; }, 2500);
+    setTimeout(() => { $("aiNudge").hidden = true; }, 14000); localStorage.setItem("aiNudged", "1"); } } catch (e) {}
+  $("aiNudgeX").onclick = () => { $("aiNudge").hidden = true; };
   $("aiX").onclick = () => open(false);
   $("aiNew").onclick = reset;
   document.addEventListener("keydown", e => { if (e.key === "Escape") open(false); });
@@ -1405,8 +1413,15 @@ function initChat() {
 }
 </script>
 <style>
-.ai-fab{position:fixed;right:28px;bottom:28px;z-index:1001;background:#0f62fe;color:#fff;padding:11px 18px;border-radius:999px;font-weight:600;text-decoration:none;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45)}
-.ai-pop{position:fixed;right:24px;bottom:84px;z-index:1000;width:min(460px,calc(100vw - 32px));height:min(660px,calc(100vh - 108px));display:flex;flex-direction:column;background:#161616;color:#f4f4f4;border:1px solid #393939;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.55);overflow:hidden;font-size:14.5px}
+.ai-fab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:1001;background:#0f62fe;color:#fff;padding:14px 9px;border-radius:12px 0 0 12px;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:-4px 4px 16px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px}
+.ai-fab:hover{background:#0043ce;padding-right:12px}
+.ai-ft{writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.5px}
+.ai-nudge{position:fixed;right:52px;top:calc(50% - 30px);z-index:1001;background:#f4f4f4;color:#161616;padding:10px 32px 10px 14px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.4);max-width:240px;font-size:14px}
+.ai-nudge[hidden]{display:none}
+.ai-nudge::after{content:"";position:absolute;right:-8px;top:22px;border:8px solid transparent;border-left-color:#f4f4f4;border-right:0}
+.ai-nudge button{position:absolute;right:6px;top:6px;border:0;background:none;color:#525252;cursor:pointer}
+.ai-foot{font-size:11.5px;color:#a8a8a8;padding:0 14px 10px;line-height:1.4}.ai-foot a{color:#78a9ff}
+.ai-pop{position:fixed;right:52px;bottom:24px;z-index:1000;width:min(460px,calc(100vw - 32px));height:min(680px,calc(100vh - 48px));display:flex;flex-direction:column;background:#161616;color:#f4f4f4;border:1px solid #393939;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.55);overflow:hidden;font-size:14.5px}
 .ai-pop[hidden]{display:none}
 .ai-head{display:flex;justify-content:space-between;align-items:flex-start;padding:14px 16px 8px}
 .ai-sub{font-size:12px;color:#a8a8a8;margin-top:2px}

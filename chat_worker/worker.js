@@ -33,6 +33,9 @@ function cors(origin) {
   };
 }
 
+// The models the dashboards offer, all hosted by the National Research Platform (NRP): small, fast and free.
+const MODELS = ["gemma4-12b", "qwen3-small", "gpt-oss"];
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
@@ -50,12 +53,14 @@ export default {
 
     if (url.pathname === "/models" && request.method === "GET") {
       // Only models that answer a tiny test right now; the list is cached for an hour.
-      const cache = caches.default, key = new Request("https://afise-chat.internal/models-working-v1");
+      const cache = caches.default, key = new Request("https://afise-chat.internal/models-working-v2");
       const hit = await cache.match(key);
       if (hit) return new Response(await hit.text(), { headers: { ...h, "Content-Type": "application/json" } });
       const r = await fetch(`${NRP}/models`, { headers: auth });
       const j = await r.json().catch(() => ({}));
-      const ids = (j.data || []).map(m => m.id).filter(id => !/embed|rerank|whisper|tts|vision-only/i.test(id)).sort();
+      // Only the three small NRP models the dashboards offer, in this order (first = default)
+      const have = new Set((j.data || []).map(m => m.id));
+      const ids = MODELS.filter(id => have.has(id));
       const probe = async id => {
         const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
         try {
@@ -79,6 +84,7 @@ export default {
     if (url.pathname === "/chat" && request.method === "POST") {
       let body;
       try { body = await request.json(); } catch { return new Response("Bad request", { status: 400, headers: h }); }
+      if (!MODELS.includes(body.model)) body.model = MODELS[0];   // only the offered models, whatever the caller sends
       // The relay always adds its own scope rule, so a caller can't turn it into a general chatbot. It goes at the
       // end of the system message, after the dashboard data, and answers by default: refusing only what is clearly
       // unrelated keeps real dashboard questions from being turned away.
