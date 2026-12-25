@@ -1313,8 +1313,7 @@ function initChat() {
   <div class="ai-head"><div><b>Ask about AFISE or university enrollment</b><div class="ai-sub">Answers come from this page's data · Esc to close</div></div><button id="aiX" title="Close">✕</button></div>
   <div class="ai-tools"><select id="aiModel"><option>checking which models work…</option></select><button id="aiNew">✎ New chat</button></div>
   <div class="ai-log" id="aiLog"></div>
-  <div class="ai-hints" id="aiHints"></div>
-  <form class="ai-comp" id="aiForm"><textarea id="aiQ" rows="1" placeholder="Type your question, e.g. How many students take Nursing?"></textarea><button id="aiSend" title="Send">➤</button></form>
+  <form class="ai-comp" id="aiForm"><textarea id="aiQ" rows="1" placeholder="Type your question…"></textarea><button id="aiSend" title="Send">➤</button></form>
   <div class="ai-foot">AI models hosted free by the <a href="https://nationalresearchplatform.org/" target="_blank" rel="noopener">National Research Platform (NRP)</a>. Answers can be wrong; check important numbers on the page.</div>
 </div>`);
   if (!DATA.chat_url) return;
@@ -1326,8 +1325,8 @@ function initChat() {
   <div class="ask-chips"><span>Try:</span>${["Which classes are almost full?", "Who teaches COSC 112?", "What share of the university is AFISE?"]
     .map(t => `<button type="button" class="ask-chip">${t}</button>`).join("")}</div></form>`);
   const $ = id => document.getElementById(id), pop = $("aiPop"), log = $("aiLog"), q = $("aiQ");
-  const HINTS = ["How many students are registered in Nursing?", "Which classes are almost full?", "What share of the university is AFISE?",
-    "Who teaches COSC 112?", "Which subjects have the most credit hours?", "Compare AFISE with last semester"];
+  const HINTS = ["How many students take Nursing?", "Which classes are almost full?", "Who teaches COSC 112?",
+    "What share of the university is AFISE?"];
   let chat = [], busy = false, models = null;
   const PREF = ["gemma4-12b", "qwen3-small", "gpt-oss"];
   const NAMES = {"gemma4-12b": "Gemma 4 12B (recommended)", "qwen3-small": "Qwen 3 (fastest)", "gpt-oss": "GPT-OSS"};
@@ -1348,8 +1347,13 @@ function initChat() {
     log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
   }
   function hints() {
-    $("aiHints").innerHTML = chat.length ? "" : HINTS.map(h => `<button type="button">${h}</button>`).join("");
-    $("aiHints").querySelectorAll("button").forEach(b => b.onclick = () => ask(b.textContent));
+    // Suggestions sit in the conversation under the greeting and scroll with it, so the greeting is never squeezed
+    log.querySelectorAll(".ai-hints").forEach(e => e.remove());
+    if (chat.length) return;
+    const box = document.createElement("div"); box.className = "ai-hints";
+    box.innerHTML = '<div class="ai-hl">Try one:</div>' + HINTS.map(h => `<button type="button">${h}</button>`).join("");
+    box.querySelectorAll("button").forEach(b => b.onclick = () => ask(b.textContent));
+    log.appendChild(box);
   }
   function reset() { chat = []; log.innerHTML = ""; bubble("bot", `Hi! Ask me anything about **university enrollment at Bowie State** in any semester (now showing **${state.term}**): any subject, the AFISE programs, full classes, instructors, schedules or comparisons.\n\nJust type a question in everyday words, the way you would ask a colleague, or tap a suggestion below.`); hints(); }
   let modelsReady = null;   // one shared check, so a question asked early waits for it
@@ -1429,7 +1433,7 @@ function initChat() {
   let src = "tab";
   const hit = from => { src = from; fetch(DATA.chat_url + "/hit", { method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ ev: "open", src: from }) }).catch(() => {}); };
-  const open = v => { pop.hidden = !v; if (v) { loadModels(); if (!log.children.length) reset(); q.focus(); } };
+  const open = v => { pop.hidden = !v; document.body.classList.toggle("ai-open", !!v); if (v) { loadModels(); if (!log.children.length) reset(); q.focus(); } };
   $("aiFab").onclick = e => { e.preventDefault(); $("aiNudge").hidden = true; if (pop.hidden) hit("tab"); open(pop.hidden); };
   const fromBox = t => { t = (t || "").trim(); $("aiNudge").hidden = true; if (pop.hidden) hit("box"); else src = "box";
     open(true); if (t) { ask(t); $("askIn").value = ""; } };
@@ -1442,7 +1446,8 @@ function initChat() {
   document.addEventListener("keydown", e => { if (e.key === "Escape") open(false); });
   $("aiForm").onsubmit = e => { e.preventDefault(); ask(q.value); };
   q.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(q.value); } });
-  q.addEventListener("input", () => { q.style.height = ""; q.style.height = Math.min(q.scrollHeight, 120) + "px"; });
+  q.addEventListener("input", () => { q.style.height = ""; q.style.height = Math.min(Math.max(q.scrollHeight + 2, 40), 120) + "px";
+    q.style.overflowY = q.scrollHeight > 120 ? "auto" : "hidden"; });
 }
 </script>
 <style>
@@ -1462,6 +1467,7 @@ function initChat() {
   .ai-fab{top:auto;bottom:18px;right:18px;transform:none;border-radius:999px;padding:14px;flex-direction:row}
   .ai-fab:hover{padding-right:14px}
   .ai-ft{display:none}
+  body.ai-open .ai-fab{display:none}
   .ai-nudge{display:none!important}
   .ai-pop{right:8px!important;left:8px;bottom:8px!important;width:auto!important;height:calc(100vh - 16px)!important}
   .ask-row button{padding:11px 12px}
@@ -1487,9 +1493,13 @@ function initChat() {
 .ai-msg table{border-collapse:collapse;margin:6px 0;font-size:13px;display:block;overflow-x:auto}
 .ai-msg td{border:1px solid #444;padding:3px 7px}
 .ai-msg pre{white-space:pre-wrap;background:#1c1c1c;padding:6px;border-radius:6px}
-.ai-hints{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}
+.ai-hints{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:2px}
+.ai-hl{font-size:12.5px;color:#a8a8a8}
+.ai-hints button{text-align:left;color:#d0e2ff;border-color:#3b4a6b;background:#1a2233}
+.ai-hints button:hover{background:#0f62fe;color:#fff;border-color:#0f62fe}
 .ai-comp{display:flex;gap:8px;align-items:flex-end;padding:10px 12px 12px;border-top:1px solid #2a2a2a}
-.ai-comp textarea{flex:1;resize:none;background:#262626;color:#f4f4f4;border:1px solid #393939;border-radius:18px;padding:9px 14px;font:inherit;max-height:120px}
+.ai-comp textarea{flex:1;resize:none;background:#262626;color:#f4f4f4;border:1px solid #393939;border-radius:18px;padding:9px 14px;font:inherit;line-height:20px;height:40px;max-height:120px;overflow-y:hidden;scrollbar-width:none}
+.ai-comp textarea::-webkit-scrollbar{display:none}
 .ai-comp button{background:#0f62fe;color:#fff;border:0;border-radius:50%;width:38px;height:38px;cursor:pointer}
 .ai-comp button:disabled{opacity:.5}
 .ai-dots i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#a8a8a8;animation:aid 1s infinite}
