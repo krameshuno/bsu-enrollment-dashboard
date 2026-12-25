@@ -105,21 +105,25 @@ def _subject_dialog(term, r):
         return
     if "title" not in secs:
         secs = secs.assign(title=None)
+    if "instructor" not in secs:
+        secs = secs.assign(instructor=None)
     by = (secs.groupby("catalog", sort=False)
-          .agg(title=("title", "first"), sections=("class_nbr", "nunique"), enrolled=("enrolled", "sum"),
+          .agg(title=("title", "first"),
+               instructor=("instructor", lambda v: ", ".join(sorted({str(x) for x in v.dropna() if str(x).strip()}))),
+               sections=("class_nbr", "nunique"), enrolled=("enrolled", "sum"),
                seats=("capacity", "sum")).reset_index())
     by["filled"] = (by["enrolled"] / by["seats"].where(by["seats"] > 0) * 100).round(0)
     by.insert(0, "course", r["subject"] + " " + by.pop("catalog").astype(str))
-    st.dataframe(by.rename(columns={"course": "Course", "title": "Title", "sections": "Sections",
+    st.dataframe(by.rename(columns={"course": "Course", "title": "Title", "instructor": "Instructor", "sections": "Sections",
                                     "enrolled": "Enrolled", "seats": "Seats", "filled": "Filled (%)"}),
                  hide_index=True, width="stretch")
     st.markdown("**Every section**")
     st.dataframe(secs.assign(course=r["subject"] + " " + secs["catalog"].astype(str))[
-        ["course", "section", "component", "meetings", "enrolled", "capacity"]].rename(
-        columns={"course": "Course", "section": "Section", "component": "Type", "meetings": "Meets",
+        ["course", "section", "instructor", "component", "meetings", "enrolled", "capacity"]].rename(
+        columns={"course": "Course", "section": "Section", "instructor": "Instructor", "component": "Type", "meetings": "Meets",
                  "enrolled": "Enrolled", "capacity": "Seats"}), hide_index=True, width="stretch")
-    if secs["title"].isna().all():
-        st.caption("Course titles appear after the next all-subjects collection.")
+    if secs["title"].isna().all() or secs["instructor"].isna().all():
+        st.caption("Course titles and instructors appear after the next all-subjects collection.")
 
 
 @st.cache_data(ttl=300, show_spinner=False)

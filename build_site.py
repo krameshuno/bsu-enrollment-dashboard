@@ -112,11 +112,11 @@ def term_payload(term: str, info: dict) -> dict | None:
     # Every section of every subject, for the pop-up that opens when a subject is clicked
     uni_secs = {}
     for r in usec.itertuples():
-        title = getattr(r, "title", None)
+        title, ins = getattr(r, "title", None), getattr(r, "instructor", None)
         uni_secs.setdefault(r.subject, []).append([
             str(r.catalog), None if pd.isna(title) else str(title), str(r.section),
             None if pd.isna(r.component) else str(r.component), None if pd.isna(r.meetings) else str(r.meetings),
-            _num(r.enrolled), _num(r.capacity)])
+            _num(r.enrolled), _num(r.capacity), None if ins is None or pd.isna(ins) or not str(ins).strip() else str(ins)])
     daily = en.daily_last(hist)
     dates = sorted(daily["date"].unique())
     by = daily.groupby(["date", "subject"])[["enrolled", "capacity"]].sum()
@@ -253,7 +253,7 @@ PAGE = r"""<!doctype html>
   .ut th.b { padding-left: 8px; } .sh { display:inline-block; min-width: 52px; text-align:right; color: var(--muted); }
   .ut td.b .bar { width: 140px; } a.subj { color: #9DB7FF; font-weight: 600; text-decoration: underline dotted; }
   .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 20px; }
-  .modal { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; width: min(860px, 100%); max-height: 85vh; overflow: auto; padding: 16px 20px; }
+  .modal { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; width: min(1040px, 100%); max-height: 85vh; overflow: auto; padding: 16px 20px; }
   .mh { display: flex; justify-content: space-between; align-items: center; } .mh h2 { margin: 0; }
   .msum { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0; color: var(--muted); } .msum b { color: var(--text); }
   .mt { max-height: none; } .mt td, .mt th { white-space: normal; } .mt th.n, .mt td.n { text-align: right; }
@@ -382,7 +382,7 @@ function afiseLabel(sel) { return sel.length === AFISE_CODES.length ? "AFISE" : 
 // Pop-up with one subject's classes (University enrollment tab)
 function afiseSecs(t, subj) {
   // AFISE sections from the hourly collection, in the pop-up's row format, with instructor and status
-  return t.sections.filter(x => x.s === subj).map(x => [x.cat, x.t, x.sec, [x.ins2, x.st].filter(Boolean).join(" · "), x.m, x.e, x.cap]);
+  return t.sections.filter(x => x.s === subj).map(x => [x.cat, x.t, x.sec, x.st, x.m, x.e, x.cap, x.ins2]);
 }
 function subjectModal(t, subj, sum, own) {
   const secs = own || (t.uni_secs || {})[subj] || [];
@@ -393,16 +393,17 @@ function subjectModal(t, subj, sum, own) {
   const onKey = e => { if (e.key === "Escape") close(); };
   document.addEventListener("keydown", onKey); bg.onclick = e => { if (e.target === bg) close(); };
   const courses = {};
-  secs.forEach(([cat, title, sec, comp, meet, e, cap]) => { const c = courses[cat] || (courses[cat] = {cat, title, n: 0, e: 0, cap: 0, rows: []});
-    if (!c.title && title) c.title = title; c.n++; c.e += e || 0; c.cap += cap || 0; c.rows.push({sec, comp, meet, e, cap}); });
+  secs.forEach(([cat, title, sec, comp, meet, e, cap, ins]) => { const c = courses[cat] || (courses[cat] = {cat, title, n: 0, e: 0, cap: 0, rows: [], ins: new Set()});
+    if (!c.title && title) c.title = title; c.n++; c.e += e || 0; c.cap += cap || 0; c.rows.push({sec, comp, meet, e, cap, ins});
+    if (ins) c.ins.add(ins); });
   const list = Object.values(courses).sort((a, b) => a.cat.localeCompare(b.cat, undefined, {numeric: true}));
   const fillTxt = (e, c) => c ? Math.round(e / c * 100) + "%" : "";
   m.innerHTML = `<div class="mh"><h2>${esc(subj)} classes · ${esc(t.name)}</h2><button class="mx" aria-label="Close">✕</button></div>` +
     (sum ? `<div class="msum"><span><b>${list.length}</b> courses</span><span><b>${sum.sec}</b> sections</span><span><b>${fmt(sum.e)}</b> registrations (${sum.rs.toFixed(1)}% of the university)</span><span><b>${fmt(sum.ch)}</b> credit hours</span><span><b>${sum.f == null ? "–" : Math.round(sum.f) + "%"}</b> of seats filled</span></div>` : "") +
-    (list.length ? `<div class="tbl mt"><table><thead><tr><th>Course</th><th>Title</th><th class="n">Sections</th><th class="n">Enrolled</th><th class="n">Seats</th><th class="n">Filled</th></tr></thead><tbody>` +
-      list.map(c => `<tr class="crs"><td><b>${esc(subj)} ${esc(c.cat)}</b></td><td>${esc(c.title || "")}</td><td class="n">${c.n}</td><td class="n">${fmt(c.e)}</td><td class="n">${fmt(c.cap)}</td><td class="n">${fillTxt(c.e, c.cap)}</td></tr>` +
-        c.rows.map(x => `<tr class="secrow"><td>&nbsp;&nbsp;Section ${esc(x.sec)}</td><td>${esc([x.comp, x.meet].filter(Boolean).join(" · "))}</td><td></td><td class="n">${fmt(x.e)}</td><td class="n">${fmt(x.cap)}</td><td class="n">${fillTxt(x.e, x.cap)}</td></tr>`).join("")).join("") +
-      "</tbody></table></div>" + (list.some(c => !c.title) ? `<p class="cap">Course titles appear after the next all-subjects collection.</p>` : "")
+    (list.length ? `<div class="tbl mt"><table><thead><tr><th>Course</th><th>Title</th><th>Instructor</th><th class="n">Sections</th><th class="n">Enrolled</th><th class="n">Seats</th><th class="n">Filled</th></tr></thead><tbody>` +
+      list.map(c => `<tr class="crs"><td><b>${esc(subj)} ${esc(c.cat)}</b></td><td>${esc(c.title || "")}</td><td>${esc([...c.ins].join(", "))}</td><td class="n">${c.n}</td><td class="n">${fmt(c.e)}</td><td class="n">${fmt(c.cap)}</td><td class="n">${fillTxt(c.e, c.cap)}</td></tr>` +
+        c.rows.map(x => `<tr class="secrow"><td>&nbsp;&nbsp;Section ${esc(x.sec)}</td><td>${esc([x.comp, x.meet].filter(Boolean).join(" · "))}</td><td>${esc(x.ins || "")}</td><td></td><td class="n">${fmt(x.e)}</td><td class="n">${fmt(x.cap)}</td><td class="n">${fillTxt(x.e, x.cap)}</td></tr>`).join("")).join("") +
+      "</tbody></table></div>" + (list.some(c => !c.title) || secs.every(x => !x[7]) ? `<p class="cap">Course titles and instructors appear after the next all-subjects collection.</p>` : "")
       : `<p class="note">The class list for ${esc(subj)} fills in after the next all-subjects collection.</p>`);
   m.querySelector(".mx").onclick = close; m.querySelector(".mx").focus();
 }
