@@ -168,16 +168,16 @@ AFISE registrations by collection day:
 2026-12-24: 1087
 2026-12-25: 1087
 
-UNIVERSITY ENROLLMENT (Spring 2027, all-subjects collection 2026-12-25; every subject at Bowie State, AFISE included): 14941 registrations, 33525 seats (45% filled), 1463 sections, 849 courses, 45469 credit hours, 67 subject areas.
+UNIVERSITY ENROLLMENT (Spring 2027, all-subjects collection 2026-12-25; every subject at Bowie State, AFISE included): 14942 registrations, 33525 seats (45% filled), 1463 sections, 849 courses, 45472 credit hours, 67 subject areas.
 
 UNIVERSITY ENROLLMENT BY SUBJECT (Spring 2027, 2026-12-25; rank = rank by registrations):
 rank,subject,registrations,seats,fill_pct,sections,courses,credit_hours,reg_share_pct,ch_share_pct
 1,ENGL,1182,2055,58.0,87,23,3546,7.91,7.8
-2,PSYC,1003,1781,56.0,75,42,3051,6.71,6.71
+2,PSYC,1002,1781,56.0,75,42,3048,6.71,6.7
 3,BIOL,880,1573,56.0,57,32,3228,5.89,7.1
-4,COSC,877,3585,24.0,153,78,2720,5.87,5.98
+4,COSC,878,3585,24.0,153,78,2723,5.88,5.99
 5,COMM,739,977,76.0,41,19,2217,4.95,4.88
-6,MGMT,700,1201,58.0,44,26,2100,4.69,4.62
+6,MGMT,700,1201,58.0,44,26,2100,4.68,4.62
 7,HIST,551,760,72.0,29,12,1653,3.69,3.64
 8,MATH,533,1849,29.0,67,18,1708,3.57,3.76
 9,NURS,519,1598,32.0,117,39,1367,3.47,3.01
@@ -201,7 +201,7 @@ rank,subject,registrations,seats,fill_pct,sections,courses,credit_hours,reg_shar
 27,CAAS,199,375,53.0,15,12,597,1.33,1.31
 28,MUSC,187,321,58.0,16,15,553,1.25,1.22
 29,PHSC,156,155,101.0,3,2,624,1.04,1.37
-30,EDUC,153,510,30.0,21,15,468,1.02,1.03
+30,EDUC,154,510,30.0,21,15,471,1.03,1.04
 31,MUSA,148,1033,14.0,44,40,117,0.99,0.26
 32,SPAN,146,300,49.0,12,4,438,0.98,0.96
 33,FINA,134,350,38.0,14,7,402,0.9,0.88
@@ -242,15 +242,15 @@ rank,subject,registrations,seats,fill_pct,sections,courses,credit_hours,reg_shar
 
 
 University rankings (Spring 2027, 2026-12-25):
-Most registrations: ENGL 1182, PSYC 1003, BIOL 880, COSC 877, COMM 739, MGMT 700, HIST 551, MATH 533, NURS 519, CRJU 466
-Most credit hours: ENGL 3546, BIOL 3228, PSYC 3051, COSC 2720, COMM 2217, MGMT 2100, MATH 1708, HIST 1653, CRJU 1398, NURS 1367
+Most registrations: ENGL 1182, PSYC 1002, BIOL 880, COSC 878, COMM 739, MGMT 700, HIST 551, MATH 533, NURS 519, CRJU 466
+Most credit hours: ENGL 3546, BIOL 3228, PSYC 3048, COSC 2723, COMM 2217, MGMT 2100, MATH 1708, HIST 1653, CRJU 1398, NURS 1367
 Most sections: COSC 153, NURS 117, ENGL 87, PSYC 75, MATH 67, CTEC 65, BIOL 57, CRJU 46, MGMT 44, MUSA 44
 Fullest (5+ sections, % of seats filled): HEED 100%, PHIL 81%, COMM 76%, BUIS 74%, HIST 72%, SPM 72%, SOWK 68%, VCDM 66%, COUN 65%, MISC 61%
 Emptiest (5+ sections): CRTL 5%, HURD 6%, INSS 12%, MUSA 14%, ORGC 16%, PUAD 20%, ECED 24%, COSC 24%, HSAM 25%, PHSS 26%
 
 University day-to-day change tracking starts 2026-12-25 (the first full count); no comparison yet.
 
-Whole university (2026-12-25): 14941 registrations; AFISE share 7.3%. University credit hours 45469, AFISE 3261 (7.2%).
+Whole university (2026-12-25): 14942 registrations; AFISE share 7.3%. University credit hours 45472, AFISE 3261 (7.2%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
