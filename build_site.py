@@ -314,6 +314,18 @@ PAGE = r"""<!doctype html>
   tr.afrow td { background: #2b2410; } .tag { font-size: 11px; background: #b28600; color: #161616; border-radius: 4px; padding: 1px 5px; margin-left: 6px; font-weight: 600; }
   .bar.gold i { background: #F1C21B; } .tag.ph { background: #8A3FFC; color: #fff; }
   .muted { color: var(--muted); font-size: 13px; }
+  .cpquick { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0 10px; }
+  .cpboard { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 14px; }
+  @media (max-width: 760px) { .cpboard { grid-template-columns: 1fr; } }
+  .cpcol { display: flex; flex-direction: column; min-width: 0; } .cph { margin-bottom: 6px; }
+  .cptools { display: flex; gap: 8px; margin-bottom: 6px; } .cptools input { flex: 1; }
+  .cpzone { min-height: 240px; max-height: 340px; overflow: auto; border: 2px dashed var(--line); border-radius: 10px; padding: 8px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; transition: background .15s, border-color .15s; }
+  .cpzone.mine { border-color: #b28600; background: #1f1b10; } .cpzone.over { border-color: #78A9FF; background: #1b2338; }
+  .cpcard { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px; background: #262626; border: 1px solid var(--line); cursor: grab; user-select: none; }
+  .cpcard:hover { border-color: #78A9FF; } .cpcard.dragging { opacity: .4; } .cpcard.af { border-left: 4px solid #F1C21B; } .cpcard.ph { border-left: 4px solid #8A3FFC; }
+  .cpcard .muted { font-size: 12px; } .cpx { border: 0; background: transparent; color: var(--muted); padding: 0 2px; } .cpx:hover { color: #fff; }
+  .cpempty { width: 100%; text-align: center; padding: 70px 10px; color: var(--text); font-size: 15px; }
+  .cpsum { width: 100%; font-weight: 600; color: #F1C21B; margin-bottom: 4px; }
   .gchips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; min-height: 30px; }
   .gchip { display: inline-flex; align-items: center; gap: 6px; background: #262626; border: 1px solid var(--line); border-radius: 16px; padding: 3px 4px 3px 10px; font-weight: 600; }
   .gchip.af { border-color: #b28600; background: #2b2410; } .gchip.ph { border-color: #8A3FFC; background: #241a38; }
@@ -457,13 +469,16 @@ function glanceTable(p, t, subj, title) {
   return ar;
 }
 
+// Dec 25, 2026 is the first day every subject was counted in full (all pages of results), so
+// change tracking starts that day; earlier days are left out of comparisons.
+const FULL_COUNT_DAY = "2026-12-25";
 // How the university's registrations moved since the previous all-subjects collection day.
 // Days before Dec 25, 2026 read only the first 50 results of a subject, so a jump from such a day is flagged.
 function uniChange(t) {
-  const uh = t.uni_hist; if (!uh || uh.dates.length < 2) return "first collection";
-  const k = uh.dates.length - 1, d = uh.tot_e[k] - uh.tot_e[k - 1], pd = uh.dates[k - 1];
-  const short = uh.capped[pd] || [];
-  return short.length ? `${signed(d)} since ${pd}, mostly a fuller count of ${short.join(", ")}` : `${signed(d)} since ${pd}`;
+  const uh = t.uni_hist; if (!uh) return "first collection";
+  const k = uh.dates.length - 1;
+  if (k < 1 || uh.dates[k - 1] < FULL_COUNT_DAY) return `change tracking starts ${FULL_COUNT_DAY}`;
+  return `${signed(uh.tot_e[k] - uh.tot_e[k - 1])} since ${uh.dates[k - 1]}`;
 }
 
 // The AFISE subjects currently selected with the buttons at the top, and a label for them
@@ -831,89 +846,91 @@ const RENDER = {
     // Only subjects offered this semester can be chosen; the default group is the AFISE subjects selected at the top
     if (!state.grp || !state.grp.every(s => codes.has(s))) state.grp = AFISE_CODES.filter(s => codes.has(s));
     add(p, "p", `Combine any programs (subjects) offered this semester, AFISE ones included, to see what they add up to together: their registrations and credit hours together, and their share of the whole university. Figures come from the all-subjects collection on ${u.date}, the same source as the University enrollment tab.`, "cap");
-    const [left, right] = cols2(p);
-    add(left, "h2", "1. Choose subjects");
-    const qb = h("div", {style: "display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px"});
-    const quick = [["AFISE subjects", () => all.filter(r => r.af).map(r => r.s)], ["PHIS & PHIT", () => all.filter(r => r.ph).map(r => r.s)],
-                   ["Largest 10", () => all.slice().sort((a, b) => b.e - a.e).slice(0, 10).map(r => r.s)], ["Clear", () => []]];
+    // Drag and drop: drag a program card from "All programs" into "Your combination" (or click it).
+    // Drag it back, or click ✕, to take it out. Works with a mouse, a touchpad, or by tapping.
+    const qb = h("div", {class: "cpquick"}, `<span class="muted">Quick start:</span>`);
+    const quick = [["All AFISE programs", () => all.filter(r => r.af).map(r => r.s)], ["PHIS & PHIT", () => all.filter(r => r.ph).map(r => r.s)],
+                   ["10 largest programs", () => all.slice().sort((a, b) => b.e - a.e).slice(0, 10).map(r => r.s)], ["Start over (empty)", () => []]];
     quick.forEach(([l, f]) => { const b = h("button", {}, l); b.onclick = () => { state.grp = f(); drawPick(); drawOut(); }; qb.appendChild(b); });
-    left.appendChild(qb);
-    // Type to add: suggestions drop down under the box; Enter or a click adds one; ✕ on a chip removes it
-    const chips = h("div", {class: "gchips"}); left.appendChild(chips);
-    const wrapQ = h("div", {class: "combo"}); left.appendChild(wrapQ);
-    const q = h("input", {type: "search", placeholder: "Type a subject code to add, e.g. BIOL", autocomplete: "off"}); wrapQ.appendChild(q);
-    const sug = h("div", {class: "sug"}); wrapQ.appendChild(sug);
-    let hi = 0;
-    const label = r => `<b>${esc(r.s)}</b> <span class="muted">${fmt(r.e)} registrations · ${r.sec} sections</span>${r.af ? ' <span class="tag">AFISE</span>' : r.ph ? ' <span class="tag ph">PHIS/PHIT</span>' : ""}`;
-    const matches = () => { const v = q.value.trim().toLowerCase();
-      return all.filter(r => !state.grp.includes(r.s) && (!v || r.s.toLowerCase().startsWith(v) || r.s.toLowerCase().includes(v)))
-        .sort((a, b) => (v && a.s.toLowerCase().startsWith(v) ? 0 : 1) - (v && b.s.toLowerCase().startsWith(v) ? 0 : 1) || b.e - a.e).slice(0, 8); };
-    const addS = code => { if (codes.has(code) && !state.grp.includes(code)) { state.grp = [...state.grp, code]; q.value = ""; hi = 0; drawPick(); drawOut(); drawSug(true); q.focus(); } };
-    const drawSug = show => {
-      const ms = matches();
-      if (!show || !ms.length) { sug.style.display = "none"; return; }
-      hi = Math.min(hi, ms.length - 1);
-      sug.innerHTML = ms.map((r, i) => `<div class="sg${i === hi ? " hi" : ""}" data-s="${esc(r.s)}">+ ${label(r)}</div>`).join("") +
-        (q.value.trim() ? "" : `<div class="sgnote">Largest subjects not yet in the group. Type to search all ${all.length}.</div>`);
-      sug.style.display = "block";
-      sug.querySelectorAll(".sg").forEach(d => d.onmousedown = e => { e.preventDefault(); addS(d.dataset.s); });
-    };
-    q.oninput = () => { hi = 0; drawSug(true); };
-    q.onfocus = () => drawSug(true);
-    q.onblur = () => setTimeout(() => drawSug(false), 120);
-    q.onkeydown = e => { const ms = matches();
-      if (e.key === "ArrowDown") { hi = Math.min(hi + 1, ms.length - 1); drawSug(true); e.preventDefault(); }
-      else if (e.key === "ArrowUp") { hi = Math.max(hi - 1, 0); drawSug(true); e.preventDefault(); }
-      else if (e.key === "Enter") { const exact = all.find(r => r.s.toLowerCase() === q.value.trim().toLowerCase()); addS(exact ? exact.s : (ms[hi] || {}).s); e.preventDefault(); }
-      else if (e.key === "Backspace" && !q.value && state.grp.length) { state.grp = state.grp.slice(0, -1); drawPick(); drawOut(); }
-      else if (e.key === "Escape") { drawSug(false); } };
+    p.appendChild(qb);
+    const board = h("div", {class: "cpboard"}); p.appendChild(board);
+    const poolCol = h("div", {class: "cpcol"}), mineCol = h("div", {class: "cpcol"});
+    board.append(poolCol, mineCol);
+    poolCol.innerHTML = `<div class="cph"><b>1. All programs</b> <span class="muted">drag one across, or click it</span></div>`;
+    const tools = h("div", {class: "cptools"});
+    const q = h("input", {type: "search", placeholder: "Find a program, e.g. BIOL", autocomplete: "off"});
+    const sortSel = h("select", {}, `<option value="size">Largest first</option><option value="az">A to Z</option>`);
+    tools.append(q, sortSel); poolCol.appendChild(tools);
+    const pool = h("div", {class: "cpzone pool"}); poolCol.appendChild(pool);
+    mineCol.innerHTML = `<div class="cph"><b>2. Your combination</b> <span class="muted">drop programs here</span></div>`;
+    const mine = h("div", {class: "cpzone mine"}); mineCol.appendChild(mine);
+    const card = (r, inMine) => `<div class="cpcard${r.af ? " af" : r.ph ? " ph" : ""}" draggable="true" data-s="${esc(r.s)}" title="${inMine ? "Drag back or click ✕ to take out" : "Drag into Your combination, or click to add"}">` +
+      `<b>${esc(r.s)}</b><span class="muted">${fmt(r.e)} reg · ${fmt(r.ch)} cr hrs</span>${inMine ? `<button class="cpx" data-s="${esc(r.s)}" aria-label="Take ${esc(r.s)} out">✕</button>` : ""}</div>`;
+    const setGrp = g => { state.grp = g; drawPick(); drawOut(); };
+    const addS = code => { if (codes.has(code) && !state.grp.includes(code)) setGrp([...state.grp, code]); };
+    const delS = code => setGrp(state.grp.filter(x => x !== code));
     const drawPick = () => {
+      const qq = q.value.trim().toLowerCase();
+      const avail = all.filter(r => !state.grp.includes(r.s) && (!qq || r.s.toLowerCase().includes(qq)))
+        .sort(sortSel.value === "az" ? (a, b) => a.s.localeCompare(b.s) : (a, b) => b.e - a.e);
+      pool.innerHTML = avail.map(r => card(r, false)).join("") || `<p class="cap">${qq ? "No program matches." : "Every program is in your combination."}</p>`;
       const g = all.filter(r => state.grp.includes(r.s));
-      chips.innerHTML = g.length ? g.map(r => `<span class="gchip${r.af ? " af" : r.ph ? " ph" : ""}">${esc(r.s)} <span class="muted">${fmt(r.e)}</span><button data-s="${esc(r.s)}" aria-label="Remove ${esc(r.s)}">✕</button></span>`).join("")
-        : `<span class="muted">No subjects yet. Use a quick button or type below.</span>`;
-      chips.querySelectorAll("button").forEach(bn => bn.onclick = () => { state.grp = state.grp.filter(x => x !== bn.dataset.s); drawPick(); drawOut(); });
+      mine.innerHTML = g.length ? g.map(r => card(r, true)).join("") : `<div class="cpempty">Drag programs here<br><span class="muted">or click any program on the left</span></div>`;
+      mine.insertAdjacentHTML("afterbegin", g.length ? `<div class="cpsum">${g.length} program${g.length > 1 ? "s" : ""} · ${fmt(S(g.map(r => r.e)))} registrations · ${fmt(S(g.map(r => r.ch)))} credit hours</div>` : "");
+      pool.querySelectorAll(".cpcard").forEach(c => c.onclick = () => addS(c.dataset.s));
+      mine.querySelectorAll(".cpx").forEach(x => x.onclick = e => { e.stopPropagation(); delS(x.dataset.s); });
+      board.querySelectorAll(".cpcard").forEach(c => c.ondragstart = e => { e.dataTransfer.setData("text/plain", c.dataset.s); e.dataTransfer.effectAllowed = "move"; c.classList.add("dragging"); });
+      board.querySelectorAll(".cpcard").forEach(c => c.ondragend = () => c.classList.remove("dragging"));
     };
-    const out = box(right), below = box(p);
+    const dropTo = (zone, fn) => {
+      zone.ondragover = e => { e.preventDefault(); zone.classList.add("over"); };
+      zone.ondragleave = () => zone.classList.remove("over");
+      zone.ondrop = e => { e.preventDefault(); zone.classList.remove("over"); const code = e.dataTransfer.getData("text/plain"); if (code) fn(code); };
+    };
+    dropTo(mine, addS); dropTo(pool, delS);
+    q.oninput = drawPick; sortSel.onchange = drawPick;
+    const out = box(p), below = box(p);
     const drawOut = () => {
       out.innerHTML = ""; below.innerHTML = "";
       const g = all.filter(r => state.grp.includes(r.s));
-      add(out, "h2", `2. What ${g.length ? (g.length === 1 ? g[0].s : `these ${g.length} subjects`) : "they"} add up to`);
-      if (!g.length) { add(out, "div", "Choose one or more subjects on the left.", "note"); return; }
+      add(out, "h2", `3. What ${g.length ? (g.length === 1 ? g[0].s : `these ${g.length} programs`) : "they"} add up to`);
+      if (!g.length) { add(out, "div", "Drag one or more programs into Your combination to see their totals.", "note"); return; }
       const ge = S(g.map(r => r.e)), gc = S(g.map(r => r.ch)), gs = S(g.map(r => r.sec)), gcap = S(g.map(r => r.cap));
-      add(out, "p", `<b>Group:</b> ${g.map(r => esc(r.s)).join(", ")}`, "cap");
-      const k = add(out, "div", "", "kpis k2");
+      
+      const k = add(out, "div", "", "kpis");
       k.innerHTML = [["Registrations", fmt(ge), `${(ge / Math.max(totE, 1) * 100).toFixed(1)}% of the university's ${fmt(totE)}`],
         ["Credit hours", fmt(gc), `${(gc / Math.max(totC, 1) * 100).toFixed(1)}% of the university's ${fmt(totC)}`],
         ["Sections", fmt(gs), `${(gs / Math.max(totSec, 1) * 100).toFixed(1)}% of ${fmt(totSec)} sections`],
         ["Seats filled", gcap ? Math.round(ge / gcap * 100) + "%" : "–", `${fmt(ge)} of ${fmt(gcap)} seats`]]
         .map(([l, v, d], i) => `<div class="kpi${i < 2 ? " hl" : ""}"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
       add(out, "h3", "Share of the university");
-      hbar(box(out), ["Group: registrations", "Rest: registrations", "Group: credit hours", "Rest: credit hours"],
+      hbar(box(out), ["Your combination: registrations", "Rest of university: registrations", "Your combination: credit hours", "Rest of university: credit hours"],
         [ge / totE * 100, 100 - ge / totE * 100, gc / totC * 100, 100 - gc / totC * 100],
         {suffix: "%", fmt: ".1f", xLabel: "Percent of the university", rowHeight: 30, colors: [C.gold, "#6f6f6f", C.magenta, "#6f6f6f"]});
       // Below, side by side: what each subject brings to the group, and how the group's share has moved
       const [a, b] = cols2(below);
       const gg = g.slice().sort((x, y) => y.e - x.e);
-      add(a, "h2", "3. What each subject brings");
+      add(a, "h2", "4. What each program brings");
       add(a, "p", "Registrations and credit hours by subject; the label is each subject's share of the university.", "cap");
       hbar(box(a), gg.map(r => `${r.s} (${r.rs.toFixed(1)}%)`), gg.map(r => r.e), {xLabel: "Registrations", rowHeight: 22, colors: gg.map(() => C.gold)});
       const gch = g.slice().sort((x, y) => y.ch - x.ch);
       hbar(box(a), gch.map(r => `${r.s} (${r.cs.toFixed(1)}%)`), gch.map(r => r.ch), {xLabel: "Credit hours", rowHeight: 22, colors: gch.map(() => C.magenta)});
-      add(b, "h2", "4. The group's share over time");
-      const uh = t.uni_hist;
-      if (uh && uh.dates.length >= 2) {
-        const se = uh.dates.map((_, i) => uh.tot_e[i] ? S(g.map(r => (uh.e[r.s] || [])[i] || 0)) / uh.tot_e[i] * 100 : null);
-        const sc = uh.dates.map((_, i) => uh.tot_ch[i] ? S(g.map(r => (uh.ch[r.s] || [])[i] || 0)) / uh.tot_ch[i] * 100 : null);
-        add(b, "p", `One point per all-subjects collection (${uh.dates.length} so far).`, "cap");
-        line(box(b), uh.dates, [{label: "Share of registrations", color: C.gold, values: se}, {label: "Share of credit hours", color: C.magenta, values: sc}],
+      add(b, "h2", "5. The combination's share over time");
+      const uh = t.uni_hist, ix = uh ? uh.dates.map((d, i) => d >= FULL_COUNT_DAY ? i : -1).filter(i => i >= 0) : [];
+      if (ix.length >= 2) {
+        const se = ix.map(i => uh.tot_e[i] ? S(g.map(r => (uh.e[r.s] || [])[i] || 0)) / uh.tot_e[i] * 100 : null);
+        const sc = ix.map(i => uh.tot_ch[i] ? S(g.map(r => (uh.ch[r.s] || [])[i] || 0)) / uh.tot_ch[i] * 100 : null);
+        add(b, "p", `One point per daily all-subjects collection since ${FULL_COUNT_DAY} (${ix.length} so far).`, "cap");
+        line(box(b), ix.map(i => uh.dates[i]), [{label: "Share of registrations", color: C.gold, values: se}, {label: "Share of credit hours", color: C.magenta, values: sc}],
           {yLabel: "Group share of the university", fmt: ".1f", suffix: "%", height: 300});
-      } else add(b, "div", "The trend appears after the second all-subjects collection.", "note");
+      } else add(b, "div", `Tracking starts ${FULL_COUNT_DAY}, the first day every subject was counted in full. The trend appears after the next daily collection.`, "note");
     };
     drawPick(); drawOut();
   },
   "University changes"(p) {
     const t = T(), uh = t.uni_hist;
-    if (!uh || uh.dates.length < 2) { add(p, "div", "Changes appear after the second all-subjects collection.", "note"); return; }
+    if (!uh || uh.dates.length < 2 || uh.dates[uh.dates.length - 2] < FULL_COUNT_DAY) {
+      add(p, "div", `Change tracking starts ${FULL_COUNT_DAY}, the first day every subject was counted in full (earlier days missed results past the first page). The first comparison appears after the next daily all-subjects collection.`, "note"); return; }
     const k = uh.dates.length - 1, pd = uh.dates[k - 1], nd = uh.dates[k];
     add(p, "h2", `What changed across the university from ${pd} to ${nd}`);
     const short = uh.capped[pd] || [];
