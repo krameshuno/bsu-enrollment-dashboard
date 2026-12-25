@@ -830,7 +830,7 @@ const RENDER = {
     const totE = S(all.map(r => r.e)), totC = S(all.map(r => r.ch)), totSec = S(all.map(r => r.sec));
     // Only subjects offered this semester can be chosen; the default group is the AFISE subjects selected at the top
     if (!state.grp || !state.grp.every(s => codes.has(s))) state.grp = AFISE_CODES.filter(s => codes.has(s));
-    add(p, "p", `Choose any subjects offered this semester, AFISE ones included, to see what they add up to: their registrations and credit hours together, and their share of the whole university. Figures come from the all-subjects collection on ${u.date}, the same source as the University enrollment tab.`, "cap");
+    add(p, "p", `Combine any programs (subjects) offered this semester, AFISE ones included, to see what they add up to together: their registrations and credit hours together, and their share of the whole university. Figures come from the all-subjects collection on ${u.date}, the same source as the University enrollment tab.`, "cap");
     const [left, right] = cols2(p);
     add(left, "h2", "1. Choose subjects");
     const qb = h("div", {style: "display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px"});
@@ -1175,14 +1175,16 @@ const RENDER = {
 };
 
 // ---------- wiring ----------
-// Tabs come in groups: pick a group (AFISE, University, Data health), then one of its tabs
+// Tabs come in groups: pick a group (AFISE, University, Data health, Combine programs), then one of its tabs
 const GROUPS = [
   // PHIS & PHIT sits with AFISE for navigation only; its numbers never count toward AFISE totals
   ["AFISE", ["Overview", "Growth", "Courses", "Schedule", "Rooms", "Changes", "All sections", "Compare semesters", "AFISE Faculty", "PHIS & PHIT"]],
-  ["University", ["University enrollment", "Subject group", "University schedule", "University changes", "University semesters"]],
+  ["University", ["University enrollment", "University schedule", "University changes", "University semesters"]],
   ["Data health", ["Data health"]],
+  // Pick any subjects (programs) and see their combined registrations and credit hours
+  ["Combine programs", ["Subject group"]],
 ];
-const LABEL = {"University changes": "Changes", "University semesters": "Compare semesters"};   // shorter names on the tab buttons
+const LABEL = {"University changes": "Changes", "University semesters": "Compare semesters", "Subject group": "Combine programs"};   // shorter names on the tab buttons
 const groupOf = name => (GROUPS.find(([, ts]) => ts.includes(name)) || GROUPS[0])[0];
 const lastIn = {};                     // the last tab used in each group, so switching back returns to it
 // AFISE subject buttons sit right under the group buttons, for the groups that use them (built once, kept across redraws)
