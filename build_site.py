@@ -314,6 +314,11 @@ PAGE = r"""<!doctype html>
   tr.afrow td { background: #2b2410; } .tag { font-size: 11px; background: #b28600; color: #161616; border-radius: 4px; padding: 1px 5px; margin-left: 6px; font-weight: 600; }
   .bar.gold i { background: #F1C21B; } .tag.ph { background: #8A3FFC; color: #fff; }
   .muted { color: var(--muted); font-size: 13px; }
+  .cphow { background: #1b2338; border: 1px solid #2f3d63; border-radius: 10px; padding: 10px 14px; margin: 6px 0 10px; }
+  .cphow ol { margin: 6px 0 0 18px; padding: 0; } .cphow li { margin: 3px 0; }
+  .cphr { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .cpclear { border: 1px solid #b28600; color: #F1C21B; background: transparent; font-weight: 600; }
+  .cpclear:hover { background: #2b2410; }
   .cpquick { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0 10px; }
   .cpboard { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 14px; }
   @media (max-width: 760px) { .cpboard { grid-template-columns: 1fr; } }
@@ -848,9 +853,14 @@ const RENDER = {
     add(p, "p", `Combine any programs (subjects) offered this semester, AFISE ones included, to see what they add up to together: their registrations and credit hours together, and their share of the whole university. Figures come from the all-subjects collection on ${u.date}, the same source as the University enrollment tab.`, "cap");
     // Drag and drop: drag a program card from "All programs" into "Your combination" (or click it).
     // Drag it back, or click ✕, to take it out. Works with a mouse, a touchpad, or by tapping.
-    const qb = h("div", {class: "cpquick"}, `<span class="muted">Quick start:</span>`);
+    // How to use it, in three plain steps, before anything else
+    p.appendChild(h("div", {class: "cphow"}, `<b>How to combine programs</b><ol>
+      <li><b>Pick programs:</b> drag a card from <i>All programs</i> into <i>Your combination</i>, or simply click it. Use the search box to find one by its code (for example BIOL).</li>
+      <li><b>Change your mind:</b> drag a card back, or click its ✕. To begin again, press <b>Clear all</b> in the <i>Your combination</i> box.</li>
+      <li><b>Read the results</b> below: the combined registrations and credit hours, and their share of the whole university, update as you go.</li></ol>`));
+    const qb = h("div", {class: "cpquick"}, `<span class="muted">Or start from a ready-made combination:</span>`);
     const quick = [["All AFISE programs", () => all.filter(r => r.af).map(r => r.s)], ["PHIS & PHIT", () => all.filter(r => r.ph).map(r => r.s)],
-                   ["10 largest programs", () => all.slice().sort((a, b) => b.e - a.e).slice(0, 10).map(r => r.s)], ["Start over (empty)", () => []]];
+                   ["10 largest programs", () => all.slice().sort((a, b) => b.e - a.e).slice(0, 10).map(r => r.s)]];
     quick.forEach(([l, f]) => { const b = h("button", {}, l); b.onclick = () => { state.grp = f(); drawPick(); drawOut(); }; qb.appendChild(b); });
     p.appendChild(qb);
     const board = h("div", {class: "cpboard"}); p.appendChild(board);
@@ -862,8 +872,9 @@ const RENDER = {
     const sortSel = h("select", {}, `<option value="size">Largest first</option><option value="az">A to Z</option>`);
     tools.append(q, sortSel); poolCol.appendChild(tools);
     const pool = h("div", {class: "cpzone pool"}); poolCol.appendChild(pool);
-    mineCol.innerHTML = `<div class="cph"><b>2. Your combination</b> <span class="muted">drop programs here</span></div>`;
+    mineCol.innerHTML = `<div class="cph cphr"><span><b>2. Your combination</b> <span class="muted">drop programs here</span></span><button class="cpclear" title="Remove every program and start fresh">↺ Clear all</button></div>`;
     const mine = h("div", {class: "cpzone mine"}); mineCol.appendChild(mine);
+    mineCol.querySelector(".cpclear").onclick = () => { state.grp = []; drawPick(); drawOut(); };
     const card = (r, inMine) => `<div class="cpcard${r.af ? " af" : r.ph ? " ph" : ""}" draggable="true" data-s="${esc(r.s)}" title="${inMine ? "Drag back or click ✕ to take out" : "Drag into Your combination, or click to add"}">` +
       `<b>${esc(r.s)}</b><span class="muted">${fmt(r.e)} reg · ${fmt(r.ch)} cr hrs</span>${inMine ? `<button class="cpx" data-s="${esc(r.s)}" aria-label="Take ${esc(r.s)} out">✕</button>` : ""}</div>`;
     const setGrp = g => { state.grp = g; drawPick(); drawOut(); };
