@@ -109,7 +109,7 @@ THEA,0,4,4,4,4,0,0,0,0,0
 
 AFISE share of university sections in session, by hour (percent): 9 AM 57.1%, 10 AM 36.4%, 11 AM 36.4%, 12 PM 36.4%, 1 PM 0.0%, 5 PM 0.0%, 6 PM 0.0%, 7 PM 0.0%, 8 PM 0.0%, 9 PM 0.0%.
 
-Whole university (2026-12-24): 743 registrations; AFISE share 15.3%. University credit hours 2308, AFISE 342 (14.8%).
+Whole university (2026-12-25): 743 registrations; AFISE share 15.3%. University credit hours 2308, AFISE 342 (14.8%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
