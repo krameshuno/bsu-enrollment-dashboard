@@ -109,6 +109,14 @@ def term_payload(term: str, info: dict) -> dict | None:
                  if en.meeting_span(r.meetings) is not None]
         uni_sched = {"order": uorder, "rows": timed, "n_all": int(usec["class_nbr"].nunique()),
                      "n_subjects": int(usec["subject"].nunique()), "afise": en.UNI_AFISE}
+    # Every section of every subject, for the pop-up that opens when a subject is clicked
+    uni_secs = {}
+    for r in usec.itertuples():
+        title = getattr(r, "title", None)
+        uni_secs.setdefault(r.subject, []).append([
+            str(r.catalog), None if pd.isna(title) else str(title), str(r.section),
+            None if pd.isna(r.component) else str(r.component), None if pd.isna(r.meetings) else str(r.meetings),
+            _num(r.enrolled), _num(r.capacity)])
     daily = en.daily_last(hist)
     dates = sorted(daily["date"].unique())
     by = daily.groupby(["date", "subject"])[["enrolled", "capacity"]].sum()
@@ -131,6 +139,7 @@ def term_payload(term: str, info: dict) -> dict | None:
     payload = {
         "uni_sched": uni_sched,
         "uni_subj": _uni_subjects(term),
+        "uni_secs": uni_secs,
         "name": term, "slug": en.term_slug(term), "info": {k: _clean(v) for k, v in info.items()},
         "latest": latest, "prev": prev, "week": week if week != latest else None,
         "sections": section_records(snap),
@@ -236,6 +245,17 @@ PAGE = r"""<!doctype html>
   th { position: sticky; top: 0; background: var(--panel); cursor: pointer; } td.num, th.num { text-align: right; }
   .tbl { max-height: 560px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
   .bar { background: #333; border-radius: 3px; height: 8px; width: 90px; display:inline-block; vertical-align: middle; margin-right: 6px; }
+  .ut th { white-space: normal; vertical-align: bottom; line-height: 1.25; }
+  .ut th.n, .ut td.n { text-align: right; width: 90px; } .ut th.b, .ut td.b { text-align: left; }
+  .ut th.t, .ut td.t { text-align: left; } .ut tbody tr { cursor: pointer; } .ut tbody tr:hover { background: #262626; }
+  .ut th.b { padding-left: 8px; } .sh { display:inline-block; min-width: 52px; text-align:right; color: var(--muted); }
+  .ut td.b .bar { width: 140px; } a.subj { color: #9DB7FF; font-weight: 600; text-decoration: underline dotted; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .modal { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; width: min(860px, 100%); max-height: 85vh; overflow: auto; padding: 16px 20px; }
+  .mh { display: flex; justify-content: space-between; align-items: center; } .mh h2 { margin: 0; }
+  .msum { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0; color: var(--muted); } .msum b { color: var(--text); }
+  .mt { max-height: none; } .mt td, .mt th { white-space: normal; } .mt th.n, .mt td.n { text-align: right; }
+  tr.crs td { border-top: 1px solid #525252; } tr.secrow td { color: var(--muted); font-size: 13px; padding-top: 3px; padding-bottom: 3px; }
   .bn { display:inline-block; min-width: 46px; text-align:right; }
   .bar i { display:block; height:100%; background: var(--blue); border-radius: 3px; }
   input[type=search] { background:#161616; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 10px; font:inherit; width: 260px; }
@@ -339,6 +359,30 @@ function table(pane, rows, columns) {
 }
 
 // ---------- data for the current choice ----------
+// Pop-up with one subject's classes (University enrollment tab)
+function subjectModal(t, subj, sum) {
+  const secs = (t.uni_secs || {})[subj] || [];
+  document.querySelector(".modal-bg")?.remove();
+  const bg = h("div", {class: "modal-bg"}), m = h("div", {class: "modal", role: "dialog", "aria-modal": "true"});
+  bg.appendChild(m); document.body.appendChild(bg);
+  const close = () => { bg.remove(); document.removeEventListener("keydown", onKey); };
+  const onKey = e => { if (e.key === "Escape") close(); };
+  document.addEventListener("keydown", onKey); bg.onclick = e => { if (e.target === bg) close(); };
+  const courses = {};
+  secs.forEach(([cat, title, sec, comp, meet, e, cap]) => { const c = courses[cat] || (courses[cat] = {cat, title, n: 0, e: 0, cap: 0, rows: []});
+    if (!c.title && title) c.title = title; c.n++; c.e += e || 0; c.cap += cap || 0; c.rows.push({sec, comp, meet, e, cap}); });
+  const list = Object.values(courses).sort((a, b) => a.cat.localeCompare(b.cat, undefined, {numeric: true}));
+  const fillTxt = (e, c) => c ? Math.round(e / c * 100) + "%" : "";
+  m.innerHTML = `<div class="mh"><h2>${esc(subj)} classes · ${esc(t.name)}</h2><button class="mx" aria-label="Close">✕</button></div>` +
+    (sum ? `<div class="msum"><span><b>${list.length}</b> courses</span><span><b>${sum.sec}</b> sections</span><span><b>${fmt(sum.e)}</b> registrations (${sum.rs.toFixed(1)}% of the university)</span><span><b>${fmt(sum.ch)}</b> credit hours</span><span><b>${sum.f == null ? "–" : Math.round(sum.f) + "%"}</b> of seats filled</span></div>` : "") +
+    (list.length ? `<div class="tbl mt"><table><thead><tr><th>Course</th><th>Title</th><th class="n">Sections</th><th class="n">Enrolled</th><th class="n">Seats</th><th class="n">Filled</th></tr></thead><tbody>` +
+      list.map(c => `<tr class="crs"><td><b>${esc(subj)} ${esc(c.cat)}</b></td><td>${esc(c.title || "")}</td><td class="n">${c.n}</td><td class="n">${fmt(c.e)}</td><td class="n">${fmt(c.cap)}</td><td class="n">${fillTxt(c.e, c.cap)}</td></tr>` +
+        c.rows.map(x => `<tr class="secrow"><td>&nbsp;&nbsp;Section ${esc(x.sec)}</td><td>${esc([x.comp, x.meet].filter(Boolean).join(" · "))}</td><td></td><td class="n">${fmt(x.e)}</td><td class="n">${fmt(x.cap)}</td><td class="n">${fillTxt(x.e, x.cap)}</td></tr>`).join("")).join("") +
+      "</tbody></table></div>" + (list.some(c => !c.title) ? `<p class="cap">Course titles appear after the next all-subjects collection.</p>` : "")
+      : `<p class="note">The class list for ${esc(subj)} fills in after the next all-subjects collection.</p>`);
+  m.querySelector(".mx").onclick = close; m.querySelector(".mx").focus();
+}
+
 function T() { return DATA.terms.find(t => t.name === state.term) || DATA.terms[0]; }
 function afiseSections(t) { return t.sections.filter(s => state.subjects.includes(s.s)); }
 function totals(secs) {
@@ -583,24 +627,26 @@ const RENDER = {
       (full.length ? `<br><b>Fullest</b> (5+ sections): ${full.slice(0, 3).map(r => `${esc(r.s)} ${Math.round(r.f)}%`).join(", ")}. <b>Most empty seats:</b> ${full.slice(-3).reverse().map(r => `${esc(r.s)} ${Math.round(r.f)}%`).join(", ")}.` : "");
     // Every subject in one sortable table with bars, instead of five long charts
     add(p, "h2", "Every subject at a glance");
-    add(p, "p", "Click a column to sort (click again to reverse). Bars compare each subject with the largest one; the seats-filled bar is out of 100%. Type in the box to find a subject.", "cap");
+    add(p, "p", "<b>Click a subject</b> to see its classes and their enrollment. Click a column heading to sort (click again to reverse). Bars compare each subject with the largest one; the seats-filled bar is out of 100%. Type in the box to find a subject.", "cap");
     const q = h("input", {type: "search", placeholder: "Find a subject, e.g. BIOL"}); p.appendChild(q);
     const maxE = Math.max(...rows.map(r => r.e), 1), maxC = Math.max(...rows.map(r => r.ch), 1);
     const barN = (v, m, txt) => `<span class="bar"><i style="width:${Math.round((v || 0) / m * 100)}%"></i></span><span class="bn">${txt}</span>`;
     const wrap = h("div", {class: "tbl", style: "margin-top:8px"}); p.appendChild(wrap);
-    const cols = [["s", "Subject"], ["sec", "Sections"], ["e", "Registrations"], ["rs", "Share of university registrations"],
-                  ["ch", "Credit hours"], ["cs", "Share of university credit hours"], ["f", "Seats filled"]];
+    // [key, heading, kind]: "t" text, "n" number, "b" number with a bar. Headings wrap so each one sits over its own column.
+    const cols = [["s", "Subject", "t"], ["sec", "Sections", "n"], ["e", "Registrations (share of the university)", "b"],
+                  ["ch", "Credit hours (share of the university)", "b"], ["f", "Seats filled", "b"]];
     let sortK = "e", asc = false;
     const draw = () => {
       const qq = q.value.trim().toLowerCase();
       const rs = rows.filter(r => !qq || r.s.toLowerCase().includes(qq)).sort((a, b) => { const x = a[sortK], y = b[sortK];
         const d = (x == null) - (y == null) || (typeof x === "number" ? x - y : String(x).localeCompare(String(y))); return asc ? d : -d; });
-      wrap.innerHTML = `<table><thead><tr>${cols.map(([k, l]) => `<th data-k="${k}" class="${k === "s" ? "" : "num"}">${l}${sortK === k ? (asc ? " ▲" : " ▼") : ""}</th>`).join("")}</tr></thead><tbody>` +
-        rs.map((r, i) => `<tr><td><b>${esc(r.s)}</b></td><td class="num">${r.sec}</td>` +
-          `<td class="num">${barN(r.e, maxE, fmt(r.e))}</td><td class="num">${r.rs.toFixed(1)}%</td>` +
-          `<td class="num">${barN(r.ch, maxC, fmt(r.ch))}</td><td class="num">${r.cs.toFixed(1)}%</td>` +
-          `<td class="num">${r.f == null ? "" : barN(r.f, 100, Math.round(r.f) + "%")}</td></tr>`).join("") + "</tbody></table>";
+      wrap.innerHTML = `<table class="ut"><thead><tr>${cols.map(([k, l, kind]) => `<th data-k="${k}" class="${kind}">${l}${sortK === k ? (asc ? " ▲" : " ▼") : ""}</th>`).join("")}</tr></thead><tbody>` +
+        rs.map(r => `<tr data-s="${esc(r.s)}" title="Click to see ${esc(r.s)}'s classes"><td class="t"><a class="subj">${esc(r.s)}</a></td><td class="n">${r.sec}</td>` +
+          `<td class="b">${barN(r.e, maxE, fmt(r.e))}<span class="sh">${r.rs.toFixed(1)}%</span></td>` +
+          `<td class="b">${barN(r.ch, maxC, fmt(r.ch))}<span class="sh">${r.cs.toFixed(1)}%</span></td>` +
+          `<td class="b">${r.f == null ? "" : barN(r.f, 100, Math.round(r.f) + "%")}</td></tr>`).join("") + "</tbody></table>";
       wrap.querySelectorAll("th").forEach(th => th.onclick = () => { const kk = th.dataset.k; asc = sortK === kk ? !asc : kk === "s"; sortK = kk; draw(); });
+      wrap.querySelectorAll("tbody tr").forEach(tr => tr.onclick = () => subjectModal(t, tr.dataset.s, rows.find(r => r.s === tr.dataset.s)));
     };
     q.oninput = draw; draw();
     // Two short charts side by side for the picture at a glance

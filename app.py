@@ -91,6 +91,37 @@ st.caption("Accounting, Business Information Systems, Economics, Finance, and In
            "sections from Bowie State's public class search, checked every hour.")
 
 
+@st.dialog("Classes", width="large")
+def _subject_dialog(term, r):
+    """One subject's classes and their enrollment, from the all-subjects collection."""
+    secs = en.load_university_sections(term)
+    secs = secs[secs["subject"] == r["subject"]]
+    st.subheader(f"{r['subject']} classes · {term}")
+    st.markdown(f"**{secs['catalog'].nunique()}** courses · **{int(r['sections'])}** sections · "
+                f"**{int(r['enrolled']):,}** registrations ({r['reg_share']:.1f}% of the university) · "
+                f"**{r['credit_hours']:,.0f}** credit hours · **{r['fill']:.0f}%** of seats filled")
+    if secs.empty:
+        st.info("The class list fills in after the next all-subjects collection.")
+        return
+    if "title" not in secs:
+        secs = secs.assign(title=None)
+    by = (secs.groupby("catalog", sort=False)
+          .agg(title=("title", "first"), sections=("class_nbr", "nunique"), enrolled=("enrolled", "sum"),
+               seats=("capacity", "sum")).reset_index())
+    by["filled"] = (by["enrolled"] / by["seats"].where(by["seats"] > 0) * 100).round(0)
+    by.insert(0, "course", r["subject"] + " " + by.pop("catalog").astype(str))
+    st.dataframe(by.rename(columns={"course": "Course", "title": "Title", "sections": "Sections",
+                                    "enrolled": "Enrolled", "seats": "Seats", "filled": "Filled (%)"}),
+                 hide_index=True, width="stretch")
+    st.markdown("**Every section**")
+    st.dataframe(secs.assign(course=r["subject"] + " " + secs["catalog"].astype(str))[
+        ["course", "section", "component", "meetings", "enrolled", "capacity"]].rename(
+        columns={"course": "Course", "section": "Section", "component": "Type", "meetings": "Meets",
+                 "enrolled": "Enrolled", "capacity": "Seats"}), hide_index=True, width="stretch")
+    if secs["title"].isna().all():
+        st.caption("Course titles appear after the next all-subjects collection.")
+
+
 @st.cache_data(ttl=300, show_spinner=False)
 def _last_check():
     """Time of the last successful hourly check (GitHub Actions), cached five minutes."""
@@ -575,7 +606,8 @@ with tabs[5]:
         st.caption("Click a column header to sort. Bars compare each subject with the largest one; seats filled is out "
                    "of 100%.")
         view = uo.sort_values("enrolled", ascending=False).assign(fill=lambda d: d["fill"] * 100)
-        st.dataframe(
+        st.caption("**Select a subject's row** to open its classes and their enrollment.")
+        picked = st.dataframe(
             view[["subject", "sections", "enrolled", "reg_share", "credit_hours", "ch_share", "fill"]],
             hide_index=True, width="stretch", height=420,
             column_config={
@@ -587,7 +619,10 @@ with tabs[5]:
                                                                 max_value=float(view["credit_hours"].max())),
                 "ch_share": st.column_config.NumberColumn("Share of university credit hours", format="%.1f%%"),
                 "fill": st.column_config.ProgressColumn("Seats filled", format="%.0f%%", min_value=0, max_value=100),
-            })
+            }, on_select="rerun", selection_mode="single-row", key="uni_subject_pick")
+        _rows = picked.selection.rows if picked is not None else []
+        if _rows:
+            _subject_dialog(term, view.iloc[_rows[0]])
         top = 15
         a, b = st.columns(2)
         with a:

@@ -88,13 +88,14 @@ def collect_shard(shard: int, shards: int, out: Path) -> int:
                         except Exception:
                             c.dismiss_message(page)
                     rows.append({"term": term, "subject": subject, "class_nbr": row["class_nbr"],
-                                 "catalog": row.get("catalog"), "section": row.get("section"),
+                                 "catalog": row.get("catalog"), "title": row.get("title"),
+                                 "section": row.get("section"),
                                  "component": row.get("component"), "meetings": row.get("meetings"),
                                  "units": row.get("units"),
                                  "enrolled": info.get("enrolled"), "capacity": info.get("capacity")})
                 print(f"  {subject}: {len(seen)} sections")
         browser.close()
-    pd.DataFrame(rows, columns=["term", "subject", "class_nbr", "catalog", "section", "component", "meetings",
+    pd.DataFrame(rows, columns=["term", "subject", "class_nbr", "catalog", "title", "section", "component", "meetings",
                                 "units", "enrolled", "capacity"]).to_csv(out, index=False)
     return 0
 
@@ -115,7 +116,7 @@ def combine(shard_dir: str) -> int:
     if "meetings" in df:
         (OUT_DIR / "sections").mkdir(exist_ok=True)
         for term, g in df.groupby("term"):
-            keep = [c for c in ["term", "subject", "catalog", "class_nbr", "section", "component", "meetings",
+            keep = [c for c in ["term", "subject", "catalog", "title", "class_nbr", "section", "component", "meetings",
                                 "units", "enrolled", "capacity"] if c in g]
             g[keep].sort_values(["subject", "catalog", "section"]).to_csv(
                 OUT_DIR / "sections" / f"{en.term_slug(term)}.csv", index=False)
