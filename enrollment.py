@@ -616,7 +616,7 @@ def load_university_sections(term: str) -> pd.DataFrame:
     return pd.read_csv(path, dtype={"class_nbr": str, "catalog": str, "section": str})
 
 
-def university_subjects(term: str) -> pd.DataFrame:
+def university_subjects(term: str, include_afise: bool = False) -> pd.DataFrame:
     """Every subject outside AFISE, PHIS and PHIT on the latest all-subjects collection day, with its
     share of the whole university's registrations and credit hours (the shares use the university
     total, AFISE included)."""
@@ -630,12 +630,13 @@ def university_subjects(term: str) -> pd.DataFrame:
     day = u["date"].max()
     u = u[u["date"] == day].copy()
     tot_e, tot_ch = u["enrolled"].sum(), u["credit_hours"].sum()
-    skip = set(config.SUBJECTS) | set(config.EXTRA_SUBJECTS)
+    skip = set(config.EXTRA_SUBJECTS) | (set() if include_afise else set(config.SUBJECTS))
     o = u[~u["subject"].isin(skip)].copy()
+    o["afise"] = o["subject"].isin(config.SUBJECTS)
     o["fill"] = o["enrolled"] / o["capacity"].where(o["capacity"] > 0)
     o["reg_share"] = o["enrolled"] / tot_e * 100 if tot_e else float("nan")
     o["ch_share"] = o["credit_hours"] / tot_ch * 100 if tot_ch else float("nan")
-    return o.sort_values("enrolled", ascending=False)[cols].reset_index(drop=True)
+    return o.sort_values("enrolled", ascending=False)[cols + (["afise"] if include_afise else [])].reset_index(drop=True)
 
 
 UNI_AFISE = "AFISE (all six subjects)"
@@ -672,6 +673,12 @@ def university_share(term: str, hist: pd.DataFrame) -> pd.DataFrame:
         mine = float(last["enrolled"].fillna(0).sum())
         uni_ch = float(g["credit_hours"].sum()) if "credit_hours" in g and g["credit_hours"].notna().any() else None
         my_ch = float(credit_hours(last).sum())
-        out.append({"date": str(day), "university": total, "afise": mine, "share": mine / total,
-                    "uni_ch": uni_ch, "afise_ch": my_ch, "ch_share": (my_ch / uni_ch) if uni_ch else None})
+        by_e = last.groupby("subject")["enrolled"].sum()
+        by_ch = credit_hours(last)
+        row = {"date": str(day), "university": total, "afise": mine, "share": mine / total,
+               "uni_ch": uni_ch, "afise_ch": my_ch, "ch_share": (my_ch / uni_ch) if uni_ch else None}
+        for subj in config.SUBJECTS:                 # per subject, so the page can total any selection
+            row[f"e_{subj}"] = float(by_e.get(subj, 0) or 0)
+            row[f"ch_{subj}"] = float(by_ch.get(subj, 0) or 0)
+        out.append(row)
     return pd.DataFrame(out)

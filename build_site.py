@@ -65,13 +65,13 @@ def section_records(snap: pd.DataFrame) -> list[dict]:
 
 def _uni_subjects(term):
     """Every subject outside AFISE, PHIS and PHIT, for the University enrollment tab."""
-    u = en.university_subjects(term)
+    u = en.university_subjects(term, include_afise=True)
     if u.empty:
         return None
     return {"date": str(u["date"].iloc[0]),
             "rows": [[r.subject, int(r.sections), int(r.enrolled), int(r.capacity), float(r.credit_hours),
                       None if pd.isna(r.fill) else round(float(r.fill) * 100, 1), round(float(r.reg_share), 2),
-                      round(float(r.ch_share), 2)] for r in u.itertuples()]}
+                      round(float(r.ch_share), 2), bool(r.afise)] for r in u.itertuples()]}
 
 
 def _write_ctx(term, latest, snap, hist):
@@ -105,10 +105,10 @@ def term_payload(term: str, info: dict) -> dict | None:
     usec = en.load_university_sections(term)
     if len(usec):
         ug, uorder = en.university_groups(usec)
-        timed = [[r.group, en.meeting_days(r.meetings), en.meeting_span(r.meetings)] for r in ug.itertuples()
+        timed = [[r.group, en.meeting_days(r.meetings), en.meeting_span(r.meetings), r.subject] for r in ug.itertuples()
                  if en.meeting_span(r.meetings) is not None]
         uni_sched = {"order": uorder, "rows": timed, "n_all": int(usec["class_nbr"].nunique()),
-                     "n_subjects": int(usec["subject"].nunique()), "afise": en.UNI_AFISE}
+                     "n_subjects": int(usec["subject"].nunique()), "afise": en.UNI_AFISE, "other": en.UNI_OTHER}
     # Every section of every subject, for the pop-up that opens when a subject is clicked
     uni_secs = {}
     for r in usec.itertuples():
@@ -160,7 +160,9 @@ def term_payload(term: str, info: dict) -> dict | None:
                           "afise": [_num(v) for v in share["afise"]], "share": [_num(v * 100) for v in share["share"]],
                           "subjects": int(last["subject"].nunique()), "sections": int(last["sections"].sum()),
                           "uni_ch": [_num(v) for v in share["uni_ch"]], "afise_ch": [_num(v) for v in share["afise_ch"]],
-                          "ch_share": [None if v is None or pd.isna(v) else _num(v * 100) for v in share["ch_share"]]}
+                          "ch_share": [None if v is None or pd.isna(v) else _num(v * 100) for v in share["ch_share"]],
+                          "e_by": {k: [_num(v) for v in share[f"e_{k}"]] for k in config.SUBJECTS if f"e_{k}" in share},
+                          "ch_by": {k: [_num(v) for v in share[f"ch_{k}"]] for k in config.SUBJECTS if f"ch_{k}" in share}}
     final = en.finals_path(term)
     if final.exists():
         f = pd.read_csv(final, dtype={"class_nbr": str, "section": str, "catalog": str})
@@ -256,6 +258,10 @@ PAGE = r"""<!doctype html>
   .msum { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0; color: var(--muted); } .msum b { color: var(--text); }
   .mt { max-height: none; } .mt td, .mt th { white-space: normal; } .mt th.n, .mt td.n { text-align: right; }
   tr.crs td { border-top: 1px solid #525252; } tr.secrow td { color: var(--muted); font-size: 13px; padding-top: 3px; padding-bottom: 3px; }
+  .kpi.hl { border: 1px solid #b28600; } .kpi.hl .v { color: #F1C21B; }
+  tr.afrow td { background: #2b2410; } .tag { font-size: 11px; background: #b28600; color: #161616; border-radius: 4px; padding: 1px 5px; margin-left: 6px; font-weight: 600; }
+  .bar.gold i { background: #F1C21B; }
+  .muted { color: var(--muted); font-size: 13px; }
   .bn { display:inline-block; min-width: 46px; text-align:right; }
   .bar i { display:block; height:100%; background: var(--blue); border-radius: 3px; }
   input[type=search] { background:#161616; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 10px; font:inherit; width: 260px; }
@@ -359,9 +365,18 @@ function table(pane, rows, columns) {
 }
 
 // ---------- data for the current choice ----------
+// The AFISE subjects currently selected with the buttons at the top, and a label for them
+const AFISE_CODES = ["ACCT", "BUIS", "ECON", "FINA", "INSS", "DANL"];
+function selAfise() { return AFISE_CODES.filter(s => state.subjects.includes(s)); }
+function afiseLabel(sel) { return sel.length === AFISE_CODES.length ? "AFISE" : `AFISE (${sel.join(", ") || "none"})`; }
+
 // Pop-up with one subject's classes (University enrollment tab)
-function subjectModal(t, subj, sum) {
-  const secs = (t.uni_secs || {})[subj] || [];
+function afiseSecs(t, subj) {
+  // AFISE sections from the hourly collection, in the pop-up's row format, with instructor and status
+  return t.sections.filter(x => x.s === subj).map(x => [x.cat, x.t, x.sec, [x.ins2, x.st].filter(Boolean).join(" · "), x.m, x.e, x.cap]);
+}
+function subjectModal(t, subj, sum, own) {
+  const secs = own || (t.uni_secs || {})[subj] || [];
   document.querySelector(".modal-bg")?.remove();
   const bg = h("div", {class: "modal-bg"}), m = h("div", {class: "modal", role: "dialog", "aria-modal": "true"});
   bg.appendChild(m); document.body.appendChild(bg);
@@ -445,24 +460,30 @@ const RENDER = {
     add(p, "h2", "AFISE within the whole university");
     if (!t.uni) add(p, "p", "University-wide registrations are collected every hour; they will appear here after the first collection for this semester.", "cap");
     else {
-      const u = t.uni, k = u.dates.length - 1;
+      const u = t.uni, k = u.dates.length - 1, sel = selAfise(), lab = afiseLabel(sel), all6 = sel.length === AFISE_CODES.length;
+      // AFISE totals follow the subject selection: only the selected subjects count as AFISE here
+      const pick = (by, whole) => by && sel.every(s => by[s]) ? u.dates.map((_, i) => sum(sel.map(s => by[s][i] || 0))) : whole;
+      const ae = all6 ? u.afise : pick(u.e_by, u.afise), ach = all6 ? u.afise_ch : pick(u.ch_by, u.afise_ch);
+      const sh = u.dates.map((_, i) => u.university[i] ? ae[i] / u.university[i] * 100 : null);
+      const chs = u.uni_ch ? u.dates.map((_, i) => u.uni_ch[i] && ach[i] != null ? ach[i] / u.uni_ch[i] * 100 : null) : null;
       const kp = add(p, "div", "", "kpis");
       kp.innerHTML = [["University registrations", fmt(u.university[k]), `${u.subjects} subjects, ${fmt(u.sections)} sections, ${u.dates[k]}`],
-        ["AFISE registrations", fmt(u.afise[k]), "ACCT, BUIS, ECON, FINA, INSS, DANL"],
-        ["AFISE share", u.share[k].toFixed(1) + "%", "of all registrations at Bowie State"]]
-        .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join("");
-      hbar(box(p), ["AFISE", "Rest of the university"], [u.afise[k], u.university[k] - u.afise[k]], {colors: [C.blue, "#6f6f6f"], xLabel: "Registrations", rowHeight: 34});
+        [`${lab} registrations`, fmt(ae[k]), sel.join(", ") || "no AFISE subject selected"],
+        [`${lab} share`, sh[k].toFixed(1) + "%", "of all registrations at Bowie State"]]
+        .map(([l, v, d], i) => `<div class="kpi${i ? " hl" : ""}"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join("");
+      hbar(box(p), [lab, "Rest of the university"], [ae[k], u.university[k] - ae[k]], {colors: [C.gold, "#6f6f6f"], xLabel: "Registrations", rowHeight: 34});
       if (u.uni_ch && u.uni_ch[k] != null) {
         const kc = add(p, "div", "", "kpis");
         kc.innerHTML = [["University credit hours", fmt(u.uni_ch[k]), "seats taken x course units, all subjects"],
-          ["AFISE credit hours", fmt(u.afise_ch[k]), "ACCT, BUIS, ECON, FINA, INSS, DANL"],
-          ["AFISE share of credit hours", u.ch_share[k].toFixed(1) + "%", "of all credit hours at Bowie State"]]
-          .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join("");
-        hbar(box(p), ["AFISE", "Rest of the university"], [u.afise_ch[k], u.uni_ch[k] - u.afise_ch[k]], {colors: [C.blue, "#6f6f6f"], xLabel: "Student credit hours", rowHeight: 34});
+          [`${lab} credit hours`, fmt(ach[k]), sel.join(", ") || "no AFISE subject selected"],
+          [`${lab} share of credit hours`, chs[k].toFixed(1) + "%", "of all credit hours at Bowie State"]]
+          .map(([l, v, d], i) => `<div class="kpi${i ? " hl" : ""}"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join("");
+        hbar(box(p), [lab, "Rest of the university"], [ach[k], u.uni_ch[k] - ach[k]], {colors: [C.gold, "#6f6f6f"], xLabel: "Student credit hours", rowHeight: 34});
       }
-      if (u.dates.length >= 2) line(box(p), u.dates, [{label: "Share of registrations", color: C.blue, values: u.share},
-        ...(u.ch_share && u.ch_share.some(v => v != null) ? [{label: "Share of credit hours", color: C.magenta, values: u.ch_share}] : [])],
-        {yLabel: "AFISE share of the university", fmt: ".1f", suffix: "%", height: 260});
+      if (u.dates.length >= 2) line(box(p), u.dates, [{label: "Share of registrations", color: C.gold, values: sh},
+        ...(chs && chs.some(v => v != null) ? [{label: "Share of credit hours", color: C.magenta, values: chs}] : [])],
+        {yLabel: `${lab} share of the university`, fmt: ".1f", suffix: "%", height: 260});
+      if (!all6) add(p, "p", `Only the selected subjects (${sel.join(", ")}) count as AFISE above; the other AFISE subjects count toward the rest of the university. Choose subjects with the buttons at the top.`, "cap");
       add(p, "p", "University registrations count every seat taken in every section in the class search, the same measure as the AFISE numbers. They are collected separately and never added to AFISE totals; PHIS and PHIT count toward the university, not AFISE.", "cap");
     }
     const [a, b] = cols2(p);
@@ -474,6 +495,21 @@ const RENDER = {
     add(d, "h2", "Sections by status");
     const sts = ["Open", "Wait List", "Closed"].filter(st => secs.some(s => s.st === st));
     heat(box(d), subj.map(r => r.s), sts, subj.map(r => sts.map(st => secs.filter(s => s.s === r.s && s.st === st).length)), {fmt: ".0f", legend: "Sections", color: C.purple, rowHeight: 34});
+    // Every selected AFISE subject in one table; click one for its classes
+    add(p, "h2", "Every AFISE subject at a glance");
+    add(p, "p", "<b>Click a subject</b> to see its classes, sections, instructors and enrollment. Shares are of every registration and credit hour at Bowie State on the latest university collection.", "cap");
+    const uk = t.uni ? t.uni.dates.length - 1 : -1, uT = uk >= 0 ? t.uni.university[uk] : null, uC = uk >= 0 && t.uni.uni_ch ? t.uni.uni_ch[uk] : null;
+    const ar = subj.map(r => ({...r, ch: Math.round(r.ch), rs: uT ? r.enrolled / uT * 100 : null, cs: uC ? r.ch / uC * 100 : null}));
+    const mE = Math.max(...ar.map(r => r.enrolled), 1), mC = Math.max(...ar.map(r => r.ch), 1);
+    const bar = (v, m, txt) => `<span class="bar"><i style="width:${Math.round((v || 0) / m * 100)}%"></i></span><span class="bn">${txt}</span>`;
+    const tw = h("div", {class: "tbl"}); p.appendChild(tw);
+    tw.innerHTML = `<table class="ut"><thead><tr><th class="t">Subject</th><th class="n">Courses</th><th class="n">Sections</th><th class="b">Registrations (share of the university)</th><th class="b">Credit hours (share of the university)</th><th class="b">Seats filled</th></tr></thead><tbody>` +
+      ar.map(r => `<tr data-s="${esc(r.s)}" title="Click to see ${esc(r.s)}'s classes"><td class="t"><a class="subj">${esc(r.s)}</a> <span class="muted">${esc(DATA.subjects[r.s] || "")}</span></td><td class="n">${r.courses}</td><td class="n">${r.sections}</td>` +
+        `<td class="b">${bar(r.enrolled, mE, fmt(r.enrolled))}<span class="sh">${r.rs == null ? "" : r.rs.toFixed(1) + "%"}</span></td>` +
+        `<td class="b">${bar(r.ch, mC, fmt(r.ch))}<span class="sh">${r.cs == null ? "" : r.cs.toFixed(1) + "%"}</span></td>` +
+        `<td class="b">${r.fill == null ? "" : bar(r.fill * 100, 100, Math.round(r.fill * 100) + "%")}</td></tr>`).join("") + "</tbody></table>";
+    tw.querySelectorAll("tbody tr").forEach(tr => tr.onclick = () => { const r = ar.find(x => x.s === tr.dataset.s);
+      subjectModal(t, r.s, {sec: r.sections, e: r.enrolled, rs: r.rs || 0, ch: r.ch, f: r.fill == null ? null : r.fill * 100}, afiseSecs(t, r.s)); });
   },
   "Growth"(p) {
     const t = T(), subs = state.subjects.filter(s => t.subj[s]);
@@ -578,14 +614,20 @@ const RENDER = {
   "University schedule"(p) {
     const t = T(), u = t.uni_sched;
     if (!u) { add(p, "div", `University meeting times for ${t.name} fill in after the next all-subjects collection (it runs every hour and takes a while to read every subject).`, "note"); return; }
-    const rows = u.rows, nTimed = rows.length, nAf = rows.filter(r => r[0] === u.afise).length;
+    // Only the selected AFISE subjects count as AFISE; the others join "All other subjects"
+    const sel = selAfise(), lab = afiseLabel(sel);
+    const rows = u.rows.map(r => AFISE_CODES.includes(r[3]) ? [sel.includes(r[3]) ? lab : u.other, r[1], r[2], r[3]] : r);
+    u.order = u.order.map(o => o === u.afise || o.startsWith("AFISE") ? lab : o);
+    if (sel.length < AFISE_CODES.length && !u.order.includes(u.other)) u.order.push(u.other);
+    u.afise = lab;
+    const nTimed = rows.length, nAf = rows.filter(r => r[0] === lab).length;
     const k = add(p, "div", "", "kpis");
-    k.innerHTML = [["University sections", fmt(u.n_all), `${u.n_subjects} subjects`], ["With set meeting times", fmt(nTimed), `${fmt(u.n_all - nTimed)} online or to be announced`], ["AFISE share of timed sections", (nAf / Math.max(nTimed, 1) * 100).toFixed(1) + "%", `${nAf} AFISE sections`]]
+    k.innerHTML = [["University sections", fmt(u.n_all), `${u.n_subjects} subjects`], ["With set meeting times", fmt(nTimed), `${fmt(u.n_all - nTimed)} online or to be announced`], [`${lab} share of timed sections`, (nAf / Math.max(nTimed, 1) * 100).toFixed(1) + "%", `${nAf} sections in ${sel.join(", ") || "no subject"}`]]
       .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
     const grid = (keys, keyOf, day) => keys.map(key => DATA.hours.map(h => sum(rows.flatMap(x => x[1].filter(d => !day || d === day)
       .map(d => (keyOf(x, d) === key && x[2][0] < (h + 1) * 60 && x[2][1] > h * 60) ? 1 : 0)))));
     add(p, "h2", "When each subject has classes in session");
-    add(p, "p", "Every subject at Bowie State. AFISE (ACCT, BUIS, DANL, ECON, FINA and INSS) is one row; the 15 other subjects with the most timed sections have their own rows and the rest are grouped. Each meeting day counts once, so a Mon/Wed/Fri class adds three across the week. This view is for planning only; the Schedule tab keeps the AFISE detail.", "cap");
+    add(p, "p", "Every subject at Bowie State. The selected AFISE subjects are one row (choose them with the buttons at the top); the 15 other subjects with the most timed sections have their own rows and the rest are grouped. Each meeting day counts once, so a Mon/Wed/Fri class adds three across the week. This view is for planning only; the Schedule tab keeps the AFISE detail.", "cap");
     const days = DATA.weekdays.filter(d => rows.some(x => x[1].includes(d)));
     const pick = add(p, "div", "", "cap");
     pick.innerHTML = "Day " + ["All weekdays", ...days].map(d => `<label style="margin-right:10px"><input type="radio" name="uday" value="${d}" ${(state.uday || "All weekdays") === d ? "checked" : ""}> ${d}</label>`).join("");
@@ -602,37 +644,49 @@ const RENDER = {
     add(p, "p", "The whole university: sections in session by day and hour.", "cap");
     const dv = grid(days, (x, d) => d, null), dk = DATA.hours.map((_, i) => dv.some(r => r[i] > 0));
     heat(box(p), days, DATA.hour_labels.filter((_, i) => dk[i]), dv.map(r => r.filter((_, i) => dk[i])), {legend: "Sections in session", color: C.purple, rowHeight: 34});
-    add(p, "h2", "AFISE's share of the classes in session, by hour");
+    add(p, "h2", `${lab}'s share of the classes in session, by hour`);
     add(p, "p", "Of all university sections meeting in each hour across the week, the percent that are AFISE. Hours where AFISE's share is low but the university is busy are where AFISE students are most likely to have classes in other subjects.", "cap");
     const tot = grid(["all"], () => "all", null)[0], af = grid([u.afise], x => x[0], null)[0];
     const hk = DATA.hours.map((_, i) => tot[i] > 0);
-    heat(box(p), ["AFISE share (%)"], DATA.hour_labels.filter((_, i) => hk[i]), [af.map((v, i) => +(v / Math.max(tot[i], 1) * 100).toFixed(1)).filter((_, i) => hk[i])], {legend: "AFISE share of sections in session (%)", color: C.gold, rowHeight: 34});
+    heat(box(p), [`${lab} share (%)`], DATA.hour_labels.filter((_, i) => hk[i]), [af.map((v, i) => +(v / Math.max(tot[i], 1) * 100).toFixed(1)).filter((_, i) => hk[i])], {legend: `${lab} share of sections in session (%)`, color: C.gold, rowHeight: 34});
     add(p, "p", "University sections in session across the week: " + DATA.hour_labels.map((l, i) => hk[i] ? `${l} ${tot[i]}` : "").filter(Boolean).join(" · ") + ".", "cap");
   },
   "University enrollment"(p) {
     const t = T(), u = t.uni_subj;
     if (!u) { add(p, "div", `University enrollment by subject for ${t.name} fills in after the next all-subjects collection.`, "note"); return; }
-    const R = u.rows, col = i => R.map(r => r[i]), S = a => a.reduce((x, y) => x + (y || 0), 0);
-    add(p, "p", `Every subject at Bowie State except AFISE (ACCT, BUIS, DANL, ECON, FINA, INSS) and PHIS/PHIT, from the all-subjects collection on ${u.date}. Shares are of the whole university's registrations and credit hours, AFISE included, so these subjects add up to less than 100%.`, "cap");
-    const k = add(p, "div", "", "kpis"), reg = S(col(2)), cap = S(col(3));
-    k.innerHTML = [["Subjects", R.length, ""], ["Registrations", fmt(reg), S(col(6)).toFixed(1) + "% of the university"], ["Credit hours", fmt(Math.round(S(col(4)))), S(col(7)).toFixed(1) + "% of the university"], ["Seats filled", Math.round(reg / Math.max(cap, 1) * 100) + "%", fmt(S(col(1))) + " sections"]]
+    const S = a => a.reduce((x, y) => x + (y || 0), 0), sel = selAfise(), lab = afiseLabel(sel);
+    const all = u.rows.map(r => ({s: r[0], sec: r[1], e: r[2], cap: r[3], ch: Math.round(r[4]), f: r[5], rs: r[6], cs: r[7], af: !!r[8]}));
+    const others = all.filter(r => !r.af), mine = all.filter(r => r.af && sel.includes(r.s));
+    const rows = others.concat(mine);
+    add(p, "p", `Every subject at Bowie State except PHIS/PHIT, from the all-subjects collection on ${u.date}. The AFISE subjects you select at the top (${sel.join(", ") || "none"}) are listed too, highlighted in gold. Shares are of the whole university's registrations and credit hours, so the subjects shown add up to less than 100%. AFISE numbers here come from the same all-subjects collection, so they can differ slightly from the hourly AFISE count.`, "cap");
+    const reg = S(others.map(r => r.e)), cap = S(others.map(r => r.cap));
+    const k = add(p, "div", "", "kpis");
+    k.innerHTML = [["Other subjects", others.length, "outside AFISE, PHIS and PHIT"],
+      ["Their registrations", fmt(reg), S(others.map(r => r.rs)).toFixed(1) + "% of the university"],
+      ["Their credit hours", fmt(S(others.map(r => r.ch))), S(others.map(r => r.cs)).toFixed(1) + "% of the university"],
+      ["Their seats filled", Math.round(reg / Math.max(cap, 1) * 100) + "%", fmt(S(others.map(r => r.sec))) + " sections"]]
       .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
-    // Quick takeaways in one line each
-    const rows = R.map(r => ({s: r[0], sec: r[1], e: r[2], cap: r[3], ch: Math.round(r[4]), f: r[5], rs: r[6], cs: r[7]}));
-    const byE = rows.slice().sort((a, b) => b.e - a.e), top5 = byE.slice(0, 5), top5Share = S(top5.map(r => r.e)) / Math.max(reg, 1) * 100;
-    const sized = rows.filter(r => r.sec >= 5 && r.f != null), full = sized.slice().sort((a, b) => b.f - a.f), half = Math.ceil(rows.length / 2);
+    if (mine.length) {
+      const k2 = add(p, "div", "", "kpis"), me = S(mine.map(r => r.e)), mc = S(mine.map(r => r.cap));
+      k2.innerHTML = [[`${lab} registrations`, fmt(me), S(mine.map(r => r.rs)).toFixed(1) + "% of the university"],
+        [`${lab} credit hours`, fmt(S(mine.map(r => r.ch))), S(mine.map(r => r.cs)).toFixed(1) + "% of the university"],
+        [`${lab} seats filled`, Math.round(me / Math.max(mc, 1) * 100) + "%", fmt(S(mine.map(r => r.sec))) + " sections"]]
+        .map(([l, v, d]) => `<div class="kpi hl"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+    }
+    const byE = others.slice().sort((a, b) => b.e - a.e), top5 = byE.slice(0, 5), top5Share = S(top5.map(r => r.e)) / Math.max(reg, 1) * 100;
+    const full = others.filter(r => r.sec >= 5 && r.f != null).sort((a, b) => b.f - a.f);
     const n50 = (() => { let c = 0, n = 0; for (const r of byE) { c += r.e; n++; if (c >= reg / 2) break; } return n; })();
+    const rankOf = s => rows.slice().sort((a, b) => b.e - a.e).findIndex(r => r.s === s) + 1;
     const ins = add(p, "div", "", "insight");
-    ins.innerHTML = `<b>Largest:</b> ${top5.map(r => `${esc(r.s)} (${fmt(r.e)})`).join(", ")}; these five hold ${top5Share.toFixed(0)}% of the registrations here, and ${n50} of ${rows.length} subjects hold half.` +
-      (full.length ? `<br><b>Fullest</b> (5+ sections): ${full.slice(0, 3).map(r => `${esc(r.s)} ${Math.round(r.f)}%`).join(", ")}. <b>Most empty seats:</b> ${full.slice(-3).reverse().map(r => `${esc(r.s)} ${Math.round(r.f)}%`).join(", ")}.` : "");
-    // Every subject in one sortable table with bars, instead of five long charts
+    ins.innerHTML = `<b>Largest:</b> ${top5.map(r => `${esc(r.s)} (${fmt(r.e)})`).join(", ")}; these five hold ${top5Share.toFixed(0)}% of the other subjects' registrations, and ${n50} of ${others.length} subjects hold half.` +
+      (full.length ? `<br><b>Fullest</b> (5+ sections): ${full.slice(0, 3).map(r => `${esc(r.s)} ${Math.round(r.f)}%`).join(", ")}. <b>Most empty seats:</b> ${full.slice(-3).reverse().map(r => `${esc(r.s)} ${Math.round(r.f)}%`).join(", ")}.` : "") +
+      (mine.length ? `<br><b>${esc(lab)}:</b> ${mine.slice().sort((a, b) => b.e - a.e).map(r => `${esc(r.s)} ranks #${rankOf(r.s)} of ${rows.length} with ${fmt(r.e)} (${r.rs.toFixed(1)}%)`).join("; ")}.` : "");
     add(p, "h2", "Every subject at a glance");
     add(p, "p", "<b>Click a subject</b> to see its classes and their enrollment. Click a column heading to sort (click again to reverse). Bars compare each subject with the largest one; the seats-filled bar is out of 100%. Type in the box to find a subject.", "cap");
     const q = h("input", {type: "search", placeholder: "Find a subject, e.g. BIOL"}); p.appendChild(q);
     const maxE = Math.max(...rows.map(r => r.e), 1), maxC = Math.max(...rows.map(r => r.ch), 1);
-    const barN = (v, m, txt) => `<span class="bar"><i style="width:${Math.round((v || 0) / m * 100)}%"></i></span><span class="bn">${txt}</span>`;
+    const barN = (v, m, txt, gold) => `<span class="bar${gold ? " gold" : ""}"><i style="width:${Math.round((v || 0) / m * 100)}%"></i></span><span class="bn">${txt}</span>`;
     const wrap = h("div", {class: "tbl", style: "margin-top:8px"}); p.appendChild(wrap);
-    // [key, heading, kind]: "t" text, "n" number, "b" number with a bar. Headings wrap so each one sits over its own column.
     const cols = [["s", "Subject", "t"], ["sec", "Sections", "n"], ["e", "Registrations (share of the university)", "b"],
                   ["ch", "Credit hours (share of the university)", "b"], ["f", "Seats filled", "b"]];
     let sortK = "e", asc = false;
@@ -641,22 +695,25 @@ const RENDER = {
       const rs = rows.filter(r => !qq || r.s.toLowerCase().includes(qq)).sort((a, b) => { const x = a[sortK], y = b[sortK];
         const d = (x == null) - (y == null) || (typeof x === "number" ? x - y : String(x).localeCompare(String(y))); return asc ? d : -d; });
       wrap.innerHTML = `<table class="ut"><thead><tr>${cols.map(([k, l, kind]) => `<th data-k="${k}" class="${kind}">${l}${sortK === k ? (asc ? " ▲" : " ▼") : ""}</th>`).join("")}</tr></thead><tbody>` +
-        rs.map(r => `<tr data-s="${esc(r.s)}" title="Click to see ${esc(r.s)}'s classes"><td class="t"><a class="subj">${esc(r.s)}</a></td><td class="n">${r.sec}</td>` +
-          `<td class="b">${barN(r.e, maxE, fmt(r.e))}<span class="sh">${r.rs.toFixed(1)}%</span></td>` +
-          `<td class="b">${barN(r.ch, maxC, fmt(r.ch))}<span class="sh">${r.cs.toFixed(1)}%</span></td>` +
-          `<td class="b">${r.f == null ? "" : barN(r.f, 100, Math.round(r.f) + "%")}</td></tr>`).join("") + "</tbody></table>";
+        rs.map(r => `<tr data-s="${esc(r.s)}" class="${r.af ? "afrow" : ""}" title="Click to see ${esc(r.s)}'s classes"><td class="t"><a class="subj">${esc(r.s)}</a>${r.af ? '<span class="tag">AFISE</span>' : ""}</td><td class="n">${r.sec}</td>` +
+          `<td class="b">${barN(r.e, maxE, fmt(r.e), r.af)}<span class="sh">${r.rs.toFixed(1)}%</span></td>` +
+          `<td class="b">${barN(r.ch, maxC, fmt(r.ch), r.af)}<span class="sh">${r.cs.toFixed(1)}%</span></td>` +
+          `<td class="b">${r.f == null ? "" : barN(r.f, 100, Math.round(r.f) + "%", r.af)}</td></tr>`).join("") + "</tbody></table>";
       wrap.querySelectorAll("th").forEach(th => th.onclick = () => { const kk = th.dataset.k; asc = sortK === kk ? !asc : kk === "s"; sortK = kk; draw(); });
-      wrap.querySelectorAll("tbody tr").forEach(tr => tr.onclick = () => subjectModal(t, tr.dataset.s, rows.find(r => r.s === tr.dataset.s)));
+      wrap.querySelectorAll("tbody tr").forEach(tr => tr.onclick = () => { const r = rows.find(x => x.s === tr.dataset.s);
+        subjectModal(t, r.s, r, r.af ? afiseSecs(t, r.s) : null); });
     };
     q.oninput = draw; draw();
-    // Two short charts side by side for the picture at a glance
+    // Two short charts side by side; the selected AFISE subjects are always included and drawn in gold
     const [a, b] = cols2(p), top = 15;
-    add(a, "h2", `Top ${top} subjects by registrations`); add(a, "p", "Label: share of all university registrations.", "cap");
-    hbar(box(a), byE.slice(0, top).map(r => `${r.s} (${r.rs.toFixed(1)}%)`), byE.slice(0, top).map(r => r.e), {xLabel: "Registrations", rowHeight: 20});
-    const byC = rows.slice().sort((x, y) => y.ch - x.ch);
-    add(b, "h2", `Top ${top} subjects by credit hours`); add(b, "p", "Label: share of all university credit hours.", "cap");
-    hbar(box(b), byC.slice(0, top).map(r => `${r.s} (${r.cs.toFixed(1)}%)`), byC.slice(0, top).map(r => r.ch), {xLabel: "Credit hours", rowHeight: 20});
-    add(p, "p", `All ${rows.length} subjects, with every measure, are in the table above.`, "cap");
+    const topWith = key => { const srt = rows.slice().sort((x, y) => y[key] - x[key]), out = srt.slice(0, top);
+      mine.forEach(m => { if (!out.includes(m)) out.push(m); }); return out.sort((x, y) => y[key] - x[key]); };
+    const tE = topWith("e"), tC = topWith("ch");
+    add(a, "h2", `Top ${top} subjects by registrations`); add(a, "p", `Label: share of all university registrations.${mine.length ? " Gold: the selected AFISE subjects (always shown)." : ""}`, "cap");
+    hbar(box(a), tE.map(r => `${r.s} (${r.rs.toFixed(1)}%)`), tE.map(r => r.e), {xLabel: "Registrations", rowHeight: 20, colors: tE.map(r => r.af ? C.gold : C.blue)});
+    add(b, "h2", `Top ${top} subjects by credit hours`); add(b, "p", `Label: share of all university credit hours.${mine.length ? " Gold: the selected AFISE subjects (always shown)." : ""}`, "cap");
+    hbar(box(b), tC.map(r => `${r.s} (${r.cs.toFixed(1)}%)`), tC.map(r => r.ch), {xLabel: "Credit hours", rowHeight: 20, colors: tC.map(r => r.af ? C.gold : C.blue)});
+    add(p, "p", `All ${rows.length} subjects shown, with every measure, are in the table above.`, "cap");
   },
   "Rooms"(p) {
     const t = T(), secs = afiseSections(t);
