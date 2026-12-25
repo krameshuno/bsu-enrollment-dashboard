@@ -174,7 +174,7 @@ def insight() -> str:
 
 st.info(insight())
 
-tabs = st.tabs(["Overview", "Growth", "Courses", "Schedule", "University schedule", "Rooms", "Changes", "All sections",
+tabs = st.tabs(["Overview", "Growth", "Courses", "Schedule", "University schedule", "University enrollment", "Rooms", "Changes", "All sections",
                 "Compare semesters", "PHIS & PHIT", "Faculty", "Data health"])
 upto = en.daily_last(hist[hist["date"] <= as_of])
 n_days = upto["date"].nunique()
@@ -520,9 +520,58 @@ with tabs[4]:
                        " · ".join(f"{h} {int(tot[h])}" for h in keep_h) + ".")
 
 # ---------------------------------------------------------------------------
-# Rooms: which buildings and rooms are used, and when
+# University enrollment: every other subject at Bowie State (AFISE, PHIS and PHIT left out)
 # ---------------------------------------------------------------------------
 with tabs[5]:
+    uo = en.university_subjects(term)
+    if uo.empty:
+        st.info(f"University enrollment by subject for {term} fills in after the next all-subjects collection.")
+    else:
+        st.caption(f"Every subject at Bowie State except AFISE (ACCT, BUIS, DANL, ECON, FINA, INSS) and PHIS/PHIT, "
+                   f"from the all-subjects collection on {uo['date'].iloc[0]}. Shares are of the whole university's "
+                   "registrations and credit hours, AFISE included, so these subjects add up to less than 100%.")
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("Subjects", f"{len(uo)}")
+        c2.metric("Registrations", f"{int(uo['enrolled'].sum()):,}", f"{uo['reg_share'].sum():.1f}% of the university",
+                  delta_color="off")
+        c3.metric("Credit hours", f"{uo['credit_hours'].sum():,.0f}", f"{uo['ch_share'].sum():.1f}% of the university",
+                  delta_color="off")
+        c4.metric("Seats filled", f"{uo['enrolled'].sum() / max(uo['capacity'].sum(), 1) * 100:.0f}%",
+                  f"{int(uo['sections'].sum()):,} sections", delta_color="off")
+        rh = 18
+        a, b = st.columns(2)
+        with a:
+            st.subheader("Registrations by subject")
+            d3c.hbar_chart(list(uo["subject"]), uo["enrolled"], fmt=",.0f", signed=False, x_label="Registrations",
+                           row_height=rh)
+        with b:
+            st.subheader("Share of seats filled by subject")
+            d3c.hbar_chart(list(uo["subject"]), uo["fill"] * 100, fmt=".0f", suffix="%", signed=False,
+                           x_label="Seats filled", row_height=rh)
+        a, b = st.columns(2)
+        with a:
+            st.subheader("Student credit hours by subject")
+            st.caption("Seats taken times course units.")
+            d3c.hbar_chart(list(uo["subject"]), uo["credit_hours"], fmt=",.0f", signed=False, x_label="Credit hours",
+                           row_height=rh)
+        with b:
+            st.subheader("Share of university registrations")
+            st.caption("Each subject's registrations as a percent of every registration at Bowie State.")
+            d3c.hbar_chart(list(uo["subject"]), uo["reg_share"], fmt=".1f", suffix="%", signed=False,
+                           x_label="Share of registrations", row_height=rh)
+        st.subheader("Share of university credit hours")
+        st.caption("Each subject's credit hours as a percent of all credit hours at Bowie State.")
+        d3c.hbar_chart(list(uo["subject"]), uo["ch_share"], fmt=".1f", suffix="%", signed=False,
+                       x_label="Share of credit hours", row_height=rh)
+        st.dataframe(uo.rename(columns={"subject": "Subject", "sections": "Sections", "enrolled": "Registrations",
+                                        "capacity": "Seats", "credit_hours": "Credit hours", "fill": "Fill",
+                                        "reg_share": "Share of registrations (%)", "ch_share": "Share of credit hours (%)"})
+                     .drop(columns=["date"]).round(3), hide_index=True, width="stretch")
+
+# ---------------------------------------------------------------------------
+# Rooms: which buildings and rooms are used, and when
+# ---------------------------------------------------------------------------
+with tabs[6]:
     if snap["building"].isna().all():
         st.info("Rooms are read from each class's details starting with the next collection "
                 "(every morning and night). This view fills in then.")
@@ -612,7 +661,7 @@ with tabs[5]:
 # ---------------------------------------------------------------------------
 # Changes
 # ---------------------------------------------------------------------------
-with tabs[6]:
+with tabs[7]:
     if not prev_day:
         st.info("Changes appear after the second collection.")
     else:
@@ -647,7 +696,7 @@ with tabs[6]:
 # ---------------------------------------------------------------------------
 # All sections
 # ---------------------------------------------------------------------------
-with tabs[7]:
+with tabs[8]:
     table = snap.copy()
     table["Fill"] = table["enrolled"] / table["capacity"].where(table["capacity"] > 0)
     for label, base in (("Change (day)", prev if prev_day else None), ("Change (week)", week)):
@@ -668,7 +717,7 @@ with tabs[7]:
 # ---------------------------------------------------------------------------
 # Compare semesters
 # ---------------------------------------------------------------------------
-with tabs[8]:
+with tabs[9]:
     st.subheader("Registrations by subject in each semester")
     st.caption("A registration is one seat taken in one section, so a student taking three of these courses "
                "counts three times. The public class search does not show how many distinct students there "
@@ -740,7 +789,7 @@ with tabs[8]:
 # ---------------------------------------------------------------------------
 # PHIS and PHIT: shown on their own, never added to the AFISE numbers
 # ---------------------------------------------------------------------------
-with tabs[9]:
+with tabs[10]:
     xall = en.extra(hist_all)
     xsnap = en.snapshot(xall, as_of) if len(xall) and as_of in set(xall["date"]) else (en.snapshot(xall) if len(xall) else xall)
     st.caption("Public Health Informatics (PHIS) and Public Health Informatics and Technology (PHIT). "
@@ -780,7 +829,7 @@ with tabs[9]:
 # ---------------------------------------------------------------------------
 # One faculty member's classes (all subjects, PHIS and PHIT included)
 # ---------------------------------------------------------------------------
-with tabs[10]:
+with tabs[11]:
     all_snap = en.snapshot(hist_all, as_of) if as_of in set(hist_all["date"]) else en.snapshot(hist_all)
     # Only the subjects picked above; PHIS and PHIT are included while every AFISE subject is picked.
     _keep = set(subjects) | (set(config.EXTRA_SUBJECTS) if set(config.SUBJECTS) <= set(subjects) else set())
@@ -859,7 +908,7 @@ with tabs[10]:
 # ---------------------------------------------------------------------------
 # Data health
 # ---------------------------------------------------------------------------
-with tabs[11]:
+with tabs[12]:
     st.subheader("Collection status")
     st.caption("Classes are read from Bowie State's class search every morning and night; a failed "
                "collection keeps the last good data and is retried two hours later.")

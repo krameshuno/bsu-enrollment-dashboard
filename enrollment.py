@@ -616,6 +616,28 @@ def load_university_sections(term: str) -> pd.DataFrame:
     return pd.read_csv(path, dtype={"class_nbr": str, "catalog": str, "section": str})
 
 
+def university_subjects(term: str) -> pd.DataFrame:
+    """Every subject outside AFISE, PHIS and PHIT on the latest all-subjects collection day, with its
+    share of the whole university's registrations and credit hours (the shares use the university
+    total, AFISE included)."""
+    path = config.DATA_DIR / "university" / f"{term_slug(term)}.csv"
+    cols = ["subject", "sections", "enrolled", "capacity", "credit_hours", "fill", "reg_share", "ch_share", "date"]
+    if not path.exists():
+        return pd.DataFrame(columns=cols)
+    u = pd.read_csv(path)
+    if u.empty:
+        return pd.DataFrame(columns=cols)
+    day = u["date"].max()
+    u = u[u["date"] == day].copy()
+    tot_e, tot_ch = u["enrolled"].sum(), u["credit_hours"].sum()
+    skip = set(config.SUBJECTS) | set(config.EXTRA_SUBJECTS)
+    o = u[~u["subject"].isin(skip)].copy()
+    o["fill"] = o["enrolled"] / o["capacity"].where(o["capacity"] > 0)
+    o["reg_share"] = o["enrolled"] / tot_e * 100 if tot_e else float("nan")
+    o["ch_share"] = o["credit_hours"] / tot_ch * 100 if tot_ch else float("nan")
+    return o.sort_values("enrolled", ascending=False)[cols].reset_index(drop=True)
+
+
 UNI_AFISE = "AFISE (all six subjects)"
 UNI_OTHER = "All other subjects"
 

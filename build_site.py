@@ -63,6 +63,17 @@ def section_records(snap: pd.DataFrame) -> list[dict]:
     return out
 
 
+def _uni_subjects(term):
+    """Every subject outside AFISE, PHIS and PHIT, for the University enrollment tab."""
+    u = en.university_subjects(term)
+    if u.empty:
+        return None
+    return {"date": str(u["date"].iloc[0]),
+            "rows": [[r.subject, int(r.sections), int(r.enrolled), int(r.capacity), float(r.credit_hours),
+                      None if pd.isna(r.fill) else round(float(r.fill) * 100, 1), round(float(r.reg_share), 2),
+                      round(float(r.ch_share), 2)] for r in u.itertuples()]}
+
+
 def _write_ctx(term, latest, snap, hist):
     """Save the chat's data context for this semester (fetched by the page only when someone asks)."""
     import assistant
@@ -119,6 +130,7 @@ def term_payload(term: str, info: dict) -> dict | None:
     fac_names = en.faculty_names(snap)
     payload = {
         "uni_sched": uni_sched,
+        "uni_subj": _uni_subjects(term),
         "name": term, "slug": en.term_slug(term), "info": {k: _clean(v) for k, v in info.items()},
         "latest": latest, "prev": prev, "week": week if week != latest else None,
         "sections": section_records(snap),
@@ -247,7 +259,7 @@ const DATA = JSON.parse(document.getElementById("data").textContent);
 const TEMPLATE = __TEMPLATE__;
 const C = __COLORS__;
 const SUBJ_COLORS = {ACCT: C.blue, BUIS: C.magenta, ECON: C.gold, FINA: C.purple, INSS: C.orange, DANL: "#009D9A", PHIS: C.gold, PHIT: C.purple};
-const TABS = ["Overview", "Growth", "Courses", "Schedule", "University schedule", "Rooms", "Changes", "All sections",
+const TABS = ["Overview", "Growth", "Courses", "Schedule", "University schedule", "University enrollment", "Rooms", "Changes", "All sections",
               "Compare semesters", "PHIS & PHIT", "Faculty", "Data health"];
 let state = {term: DATA.newest || (DATA.terms[0] || {}).name, subjects: Object.keys(DATA.subjects), tab: "Overview", fac: null, inclWinter: false, inclSummer: false};
 
@@ -547,6 +559,23 @@ const RENDER = {
     const hk = DATA.hours.map((_, i) => tot[i] > 0);
     heat(box(p), ["AFISE share (%)"], DATA.hour_labels.filter((_, i) => hk[i]), [af.map((v, i) => +(v / Math.max(tot[i], 1) * 100).toFixed(1)).filter((_, i) => hk[i])], {legend: "AFISE share of sections in session (%)", color: C.gold, rowHeight: 34});
     add(p, "p", "University sections in session across the week: " + DATA.hour_labels.map((l, i) => hk[i] ? `${l} ${tot[i]}` : "").filter(Boolean).join(" · ") + ".", "cap");
+  },
+  "University enrollment"(p) {
+    const t = T(), u = t.uni_subj;
+    if (!u) { add(p, "div", `University enrollment by subject for ${t.name} fills in after the next all-subjects collection.`, "note"); return; }
+    const R = u.rows, col = i => R.map(r => r[i]), subs = col(0), S = a => a.reduce((x, y) => x + (y || 0), 0);
+    add(p, "p", `Every subject at Bowie State except AFISE (ACCT, BUIS, DANL, ECON, FINA, INSS) and PHIS/PHIT, from the all-subjects collection on ${u.date}. Shares are of the whole university's registrations and credit hours, AFISE included, so these subjects add up to less than 100%.`, "cap");
+    const k = add(p, "div", "", "kpis"), reg = S(col(2)), cap = S(col(3));
+    k.innerHTML = [["Subjects", R.length, ""], ["Registrations", fmt(reg), S(col(6)).toFixed(1) + "% of the university"], ["Credit hours", fmt(Math.round(S(col(4)))), S(col(7)).toFixed(1) + "% of the university"], ["Seats filled", Math.round(reg / Math.max(cap, 1) * 100) + "%", fmt(S(col(1))) + " sections"]]
+      .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+    const rh = 18, [a, b] = cols2(p);
+    add(a, "h2", "Registrations by subject"); hbar(box(a), subs, col(2), {xLabel: "Registrations", rowHeight: rh});
+    add(b, "h2", "Share of seats filled by subject"); hbar(box(b), subs, col(5), {suffix: "%", fmt: ".0f", xLabel: "Seats filled", rowHeight: rh});
+    const [c, d] = cols2(p);
+    add(c, "h2", "Student credit hours by subject"); add(c, "p", "Seats taken times course units.", "cap"); hbar(box(c), subs, col(4), {xLabel: "Credit hours", rowHeight: rh});
+    add(d, "h2", "Share of university registrations"); add(d, "p", "Each subject's registrations as a percent of every registration at Bowie State.", "cap"); hbar(box(d), subs, col(6), {suffix: "%", fmt: ".1f", xLabel: "Share of registrations", rowHeight: rh});
+    add(p, "h2", "Share of university credit hours"); add(p, "p", "Each subject's credit hours as a percent of all credit hours at Bowie State.", "cap");
+    hbar(box(p), subs, col(7), {suffix: "%", fmt: ".1f", xLabel: "Share of credit hours", rowHeight: rh});
   },
   "Rooms"(p) {
     const t = T(), secs = afiseSections(t);
