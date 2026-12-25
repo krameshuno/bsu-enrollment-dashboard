@@ -1040,11 +1040,11 @@ const RENDER = {
 };
 
 // ---------- wiring ----------
-// Tabs come in groups: pick a group (AFISE, University, PHIS & PHIT, Data health), then one of its tabs
+// Tabs come in groups: pick a group (AFISE, University, Data health), then one of its tabs
 const GROUPS = [
-  ["AFISE", ["Overview", "Growth", "Courses", "Schedule", "Rooms", "Changes", "All sections", "Compare semesters", "AFISE Faculty"]],
+  // PHIS & PHIT sits with AFISE for navigation only; its numbers never count toward AFISE totals
+  ["AFISE", ["Overview", "Growth", "Courses", "Schedule", "Rooms", "Changes", "All sections", "Compare semesters", "AFISE Faculty", "PHIS & PHIT"]],
   ["University", ["University enrollment", "Subject group", "University schedule"]],
-  ["PHIS & PHIT", ["PHIS & PHIT"]],
   ["Data health", ["Data health"]],
 ];
 const groupOf = name => (GROUPS.find(([, ts]) => ts.includes(name)) || GROUPS[0])[0];
@@ -1067,7 +1067,7 @@ function renderTabs() {
     const pane = paneOf[name]; if (!pane.dataset.done) { RENDER[name](pane); pane.dataset.done = 1; }
   };
   GROUPS.forEach(([g, list]) => {
-    const b = h("div", {class: "gtab", "data-g": g}, esc(g) + (list.length > 1 ? ` <span class="gn">${list.length}</span>` : ""));
+    const b = h("div", {class: "gtab", "data-g": g}, esc(g));
     b.onclick = () => show(lastIn[g] || list[0]); gRow.appendChild(b);
   });
   show(TABS.includes(state.tab) ? state.tab : "Overview");
