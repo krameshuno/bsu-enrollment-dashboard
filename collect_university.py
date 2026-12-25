@@ -43,6 +43,26 @@ def subjects_listed(page) -> list[str]:
         .map(o => o.value.trim()).filter(v => v)""")
 
 
+def shard_subjects(subjects: list[str], term: str, shard: int, shards: int) -> list[str]:
+    """This shard's share of the subjects. Big subjects take longest (every section is opened), so
+    subjects are dealt out largest first, by last collection's section count, back and forth across
+    the shards, which keeps every shard's work about even."""
+    prev = OUT_DIR / "sections" / f"{en.term_slug(term)}.csv"
+    size = {}
+    if prev.exists():
+        try:
+            size = pd.read_csv(prev).groupby("subject").size().to_dict()
+        except Exception:
+            size = {}
+    order = sorted(subjects, key=lambda s: (-size.get(s, 10), s))
+    mine = []
+    for i, s in enumerate(order):
+        lap, pos = divmod(i, shards)
+        if (pos if lap % 2 == 0 else shards - 1 - pos) == shard:
+            mine.append(s)
+    return mine
+
+
 def collect_shard(shard: int, shards: int, out: Path) -> int:
     from playwright.sync_api import sync_playwright   # only the shard jobs install a browser
     import collect as c
@@ -64,7 +84,7 @@ def collect_shard(shard: int, shards: int, out: Path) -> int:
             if not c.choose_term(page, term):
                 continue
             subjects = subjects_listed(page)
-            mine = [s for i, s in enumerate(subjects) if i % shards == shard]
+            mine = shard_subjects(subjects, term, shard, shards)
             print(f"{term}: {len(subjects)} subjects, this shard reads {len(mine)}")
             for subject in mine:
                 try:
