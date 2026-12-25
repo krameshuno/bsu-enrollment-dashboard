@@ -617,20 +617,21 @@ def load_university_sections(term: str) -> pd.DataFrame:
 
 
 def university_subjects(term: str, include_afise: bool = False) -> pd.DataFrame:
-    """Every subject outside AFISE, PHIS and PHIT on the latest all-subjects collection day, with its
+    """Every subject outside AFISE, PHIS and PHIT (all of them with include_afise) on the latest all-subjects collection day, with its
     share of the whole university's registrations and credit hours (the shares use the university
     total, AFISE included)."""
     path = config.DATA_DIR / "university" / f"{term_slug(term)}.csv"
     cols = ["subject", "sections", "enrolled", "capacity", "credit_hours", "fill", "reg_share", "ch_share", "date"]
+    empty = pd.DataFrame(columns=cols + (["afise"] if include_afise else []))
     if not path.exists():
-        return pd.DataFrame(columns=cols)
+        return empty
     u = pd.read_csv(path)
     if u.empty:
-        return pd.DataFrame(columns=cols)
+        return empty
     day = u["date"].max()
     u = u[u["date"] == day].copy()
     tot_e, tot_ch = u["enrolled"].sum(), u["credit_hours"].sum()
-    skip = set(config.EXTRA_SUBJECTS) | (set() if include_afise else set(config.SUBJECTS))
+    skip = set() if include_afise else set(config.SUBJECTS) | set(config.EXTRA_SUBJECTS)
     o = u[~u["subject"].isin(skip)].copy()
     o["afise"] = o["subject"].isin(config.SUBJECTS)
     o["fill"] = o["enrolled"] / o["capacity"].where(o["capacity"] > 0)

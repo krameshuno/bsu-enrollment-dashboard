@@ -260,7 +260,7 @@ PAGE = r"""<!doctype html>
   tr.crs td { border-top: 1px solid #525252; } tr.secrow td { color: var(--muted); font-size: 13px; padding-top: 3px; padding-bottom: 3px; }
   .kpi.hl { border: 1px solid #b28600; } .kpi.hl .v { color: #F1C21B; }
   tr.afrow td { background: #2b2410; } .tag { font-size: 11px; background: #b28600; color: #161616; border-radius: 4px; padding: 1px 5px; margin-left: 6px; font-weight: 600; }
-  .bar.gold i { background: #F1C21B; }
+  .bar.gold i { background: #F1C21B; } .tag.ph { background: #8A3FFC; color: #fff; }
   .muted { color: var(--muted); font-size: 13px; }
   .bn { display:inline-block; min-width: 46px; text-align:right; }
   .bar i { display:block; height:100%; background: var(--blue); border-radius: 3px; }
@@ -655,13 +655,13 @@ const RENDER = {
     const t = T(), u = t.uni_subj;
     if (!u) { add(p, "div", `University enrollment by subject for ${t.name} fills in after the next all-subjects collection.`, "note"); return; }
     const S = a => a.reduce((x, y) => x + (y || 0), 0), sel = selAfise(), lab = afiseLabel(sel);
-    const all = u.rows.map(r => ({s: r[0], sec: r[1], e: r[2], cap: r[3], ch: Math.round(r[4]), f: r[5], rs: r[6], cs: r[7], af: !!r[8]}));
+    const all = u.rows.map(r => ({s: r[0], sec: r[1], e: r[2], cap: r[3], ch: Math.round(r[4]), f: r[5], rs: r[6], cs: r[7], af: !!r[8], ph: r[0] in (DATA.extra || {})}));
     const others = all.filter(r => !r.af), mine = all.filter(r => r.af && sel.includes(r.s));
     const rows = others.concat(mine);
-    add(p, "p", `Every subject at Bowie State except PHIS/PHIT, from the all-subjects collection on ${u.date}. The AFISE subjects you select at the top (${sel.join(", ") || "none"}) are listed too, highlighted in gold. Shares are of the whole university's registrations and credit hours, so the subjects shown add up to less than 100%. AFISE numbers here come from the same all-subjects collection, so they can differ slightly from the hourly AFISE count.`, "cap");
+    add(p, "p", `Every subject at Bowie State, PHIS and PHIT included (tagged), from the all-subjects collection on ${u.date}. The AFISE subjects you select at the top (${sel.join(", ") || "none"}) are listed too, highlighted in gold. Shares are of the whole university's registrations and credit hours, so the subjects shown add up to less than 100%. AFISE numbers here come from the same all-subjects collection, so they can differ slightly from the hourly AFISE count.`, "cap");
     const reg = S(others.map(r => r.e)), cap = S(others.map(r => r.cap));
     const k = add(p, "div", "", "kpis");
-    k.innerHTML = [["Other subjects", others.length, "outside AFISE, PHIS and PHIT"],
+    k.innerHTML = [["Other subjects", others.length, "outside AFISE, PHIS and PHIT included"],
       ["Their registrations", fmt(reg), S(others.map(r => r.rs)).toFixed(1) + "% of the university"],
       ["Their credit hours", fmt(S(others.map(r => r.ch))), S(others.map(r => r.cs)).toFixed(1) + "% of the university"],
       ["Their seats filled", Math.round(reg / Math.max(cap, 1) * 100) + "%", fmt(S(others.map(r => r.sec))) + " sections"]]
@@ -695,7 +695,7 @@ const RENDER = {
       const rs = rows.filter(r => !qq || r.s.toLowerCase().includes(qq)).sort((a, b) => { const x = a[sortK], y = b[sortK];
         const d = (x == null) - (y == null) || (typeof x === "number" ? x - y : String(x).localeCompare(String(y))); return asc ? d : -d; });
       wrap.innerHTML = `<table class="ut"><thead><tr>${cols.map(([k, l, kind]) => `<th data-k="${k}" class="${kind}">${l}${sortK === k ? (asc ? " ▲" : " ▼") : ""}</th>`).join("")}</tr></thead><tbody>` +
-        rs.map(r => `<tr data-s="${esc(r.s)}" class="${r.af ? "afrow" : ""}" title="Click to see ${esc(r.s)}'s classes"><td class="t"><a class="subj">${esc(r.s)}</a>${r.af ? '<span class="tag">AFISE</span>' : ""}</td><td class="n">${r.sec}</td>` +
+        rs.map(r => `<tr data-s="${esc(r.s)}" class="${r.af ? "afrow" : ""}" title="Click to see ${esc(r.s)}'s classes"><td class="t"><a class="subj">${esc(r.s)}</a>${r.af ? '<span class="tag">AFISE</span>' : r.ph ? '<span class="tag ph">PHIS/PHIT</span>' : ""}</td><td class="n">${r.sec}</td>` +
           `<td class="b">${barN(r.e, maxE, fmt(r.e), r.af)}<span class="sh">${r.rs.toFixed(1)}%</span></td>` +
           `<td class="b">${barN(r.ch, maxC, fmt(r.ch), r.af)}<span class="sh">${r.cs.toFixed(1)}%</span></td>` +
           `<td class="b">${r.f == null ? "" : barN(r.f, 100, Math.round(r.f) + "%", r.af)}</td></tr>`).join("") + "</tbody></table>";
@@ -707,12 +707,12 @@ const RENDER = {
     // Two short charts side by side; the selected AFISE subjects are always included and drawn in gold
     const [a, b] = cols2(p), top = 15;
     const topWith = key => { const srt = rows.slice().sort((x, y) => y[key] - x[key]), out = srt.slice(0, top);
-      mine.forEach(m => { if (!out.includes(m)) out.push(m); }); return out.sort((x, y) => y[key] - x[key]); };
+      mine.concat(rows.filter(r => r.ph)).forEach(m => { if (!out.includes(m)) out.push(m); }); return out.sort((x, y) => y[key] - x[key]); };
     const tE = topWith("e"), tC = topWith("ch");
-    add(a, "h2", `Top ${top} subjects by registrations`); add(a, "p", `Label: share of all university registrations.${mine.length ? " Gold: the selected AFISE subjects (always shown)." : ""}`, "cap");
-    hbar(box(a), tE.map(r => `${r.s} (${r.rs.toFixed(1)}%)`), tE.map(r => r.e), {xLabel: "Registrations", rowHeight: 20, colors: tE.map(r => r.af ? C.gold : C.blue)});
-    add(b, "h2", `Top ${top} subjects by credit hours`); add(b, "p", `Label: share of all university credit hours.${mine.length ? " Gold: the selected AFISE subjects (always shown)." : ""}`, "cap");
-    hbar(box(b), tC.map(r => `${r.s} (${r.cs.toFixed(1)}%)`), tC.map(r => r.ch), {xLabel: "Credit hours", rowHeight: 20, colors: tC.map(r => r.af ? C.gold : C.blue)});
+    add(a, "h2", `Top ${top} subjects by registrations`); add(a, "p", `Label: share of all university registrations.${mine.length ? " Gold: the selected AFISE subjects." : ""} Purple: PHIS and PHIT. Both are always shown.`, "cap");
+    hbar(box(a), tE.map(r => `${r.s} (${r.rs.toFixed(1)}%)`), tE.map(r => r.e), {xLabel: "Registrations", rowHeight: 20, colors: tE.map(r => r.af ? C.gold : r.ph ? C.purple : C.blue)});
+    add(b, "h2", `Top ${top} subjects by credit hours`); add(b, "p", `Label: share of all university credit hours.${mine.length ? " Gold: the selected AFISE subjects." : ""} Purple: PHIS and PHIT. Both are always shown.`, "cap");
+    hbar(box(b), tC.map(r => `${r.s} (${r.cs.toFixed(1)}%)`), tC.map(r => r.ch), {xLabel: "Credit hours", rowHeight: 20, colors: tC.map(r => r.af ? C.gold : r.ph ? C.purple : C.blue)});
     add(p, "p", `All ${rows.length} subjects shown, with every measure, are in the table above.`, "cap");
   },
   "Rooms"(p) {

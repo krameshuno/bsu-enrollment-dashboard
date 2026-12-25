@@ -576,11 +576,12 @@ with tabs[4]:
 # University enrollment: every other subject at Bowie State (AFISE, PHIS and PHIT left out)
 # ---------------------------------------------------------------------------
 with tabs[5]:
-    uo = en.university_subjects(term)
+    uo = en.university_subjects(term, include_afise=True)
+    uo = uo[~uo["afise"].astype(bool)].drop(columns=["afise"]).reset_index(drop=True)    # AFISE has its own tabs; PHIS/PHIT stay
     if uo.empty:
         st.info(f"University enrollment by subject for {term} fills in after the next all-subjects collection.")
     else:
-        st.caption(f"Every subject at Bowie State except AFISE (ACCT, BUIS, DANL, ECON, FINA, INSS) and PHIS/PHIT, "
+        st.caption(f"Every subject at Bowie State except AFISE (ACCT, BUIS, DANL, ECON, FINA, INSS), PHIS and PHIT included, "
                    f"from the all-subjects collection on {uo['date'].iloc[0]}. Shares are of the whole university's "
                    "registrations and credit hours, AFISE included, so these subjects add up to less than 100%.")
         c1, c2, c3, c4 = st.columns(4)
