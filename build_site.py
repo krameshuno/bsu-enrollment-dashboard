@@ -317,6 +317,7 @@ PAGE = r"""<!doctype html>
     <div class="cap" id="meta"></div>
   </div>
   <div class="kpis" id="kpis"></div>
+  <div class="kpis" id="ukpis"></div>
   <div class="insight" id="insight"></div>
   <div class="tabs" id="tabs"></div>
   <div id="panes"></div>
@@ -507,11 +508,24 @@ function renderHeader() {
     .filter(s => state.subjects.includes(s.s));
   const pt = t.prev ? totals(prevSecs) : null;
   document.getElementById("kpis").innerHTML = [
-    ["Registrations", fmt(tot.enrolled), pt ? `${signed(tot.enrolled - pt.enrolled)} since ${fmtDay(t.prev)}` : "First collection"],
-    ["Seats filled", pct(tot.fill), `${fmt(tot.capacity)} seats in total`],
-    ["Sections", tot.sections, `${tot.open} open, ${tot.closed} closed, ${tot.waitlist} wait list`],
-    ["Courses", tot.courses, `${bySubject(secs).length} subjects`],
-  ].map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join("");
+    ["AFISE registrations", fmt(tot.enrolled), pt ? `${signed(tot.enrolled - pt.enrolled)} since ${fmtDay(t.prev)}` : "First collection"],
+    ["AFISE seats filled", pct(tot.fill), `${fmt(tot.capacity)} seats in total`],
+    ["AFISE sections", tot.sections, `${tot.open} open, ${tot.closed} closed, ${tot.waitlist} wait list`],
+    ["AFISE courses", tot.courses, `${bySubject(secs).length} subjects`],
+  ].map(([l, v, d]) => `<div class="kpi hl"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join("");
+  // The second row: the whole university, from the latest all-subjects collection
+  const uk = document.getElementById("ukpis"), us = t.uni_subj;
+  if (us && us.rows.length) {
+    const ur = us.rows, ue = sum(ur.map(r => r[2])), ucap = sum(ur.map(r => r[3])), usec = sum(ur.map(r => r[1]));
+    const ucourses = Object.values(t.uni_secs || {}).reduce((n, list) => n + new Set(list.map(x => x[0])).size, 0);
+    uk.innerHTML = [
+      ["University registrations", fmt(ue), `AFISE is ${(tot.enrolled / Math.max(ue, 1) * 100).toFixed(1)}% · all-subjects collection ${us.date}`],
+      ["University seats filled", pct(ue / Math.max(ucap, 1)), `${fmt(ucap)} seats in total`],
+      ["University sections", fmt(usec), `${fmt(Math.round(sum(ur.map(r => r[4]))))} credit hours`],
+      ["University courses", ucourses ? fmt(ucourses) : "–", `${ur.length} subject areas`],
+    ].map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join("");
+    uk.style.display = "";
+  } else uk.style.display = "none";
   const subj = bySubject(secs, Object.keys(DATA.subjects)).sort((a, b) => b.enrolled - a.enrolled);
   const parts = [`As of ${fmtDay(t.latest)}, ${fmt(tot.enrolled)} seats are taken in ${t.name} across ${tot.sections} sections, filling ${pct(tot.fill)} of ${fmt(tot.capacity)} seats.`];
   if (subj.length) {
