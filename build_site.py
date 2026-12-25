@@ -268,7 +268,15 @@ PAGE = r"""<!doctype html>
   .ut th.b { padding-left: 8px; } .sh { display:inline-block; min-width: 52px; text-align:right; color: var(--muted); }
   .ut td.b .bar { width: 140px; } a.subj { color: #9DB7FF; font-weight: 600; text-decoration: underline dotted; }
   .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 20px; }
-  .modal { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; width: min(1040px, 100%); max-height: 85vh; overflow: auto; padding: 16px 20px; }
+  .modal { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; width: min(1040px, 100%); max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; }
+  .mtop { padding: 14px 20px 8px; border-bottom: 1px solid var(--line); flex: none; }
+  .mbody { overflow: auto; padding: 0 20px 14px; flex: 1; }
+  .mx { font-weight: 600; } .mtools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+  .mt2 { width: 100%; } .mt2 th { position: sticky; top: 0; background: var(--panel); z-index: 1; } .mt2 td { white-space: normal; }
+  .mt2 th.n, .mt2 td.n { text-align: right; }
+  tbody.cg tr.crs { cursor: pointer; } tbody.cg tr.crs:hover td { background: #262626; }
+  tbody.cg tr.secrow { display: none; } tbody.cg.open tr.secrow { display: table-row; }
+  .car { display: inline-block; width: 14px; color: var(--muted); transition: transform .15s; } tbody.cg.open .car { transform: rotate(90deg); }
   .mh { display: flex; justify-content: space-between; align-items: center; } .mh h2 { margin: 0; }
   .msum { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0; color: var(--muted); } .msum b { color: var(--text); }
   .mt { max-height: none; } .mt td, .mt th { white-space: normal; } .mt th.n, .mt td.n { text-align: right; }
@@ -277,6 +285,13 @@ PAGE = r"""<!doctype html>
   tr.afrow td { background: #2b2410; } .tag { font-size: 11px; background: #b28600; color: #161616; border-radius: 4px; padding: 1px 5px; margin-left: 6px; font-weight: 600; }
   .bar.gold i { background: #F1C21B; } .tag.ph { background: #8A3FFC; color: #fff; }
   .muted { color: var(--muted); font-size: 13px; }
+  .gchips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; min-height: 30px; }
+  .gchip { display: inline-flex; align-items: center; gap: 6px; background: #262626; border: 1px solid var(--line); border-radius: 16px; padding: 3px 4px 3px 10px; font-weight: 600; }
+  .gchip.af { border-color: #b28600; background: #2b2410; } .gchip.ph { border-color: #8A3FFC; background: #241a38; }
+  .gchip button { border: 0; background: transparent; color: var(--muted); padding: 0 6px; font-size: 13px; } .gchip button:hover { color: #fff; }
+  .combo { position: relative; } .combo input { width: 100%; box-sizing: border-box; }
+  .sug { display: none; position: absolute; left: 0; right: 0; top: 100%; margin-top: 4px; background: #1f1f1f; border: 1px solid var(--line); border-radius: 8px; z-index: 20; max-height: 320px; overflow: auto; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+  .sg { padding: 7px 10px; cursor: pointer; } .sg.hi, .sg:hover { background: #2b3550; } .sgnote { padding: 6px 10px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); }
   .pick { max-height: 420px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; padding: 6px; margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; }
   .pk { padding: 4px 6px; border-radius: 6px; cursor: pointer; white-space: nowrap; } .pk.on { background: #2b2410; outline: 1px solid #b28600; }
   .k2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -416,14 +431,25 @@ function subjectModal(t, subj, sum, own) {
     if (ins) c.ins.add(ins); });
   const list = Object.values(courses).sort((a, b) => a.cat.localeCompare(b.cat, undefined, {numeric: true}));
   const fillTxt = (e, c) => c ? Math.round(e / c * 100) + "%" : "";
-  m.innerHTML = `<div class="mh"><h2>${esc(subj)} classes · ${esc(t.name)}</h2><button class="mx" aria-label="Close">✕</button></div>` +
+  // Fixed top (title, summary, close, find, expand) and a scrolling list below it, so Close is always in reach
+  const open = list.length <= 4;          // short lists start with every section showing
+  m.innerHTML = `<div class="mtop"><div class="mh"><h2>${esc(subj)} classes · ${esc(t.name)}</h2><button class="mx" aria-label="Close">✕ Close</button></div>` +
     (sum ? `<div class="msum"><span><b>${list.length}</b> courses</span><span><b>${sum.sec}</b> sections</span><span><b>${fmt(sum.e)}</b> registrations (${sum.rs.toFixed(1)}% of the university)</span><span><b>${fmt(sum.ch)}</b> credit hours</span><span><b>${sum.f == null ? "–" : Math.round(sum.f) + "%"}</b> of seats filled</span></div>` : "") +
-    (list.length ? `<div class="tbl mt"><table><thead><tr><th>Course</th><th>Title</th><th>Instructor</th><th class="n">Sections</th><th class="n">Enrolled</th><th class="n">Seats</th><th class="n">Filled</th></tr></thead><tbody>` +
-      list.map(c => `<tr class="crs"><td><b>${esc(subj)} ${esc(c.cat)}</b></td><td>${esc(c.title || "")}</td><td>${esc([...c.ins].join(", "))}</td><td class="n">${c.n}</td><td class="n">${fmt(c.e)}</td><td class="n">${fmt(c.cap)}</td><td class="n">${fillTxt(c.e, c.cap)}</td></tr>` +
-        c.rows.map(x => `<tr class="secrow"><td>&nbsp;&nbsp;Section ${esc(x.sec)}</td><td>${esc([x.comp, x.meet].filter(Boolean).join(" · "))}</td><td>${esc(x.ins || "")}</td><td></td><td class="n">${fmt(x.e)}</td><td class="n">${fmt(x.cap)}</td><td class="n">${fillTxt(x.e, x.cap)}</td></tr>`).join("")).join("") +
-      "</tbody></table></div>" + (list.some(c => !c.title) || secs.every(x => !x[7]) ? `<p class="cap">Course titles and instructors appear after the next all-subjects collection.</p>` : "")
-      : `<p class="note">The class list for ${esc(subj)} fills in after the next all-subjects collection.</p>`);
+    (list.length ? `<div class="mtools"><input type="search" class="mq" placeholder="Find a course, title or instructor"><button class="mall">${open ? "Hide sections" : "Show all sections"}</button><span class="muted">Click a course to show or hide its sections.</span></div>` : "") +
+    `</div><div class="mbody">` +
+    (list.length ? `<table class="mt2"><thead><tr><th>Course</th><th>Title</th><th>Instructor</th><th class="n">Sections</th><th class="n">Enrolled</th><th class="n">Seats</th><th class="n">Filled</th></tr></thead>` +
+      list.map((c, i) => `<tbody class="cg${open ? " open" : ""}" data-q="${esc([subj, c.cat, c.title, ...c.ins].join(" ").toLowerCase())}"><tr class="crs"><td><span class="car">▸</span><b>${esc(subj)} ${esc(c.cat)}</b></td><td>${esc(c.title || "")}</td><td>${esc([...c.ins].join(", "))}</td><td class="n">${c.n}</td><td class="n">${fmt(c.e)}</td><td class="n">${fmt(c.cap)}</td><td class="n">${fillTxt(c.e, c.cap)}</td></tr>` +
+        c.rows.map(x => `<tr class="secrow"><td>Section ${esc(x.sec)}</td><td>${esc([x.comp, x.meet].filter(Boolean).join(" · "))}</td><td>${esc(x.ins || "")}</td><td></td><td class="n">${fmt(x.e)}</td><td class="n">${fmt(x.cap)}</td><td class="n">${fillTxt(x.e, x.cap)}</td></tr>`).join("") + "</tbody>").join("") +
+      "</table>" + (list.some(c => !c.title) || secs.every(x => !x[7]) ? `<p class="cap">Course titles and instructors appear after the next all-subjects collection.</p>` : "")
+      : `<p class="note">The class list for ${esc(subj)} fills in after the next all-subjects collection.</p>`) + `</div>`;
   m.querySelector(".mx").onclick = close; m.querySelector(".mx").focus();
+  const groups = [...m.querySelectorAll("tbody.cg")], allBtn = m.querySelector(".mall");
+  groups.forEach(gb => gb.querySelector(".crs").onclick = () => gb.classList.toggle("open"));
+  if (allBtn) allBtn.onclick = () => { const show = !groups.every(gb => gb.classList.contains("open"));
+    groups.forEach(gb => gb.classList.toggle("open", show)); allBtn.textContent = show ? "Hide sections" : "Show all sections"; };
+  const mq = m.querySelector(".mq");
+  if (mq) mq.oninput = () => { const v = mq.value.trim().toLowerCase();
+    groups.forEach(gb => { gb.style.display = !v || gb.dataset.q.includes(v) ? "" : "none"; if (v) gb.classList.add("open"); }); };
 }
 
 function T() { return DATA.terms.find(t => t.name === state.term) || DATA.terms[0]; }
@@ -766,17 +792,42 @@ const RENDER = {
                    ["Largest 10", () => all.slice().sort((a, b) => b.e - a.e).slice(0, 10).map(r => r.s)], ["Clear", () => []]];
     quick.forEach(([l, f]) => { const b = h("button", {}, l); b.onclick = () => { state.grp = f(); drawPick(); drawOut(); }; qb.appendChild(b); });
     left.appendChild(qb);
-    const q = h("input", {type: "search", placeholder: "Find a subject, e.g. BIOL"}); left.appendChild(q);
-    const pickBox = h("div", {class: "pick"}); left.appendChild(pickBox);
-    const out = box(right);
-    const drawPick = () => {
-      const qq = q.value.trim().toLowerCase();
-      pickBox.innerHTML = all.filter(r => !qq || r.s.toLowerCase().includes(qq)).map(r => `<label class="pk${state.grp.includes(r.s) ? " on" : ""}"><input type="checkbox" value="${esc(r.s)}" ${state.grp.includes(r.s) ? "checked" : ""}> <b>${esc(r.s)}</b> <span class="muted">${fmt(r.e)}</span>${r.af ? ' <span class="tag">AFISE</span>' : r.ph ? ' <span class="tag ph">PHIS/PHIT</span>' : ""}</label>`).join("") || `<p class="cap">No subject matches.</p>`;
-      pickBox.querySelectorAll("input").forEach(i => i.onchange = () => {
-        state.grp = i.checked ? [...new Set([...state.grp, i.value])] : state.grp.filter(x => x !== i.value); drawPick(); drawOut(); });
+    // Type to add: suggestions drop down under the box; Enter or a click adds one; ✕ on a chip removes it
+    const chips = h("div", {class: "gchips"}); left.appendChild(chips);
+    const wrapQ = h("div", {class: "combo"}); left.appendChild(wrapQ);
+    const q = h("input", {type: "search", placeholder: "Type a subject code to add, e.g. BIOL", autocomplete: "off"}); wrapQ.appendChild(q);
+    const sug = h("div", {class: "sug"}); wrapQ.appendChild(sug);
+    let hi = 0;
+    const label = r => `<b>${esc(r.s)}</b> <span class="muted">${fmt(r.e)} registrations · ${r.sec} sections</span>${r.af ? ' <span class="tag">AFISE</span>' : r.ph ? ' <span class="tag ph">PHIS/PHIT</span>' : ""}`;
+    const matches = () => { const v = q.value.trim().toLowerCase();
+      return all.filter(r => !state.grp.includes(r.s) && (!v || r.s.toLowerCase().startsWith(v) || r.s.toLowerCase().includes(v)))
+        .sort((a, b) => (v && a.s.toLowerCase().startsWith(v) ? 0 : 1) - (v && b.s.toLowerCase().startsWith(v) ? 0 : 1) || b.e - a.e).slice(0, 8); };
+    const addS = code => { if (codes.has(code) && !state.grp.includes(code)) { state.grp = [...state.grp, code]; q.value = ""; hi = 0; drawPick(); drawOut(); drawSug(true); q.focus(); } };
+    const drawSug = show => {
+      const ms = matches();
+      if (!show || !ms.length) { sug.style.display = "none"; return; }
+      hi = Math.min(hi, ms.length - 1);
+      sug.innerHTML = ms.map((r, i) => `<div class="sg${i === hi ? " hi" : ""}" data-s="${esc(r.s)}">+ ${label(r)}</div>`).join("") +
+        (q.value.trim() ? "" : `<div class="sgnote">Largest subjects not yet in the group. Type to search all ${all.length}.</div>`);
+      sug.style.display = "block";
+      sug.querySelectorAll(".sg").forEach(d => d.onmousedown = e => { e.preventDefault(); addS(d.dataset.s); });
     };
-    q.oninput = drawPick;
-    const below = box(p);
+    q.oninput = () => { hi = 0; drawSug(true); };
+    q.onfocus = () => drawSug(true);
+    q.onblur = () => setTimeout(() => drawSug(false), 120);
+    q.onkeydown = e => { const ms = matches();
+      if (e.key === "ArrowDown") { hi = Math.min(hi + 1, ms.length - 1); drawSug(true); e.preventDefault(); }
+      else if (e.key === "ArrowUp") { hi = Math.max(hi - 1, 0); drawSug(true); e.preventDefault(); }
+      else if (e.key === "Enter") { const exact = all.find(r => r.s.toLowerCase() === q.value.trim().toLowerCase()); addS(exact ? exact.s : (ms[hi] || {}).s); e.preventDefault(); }
+      else if (e.key === "Backspace" && !q.value && state.grp.length) { state.grp = state.grp.slice(0, -1); drawPick(); drawOut(); }
+      else if (e.key === "Escape") { drawSug(false); } };
+    const drawPick = () => {
+      const g = all.filter(r => state.grp.includes(r.s));
+      chips.innerHTML = g.length ? g.map(r => `<span class="gchip${r.af ? " af" : r.ph ? " ph" : ""}">${esc(r.s)} <span class="muted">${fmt(r.e)}</span><button data-s="${esc(r.s)}" aria-label="Remove ${esc(r.s)}">✕</button></span>`).join("")
+        : `<span class="muted">No subjects yet. Use a quick button or type below.</span>`;
+      chips.querySelectorAll("button").forEach(bn => bn.onclick = () => { state.grp = state.grp.filter(x => x !== bn.dataset.s); drawPick(); drawOut(); });
+    };
+    const out = box(right), below = box(p);
     const drawOut = () => {
       out.innerHTML = ""; below.innerHTML = "";
       const g = all.filter(r => state.grp.includes(r.s));
