@@ -720,13 +720,13 @@ const RENDER = {
     if (!u) { add(p, "div", `University enrollment by subject for ${t.name} fills in after the next all-subjects collection.`, "note"); return; }
     const S = a => a.reduce((x, y) => x + (y || 0), 0);
     const rows = u.rows.map(r => ({s: r[0], sec: r[1], e: r[2], cap: r[3], ch: Math.round(r[4]), f: r[5], rs: r[6], cs: r[7], af: !!r[8], ph: r[0] in (DATA.extra || {})}));
-    add(p, "p", `Every subject at Bowie State, AFISE, PHIS and PHIT included, from the all-subjects collection on ${u.date}. AFISE and PHIS/PHIT subjects are tagged so you can find them; for AFISE on its own, use the AFISE tabs.`, "cap");
+    add(p, "p", `The whole university: every subject with classes this semester, from the all-subjects collection on ${u.date}. For AFISE on its own, use the AFISE tabs.`, "cap");
     const reg = S(rows.map(r => r.e)), cap = S(rows.map(r => r.cap));
     const k = add(p, "div", "", "kpis");
-    k.innerHTML = [["Subjects", rows.length, "every subject with classes this semester"],
-      ["University registrations", fmt(reg), "seats taken in every section"],
-      ["University credit hours", fmt(S(rows.map(r => r.ch))), "seats taken x course units"],
-      ["University seats filled", Math.round(reg / Math.max(cap, 1) * 100) + "%", fmt(S(rows.map(r => r.sec))) + " sections"]]
+    k.innerHTML = [["Total subjects", rows.length, "every subject with classes this semester"],
+      ["Total registrations", fmt(reg), "seats taken in every section"],
+      ["Total credit hours", fmt(S(rows.map(r => r.ch))), "seats taken x course units"],
+      ["Total seats filled", Math.round(reg / Math.max(cap, 1) * 100) + "%", `${fmt(reg)} of ${fmt(cap)} seats in ${fmt(S(rows.map(r => r.sec)))} sections`]]
       .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
     const byE = rows.slice().sort((a, b) => b.e - a.e), top5 = byE.slice(0, 5), top5Share = S(top5.map(r => r.e)) / Math.max(reg, 1) * 100;
     const full = rows.filter(r => r.sec >= 5 && r.f != null).sort((a, b) => b.f - a.f);
@@ -748,18 +748,18 @@ const RENDER = {
       const rs = rows.filter(r => !qq || r.s.toLowerCase().includes(qq)).sort((a, b) => { const x = a[sortK], y = b[sortK];
         const d = (x == null) - (y == null) || (typeof x === "number" ? x - y : String(x).localeCompare(String(y))); return asc ? d : -d; });
       wrap.innerHTML = `<table class="ut"><thead><tr>${cols.map(([k, l, kind]) => `<th data-k="${k}" class="${kind}">${l}${sortK === k ? (asc ? " ▲" : " ▼") : ""}</th>`).join("")}</tr></thead><tbody>` +
-        rs.map(r => `<tr data-s="${esc(r.s)}" class="${r.af ? "afrow" : ""}" title="Click to see ${esc(r.s)}'s classes"><td class="t"><a class="subj">${esc(r.s)}</a>${r.af ? '<span class="tag">AFISE</span>' : r.ph ? '<span class="tag ph">PHIS/PHIT</span>' : ""}</td><td class="n">${r.sec}</td>` +
-          `<td class="b">${barN(r.e, maxE, fmt(r.e), r.af)}<span class="sh">${r.rs.toFixed(1)}%</span></td>` +
-          `<td class="b">${barN(r.ch, maxC, fmt(r.ch), r.af)}<span class="sh">${r.cs.toFixed(1)}%</span></td>` +
-          `<td class="b">${r.f == null ? "" : barN(r.f, 100, Math.round(r.f) + "%", r.af)}</td></tr>`).join("") + "</tbody></table>";
+        rs.map(r => `<tr data-s="${esc(r.s)}" title="Click to see ${esc(r.s)}'s classes"><td class="t"><a class="subj">${esc(r.s)}</a></td><td class="n">${r.sec}</td>` +
+          `<td class="b">${barN(r.e, maxE, fmt(r.e))}<span class="sh">${r.rs.toFixed(1)}%</span></td>` +
+          `<td class="b">${barN(r.ch, maxC, fmt(r.ch))}<span class="sh">${r.cs.toFixed(1)}%</span></td>` +
+          `<td class="b">${r.f == null ? "" : barN(r.f, 100, Math.round(r.f) + "%")}</td></tr>`).join("") + "</tbody></table>";
       wrap.querySelectorAll("th").forEach(th => th.onclick = () => { const kk = th.dataset.k; asc = sortK === kk ? !asc : kk === "s"; sortK = kk; draw(); });
       wrap.querySelectorAll("tbody tr").forEach(tr => tr.onclick = () => { const r = rows.find(x => x.s === tr.dataset.s);
-        subjectModal(t, r.s, r, r.af ? afiseSecs(t, r.s) : null); });
+        subjectModal(t, r.s, r, null); });
     };
     q.oninput = draw; draw();
     // The whole university in one picture: a tile per subject, sized by its registrations or credit hours
     add(p, "h2", "How the university's classes divide up, by subject");
-    add(p, "p", `Every subject is a tile, sized by its share of the university (the percent on each tile). 🟨 Gold: AFISE subjects. 🟪 Purple: PHIS and PHIT. 🟦 Blue: every other subject, darker when its seats are fuller. Hover a tile for its numbers; <b>click it to open its classes.</b>`, "cap");
+    add(p, "p", `Every subject is a tile, sized by its share of the university (the percent on each tile). Darker blue means a subject's seats are fuller. Hover a tile for its numbers; <b>click it to open its classes.</b>`, "cap");
     const tg = add(p, "div", "", "cap"); let tmKey = state.tmKey || "e";
     const tmBox = box(p);
     const blue = f => d3color(f);
@@ -768,11 +768,11 @@ const RENDER = {
       tg.innerHTML = "Size tiles by " + [["e", "Registrations"], ["ch", "Credit hours"]].map(([k, l]) => `<label style="margin-right:12px"><input type="radio" name="tmk" value="${k}" ${tmKey === k ? "checked" : ""}> ${l}</label>`).join("");
       tg.querySelectorAll("input").forEach(i => i.onchange = () => { tmKey = state.tmKey = i.value; drawTM(); });
       chart(tmBox, "treemap", {unit: tmKey === "e" ? "registrations" : "credit hours", fmt: ",.0f", shareOf: "the university",
-        items: rows.map(r => ({label: r.s, key: r.s, value: r[tmKey], share: tmKey === "e" ? r.rs : r.cs, color: r.af ? C.gold : r.ph ? C.purple : blue(r.f),
+        items: rows.map(r => ({label: r.s, key: r.s, value: r[tmKey], share: tmKey === "e" ? r.rs : r.cs, color: blue(r.f),
           note: `${r.sec} sections · ${r.f == null ? "–" : Math.round(r.f) + "%"} of seats filled`}))}, 470);
     };
     drawTM();
-    PICK = key => { const r = rows.find(x => x.s === key); if (r) subjectModal(t, r.s, r, r.af ? afiseSecs(t, r.s) : null); };
+    PICK = key => { const r = rows.find(x => x.s === key); if (r) subjectModal(t, r.s, r, null); };
   },
   "Subject group"(p) {
     const t = T(), u = t.uni_subj;
