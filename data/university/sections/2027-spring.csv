@@ -79,6 +79,32 @@ Spring 2027,BIOL,303,Molecular Biology,1979,1,Lecture/Lab,Thu : 9:00 AM-11:00 AM
 Spring 2027,BIOL,309,Microbiology I,1980,1,Lecture/Lab,Wed : 12:00 PM-2:00 PM; Tue Wed : 9:00 AM-10:15 AM,4.0,P Chaverri-Echandi,14,25
 Spring 2027,BIOL,309,Microbiology I,1981,2,Lecture/Lab,Fri : 12:30 PM-2:30 PM; Tue Thu : 11:30 AM-12:45 PM,4.0,C Ferrer,6,25
 Spring 2027,BIOL,310,Microbiology II,2039,1,Lecture/Lab,Wed : 3:00 PM-4:50 PM; Mon Fri : 1:20 PM-2:40 PM,4.0,S Ejeh,9,25
+Spring 2027,BIOL,310,Microbiology II,2040,2,Lecture/Lab,Thu : 9:00 AM-10:50 AM; Mon Fri : 9:00 AM-10:15 AM,4.0,C Ferrer,6,25
+Spring 2027,BIOL,310,Microbiology II,2041,3,Lecture/Lab,Thu : 1:00 PM-2:50 PM; Mon Fri : 1:20 PM-2:35 PM,4.0,S Ejeh,25,25
+Spring 2027,BIOL,311,Hum Anat & Physlgy I,2043,2,Lecture/Lab,Fri : 11:00 AM-12:50 PM; Tue Thu : 10:30 AM-11:45 AM,4.0,K Dragon,24,26
+Spring 2027,BIOL,311,Hum Anat & Physlgy I,2042,555,Lecture/Lab,Wed : 10:00 AM-12:30 PM; Mon : 10:00 AM-11:50 AM,4.0,D Rayfield,27,26
+Spring 2027,BIOL,312,Hum. Anat. & Physiology II,2047,2,Lecture/Lab,Wed : 4:00 PM-5:50 PM; Tue Thu : 4:00 PM-5:15 PM,4.0,K Dragon,13,25
+Spring 2027,BIOL,312,Hum. Anat. & Physiology II,2046,555,Lecture/Lab,Fri : 12:30 PM-3:00 PM; Mon : 12:30 PM-2:20 PM,4.0,D Rayfield,13,25
+Spring 2027,BIOL,313,Cell Biology,1982,1,Lecture/Lab,Thu : 11:00 AM-1:00 PM; Tue : 11:30 AM-2:00 PM,4.0,L Santacruz Kozarinas,25,25
+Spring 2027,BIOL,324,General Bioinformatics,2048,1,Lecture,Mon Wed : 3:00 PM-4:15 PM,3.0,K Karnati,7,25
+Spring 2027,BIOL,402,General Physiology,1983,555,Lecture/Lab,To Be Announced,4.0,D Rayfield,32,40
+Spring 2027,BIOL,403,Biology Seminar,1984,1,Lecture,Mon Wed : 12:00 PM-12:50 PM,2.0,A Anderson,20,30
+Spring 2027,BIOL,404,Introduction to Cancer Biology,2441,1,Lecture,Mon Wed : 1:00 PM-3:00 PM,4.0,L Santacruz Kozarinas,5,25
+Spring 2027,BIOL,405,Investigations Approval Required,1985,1,,To Be Announced,,G Ude,1,25
+Spring 2027,BIOL,405,Investigations Approval Required,2481,2,,To Be Announced,,To Be Announced,0,25
+Spring 2027,BIOL,405,Investigations Approval Required,2244,180,,To Be Announced,,G Ude,3,10
+Spring 2027,BIOL,415,Plant Physiology,2049,101,Lecture/Lab,Wed : 3:00 PM-7:20 PM,4.0,A Osano,4,25
+Spring 2027,BIOL,421,Bioinformatics,2050,1,Lecture/Lab,Fri : 10:00 AM-11:50 AM; Mon Wed : 10:00 AM-11:15 AM,4.0,S Battle,1,25
+Spring 2027,BIOL,423,Applied Biotechnology,2401,1,Lecture/Lab,Fri : 1:00 PM-3:00 PM; Tue : 9:00 AM-11:30 AM,4.0,D Igwe,3,25
+Spring 2027,BIOL,424,Genetic Engineering,1986,1,Lecture/Lab,Wed : 1:00 PM-3:00 PM; Mon : 1:00 PM-3:30 PM,4.0,R Upadhyay,5,25
+Spring 2027,BIOL,451,Field Biology,2051,1,Lecture,Fri : 2:00 PM-4:50 PM; Wed : 3:00 PM-4:50 PM,4.0,A Wiley,9,25
+Spring 2027,BIOL,462,Topics In Biology,2243,1,Lecture,Mon Wed : 10:00 AM-11:15 AM,3.0,J Stack,5,25
+Spring 2027,BIOL,521,Advanced Bioinformatics,2467,555,Lecture/Lab,To Be Announced,4.0,S Battle,4,25
+Spring 2027,BIOL,599,Comprehensive Applied Biotechnology and Molecular Biology II,2052,190,Lecture,Mon Wed : 4:30 PM-6:30 PM,4.0,D Igwe,8,25
+Spring 2027,BIOL,601,Advanced Laboratory Techniques in Biological Sciences II,2053,190,Laboratory,Tue : 4:00 PM-6:50 PM,3.0,D Igwe,8,25
+Spring 2027,BIOL,709,Grant Writing & Research,2054,190,Lecture,Thu : 5:00 PM-6:15 PM,1.0,S Ray,8,25
+Spring 2027,BIOL,751,Special Techniques in Biotechnology II,2055,555,Laboratory,To Be Announced,1.0,"S Ray, R Upadhyay",8,25
+Spring 2027,BIOL,799,Master's Thesis Research II,2056,555,Thesis Research,To Be Announced,3.0,S Ray,4,25
 Spring 2027,BUAD,350,Business Law,2110,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,M Price,12,25
 Spring 2027,BUAD,350,Business Law,2111,2,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,M Price,15,25
 Spring 2027,BUAD,350,Business Law,2112,3,Lecture,Tue : 5:00 PM-7:30 PM,3.0,R Rigsby,15,25
@@ -97,6 +123,21 @@ Spring 2027,BUIS,462,Decision Science and Analytics,2152,1,Lecture,Wed : 5:00 PM
 Spring 2027,BUIS,463,Digital Business Innovation & Entrepreneurship,2153,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,A Mangle,11,25
 Spring 2027,BUIS,463,Digital Business Innovation & Entrepreneurship,2155,555,Lecture,To Be Announced,3.0,A Mangle,25,25
 Spring 2027,BUIS,475,Information Systems Proj Mgmt,2156,121,Lecture,Tue : 5:00 PM-7:30 PM,3.0,M Sullivan,17,25
+Spring 2027,CAAS,101,Introduction to Child and Adolescent Development,1226,2,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,C McKinzie Bishop,17,25
+Spring 2027,CAAS,101,Introduction to Child and Adolescent Development,1225,170,Lecture,Mon Wed : 9:00 AM-11:50 AM,3.0,A Gilchrist,8,25
+Spring 2027,CAAS,101,Introduction to Child and Adolescent Development,1243,555,Lecture,To Be Announced,3.0,K Barnett,25,25
+Spring 2027,CAAS,230,Adolescent Development and Social Change,1239,100,Lecture,Tue : 5:00 PM-7:30 PM,3.0,L Davis,11,25
+Spring 2027,CAAS,250,Intergenerational Aspects of Family,1240,555,Lecture,To Be Announced,3.0,L Davis,25,25
+Spring 2027,CAAS,270,Sociological Issues,1241,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,K Barnett,4,25
+Spring 2027,CAAS,282,Child Abuse & Family Violence,1471,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,C McKinzie Bishop,15,25
+Spring 2027,CAAS,282,Child Abuse & Family Violence,1473,2,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,L Davis,23,25
+Spring 2027,CAAS,302,Introduction to Lifespan Development,1477,100,Lecture,Thu : 5:00 PM-7:30 PM,3.0,L Davis,8,25
+Spring 2027,CAAS,340,Childhood Disorders,1478,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,K Barnett,6,25
+Spring 2027,CAAS,351,Sign Language II,1479,1,Lecture,Tue Thu : 8:00 AM-9:15 AM,3.0,D Evans,17,25
+Spring 2027,CAAS,354,Legal and Ethical Standards,1480,180,Lecture,Mon Wed : 9:00 AM-11:50 AM,3.0,A Gilchrist,10,25
+Spring 2027,CAAS,360,"Art, Music, Dance & Play Therapy",1481,100,Lecture,Mon : 5:00 PM-7:30 PM,3.0,L Vance,12,25
+Spring 2027,CAAS,424,Field and Seminar I,1482,555,Seminar,Wed : 5:00 AM-7:30 AM,3.0,C McKinzie Bishop,16,25
+Spring 2027,CAAS,450,Senior Seminar,1485,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,K Barnett,2,25
 Spring 2027,CHEM,105,Intro To College Chemistry,1987,555,Lecture/Lab,Thu : 1:00 PM-1:50 PM; Mon Wed : 10:00 AM-11:15 AM,4.0,A Anderson,13,25
 Spring 2027,CHEM,107,General Chemistry I (Lecture/Lab),2080,1,Lecture,Fri : 2:00 PM-4:00 PM; Thu Fri : 10:00 AM-11:15 AM,4.0,E Bonsu,28,25
 Spring 2027,CHEM,107,General Chemistry I (Lecture/Lab),2081,2,Lecture,Thu : 10:00 AM-12:00 PM; Tue Thu : 8:30 AM-9:45 AM,4.0,A Abedi,26,25
@@ -220,6 +261,109 @@ Spring 2027,COSC,311,Data Science,2457,1,Lecture,Mon Wed : 3:30 PM-4:45 PM,3.0,S
 Spring 2027,COSC,315,Microcontroller Architecture,1587,101,Lecture/Lab,Thu : 5:00 PM-7:30 PM,3.0,J Gil De Lamadrid,3,25
 Spring 2027,COSC,317,"Augmented, Virtual & Mixed Reality",2331,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,J Yan,4,25
 Spring 2027,COSC,317,"Augmented, Virtual & Mixed Reality Approval Required",2332,400,Lecture,To Be Announced,3.0,J Yan,0,25
+Spring 2027,COSC,330,Systems Programming I,1588,1,Lecture,Mon : 5:00 PM-7:30 PM,3.0,M Shellem,13,25
+Spring 2027,COSC,330,Systems Programming I,1591,2,Lecture,Tue Thu : 12:45 PM-2:00 PM,3.0,A Tankeh,19,25
+Spring 2027,COSC,330,Systems Programming I Approval Required,1593,400,Lecture,To Be Announced,3.0,M Shellem,3,25
+Spring 2027,COSC,332,Software Reverse Engineering,2333,1,Lecture/Lab,Wed : 7:35 PM-10:05 PM,3.0,To Be Announced,5,25
+Spring 2027,COSC,335,Social Engineering,1594,101,Lecture,Tue : 7:35 PM-10:05 PM,3.0,A Nyandoro,9,25
+Spring 2027,COSC,350,Programming Languages,1595,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,V Shandilya,23,25
+Spring 2027,COSC,350,Programming Languages Approval Required,1597,400,Lecture,To Be Announced,3.0,V Shandilya,1,25
+Spring 2027,COSC,369,Software Engineering,1598,101,Lecture,Thu : 7:35 PM-10:05 PM,3.0,A Tankeh,19,25
+Spring 2027,COSC,369,Software Engineering Approval Required,1600,400,Lecture,To Be Announced,3.0,A Tankeh,2,25
+Spring 2027,COSC,370,"Computer Ethics, Social & Legal Issues",1824,1,Lecture/Lab,Tue Thu : 11:00 AM-12:15 PM,3.0,W Oblitey,26,25
+Spring 2027,COSC,370,"Computer Ethics, Social & Legal Issues Approval Required",1825,400,Lecture/Lab,To Be Announced,3.0,W Oblitey,2,25
+Spring 2027,COSC,402,Software and Operating System Security,1828,101,Lecture,Mon Wed : 11:30 AM-12:45 PM,3.0,R Agada,21,25
+Spring 2027,COSC,410,Data Communications and Networks,1829,101,Lecture,Wed : 7:35 PM-10:05 PM,3.0,S Choi,16,25
+Spring 2027,COSC,410,Data Communications and Networks Approval Required,1830,400,Lecture,To Be Announced,3.0,S Choi,4,25
+Spring 2027,COSC,414,Operating Systems,1836,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,R Olusegun,25,25
+Spring 2027,COSC,414,Operating Systems Approval Required,1859,400,Lecture,To Be Announced,3.0,R Olusegun,0,25
+Spring 2027,COSC,415,Embedded and SCADA systems,2343,1,Lecture/Lab,Tue Thu : 12:45 PM-2:00 PM,3.0,To Be Announced,0,25
+Spring 2027,COSC,428,Design And Analysis of Algorithms,1864,101,Lecture,Thu : 5:00 PM-7:30 PM,3.0,J Gil De Lamadrid,18,25
+Spring 2027,COSC,428,Design And Analysis of Algorithms Approval Required,1865,400,Lecture,To Be Announced,3.0,J Gil De Lamadrid,2,25
+Spring 2027,COSC,429,Data Visualization,1903,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,S Ramasamy Ramamurthy,5,25
+Spring 2027,COSC,429,Data Visualization Approval Required,1905,400,Lecture,To Be Announced,3.0,S Ramasamy Ramamurthy,4,25
+Spring 2027,COSC,430,System Programming II,1906,101,Lecture,Mon Wed : 10:00 AM-11:15 AM,3.0,S Choi,19,25
+Spring 2027,COSC,430,System Programming II Approval Required,1908,400,Lecture,To Be Announced,3.0,S Choi,1,25
+Spring 2027,COSC,431,Data Base Management,1912,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,S Ramasamy Ramamurthy,22,25
+Spring 2027,COSC,431,Data Base Management Approval Required,1918,400,Lecture,To Be Announced,3.0,S Ramasamy Ramamurthy,1,25
+Spring 2027,COSC,435,Computer and Network Security,2506,101,Lecture,Wed : 7:35 PM-10:05 PM,3.0,B Tolbert,1,25
+Spring 2027,COSC,439,Big Data Systems,2380,101,Lecture,Tue : 7:35 PM-10:05 PM,3.0,V Boateng,5,25
+Spring 2027,COSC,439,Big Data Systems Approval Required,2381,400,Lecture,To Be Announced,3.0,V Boateng,0,25
+Spring 2027,COSC,442,Cybersecurity and Society,1991,101,Lecture/Lab,Wed : 5:00 PM-7:30 PM,3.0,L Dali,5,25
+Spring 2027,COSC,445,Fundamentals of Cryptography and Applications,1992,101,Lecture,Tue : 7:35 PM-10:05 PM,3.0,J Kang,5,25
+Spring 2027,COSC,445,Fundamentals of Cryptography and Applications Approval Required,2392,400,Lecture,To Be Announced,3.0,J Kang,0,25
+Spring 2027,COSC,469,Advanced Software Engineering,1993,101,Lecture,Mon : 7:35 PM-10:05 PM,3.0,A Tankeh,3,25
+Spring 2027,COSC,469,Advanced Software Engineering Approval Required,1994,400,Lecture,To Be Announced,3.0,A Tankeh,1,25
+Spring 2027,COSC,470,"Data Privacy, Ethics and Professionalism",2084,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,W Oblitey,0,25
+Spring 2027,COSC,474,Machine Learning,2086,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,A Chakma,12,25
+Spring 2027,COSC,474,Machine Learning Approval Required,2087,400,Lecture,To Be Announced,3.0,A Chakma,4,25
+Spring 2027,COSC,476,Natural Language Processing,2471,1,Lecture/Lab,Tue Thu : 11:00 AM-12:15 PM,3.0,S Ji,1,25
+Spring 2027,COSC,477,Virtual Reality and its Principles,2473,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,J Yan,4,25
+Spring 2027,COSC,478,Deep Learning for Visual Recognition,2346,101,Lecture/Lab,Thu : 7:35 PM-10:05 PM,3.0,J Kang,3,25
+Spring 2027,COSC,480,Senior Capstone,2089,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,A Tankeh,6,25
+Spring 2027,COSC,480,Senior Capstone Approval Required,2090,400,Lecture,To Be Announced,3.0,A Tankeh,3,25
+Spring 2027,COSC,489,Ethical Hacking,2334,1,Lecture,Thu : 5:00 PM-7:30 PM,3.0,B Tolbert,8,25
+Spring 2027,COSC,491,Selected Topics In Cosc,2335,101,Lecture,Wed : 6:00 PM-8:30 PM,3.0,T Ayodele,10,25
+Spring 2027,COSC,492,Slected Topics In Cosc Approval Required,2530,1,Lecture,To Be Announced,3.0,M Sarker,1,25
+Spring 2027,COSC,495,Senior Seminar In Cosc,2324,1,Lecture,Mon : 7:35 PM-10:05 PM,3.0,A EdouKou,15,25
+Spring 2027,COSC,495,Senior Seminar In Cosc Approval Required,2325,400,Lecture,To Be Announced,3.0,A EdouKou,2,25
+Spring 2027,COSC,502,Computer Organization,2336,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,J Gil De Lamadrid,3,25
+Spring 2027,COSC,502,Computer Organization Approval Required,2337,400,Lecture,To Be Announced,3.0,J Gil De Lamadrid,1,25
+Spring 2027,COSC,503,Software Design & Dev I,2338,101,Lecture,Tue Thu : 7:35 PM-9:40 PM,4.0,To Be Announced,1,25
+Spring 2027,COSC,503,Software Design & Dev I Approval Required,2339,400,Lecture,To Be Announced,4.0,To Be Announced,0,25
+Spring 2027,COSC,504,Software Design & Dev II,2340,101,Lecture,Mon : 7:35 PM-10:05 PM,3.0,To Be Announced,4,25
+Spring 2027,COSC,504,Software Design & Dev II Approval Required,2341,400,Lecture,To Be Announced,3.0,To Be Announced,0,25
+Spring 2027,COSC,509,UNIX and Systems Programming,2350,101,Laboratory,Mon Wed : 10:00 AM-11:15 AM,3.0,S Choi,0,25
+Spring 2027,COSC,509,UNIX and Systems Programming Approval Required,2449,400,Laboratory,To Be Announced,3.0,To Be Announced,0,25
+Spring 2027,COSC,514,Operating Systems I,2355,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,M Sarker,4,25
+Spring 2027,COSC,514,Operating Systems I Approval Required,2356,400,Lecture,To Be Announced,3.0,M Sarker,0,25
+Spring 2027,COSC,522,Discrete Structures,2487,101,Lecture,Wed : 7:35 PM-10:05 PM,3.0,A EdouKou,6,25
+Spring 2027,COSC,522,Discrete Structures Approval Required,2529,400,Lecture,To Be Announced,3.0,A EdouKou,1,25
+Spring 2027,COSC,528,Design & Anal Of Algorit,2353,101,Lecture,Thu : 5:00 PM-7:30 PM,3.0,J Gil De Lamadrid,3,25
+Spring 2027,COSC,528,Design & Anal Of Algorit Approval Required,2354,400,Lecture,To Be Announced,3.0,J Gil De Lamadrid,0,25
+Spring 2027,COSC,531,Data Base Design,2361,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,S Ramasamy Ramamurthy,3,25
+Spring 2027,COSC,531,Data Base Design Approval Required,2362,400,Lecture,Mon : -,3.0,S Ramasamy Ramamurthy,0,25
+Spring 2027,COSC,532,Big Data Analytics,2382,101,Lecture,Tue : 7:35 PM-10:05 PM,3.0,V Boateng,3,25
+Spring 2027,COSC,532,Big Data Analytics Approval Required,2383,400,Lecture,To Be Announced,3.0,V Boateng,0,25
+Spring 2027,COSC,535,Info Privacy & Security,2345,101,Lecture,Wed : 7:35 PM-10:05 PM,3.0,B Tolbert,0,25
+Spring 2027,COSC,535,Info Privacy & Security Approval Required,2450,400,Lecture,To Be Announced,3.0,To Be Announced,0,25
+Spring 2027,COSC,545,Software Security,2492,101,Lecture,Mon Wed : 11:30 AM-12:45 PM,3.0,R Agada,1,25
+Spring 2027,COSC,545,Software Security Approval Required,2493,400,Lecture,To Be Announced,3.0,R Agada,1,25
+Spring 2027,COSC,554,Design of Embedded Systems,2344,101,Lecture,Tue Thu : 12:45 PM-2:00 PM,3.0,To Be Announced,1,25
+Spring 2027,COSC,554,Design of Embedded Systems Approval Required,2451,400,Lecture,To Be Announced,3.0,To Be Announced,0,25
+Spring 2027,COSC,565,Software Engineering I,2519,101,Lecture,Thu : 7:35 PM-10:05 PM,3.0,A Tankeh,1,25
+Spring 2027,COSC,565,Software Engineering I Approval Required,2520,400,Lecture,To Be Announced,3.0,A Tankeh,0,25
+Spring 2027,COSC,585,Comp Comm Networks I,2351,101,Lecture,Wed : 7:35 PM-10:05 PM,3.0,S Choi,2,25
+Spring 2027,COSC,585,Comp Comm Networks I,2352,400,Lecture,To Be Announced,3.0,S Choi,1,25
+Spring 2027,COSC,599,Qualifying Examination for Doctoral Students Approval Required,2386,101,Lecture,To Be Announced,0.0,To Be Announced,0,25
+Spring 2027,COSC,629,Data Visualization,2388,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,S Ramasamy Ramamurthy,3,25
+Spring 2027,COSC,629,Data Visualization Approval Required,2389,400,Lecture,To Be Announced,3.0,S Ramasamy Ramamurthy,0,25
+Spring 2027,COSC,645,Applied Cryptography,2390,101,Lecture,Tue : 7:35 PM-10:05 PM,3.0,J Kang,0,25
+Spring 2027,COSC,645,Applied Cryptography Approval Required,2391,400,Lecture,To Be Announced,3.0,J Kang,0,25
+Spring 2027,COSC,665,Software Engineering II,2393,101,Lecture,Mon : 7:35 PM-10:05 PM,3.0,A Tankeh,1,25
+Spring 2027,COSC,665,Software Engineering II Approval Required,2453,400,Lecture,To Be Announced,3.0,To Be Announced,0,25
+Spring 2027,COSC,673,Artifical Intell II,2359,101,Lecture,Thu : 7:35 PM-10:05 PM,3.0,S Choi,4,25
+Spring 2027,COSC,673,Artifical Intell II Approval Required,2360,400,Lecture,To Be Announced,3.0,S Choi,0,25
+Spring 2027,COSC,674,Applied Machine Learning,2348,101,Lecture/Lab,Mon : 5:00 PM-7:30 PM,3.0,To Be Announced,4,25
+Spring 2027,COSC,698,Applied Research In COSC,2384,101,Lecture,Mon : 7:35 PM-10:05 PM,3.0,To Be Announced,2,25
+Spring 2027,COSC,698,Applied Research In COSC Approval Required,2385,400,Lecture,To Be Announced,3.0,To Be Announced,0,25
+Spring 2027,COSC,719,Image Processing I,2474,1,Lecture,Mon : 5:00 PM-7:30 PM,3.0,V Shandilya,1,25
+Spring 2027,COSC,729,Virtual Reality and its Applications,2475,1,Lecture,Wed : 5:00 PM-7:30 PM,3.0,To Be Announced,3,25
+Spring 2027,COSC,774,Deep Learning I,2347,101,Lecture,Thu : 7:35 PM-10:05 PM,3.0,J Kang,0,25
+Spring 2027,COSC,799,Comp Exam-Cosc Approval Required,2387,101,Lecture,To Be Announced,0.0,To Be Announced,0,25
+Spring 2027,COSC,825,Application in Signal Processing,2394,101,Lecture,Tue : 7:35 PM-10:05 PM,3.0,To Be Announced,1,25
+Spring 2027,COSC,831,Adv Data Warehousing and Data Mining,2476,101,Lecture,Wed : 7:35 PM-10:05 PM,3.0,To Be Announced,3,25
+Spring 2027,COSC,890,Selected Topics in Computer Science,2395,1,,Wed : 7:35 PM-10:05 PM,,To Be Announced,0,25
+Spring 2027,COSC,900,Dissertation,2541,100,,To Be Announced,,D Josyula,1,1
+Spring 2027,COSC,900,Dissertation,2542,101,,To Be Announced,,D Josyula,1,1
+Spring 2027,COSC,900,Dissertation,2543,102,,To Be Announced,,D Josyula,1,1
+Spring 2027,COSC,900,Dissertation,2553,103,,To Be Announced,,J Yan,1,1
+Spring 2027,COSC,901,Dissertation,2533,100,,To Be Announced,,H El-Sayed,1,1
+Spring 2027,COSC,901,Dissertation,2539,101,,To Be Announced,,H El-Sayed,0,1
+Spring 2027,COSC,901,Dissertation,2544,102,,To Be Announced,,D Josyula,0,1
+Spring 2027,COSC,901,Dissertation,2558,103,,To Be Announced,,H El-Sayed,1,1
+Spring 2027,COSC,902,Dissertation,2545,100,,To Be Announced,,D Josyula,0,1
+Spring 2027,COSC,909,Dissertation,2342,1,,To Be Announced,,B Yang,1,1
 Spring 2027,COUN,502,Principles and Philosophy of Counseling,2246,191,Lecture,Mon : 4:55 PM-7:25 PM,3.0,C Taylor,3,20
 Spring 2027,COUN,603,Mental Health Counseling for Young Children and Adolescents,2264,191,Lecture,Tue : 4:55 PM-7:25 PM,3.0,N Ham,10,20
 Spring 2027,COUN,608,Career Counseling & Dev,2296,191,Lecture,Thu : 7:35 PM-10:05 PM,3.0,M Humphrey,19,19
@@ -299,6 +443,71 @@ Spring 2027,CRTL,680,Instructional Coaching and Mentoring for Student Learning,1
 Spring 2027,CRTL,680,Instructional Coaching and Mentoring for Student Learning,2498,191,Lecture,Mon Wed : 5:00 PM-7:30 PM,3.0,Y Crawford,3,25
 Spring 2027,CRTL,690,Seminar in School Administration (Capstone Project),1699,400,Lecture,To Be Announced,3.0,Y Crawford,0,25
 Spring 2027,CRTL,690,Seminar in School Administration (Capstone Project),2502,400,Lecture,To Be Announced,3.0,Y Crawford,3,25
+Spring 2027,CTEC,111,Cybersecurity for All,1199,170,Lecture,Tue Thu : 9:00 AM-11:30 AM,3.0,U Ndolo,18,25
+Spring 2027,CTEC,111,Cybersecurity for All,1200,171,Lecture,Mon Wed : 8:00 AM-10:30 AM,3.0,U Ndolo,11,25
+Spring 2027,CTEC,111,Cybersecurity for All,1201,172,Lecture,Tue Thu : 8:00 AM-10:30 AM,3.0,C Staff,7,25
+Spring 2027,CTEC,111,Cybersecurity for All,2562,180,Lecture,Mon Wed : 5:15 PM-7:45 PM,3.0,C Staff,4,25
+Spring 2027,CTEC,111,Cybersecurity for All,1659,181,Lecture,Tue Thu : 9:00 AM-11:30 AM,3.0,R Olusegun,9,25
+Spring 2027,CTEC,114,Comp Tools & Environ,1202,170,Lecture,Mon Wed : 4:00 PM-6:30 PM,3.0,V Lee,11,25
+Spring 2027,CTEC,114,Comp Tools & Environ,2547,171,Lecture,Tue Thu : 4:00 PM-6:30 PM,3.0,E Harris,0,25
+Spring 2027,CTEC,114,Comp Tools & Environ,1661,180,Lecture,Tue Thu : 4:00 PM-6:30 PM,3.0,E Harris,4,25
+Spring 2027,CTEC,114,Comp Tools & Environ,2564,181,Lecture,Tue Thu : 5:15 PM-7:45 PM,3.0,C Staff,0,25
+Spring 2027,CTEC,120,Principles of Secure Coding Using Java Programming,1349,170,Lecture/Lab,To Be Announced; Fri : 5:00 PM-8:15 PM; Mon Wed Thu Fri : 5:00 PM-7:00 PM,4.0,C Staff,10,25
+Spring 2027,CTEC,120,Principles of Secure Coding Using Java Programming Approval Required,1662,180,Lecture/Lab,Tue : 5:00 PM-7:15 PM; Mon Wed Thu Fri : 5:00 PM-7:00 PM,4.0,C Staff,5,25
+Spring 2027,CTEC,125,Intro to Python programming,1277,170,Lecture,Mon Wed : 11:00 AM-1:30 PM,3.0,D Stone,12,25
+Spring 2027,CTEC,125,Intro to Python programming,1487,180,Lecture,Mon Wed : 11:00 AM-1:30 PM,3.0,D Stone,3,25
+Spring 2027,CTEC,128,Discrete Structures using Big Data Approval Required,1355,170,Lecture,Tue Thu : 11:00 AM-1:30 PM,3.0,J Bemley,16,25
+Spring 2027,CTEC,128,Discrete Structures using Big Data Approval Required,1465,180,Lecture,Tue Thu : 11:00 AM-1:30 PM,3.0,C Staff,7,25
+Spring 2027,CTEC,214,Client Operating Systs Approval Required,1365,170,Lecture/Lab,Thu : 7:00 PM-9:05 PM; Tue Thu : 10:00 AM-2:00 PM,4.0,C Staff,2,25
+Spring 2027,CTEC,214,Client Operating Systs Approval Required,1546,180,Lecture/Lab,Thu : 7:00 PM-9:05 PM; Tue Thu : 12:00 PM-4:00 PM,4.0,C Staff,5,25
+Spring 2027,CTEC,220,Advanced Secure Coding Using Java Programming,1372,170,Lecture/Lab,To Be Announced; Fri : 11:00 AM-2:30 PM; Mon Wed : 11:00 AM-3:00 PM,4.0,To Be Announced,10,25
+Spring 2027,CTEC,220,Advanced Secure Coding Using Java Programming Approval Required,1665,180,Lecture/Lab,Fri : 11:00 AM-2:30 PM; Mon Wed : 11:00 AM-3:00 PM,4.0,J Bemley,2,25
+Spring 2027,CTEC,222,Linux Operating System,1375,555,Lecture,Tue Thu : 7:00 PM-9:30 PM,3.0,C Roberts,15,25
+Spring 2027,CTEC,226,Intro To DataBase Development Approval Required,1666,180,Lecture,Tue Thu : 12:00 PM-2:30 PM,3.0,J Bemley,4,25
+Spring 2027,CTEC,226,Intro To DataBase Development,1380,555,Lecture,Tue Thu : 7:00 PM-9:30 PM,3.0,S Bengesi,4,25
+Spring 2027,CTEC,230,Application of Data Structures,1382,170,Lecture/Lab,Fri : 11:00 AM-2:30 PM; Mon Wed Fri : 11:00 AM-1:40 PM,4.0,M Hopkins,4,25
+Spring 2027,CTEC,230,Application of Data Structures Approval Required,1669,180,Lecture/Lab,Fri : 5:00 PM-8:16 PM; Mon Wed Fri : 4:00 PM-6:40 PM,4.0,J Vega,12,25
+Spring 2027,CTEC,293,Edge Technology,1383,170,Lecture,Mon Wed : 11:00 AM-1:30 PM,3.0,T Oshuntoye,8,25
+Spring 2027,CTEC,294,PC Architecture,1392,170,Lecture,Mon Wed : 4:00 PM-6:30 PM,3.0,C Dixon,8,25
+Spring 2027,CTEC,294,PC Architecture Approval Required,1670,180,Lecture,Mon Wed : 4:00 PM-6:30 PM,3.0,C Dixon,1,25
+Spring 2027,CTEC,298,Symbolic Computation using Big Data,1397,170,Lecture,Tue Thu : 12:00 PM-2:30 PM,3.0,C Staff,5,25
+Spring 2027,CTEC,300,Database Architecture,1399,555,Lecture,Mon Wed : 7:00 PM-9:30 PM,3.0,C Staff,9,25
+Spring 2027,CTEC,302,Computer Networking,1404,170,Lecture,Tue Thu : 11:00 AM-1:30 PM,3.0,J Vega,3,25
+Spring 2027,CTEC,302,Computer Networking,1901,180,Lecture,Tue Thu : 4:00 PM-6:30 PM,3.0,M Hopkins,6,25
+Spring 2027,CTEC,305,Server Administration I,1406,170,Lecture,Tue Thu : 11:00 AM-1:30 PM,3.0,R Agada,7,25
+Spring 2027,CTEC,305,Server Administration I,1902,180,Lecture,Tue Thu : 11:00 AM-1:30 PM,3.0,P Chery,6,25
+Spring 2027,CTEC,324,Database Appl Dev,1408,555,Lecture,Mon Wed : 7:00 PM-9:30 PM,3.0,D Stone,7,25
+Spring 2027,CTEC,335,Network Protocols (TCP/IP),1411,170,Lecture,Tue Thu : 12:00 PM-2:30 PM,3.0,C Roberts,13,25
+Spring 2027,CTEC,335,Network Protocols (TCP/IP),1904,180,Lecture,Tue Thu : 12:00 PM-2:30 PM,3.0,C Roberts,8,25
+Spring 2027,CTEC,345,Foundations of Computer and Network Security,1907,180,Lecture,Mon Wed : 7:00 PM-9:30 PM,3.0,C Staff,5,25
+Spring 2027,CTEC,345,Foundations of Computer and Network Security,1415,555,Lecture,Tue Thu : 7:35 PM-10:05 PM,3.0,B Tolbert,15,25
+Spring 2027,CTEC,350,Principles and Methods of Intrusion Detection and Prevention,1418,170,Lecture,Mon Wed : 12:00 PM-2:30 PM,3.0,A Adedoyin,12,25
+Spring 2027,CTEC,350,Principles and Methods of Intrusion Detection and Prevention,1909,180,Lecture,Mon Wed : 4:00 PM-6:30 PM,3.0,A Adedoyin,11,25
+Spring 2027,CTEC,393,Internet Prog II,1911,180,Lecture,Mon Wed : 7:00 PM-9:30 PM,3.0,S Bengesi,1,25
+Spring 2027,CTEC,402,Software and Operating System Security Approval Required,1671,170,Lecture,Mon Wed : 7:00 PM-9:30 PM,3.0,R Agada,9,25
+Spring 2027,CTEC,402,Software and Operating System Security,1913,180,Lecture,Tue Thu : 7:00 PM-9:30 PM,3.0,S Bengesi,17,25
+Spring 2027,CTEC,405,Server Administration II Approval Required,1672,170,Lecture,Tue Thu : 7:00 PM-9:30 PM,3.0,C Staff,6,25
+Spring 2027,CTEC,405,Server Administration II,1919,180,Lecture,Mon Wed : 12:00 PM-2:30 PM,3.0,P Chery,1,25
+Spring 2027,CTEC,410,Internet Technology,1420,170,Lecture,Tue Thu : 4:00 PM-6:30 PM,3.0,H Okonofua,2,25
+Spring 2027,CTEC,410,Internet Technology,1929,180,Lecture,Tue Thu : 4:00 PM-6:30 PM,3.0,H Okonofua,5,25
+Spring 2027,CTEC,415,Edge Computing,1935,180,Lecture,Tue Thu : 10:00 AM-12:30 PM,3.0,M Hopkins,2,25
+Spring 2027,CTEC,424,Database Administration,1943,180,Lecture,Tue Thu : 7:00 PM-9:30 PM,3.0,M Hopkins,7,25
+Spring 2027,CTEC,426,Expert Systems Using Big Data,2465,180,Lecture/Lab,Mon Wed : 4:00 PM-6:30 PM,3.0,T Oshuntoye,2,25
+Spring 2027,CTEC,435,UNIX System Administration Approval Required,1673,170,Lecture,Mon Wed : 7:00 PM-9:30 PM,3.0,C Staff,7,25
+Spring 2027,CTEC,435,UNIX System Administration,1937,180,Lecture,Mon Wed : 12:00 PM-2:50 PM,3.0,C Staff,4,25
+Spring 2027,CTEC,445,Fundamentals of Cryptography and Applications Approval Required,1674,170,Lecture,Mon Wed : 4:00 PM-6:30 PM,3.0,C Staff,11,25
+Spring 2027,CTEC,445,Fundamentals of Cryptography and Applications,1939,180,Lecture,Mon Wed : 4:00 PM-6:30 PM,3.0,C Staff,11,25
+Spring 2027,CTEC,450,Case Studies in Computer Security Approval Required,1675,170,Lecture,Mon Wed : 7:00 PM-9:30 PM,3.0,C Staff,14,25
+Spring 2027,CTEC,450,Case Studies in Computer Security,1941,180,Lecture,Mon Wed : 12:00 PM-2:30 PM,3.0,C Staff,12,25
+Spring 2027,CTEC,475,Cloud Computing,1942,180,Lecture,Mon Wed : 7:00 PM-9:30 PM,3.0,C Staff,11,25
+Spring 2027,CTEC,651,Internet of Things Digital Repository,2371,555,Lecture,Mon Wed : 4:00 PM-6:30 PM,3.0,C Staff,1,25
+Spring 2027,CTEC,681,Fog and Edge Computing,2372,555,Lecture,Tue Thu : 4:00 PM-6:30 PM,3.0,C Staff,2,25
+Spring 2027,CTEC,691,Internet of Things Ecosystem and Analytics,2504,555,Lecture,Tue Thu : 4:00 PM-6:30 PM,3.0,To Be Announced,2,25
+Spring 2027,CTEC,701,Hardware-Oriented Security and Trust,2505,555,Lecture,Mon Wed : 4:00 PM-6:30 PM,3.0,C Staff,2,25
+Spring 2027,CTEC,711,IoT Capstone I,2373,555,Lecture,Tue Thu : 5:00 PM-7:30 PM,3.0,A EdouKou,0,25
+Spring 2027,CTEC,720,Master's Thesis Research I Approval Required,2374,555,Lecture,To Be Announced,3.0,To Be Announced,1,5
+Spring 2027,CTEC,720,Master's Thesis Research I Approval Required,2503,558,Lecture,To Be Announced,3.0,To Be Announced,1,5
+Spring 2027,CTEC,721,Master's Thesis Research II Approval Required,2377,555,Lecture,To Be Announced,3.0,C Staff,2,5
 Spring 2027,DANL,280,Fundamentals of Data Science and Analytics,2157,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,R Obeidat,24,25
 Spring 2027,DANL,340,Visualization and Visual Analytics,2158,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,B Staff,7,25
 Spring 2027,DANL,480,Big Data Analytics,2159,121,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,B Staff,1,25
@@ -406,6 +615,93 @@ Spring 2027,ELED,314,Methods of Teaching Mathematics in Elementary School Approv
 Spring 2027,ELED,316,Year Long Internship Phrase I Approval Required,2525,556,Practicum,To Be Announced,1.0,E Garin,0,5
 Spring 2027,ELED,401,Directed Teaching and Seminar/Elementary Education Approval Required,2448,192,Lecture,Wed : 2:00 PM-4:30 PM,12.0,L Long,8,25
 Spring 2027,ELED,401,Directed Teaching and Seminar/Elementary Education Approval Required,1690,400,Lecture,Wed : 5:00 PM-7:30 PM,12.0,N Wall,2,25
+Spring 2027,ENGL,101,Expository Writing,1706,1,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,H Glover,25,25
+Spring 2027,ENGL,101,Expository Writing,1707,2,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,H Glover,23,25
+Spring 2027,ENGL,101,Expository Writing,1735,3,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,S Shariff,23,25
+Spring 2027,ENGL,101,Expository Writing,1736,4,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,K Ngagbe,3,25
+Spring 2027,ENGL,101,Expository Writing,1737,5,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,J Chase,11,25
+Spring 2027,ENGL,101,Expository Writing,1738,6,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,K Ngagbe,2,25
+Spring 2027,ENGL,101,Expository Writing,1739,7,Lecture,Mon Wed Fri : 3:00 PM-3:50 PM,3.0,K Ngagbe,5,25
+Spring 2027,ENGL,101,Expository Writing,1740,8,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,K Drummond,21,25
+Spring 2027,ENGL,101,Expository Writing,1741,9,Lecture,Mon Wed Fri : 11:00 AM-12:50 PM,3.0,M Cox,1,25
+Spring 2027,ENGL,101,Expository Writing,1746,10,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,C Murray,4,25
+Spring 2027,ENGL,101,Expository Writing,1227,555,Lecture,To Be Announced,3.0,T Dunn-Square,23,25
+Spring 2027,ENGL,101,Expository Writing,1751,556,Lecture,To Be Announced,3.0,T McKoy,3,25
+Spring 2027,ENGL,101,Expository Writing,1757,557,Lecture,To Be Announced,3.0,M Collins-Robinson,4,25
+Spring 2027,ENGL,101,Expository Writing,1747,560,Lecture,To Be Announced,3.0,N Jacks,8,25
+Spring 2027,ENGL,101,Expository Writing,1752,575,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,P Thomas,9,25
+Spring 2027,ENGL,101,Expository Writing,1753,576,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,S Aung,3,25
+Spring 2027,ENGL,101,Expository Writing,1754,577,Lecture,Tue Thu : 2:00 PM-3:20 PM,3.0,S Aung,8,25
+Spring 2027,ENGL,102,Argument and Research,1708,1,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,A Burrus,24,25
+Spring 2027,ENGL,102,Argument and Research,1709,2,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,A Burrus,23,25
+Spring 2027,ENGL,102,Argument and Research,1710,3,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,T McInnis,25,25
+Spring 2027,ENGL,102,Argument and Research,1711,4,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,I Langmia,24,25
+Spring 2027,ENGL,102,Argument and Research,1712,5,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,J Chase,13,25
+Spring 2027,ENGL,102,Argument and Research,1713,6,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,T McInnis,22,25
+Spring 2027,ENGL,102,Argument and Research,1714,7,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,S Shariff,25,25
+Spring 2027,ENGL,102,Argument and Research,1715,8,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,I Langmia,25,25
+Spring 2027,ENGL,102,Argument and Research,1716,9,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,S Johnson,24,25
+Spring 2027,ENGL,102,Argument and Research,1717,10,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,S Shariff,25,25
+Spring 2027,ENGL,102,Argument and Research,1718,11,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,S Johnson,25,25
+Spring 2027,ENGL,102,Argument and Research,1719,12,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,H Glover,25,25
+Spring 2027,ENGL,102,Argument and Research,1720,13,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,H Glover,19,25
+Spring 2027,ENGL,102,Argument and Research,1721,14,Lecture,Tue Thu : 8:00 AM-9:20 AM,3.0,P Thomas,25,25
+Spring 2027,ENGL,102,Argument and Research,1722,15,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,K Drummond,24,25
+Spring 2027,ENGL,102,Argument and Research,1724,16,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,A Batts,25,25
+Spring 2027,ENGL,102,Argument and Research,1726,17,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,C Murray,11,25
+Spring 2027,ENGL,102,Argument and Research,1727,18,Lecture,Mon Wed Fri : 1:00 PM-2:50 PM,3.0,M Cox,7,25
+Spring 2027,ENGL,102,Argument and Research,1728,19,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,A Batts,25,25
+Spring 2027,ENGL,102,Argument and Research,1729,20,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,C Murray,11,25
+Spring 2027,ENGL,102,Argument and Research,1730,21,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,A Batts,24,25
+Spring 2027,ENGL,102,Argument and Research,1731,22,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,K Drummond,25,25
+Spring 2027,ENGL,102,Argument and Research,1732,23,Lecture,Tue Thu : 3:30 PM-4:50 PM,3.0,B Ghimire,14,25
+Spring 2027,ENGL,102,Argument and Research Approval Required,2456,24,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,H Glover,10,25
+Spring 2027,ENGL,102,Argument and Research,1733,101,Lecture,Mon Wed : 5:00 PM-6:20 PM,3.0,M West,4,25
+Spring 2027,ENGL,102,Argument and Research,1734,102,Lecture,Tue Thu : 5:00 PM-6:20 PM,3.0,B Ghimire,5,25
+Spring 2027,ENGL,102,Argument and Research,2489,103,Lecture,Sat : 12:00 PM-2:30 PM,3.0,M Gatling,4,25
+Spring 2027,ENGL,102,Argument and Research,1742,555,Lecture,To Be Announced,3.0,T McKoy,25,25
+Spring 2027,ENGL,102,Argument and Research,1743,575,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,I Langmia,18,25
+Spring 2027,ENGL,102,Argument and Research,1744,576,Lecture,Mon Wed Fri : 3:00 PM-3:50 PM,3.0,C Murray,16,25
+Spring 2027,ENGL,102,Argument and Research,1745,577,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,S Uddin,20,25
+Spring 2027,ENGL,102,Argument and Research,1748,578,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,P Thomas,22,25
+Spring 2027,ENGL,102,Argument and Research,1749,579,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,K Jones,17,25
+Spring 2027,ENGL,102,Argument and Research,1750,580,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,K Jones,25,25
+Spring 2027,ENGL,102,Argument and Research,1755,581,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,M Charles,12,25
+Spring 2027,ENGL,102,Argument and Research,1756,582,Lecture,Tue Thu : 2:00 PM-3:20 PM,3.0,M Charles,25,25
+Spring 2027,ENGL,102,Argument and Research Approval Required,2315,590,Lecture,Mon Tue Wed Thu Fri : 7:30 AM-8:20 AM,3.0,J Regis,0,1
+Spring 2027,ENGL,102,Argument and Research Approval Required,2316,591,Lecture,Mon Tue Wed Thu : 8:30 AM-9:20 AM,3.0,J Regis,0,1
+Spring 2027,ENGL,102,Argument and Research Approval Required,2317,592,Lecture,Mon Tue Wed Thu Fri : 9:30 AM-10:20 AM,3.0,J Regis,0,1
+Spring 2027,ENGL,210,Introduction to English Grammar,1759,1,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,L Zoulagh,15,25
+Spring 2027,ENGL,211,Literatures of the World,1760,555,Lecture,To Be Announced,3.0,H Sierra,25,25
+Spring 2027,ENGL,211,Literatures of the World,1761,556,Lecture,To Be Announced,3.0,H Sierra,25,25
+Spring 2027,ENGL,256,Introduction to Creative Writing,1763,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,S Johnson,11,25
+Spring 2027,ENGL,260,Creative Writing II: Non-Fiction Prose,2092,1,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,M Love,1,25
+Spring 2027,ENGL,302,British Literature II,1766,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,D Kaloustian,5,25
+Spring 2027,ENGL,317,American Literature II,1768,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,S Johnson,3,25
+Spring 2027,ENGL,325,African Amer Lit II,2091,1,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,M Love,9,25
+Spring 2027,ENGL,333,Graphic Novels,1769,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,H Sierra,14,25
+Spring 2027,ENGL,357,Creat Writing III-Fiction Approval Required,2482,575,Lecture,To Be Announced,3.0,To Be Announced,0,1
+Spring 2027,ENGL,361,Technical and Professional Writing,1774,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,A Burrus,11,25
+Spring 2027,ENGL,361,Technical and Professional Writing,1775,2,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,A Burrus,11,25
+Spring 2027,ENGL,361,Technical and Professional Writing,1776,555,Lecture,To Be Announced,3.0,T McInnis,23,25
+Spring 2027,ENGL,361,Technical and Professional Writing,1777,556,Lecture,To Be Announced,3.0,T McKoy,25,25
+Spring 2027,ENGL,361,Technical and Professional Writing,1778,557,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,T McInnis,1,25
+Spring 2027,ENGL,361,Technical and Professional Writing,1779,558,Lecture,Thu : 5:00 PM-7:30 PM,3.0,N Wilson,2,25
+Spring 2027,ENGL,361,Technical and Professional Writing,1780,575,Lecture,Tue : 5:00 PM-7:30 PM,3.0,T McKoy,11,25
+Spring 2027,ENGL,362,Technical Writing for Computer Science and Technology and Security,1762,555,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,N Wilson,25,25
+Spring 2027,ENGL,362,Technical Writing for Computer Science and Technology and Security,1764,556,Lecture,To Be Announced,3.0,N Wilson,25,25
+Spring 2027,ENGL,362,Technical Writing for Computer Science and Technology and Security,1765,575,Lecture,To Be Announced,3.0,N Wilson,25,25
+Spring 2027,ENGL,380,Identity and Social Media,1767,1,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,S Uddin,6,25
+Spring 2027,ENGL,408,Shakespeare and Film/New Media,1770,1,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,D Kaloustian,4,25
+Spring 2027,ENGL,413,"Perception, Politics, and Pleasure: Film and American Society",2093,555,Lecture,To Be Announced,3.0,M Love,7,25
+Spring 2027,ENGL,417,Contemporary American Literature,2085,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,M Love,2,25
+Spring 2027,ENGL,437,History Of Literary Criticism and Theory,1771,1,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,D Kaloustian,9,25
+Spring 2027,ENGL,437,History Of Literary Criticism and Theory Approval Required,2535,2,Lecture,To Be Announced,3.0,D Kaloustian,1,1
+Spring 2027,ENGL,438,Sem For Mjrs And Mnrs,1772,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,D Kaloustian,13,25
+Spring 2027,ENGL,545,Advanced Grammar,1773,575,Lecture,Thu : 5:00 PM-7:30 PM,3.0,L Zoulagh,2,25
+Spring 2027,ENGL,615,Special Topics in Autobiographical Literature,2088,555,Lecture,Wed : 5:30 PM-8:00 PM,3.0,M Love,0,25
+Spring 2027,ENGL,656,Seminar in British Literature,1781,575,Lecture,Tue : 5:00 PM-7:30 PM,3.0,H Sierra,1,25
+Spring 2027,ENGL,659,Seminar In World Literature,1782,575,Lecture,Wed : 5:00 PM-7:30 PM,3.0,S Uddin,1,25
 Spring 2027,ESAS,828,Seminar II in School Administration and Supervision,2219,400,Seminar,Thu : 7:30 PM-9:30 PM,2.0,W Johnson,1,10
 Spring 2027,ESAS,858,Practicum II for Administration and Supervision,2218,400,Practicum,Wed : 5:00 PM-7:00 PM,2.0,W Johnson,2,10
 Spring 2027,ESOL,546,Writing Instruction & Assessment for English Learners,1345,400,Lecture,Tue : 5:00 PM-7:30 PM,3.0,P Parker,7,25
@@ -447,6 +743,17 @@ Spring 2027,GOVT,320,International Law,1951,101,Lecture,Fri : 5:00 PM-7:30 PM,3.
 Spring 2027,GOVT,391,Resch Meth In Pol Sci,1953,1,Lecture,Wed : 5:00 PM-7:30 PM,3.0,D Robertson,6,25
 Spring 2027,GOVT,463,Capstone Seminar in Political Science II,1954,101,Lecture,Thu : 5:00 PM-7:30 PM,3.0,D Robertson,7,25
 Spring 2027,GOVT,483,Independent Study in Political Science,1955,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,W Jackson,4,25
+Spring 2027,HEED,102,Life And Health,1651,1,Lecture,Mon : 9:00 AM-11:30 AM,3.0,J Beale,25,25
+Spring 2027,HEED,102,Life And Health,1652,2,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,M Harriston,25,25
+Spring 2027,HEED,102,Life And Health,1653,3,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,E Staff,25,25
+Spring 2027,HEED,102,Life And Health,1654,4,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,E Staff,25,25
+Spring 2027,HEED,102,Life And Health,1655,5,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,E Staff,25,25
+Spring 2027,HEED,102,Life And Health,1656,6,Lecture,Tue : 11:00 AM-1:30 PM,3.0,R Ballard,24,25
+Spring 2027,HEED,102,Life And Health,1657,7,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,N Reid,26,25
+Spring 2027,HEED,102,Life And Health,2363,8,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,D Jalloh,25,25
+Spring 2027,HEED,102,Life And Health,2466,9,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,To Be Announced,25,25
+Spring 2027,HEED,102,Life And Health,2364,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,F Williams,25,25
+Spring 2027,HEED,200,Fund Of Sex Education,2365,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,A Watson,25,25
 Spring 2027,HIST,110,World Civilization To 1500,1988,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,D Graham,6,25
 Spring 2027,HIST,111,World Civil Since 1500,1989,555,Lecture,To Be Announced,3.0,D Graham,25,25
 Spring 2027,HIST,114,African American History to 1865,2001,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,G Reid,25,25
@@ -540,6 +847,16 @@ Spring 2027,INSS,788,Information Systems Practicum II,2179,400,Lecture,To Be Ann
 Spring 2027,JAPN,101,Introduction to Japanese Language & Culture I,1799,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,To Be Announced,7,25
 Spring 2027,JAPN,102,Introduction to Japanese Language & Culture II,1800,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,To Be Announced,5,25
 Spring 2027,JAPN,202,Intermediate Japanese II,1801,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,To Be Announced,0,25
+Spring 2027,MATH,90,Preparation for College Mathematics,1802,171,Lecture/Lab,Tue Thu : 12:30 PM-1:50 PM; To Be Announced,3.0,S Jackson,13,40
+Spring 2027,MATH,90,Preparation for College Mathematics,1804,172,Lecture/Lab,To Be Announced; Mon Wed : 9:30 AM-10:50 AM,3.0,C Cooper Langley,7,40
+Spring 2027,MATH,90,Preparation for College Mathematics,2413,173,Lecture/Lab,To Be Announced; Mon Wed : 2:00 PM-3:20 PM,3.0,J Tolson,22,40
+Spring 2027,MATH,90,Preparation for College Mathematics,1805,174,Lecture/Lab,To Be Announced; Mon Wed : 11:00 AM-12:20 PM,3.0,C Cooper Langley,6,40
+Spring 2027,MATH,90,Preparation for College Mathematics,1806,175,Lecture/Lab,Tue Thu : 11:00 AM-12:20 PM; To Be Announced,3.0,S Jackson,9,40
+Spring 2027,MATH,90,Preparation for College Mathematics,1807,177,Lecture/Lab,To Be Announced; Mon Wed : 12:30 PM-1:50 PM,3.0,O Udeme,3,40
+Spring 2027,MATH,90,Preparation for College Mathematics,1808,178,Lecture/Lab,Tue Thu : 5:00 PM-7:50 PM,3.0,M Pagharion,15,36
+Spring 2027,MATH,90,Preparation for College Mathematics,1803,179,Lecture/Lab,Tue Thu : 3:30 PM-4:50 PM; To Be Announced,3.0,S Jackson,5,40
+Spring 2027,MATH,90,Preparation for College Mathematics,1809,555,Lecture/Lab,To Be Announced,3.0,V Mosley,35,40
+Spring 2027,MATH,90,Preparation for College Mathematics,2403,556,Lecture/Lab,To Be Announced,3.0,V Mosley,3,40
 Spring 2027,MATH,125,College Algebra,2411,1,Lecture/Lab,Mon Wed : 8:00 AM-9:20 AM,3.0,C Burge,1,25
 Spring 2027,MATH,125,College Algebra,1822,2,Lecture/Lab,Mon Wed : 9:30 AM-10:50 AM,3.0,C Burge,3,25
 Spring 2027,MATH,125,College Algebra,1810,3,Lecture/Lab,Tue Thu : 11:00 AM-12:20 PM,3.0,C Burge,9,25
@@ -583,6 +900,64 @@ Spring 2027,MATH,155,Intro Probability & Statistics,1922,101,Lecture,Thu : 5:00 
 Spring 2027,MATH,155,Intro Probability & Statistics,1875,556,Lecture,To Be Announced,3.0,S Constantin,25,25
 Spring 2027,MATH,215,Elements Of Calculus,1879,2,Lecture,Tue Thu : 11:00 AM-12:40 PM,4.0,C Scott,3,25
 Spring 2027,MATH,215,Elements Of Calculus,1882,181,Lecture,To Be Announced; Tue Thu : -,4.0,C Scott,3,25
+Spring 2027,MATH,215,Elements Of Calculus,1880,555,Lecture,To Be Announced,4.0,C Scott,10,25
+Spring 2027,MATH,225,Calculus I,1886,2,Lecture,Mon Wed : 11:00 AM-12:40 PM,4.0,S LaLonde,12,25
+Spring 2027,MATH,225,Calculus I,2414,181,Lecture,To Be Announced; Mon Wed : -,4.0,E Klimova,3,25
+Spring 2027,MATH,225,Calculus I,1887,555,Lecture,To Be Announced,4.0,E Klimova,18,20
+Spring 2027,MATH,226,Calculus II,1888,1,Lecture,Mon Wed : 9:00 AM-10:40 AM,4.0,S LaLonde,12,25
+Spring 2027,MATH,226,Calculus II,1889,181,Lecture,To Be Announced,4.0,S LaLonde,18,18
+Spring 2027,MATH,226,Calculus II,2408,555,Lecture,To Be Announced,4.0,S LaLonde,16,25
+Spring 2027,MATH,228,Linear Algebra,1890,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,C Liu,4,25
+Spring 2027,MATH,228,Linear Algebra,1891,555,Lecture,To Be Announced,3.0,C Liu,25,25
+Spring 2027,MATH,355,Basics of Quantum Computation,2406,1,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,C Liu,3,25
+Spring 2027,MATH,470,Complex Analysis,1924,101,Lecture,Thu : 5:00 PM-7:50 PM,3.0,M Mahdavi,2,25
+Spring 2027,MATH,491,Selected Topics In Math,2455,101,Lecture,Wed : 4:55 PM-7:35 PM,3.0,A EdouKou,4,25
+Spring 2027,MATH,492,Selected Topics,2405,1,,Tue Thu : 3:30 PM-4:50 PM,,M Etefa,4,25
+Spring 2027,MATH,550,Applied Complex Analysis,1898,101,Lecture,Thu : 5:00 PM-7:50 PM,3.0,M Mahdavi,1,25
+Spring 2027,MGMT,101,Introduction to Business,1002,2,Lecture,Mon Wed : 8:00 AM-10:50 AM,3.0,O Oyeleye,30,30
+Spring 2027,MGMT,101,Introduction to Business,1054,3,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,J Treadwell,30,30
+Spring 2027,MGMT,101,Introduction to Business,1055,5,Lecture,Tue Thu : 11:00 AM-12:00 PM,3.0,A Dicks,30,30
+Spring 2027,MGMT,101,Introduction to Business,1057,8,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,G Gurily,30,30
+Spring 2027,MGMT,101,Introduction to Business,1058,9,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,M Staff,9,30
+Spring 2027,MGMT,241,Principles of Management,1059,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,J Treadwell,31,30
+Spring 2027,MGMT,241,Principles of Management,1060,101,Lecture,Mon Wed Fri : 5:00 PM-5:50 PM,3.0,C Thomas,13,30
+Spring 2027,MGMT,241,Principles of Management,1061,102,Lecture,Mon Wed : 8:00 AM-10:50 AM,3.0,O Oyeleye,14,30
+Spring 2027,MGMT,241,Principles of Management,1062,555,Lecture,To Be Announced,3.0,M Staff,30,30
+Spring 2027,MGMT,256,Professional Development & Ethics,1063,1,Lecture,Tue Thu : 5:00 PM-7:50 PM,3.0,A Dicks,16,30
+Spring 2027,MGMT,256,Professional Development & Ethics,1064,2,Lecture,Mon Wed : 12:00 PM-2:50 PM,3.0,D Brown,27,30
+Spring 2027,MGMT,256,Professional Development & Ethics Approval Required,2423,101,Lecture,To Be Announced,3.0,W Edmonds,1,1
+Spring 2027,MGMT,256,Professional Development & Ethics,1065,555,Lecture,To Be Announced,3.0,D Craig,30,30
+Spring 2027,MGMT,344,Organizational Behavior,1066,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,I Brown,13,30
+Spring 2027,MGMT,344,Organizational Behavior,1067,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,M Bumpus,5,30
+Spring 2027,MGMT,344,Organizational Behavior Approval Required,2424,101,Lecture,To Be Announced,3.0,W Edmonds,1,1
+Spring 2027,MGMT,344,Organizational Behavior,1068,102,Lecture,Mon Wed : 11:00 AM-11:50 AM,3.0,I Brown,9,30
+Spring 2027,MGMT,344,Organizational Behavior,1069,555,Lecture,To Be Announced,3.0,R Knight,25,30
+Spring 2027,MGMT,345,Prin Of Super & Leadshp,1070,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,R Lowery,30,30
+Spring 2027,MGMT,347,Management Problems,1071,1,Lecture,Mon Wed Fri : 5:00 PM-5:50 PM,3.0,R Lowery,12,30
+Spring 2027,MGMT,352,International Business,1073,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,K Kapur,4,30
+Spring 2027,MGMT,371,Labor Relations & Law,1074,555,Lecture,To Be Announced,3.0,C Oyegoke,29,30
+Spring 2027,MGMT,440,Business Strategy & Policy,1075,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,R Knight,32,32
+Spring 2027,MGMT,440,Business Strategy & Policy,1076,555,Lecture,To Be Announced,3.0,R Knight,32,32
+Spring 2027,MGMT,441,Entrepreneurship & New Enterprises,1077,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,J Treadwell,8,30
+Spring 2027,MGMT,442,Small Business Operations and Management,1078,101,Lecture,To Be Announced,3.0,M Bumpus,30,30
+Spring 2027,MGMT,465,Managing the Venture Financing Process,1079,1,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,R Lowery,2,30
+Spring 2027,MGMT,472,Conflict Mangement,1080,1,Lecture,To Be Announced,3.0,M Bumpus,30,30
+Spring 2027,MGMT,480,Production And Oper Mgmt,1081,1,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,I Brown,11,30
+Spring 2027,MGMT,480,Production And Oper Mgmt,1082,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,I Brown,26,30
+Spring 2027,MGMT,480,Production And Oper Mgmt,1083,555,Lecture,To Be Announced,3.0,M Staff,30,30
+Spring 2027,MGMT,501,Managing Pub & Priv Org,1111,101,Lecture,Tue : 5:30 PM-8:00 PM,3.0,J Hyman,2,25
+Spring 2027,MGMT,511,Organ Behavior,1112,101,Lecture,Wed : 5:30 PM-8:00 PM,3.0,J Hyman,2,25
+Spring 2027,MGMT,541,Entrepreneurship,1113,191,Lecture,To Be Announced,3.0,A Reynolds,7,25
+Spring 2027,MGMT,544,Org Theory And Behavior,1114,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,T Thomas,3,25
+Spring 2027,MGMT,544,Org Theory And Behavior,2576,102,Lecture,Tue : 5:00 PM-10:00 PM,3.0,T Thomas,4,25
+Spring 2027,MGMT,571,Human Resource Mgmt,1115,101,Lecture,To Be Announced,3.0,M Bumpus,11,25
+Spring 2027,MGMT,584,Management Statistics,1116,101,Lecture,Mon : 5:30 PM-8:00 PM,3.0,T Thomas,11,25
+Spring 2027,MGMT,585,Quant Meth/Decsis Making,1117,191,Lecture,Thu : 5:00 PM-10:00 PM,3.0,M Staff,7,25
+Spring 2027,MGMT,640,Bus Strategy Policy,1118,191,Lecture,Fri : 5:00 PM-10:00 PM,3.0,T Thomas,10,25
+Spring 2027,MGMT,649,Seminar In Management,1119,192,Seminar,Fri : 5:00 PM-10:00 PM,3.0,A Dicks,8,25
+Spring 2027,MGMT,652,International Business,1120,192,Lecture,Tue Thu : 5:00 PM-7:30 PM,3.0,K Kapur,7,25
+Spring 2027,MGMT,677,Labor Mgmt Relations,1121,101,Lecture,Wed : 5:30 PM-8:00 PM,3.0,T Thomas,5,25
+Spring 2027,MGMT,741,Organ Development,2321,1,Lecture,Thu : 5:30 PM-8:00 PM,3.0,K Kapur,3,25
 Spring 2027,MHCO,650,Theories and Applications in African-Centered Counseling,2304,191,Lecture,Thu : 4:55 PM-7:25 PM,3.0,O Williams,20,20
 Spring 2027,MHCO,671,Foundations in Mental Health Counseling,2268,191,Lecture,Tue : 7:35 PM-10:05 PM,3.0,D Green,6,20
 Spring 2027,MHCO,700,Mental Health Prevention and Intervention,2284,191,Lecture,Wed : 7:35 PM-10:05 PM,3.0,M Mason,12,20
@@ -708,6 +1083,90 @@ Spring 2027,NURS,346,Patho-pharmacology I Approval Required,1289,1,Lecture,Tue :
 Spring 2027,NURS,346,Patho-pharmacology I Approval Required,1290,2,Lecture,Tue : 11:30 AM-2:00 PM,3.0,"K McCormick, J Payne-Borden",0,30
 Spring 2027,NURS,346,Patho-pharmacology I Approval Required,1291,3,Lecture,Tue : 11:30 AM-2:00 PM,3.0,"K McCormick, J Payne-Borden",0,30
 Spring 2027,NURS,347,Patho-pharmacology II,1298,1,Lecture,Mon : 8:30 AM-11:00 AM,3.0,N Staff,10,30
+Spring 2027,NURS,347,Patho-pharmacology II,1299,2,Lecture,Mon : 11:30 AM-2:00 PM,3.0,P Sutton,23,25
+Spring 2027,NURS,347,Patho-pharmacology II,2496,3,Lecture,Mon : 8:30 AM-11:00 AM,3.0,To Be Announced,19,25
+Spring 2027,NURS,347,Patho-pharmacology II,2497,4,Lecture,Mon : 11:30 AM-2:00 PM,3.0,To Be Announced,18,25
+Spring 2027,NURS,348,Adult Practice,1292,1,Lecture,Tue : 8:30 AM-11:00 AM,3.0,T Rigsby-Robinson,26,35
+Spring 2027,NURS,348,Adult Practice,1293,2,Lecture,Tue : 11:30 AM-2:00 PM,3.0,I Okonkwo,21,35
+Spring 2027,NURS,349,Adult Practice Clinical,1228,1,Clinical,To Be Announced,2.0,D Aikins,3,6
+Spring 2027,NURS,349,Adult Practice Clinical,1229,2,Clinical,To Be Announced,2.0,I Ndukwe,5,6
+Spring 2027,NURS,349,Adult Practice Clinical,1230,3,Clinical,To Be Announced,2.0,S Taylor-Alfred,4,6
+Spring 2027,NURS,349,Adult Practice Clinical,1231,4,Clinical,To Be Announced,2.0,A Brame,3,6
+Spring 2027,NURS,349,Adult Practice Clinical,1232,5,Clinical,To Be Announced,2.0,N Staff,4,6
+Spring 2027,NURS,349,Adult Practice Clinical,1233,6,Clinical,To Be Announced,2.0,N Staff,1,6
+Spring 2027,NURS,349,Adult Practice Clinical,1234,7,Clinical,To Be Announced,2.0,K Leonard,4,6
+Spring 2027,NURS,349,Adult Practice Clinical,1235,8,Clinical,To Be Announced,2.0,K Reid-Young,6,6
+Spring 2027,NURS,349,Adult Practice Clinical,1236,9,Clinical,To Be Announced,2.0,K Reid-Young,1,6
+Spring 2027,NURS,349,Adult Practice Clinical,1237,10,Clinical,To Be Announced,2.0,J Dunn,5,6
+Spring 2027,NURS,349,Adult Practice Clinical,1238,11,Clinical,To Be Announced,2.0,K Wormack,5,6
+Spring 2027,NURS,380,Maternal-Newborn and Women's Health Nursing Maternal-Newborn and Women¿s Health Nursing,1294,1,Lecture,Wed : 11:30 AM-2:00 PM,3.0,N Staff,21,30
+Spring 2027,NURS,380,Maternal-Newborn and Women's Health Nursing Maternal-Newborn and Women¿s Health Nursing,1295,2,Lecture,Wed : 2:30 PM-5:00 PM,3.0,N Staff,13,30
+Spring 2027,NURS,381,Maternal-Newb0rn & Women's Health Clincal,1245,1,Clinical,To Be Announced,2.0,E Darby-Littlejohn,6,6
+Spring 2027,NURS,381,Maternal-Newb0rn & Women's Health Clincal,1246,2,Clinical,To Be Announced,2.0,T Shabazz,4,6
+Spring 2027,NURS,381,Maternal-Newb0rn & Women's Health Clincal,1247,3,Clinical,To Be Announced,2.0,L Clemente,2,6
+Spring 2027,NURS,381,Maternal-Newb0rn & Women's Health Clincal,1248,4,Clinical,To Be Announced,2.0,M Azadi,3,6
+Spring 2027,NURS,381,Maternal-Newb0rn & Women's Health Clincal,1249,5,Clinical,To Be Announced,2.0,M Azadi,4,6
+Spring 2027,NURS,381,Maternal-Newb0rn & Women's Health Clincal,2507,6,Clinical,To Be Announced,2.0,O Linzer,2,6
+Spring 2027,NURS,381,Maternal-Newb0rn & Women's Health Clincal,2508,7,Clinical,To Be Announced,2.0,O Linzer,3,6
+Spring 2027,NURS,381,Maternal-Newb0rn & Women's Health Clincal,2509,8,Clinical,To Be Announced,2.0,J Akintonde,2,6
+Spring 2027,NURS,381,Maternal-Newb0rn & Women's Health Clincal,2510,9,Clinical,To Be Announced,2.0,J Akintonde,4,6
+Spring 2027,NURS,385,Psychiatric Mental Health Nursing,1296,1,Lecture,Wed : 2:30 PM-5:00 PM,3.0,J Payne-Borden,15,30
+Spring 2027,NURS,385,Psychiatric Mental Health Nursing,1297,2,Lecture,Wed : 11:30 AM-2:00 PM,3.0,J Payne-Borden,11,30
+Spring 2027,NURS,386,Psychiatric Mental Health Nursing,1252,1,Clinical,To Be Announced,2.0,J Basava,4,6
+Spring 2027,NURS,386,Psychiatric Mental Health Nursing,1253,2,Clinical,To Be Announced,2.0,E Nnadozie,5,6
+Spring 2027,NURS,386,Psychiatric Mental Health Nursing,1254,3,Clinical,To Be Announced,2.0,E Nnadozie,2,6
+Spring 2027,NURS,386,Psychiatric Mental Health Nursing,1255,4,Clinical,To Be Announced,2.0,E Nnadozie,4,6
+Spring 2027,NURS,386,Psychiatric Mental Health Nursing,1256,5,Clinical,To Be Announced,2.0,N Baptiste-Delerme,4,6
+Spring 2027,NURS,386,Psychiatric Mental Health Nursing,2511,6,Clinical,To Be Announced,2.0,D Collins,1,6
+Spring 2027,NURS,386,Psychiatric Mental Health Nursing,2512,7,Clinical,To Be Announced,2.0,N Staff,3,6
+Spring 2027,NURS,386,Psychiatric Mental Health Nursing,2513,8,Clinical,To Be Announced,2.0,N Staff,2,6
+Spring 2027,NURS,386,Psychiatric Mental Health Nursing,2514,9,Clinical,To Be Announced,2.0,N Staff,2,6
+Spring 2027,NURS,390,Intro To Nsg Research,1300,555,Lecture,To Be Announced,3.0,C Obizoba,18,20
+Spring 2027,NURS,406,Nursing Pract: Comm.,1301,1,Lecture,Thu : 11:00 AM-1:30 PM,3.0,K McCormick,0,35
+Spring 2027,NURS,409,Clinical Concepts in Community Health,1439,1,Clinical,To Be Announced,2.0,O Linzer,0,6
+Spring 2027,NURS,409,Clinical Concepts in Community Health,1440,2,Clinical,Tue : 6:30 AM-4:00 PM,2.0,W Mason,0,6
+Spring 2027,NURS,409,Clinical Concepts in Community Health,1441,3,Clinical,To Be Announced,2.0,A George,0,6
+Spring 2027,NURS,409,Clinical Concepts in Community Health,1442,4,Clinical,To Be Announced,2.0,N Staff,0,6
+Spring 2027,NURS,410,Care of Complex Clients,1302,1,Lecture,Mon : 9:00 AM-11:30 AM,3.0,E Toussaint,24,30
+Spring 2027,NURS,411,Care of Complex Clients Clinical,1443,1,Clinical,To Be Announced,2.0,M Ejikemeh,4,6
+Spring 2027,NURS,411,Care of Complex Clients Clinical,1444,2,Clinical,To Be Announced,2.0,N Staff,5,6
+Spring 2027,NURS,411,Care of Complex Clients Clinical,1445,3,Clinical,To Be Announced,2.0,N Staff,4,6
+Spring 2027,NURS,411,Care of Complex Clients Clinical,1446,4,Clinical,To Be Announced,2.0,A McLean,3,6
+Spring 2027,NURS,411,Care of Complex Clients Clinical,1447,5,Clinical,To Be Announced,2.0,J Onuoha,3,6
+Spring 2027,NURS,411,Care of Complex Clients Clinical,1448,6,Clinical,To Be Announced,2.0,N Staff,4,6
+Spring 2027,NURS,411,Care of Complex Clients Clinical,1449,7,Clinical,To Be Announced,2.0,N Staff,0,6
+Spring 2027,NURS,411,Care of Complex Clients Clinical,1450,8,Clinical,To Be Announced,2.0,J Basava,0,6
+Spring 2027,NURS,415,Nursing Care of the Child and Family Nursing Care of the Child and Adolescent Client,1303,1,Lecture,Thu : 8:00 AM-10:30 AM,3.0,M Davis,15,30
+Spring 2027,NURS,416,Nursing Care of the Child and Family Clinical,1438,1,Clinical,To Be Announced,2.0,O Balogun,4,6
+Spring 2027,NURS,416,Nursing Care of the Child and Family Clinical,1437,2,Clinical,To Be Announced,2.0,O Balogun,4,6
+Spring 2027,NURS,416,Nursing Care of the Child and Family Clinical,1436,3,Clinical,To Be Announced,2.0,S Faison,3,6
+Spring 2027,NURS,416,Nursing Care of the Child and Family Clinical,1435,4,Clinical,To Be Announced,2.0,O Balogun,3,6
+Spring 2027,NURS,425,Transition into Professional Nursing Practice,1384,1,Lecture,Mon : 1:00 PM-3:30 PM,3.0,B Archie,24,30
+Spring 2027,NURS,426,Transition into Professional Nursing Practice,1451,1,Clinical,To Be Announced,2.0,D Cochran,4,8
+Spring 2027,NURS,426,Transition into Professional Nursing Practice,2515,2,Clinical,To Be Announced,2.0,D Cochran,5,25
+Spring 2027,NURS,426,Transition into Professional Nursing Practice,1452,3,Clinical,To Be Announced,2.0,D Cochran,4,8
+Spring 2027,NURS,426,Transition into Professional Nursing Practice,2516,4,Clinical,To Be Announced,2.0,N Oparaoji,3,25
+Spring 2027,NURS,426,Transition into Professional Nursing Practice,1453,5,Clinical,To Be Announced,2.0,N Oparaoji,3,8
+Spring 2027,NURS,426,Transition into Professional Nursing Practice,2517,6,Clinical,To Be Announced,2.0,N Oparaoji,4,25
+Spring 2027,NURS,426,Transition into Professional Nursing Practice,1454,7,Clinical,To Be Announced,2.0,N Staff,0,8
+Spring 2027,NURS,426,Transition into Professional Nursing Practice,2518,8,Clinical,To Be Announced,2.0,N Staff,0,25
+Spring 2027,NURS,427,Principles of Leadership and Managment,2523,555,Lecture,Tue : 5:30 PM-7:00 PM,5.0,T Rigsby-Robinson,1,5
+Spring 2027,NURS,428,Nursing Health Informatics,1198,555,Lecture,Tue : 6:30 PM-9:00 PM,3.0,T Rigsby-Robinson,1,5
+Spring 2027,NURS,429,Health Policy,2534,555,Lecture,To Be Announced,3.0,T Rigsby-Robinson,1,5
+Spring 2027,NURS,430,Nursing Practice: Community,1197,555,Lecture,Wed : 5:30 PM-8:00 PM,5.0,T Rigsby-Robinson,1,5
+Spring 2027,NURS,499,Nursing Capstone,1304,555,Lecture,Tue : 9:00 AM-11:30 AM,2.0,S Wilks,24,30
+Spring 2027,NURS,509,Nursing Research,1468,1,Lecture,Thu : 6:00 PM-9:30 PM,4.0,E Toussaint,0,10
+Spring 2027,NURS,608,Pharmacotherapeutics,1466,1,Lecture,Tue : 6:00 PM-8:30 PM,3.0,N Staff,0,10
+Spring 2027,NURS,712,Primary Care I:Adult Clients,1469,1,Lecture,Wed : 6:00 PM-8:30 PM,3.0,N Staff,4,10
+Spring 2027,NURS,713,Primary Care I:Practicum,1475,1,Practicum,Sun Sat : -,2.0,N Staff,3,10
+Spring 2027,NURS,718,Primary Care IV,1472,1,Lecture,Thu : 6:00 PM-8:30 PM,2.0,J Williams,9,10
+Spring 2027,NURS,719,Primary Care IV,1476,1,Practicum,Sun Sat : -,3.0,N Staff,9,10
+Spring 2027,NURS,730,Sem In Critical Issues in Advanced Practice Nurising,1467,1,Seminar,Tue : 6:00 PM-8:30 PM,3.0,J Williams,8,10
+Spring 2027,NURS,808,Teaching Nursing Online,2548,555,Lecture,To Be Announced,3.0,S Farrell,0,10
+Spring 2027,NURS,810,Historical and Philosophical Influences on Nursing Education and Nursing Practice,2549,555,Lecture,Wed : 6:00 PM-9:00 PM,3.0,S Farrell,0,25
+Spring 2027,NURS,811,Theory and Research for Evidence-Based Practice,2550,555,Lecture,Thu : 6:00 PM-9:00 PM,3.0,L Burrell-Gates,0,25
+Spring 2027,NURS,815,Advanced Statistics for Nurse Educators,2551,555,Lecture,Tue : 6:00 PM-9:00 PM,3.0,A Woody,1,25
+Spring 2027,NURS,860,Role of the Nurse Educator as Scholar,2552,555,Lecture,Mon : 6:00 PM-9:00 PM,3.0,A Woody,1,10
 Spring 2027,ORGC,502,Comm Theory & Research,1526,191,Lecture,Mon : 5:00 PM-10:30 PM,3.0,A Krishnasamy,1,25
 Spring 2027,ORGC,504,Organizational Communica,1258,555,Lecture,Tue : 5:00 PM-7:30 PM,3.0,C Nwokeafor,2,25
 Spring 2027,ORGC,522,Corpor Telecommunication,1281,191,Lecture,Wed : 5:00 PM-7:30 PM,3.0,D Ellis,5,25
@@ -721,6 +1180,8 @@ Spring 2027,ORGC,701,Africana Communication Theory,1251,181,Lecture,Tue : 5:00 P
 Spring 2027,ORGC,799,Comp Exam-Orgc,1250,555,Examination,To Be Announced,0.0,U Onuzulike,6,25
 Spring 2027,ORGC,810,Practicum in Organizational Culture,1242,171,Practicum,To Be Announced,3.0,B Verzinski,5,25
 Spring 2027,ORGC,815,Thesis,1704,191,Thesis Research,Tue : 5:00 PM-7:30 PM,3.0,J Cubbage,1,25
+Spring 2027,PHED,103,Cond & Physical Fitness,1663,101,Lecture,Fri : 5:00 PM-6:00 PM,1.0,A Kaya,4,25
+Spring 2027,PHED,190,Elementary Activities,2094,101,Lecture,Fri : 5:00 PM-6:00 PM,1.0,A Kaya,30,30
 Spring 2027,PHIL,101,Intro To Philosophy,1925,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,W Allen,18,25
 Spring 2027,PHIL,101,Intro To Philosophy,1926,2,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,W Allen,10,25
 Spring 2027,PHIL,101,Intro To Philosophy,1927,3,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,R Birt,19,25
@@ -759,6 +1220,81 @@ Spring 2027,PHYS,271,General Physics I,2059,1,Lecture,Tue Thu : 9:00 AM-11:10 AM
 Spring 2027,PHYS,272,General Physics II,2062,1,Lecture,To Be Announced,4.0,N Staff,4,25
 Spring 2027,PHYS,353,Physics for Bioinformatics,2060,1,Lecture/Lab,Tue Thu : 11:20 AM-1:30 PM,4.0,D Hailu,4,25
 Spring 2027,PPEC,160,"Foundations of Philosophy, Politics, and Economics",1940,555,Lecture,To Be Announced,3.0,W Allen,18,25
+Spring 2027,PSYC,101,General Psychology,1026,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,D Ford,30,30
+Spring 2027,PSYC,101,General Psychology,1027,2,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,D Ford,30,30
+Spring 2027,PSYC,101,General Psychology,1028,3,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,D Ford,18,30
+Spring 2027,PSYC,101,General Psychology,1043,4,Lecture,Tue Thu : 8:00 AM-9:15 AM,3.0,M McGee,29,30
+Spring 2027,PSYC,101,General Psychology,1044,5,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,M McGee,30,30
+Spring 2027,PSYC,101,General Psychology,1483,6,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,M McGee,30,30
+Spring 2027,PSYC,101,General Psychology,1484,101,Lecture,Thu : 5:00 PM-7:30 PM,3.0,F Ilori,16,30
+Spring 2027,PSYC,101,General Psychology Approval Required,2419,200,Lecture,Tue : 2:00 PM-4:30 PM,3.0,M McGee,0,20
+Spring 2027,PSYC,101,General Psychology Approval Required,1676,555,Lecture,To Be Announced,3.0,S Seo,21,25
+Spring 2027,PSYC,200,Introduction to Psychopathology,1029,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,S Seo,20,30
+Spring 2027,PSYC,200,Introduction to Psychopathology,1045,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,V Cooke,16,30
+Spring 2027,PSYC,202,Learning and Memory,1030,180,Lecture,Mon Wed : 11:00 AM-1:50 PM,3.0,J Burt,20,30
+Spring 2027,PSYC,202,Learning and Memory Approval Required,1046,555,Lecture,To Be Announced,3.0,J Burt,23,25
+Spring 2027,PSYC,204,Statistics I Approval Required,1031,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,S Seo,28,30
+Spring 2027,PSYC,204,Statistics I Approval Required,1032,2,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,S Seo,31,30
+Spring 2027,PSYC,205,Research Methods in Psychology,1033,1,Lecture/Lab,Wed : 5:00 PM-6:30 PM; Tue : 5:00 PM-7:30 PM,4.0,F Ilori,9,30
+Spring 2027,PSYC,205,Research Methods in Psychology,1486,2,Lecture/Lab,Mon Wed : 2:00 PM-3:50 PM,4.0,J Burt,30,30
+Spring 2027,PSYC,210,Psychology of Human Sexuality Approval Required,1470,555,Lecture,To Be Announced,3.0,V Cooke,23,25
+Spring 2027,PSYC,215,Careers in Psychology Approval Required,1148,555,Lecture,Tue Thu : 3:30 PM-4:45 PM,3.0,To Be Announced,21,25
+Spring 2027,PSYC,302,Childhood and Adolescence,1034,170,Lecture,Mon Wed : 10:00 AM-12:50 PM,3.0,M Duchene-Kelly,18,30
+Spring 2027,PSYC,302,Childhood and Adolescence Approval Required,1047,555,Lecture,To Be Announced,3.0,M Duchene-Kelly,22,25
+Spring 2027,PSYC,307,Psychology of Personality,1035,1,Lecture,Tue Thu : 8:00 AM-9:20 AM,3.0,M Frazier,8,30
+Spring 2027,PSYC,307,Psychology of Personality Approval Required,1048,555,Lecture,To Be Announced,3.0,M Frazier,23,25
+Spring 2027,PSYC,308,Social Psychology,1036,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,S Wiggins-Rose,15,30
+Spring 2027,PSYC,308,Social Psychology Approval Required,1049,555,Lecture,To Be Announced,3.0,S Wiggins-Rose,24,25
+Spring 2027,PSYC,311,Cross-Cultural Psychology,1037,180,Lecture,Mon Wed : 11:00 AM-1:50 PM,3.0,A Lynch,12,30
+Spring 2027,PSYC,311,Cross-Cultural Psychology Approval Required,1050,555,Lecture,To Be Announced,3.0,A Lynch,22,25
+Spring 2027,PSYC,312,Sports Psychology,1191,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,J Spears,22,22
+Spring 2027,PSYC,340,Statistics II,1039,1,Laboratory,Tue Thu : 9:30 AM-10:50 AM,3.0,K Kardiasmenos,27,30
+Spring 2027,PSYC,340,Statistics II,1051,101,Laboratory,Thu : 5:00 PM-7:30 PM,3.0,K Johnson-Styles,15,30
+Spring 2027,PSYC,360,Fundamentals of Neuroscience,1133,1,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,K Kardiasmenos,19,30
+Spring 2027,PSYC,370,Psychology of Black Womanhood Approval Required,1147,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,A Lynch,4,30
+Spring 2027,PSYC,398,Coop-Psyc Approval Required,2486,555,Field Studies,To Be Announced,6.0,To Be Announced,1,25
+Spring 2027,PSYC,404,Psychological Testing,1040,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,B Williams,13,30
+Spring 2027,PSYC,404,Psychological Testing Approval Required,1052,555,Lecture,To Be Announced,3.0,B Williams,20,25
+Spring 2027,PSYC,407,Forensic Psychology,1698,170,Lecture,Mon Wed : 11:00 AM-1:50 PM,3.0,A Lynch,22,30
+Spring 2027,PSYC,410,Group Dynamics Approval Required,1623,555,Lecture,Wed : 5:00 PM-7:30 PM,3.0,S Wiggins-Rose,24,25
+Spring 2027,PSYC,415,Cognitive Psychology Approval Required,1041,1,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,F Ilori,21,30
+Spring 2027,PSYC,415,Cognitive Psychology Approval Required,1605,555,Lecture,To Be Announced,3.0,F Ilori,23,25
+Spring 2027,PSYC,421,Independent Research Approval Required,1723,555,,To Be Announced,,O Lewis-Jack,2,5
+Spring 2027,PSYC,431,Senior Research Seminar in Psychology,1042,1,Lecture,Wed : 5:00 PM-7:30 PM,4.0,J Burt,17,17
+Spring 2027,PSYC,431,Senior Research Seminar in Psychology Approval Required,1053,555,Lecture,To Be Announced,4.0,K Kardiasmenos,19,17
+Spring 2027,PSYC,441,Practicum In Psychology Approval Required,1725,555,Practicum,To Be Announced,3.0,O Lewis-Jack,0,25
+Spring 2027,PSYC,502,Principles and Philosophy of Counseling,2287,191,Lecture,Wed : 4:55 PM-7:25 PM,3.0,S Pair,5,20
+Spring 2027,PSYC,502,Principles and Philosophy of Counseling,2231,243,Lecture,Tue : 4:55 PM-9:55 PM,3.0,C Staff,0,25
+Spring 2027,PSYC,608,Career Counseling & Dev,2288,191,Lecture,Wed : 7:35 PM-10:05 PM,3.0,M Duvernay,13,20
+Spring 2027,PSYC,608,Career Counseling & Dev,2229,243,Lecture,Mon : 4:55 PM-9:55 PM,3.0,R Porter,6,25
+Spring 2027,PSYC,614,"Appraisal, Assessment and Evaluation",2289,191,Lecture,Wed : 4:55 PM-7:25 PM,3.0,S Aljami,16,20
+Spring 2027,PSYC,614,"Appraisal, Assessment and Evaluation",2232,243,Lecture,Tue : 4:55 PM-9:55 PM,3.0,D Ham,1,25
+Spring 2027,PSYC,633,Multicultural Counseling,2253,191,Lecture,Mon : 4:55 PM-7:25 PM,3.0,E Humphrey,6,20
+Spring 2027,PSYC,633,Multicultural Counseling,2228,243,Lecture,Thu : 4:55 PM-9:55 PM,3.0,R Johnson,5,25
+Spring 2027,PSYC,730,Adlerian & Other Counseling Theories,2302,191,Lecture,Thu : 4:55 PM-7:25 PM,3.0,R Jeter-Twilley,14,20
+Spring 2027,PSYC,730,Adlerian & Other Counseling Theories,2483,243,Lecture,Wed : 4:55 PM-9:55 PM,3.0,R Johnson,2,20
+Spring 2027,PSYC,732,Family Counseling,2271,191,Lecture,Tue : 7:35 PM-10:05 PM,3.0,R Jeter-Twilley,3,20
+Spring 2027,PSYC,733,Group Counseling Approval Required,2270,191,Lecture,Tue : 4:55 PM-7:25 PM,3.0,R Jeter-Twilley,3,10
+Spring 2027,PSYC,733,Group Counseling Approval Required,2429,243,Lecture,Wed : 4:55 PM-9:55 PM,3.0,F Williams,1,10
+Spring 2027,PSYC,734,Counseling Theory & Prac,2237,243,Lecture,Wed : 4:55 PM-9:55 PM,3.0,R Johnson,0,25
+Spring 2027,PSYC,737,Life Style Assessment,2257,191,Lecture,Mon : 4:55 PM-7:25 PM,3.0,M Jordan,5,20
+Spring 2027,PSYC,737,Life Style Assessment,2233,243,Lecture,Tue : 4:55 PM-9:55 PM,3.0,C Staff,3,25
+Spring 2027,PSYC,739,Dynamics Of Group Behavior,2291,171,Lecture,Wed : 5:00 PM-10:00 PM,3.0,D Scott,10,20
+Spring 2027,PSYC,744,Psychodynamics of Psychopathology-DSM-IV-TR,2290,191,Lecture,Wed : 4:55 PM-7:25 PM,3.0,L Stephens,9,20
+Spring 2027,PSYC,744,Psychodynamics of Psychopathology-DSM-IV-TR,2234,243,Lecture,Tue : 4:55 PM-9:55 PM,3.0,C Staff,8,25
+Spring 2027,PSYC,780,Legal and Ethical Issues in Counseling and Therapy,2272,191,Lecture,Tue : 7:35 PM-10:05 PM,3.0,R Neely,8,20
+Spring 2027,PSYC,780,Legal and Ethical Issues in Counseling and Therapy,2236,243,Lecture,Wed : 4:55 PM-9:55 PM,3.0,C Staff,2,25
+Spring 2027,PSYC,794,Art Therapy For Adults,2254,191,Lecture,Mon : 7:35 PM-10:05 PM,3.0,L Vance,12,20
+Spring 2027,PSYC,799,Comp Exam-Adl,2437,555,Examination,Sat : 9:00 AM-2:00 PM,0.0,S Pair,12,25
+Spring 2027,PSYC,801,Research,2488,191,,Thu : 4:55 PM-7:25 PM,,S Pair,4,10
+Spring 2027,PSYC,833,Advanced Techniques in Psychotherapy,2273,191,Lecture,Tue : 4:55 PM-7:25 PM,3.0,S Wiggins-Rose,11,20
+Spring 2027,PSYC,833,Advanced Techniques in Psychotherapy,2240,243,Lecture,Mon : 4:55 PM-9:55 PM,3.0,C Staff,9,25
+Spring 2027,PSYC,836,Practicum in Counseling Psychology Approval Required,2256,191,Lecture,Mon : 7:35 PM-10:05 PM,3.0,M Jordan,1,12
+Spring 2027,PSYC,836,Practicum in Counseling Psychology Approval Required,2230,243,Lecture,Mon : 4:55 PM-9:55 PM,3.0,M Riggio,0,12
+Spring 2027,PSYC,858,Internship In Coun Psyc Approval Required,2274,191,Lecture,Tue : 4:55 PM-7:25 PM,3.0,C Bragg,8,12
+Spring 2027,PSYC,858,Internship In Coun Psyc,2235,243,Lecture,Wed : 4:55 PM-9:55 PM,3.0,M Riggio,4,25
+Spring 2027,PSYC,861,Seminar In Counseling Psychology Approval Required,2258,191,Laboratory,Mon : 4:55 PM-7:25 PM,3.0,S Pair,4,12
+Spring 2027,PSYC,861,Seminar In Counseling Psychology Approval Required,2238,243,Laboratory,Thu : 4:55 PM-9:55 PM,3.0,C Staff,0,12
 Spring 2027,PUAD,502,Qualitative Research Mth,1124,101,Lecture,Tue : 5:30 PM-8:00 PM,3.0,J Steinfeld,3,25
 Spring 2027,PUAD,524,Public Budgeting,1125,101,Lecture,Wed : 5:30 PM-8:00 PM,3.0,C Beckett,8,25
 Spring 2027,PUAD,601,Concepts of Public Admin,1126,101,Lecture,Thu : 5:30 PM-8:00 PM,3.0,C Beckett,2,25
@@ -856,6 +1392,20 @@ Spring 2027,SPED,715,Practicum In Sped,2224,192,Practicum,Tue : 5:00 PM-7:30 PM,
 Spring 2027,SPED,730,Seminar In Sped,2221,191,Lecture,Wed : 5:00 PM-7:00 PM,3.0,W Mazher,23,25
 Spring 2027,SPED,730,Seminar In Sped,2220,192,Lecture,Mon : 5:00 PM-7:30 PM,3.0,W Mazher,8,25
 Spring 2027,SPED,730,Seminar In Sped,2222,193,Lecture,Mon : 5:00 PM-7:30 PM,3.0,V Wheeler-Davenport,16,25
+Spring 2027,SPM,101,Introduction to Sport Management,1152,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,E Fulmore,15,20
+Spring 2027,SPM,101,Introduction to Sport Management,1658,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,J Spears,11,25
+Spring 2027,SPM,203,Ethics In Sport Management,1178,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,A Kaya,23,25
+Spring 2027,SPM,210,Role of Sport in the Society,1153,1,Lecture,Mon Wed Fri : 11:00 PM-11:50 PM,3.0,E Fulmore,7,18
+Spring 2027,SPM,210,Role of Sport in the Society,1154,2,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,E Fulmore,9,18
+Spring 2027,SPM,303,Sport Marketing and Promotion,1134,1,Lecture,Mon : 11:00 AM-1:30 PM,3.0,A Anderson,20,20
+Spring 2027,SPM,305,Facility Management and Design,1180,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,A Kaya,14,20
+Spring 2027,SPM,310,Governance in Sport,1183,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,A Kaya,17,20
+Spring 2027,SPM,313,Independent Research/Study in Sport Management,1150,1,Independent Study,Tue Thu : 11:00 AM-12:15 PM,2.0,A Anderson,20,20
+Spring 2027,SPM,315,Legal Aspect of Sports,1187,1,Lecture,Wed : 11:00 AM-1:30 PM,3.0,J Spears,13,25
+Spring 2027,SPM,325,Finance and Economics of Sport,1185,1,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,J Spears,15,25
+Spring 2027,SPM,405,Organization and Administration of Sports,1151,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,E Fulmore,21,25
+Spring 2027,SPM,410,Diversity in Sport Management,1184,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,A Kaya,21,25
+Spring 2027,SPM,451,Internship in Sport Management Approval Required,1149,555,Field Studies,Sun Mon Tue Wed Thu Fri Sat : -,12.0,A Anderson,12,17
 Spring 2027,SPSY,608,Practicum II,2306,191,Practicum,Thu : 4:55 PM-7:25 PM,3.0,M Sevon,6,20
 Spring 2027,SPSY,701,Psychological and Educational Interventions,2275,191,Lecture,Tue : 4:55 PM-7:25 PM,3.0,M Sevon,6,20
 Spring 2027,SPSY,703,Cultural Diversity in Education,2259,191,Lecture,Mon : 4:55 PM-7:25 PM,3.0,A Nortey,6,20

@@ -182,65 +182,65 @@ date,ACCT,BUIS,DANL,ECON,FINA,INSS
 2026-12-25,274,242,32,337,134,68
 
 
-UNIVERSITY SCHEDULE TAB (Spring 2027, every subject at Bowie State, latest collection): 913 sections in 59 subjects; 691 have set meeting times, the rest are online or to be announced.
+UNIVERSITY SCHEDULE TAB (Spring 2027, every subject at Bowie State, latest collection): 1463 sections in 67 subjects; 1076 have set meeting times, the rest are online or to be announced.
 
-University sections meeting on each weekday (precomputed; a Mon/Wed class counts on both days): Mon 262, Tue 255, Wed 280, Thu 243, Fri 124, Sat 14. The busiest day is Wed.
+University sections meeting on each weekday (precomputed; a Mon/Wed class counts on both days): Mon 415, Tue 418, Wed 440, Thu 395, Fri 196, Sat 16. The busiest day is Wed.
 
 University sections in session by day and hour (precomputed):
 ,8 AM,9 AM,10 AM,11 AM,12 PM,1 PM,2 PM,3 PM,4 PM,5 PM,6 PM,7 PM,8 PM,9 PM
-Mon,13,28,38,44,40,46,33,36,31,60,67,71,25,14
-Tue,12,43,52,68,95,54,12,8,17,72,82,82,21,12
-Wed,12,25,36,43,42,45,38,39,35,79,91,83,19,15
-Thu,8,39,50,65,89,54,12,8,21,65,73,76,25,17
-Fri,8,14,22,28,19,26,16,12,11,7,14,12,0,0
-Sat,1,9,12,13,10,9,3,1,0,0,0,0,0,0
+Mon,19,44,65,82,79,78,53,42,48,94,100,108,46,32
+Tue,21,74,79,109,160,91,21,16,38,109,122,128,47,34
+Wed,17,37,59,79,80,74,58,48,60,119,131,128,47,38
+Thu,16,69,76,103,152,89,19,14,37,98,108,116,46,35
+Fri,9,19,34,44,37,41,28,15,12,16,19,17,4,2
+Sat,1,10,13,14,12,11,4,1,0,0,0,0,0,0
 
 
 Sections meeting on each weekday by subject group (AFISE is one group; precomputed):
 ,Mon,Tue,Wed,Thu,Fri,Sat
 AFISE (all six subjects),33,26,34,25,27,0
-COSC,18,17,20,19,0,1
+COSC,34,36,36,35,0,1
+ENGL,33,38,35,38,31,1
+CTEC,32,31,32,32,6,0
+PSYC,18,25,22,19,4,1
+MATH,26,22,25,24,1,0
+NURS,13,16,8,5,0,0
+BIOL,20,18,26,20,11,1
 EDAD,6,6,6,9,2,7
-MATH,20,15,18,15,1,0
 COMM,16,12,16,10,10,0
+MGMT,11,15,12,14,8,0
 VCDM,12,10,10,10,2,1
 MUSA,18,4,12,4,8,0
 CRJU,12,7,13,7,11,2
 HIST,11,11,7,10,5,0
 COUN,5,5,4,7,0,1
-BIOL,9,13,15,14,4,1
-CHEM,8,12,13,10,4,0
-ART,11,6,11,7,1,0
-EDUC,8,3,9,5,4,0
-SOCI,6,7,8,6,4,0
-SPED,6,6,5,3,0,0
-All other subjects,63,95,79,82,41,1
+All other subjects,115,136,142,126,70,1
 
 
 Sections in session by subject group and hour, all weekdays together (precomputed):
 ,8 AM,9 AM,10 AM,11 AM,12 PM,1 PM,2 PM,3 PM,4 PM,5 PM,6 PM,7 PM,8 PM,9 PM
 AFISE (all six subjects),11,27,33,32,24,21,8,0,0,26,26,29,3,3
-COSC,12,20,12,23,23,15,12,16,8,12,12,10,0,0
+COSC,12,22,18,37,39,21,12,16,8,30,31,55,27,26
+ENGL,11,33,36,43,65,34,11,12,2,10,10,6,0,0
+CTEC,4,8,10,31,43,41,25,0,32,50,50,50,39,32
+PSYC,4,15,13,15,22,17,6,5,28,34,34,37,20,20
+MATH,9,20,16,22,36,14,10,20,13,17,17,17,2,0
+NURS,8,12,10,16,13,12,6,6,4,4,13,11,10,1
+BIOL,3,9,27,24,31,32,28,14,22,18,13,1,0,0
 EDAD,2,7,7,7,4,5,4,2,2,11,28,28,26,10
-MATH,9,14,10,16,24,8,8,14,8,12,12,12,2,0
 COMM,0,3,12,22,21,15,8,8,3,10,7,7,0,0
+MGMT,4,6,6,15,21,10,8,0,0,20,14,14,4,4
 VCDM,0,5,14,14,16,16,7,7,3,8,10,10,3,0
 MUSA,0,0,0,1,2,3,0,3,0,8,32,29,5,0
 CRJU,0,7,9,9,16,10,3,3,6,5,5,5,0,0
 HIST,0,4,7,9,17,14,0,0,0,7,7,11,4,4
 COUN,0,1,1,1,1,1,0,0,16,16,16,21,6,6
-BIOL,3,6,17,12,20,21,15,9,11,10,8,0,0,0
-CHEM,8,14,16,6,9,10,6,2,0,9,15,11,0,0
-ART,0,6,13,7,13,15,4,4,4,5,5,3,1,0
-EDUC,0,0,3,3,0,3,3,0,4,16,16,16,3,3
-SOCI,0,0,0,9,14,7,1,1,1,10,10,10,0,0
-SPED,0,0,4,6,2,2,1,1,1,10,10,12,3,3
-All other subjects,9,44,52,84,89,68,34,34,48,108,108,110,34,29
+All other subjects,15,74,107,133,149,118,47,40,56,162,167,166,41,35
 
 
-AFISE share of university sections in session, by hour (percent): 8 AM 20.4%, 9 AM 17.1%, 10 AM 15.7%, 11 AM 12.3%, 12 PM 8.1%, 1 PM 9.0%, 2 PM 7.0%, 3 PM 0.0%, 4 PM 0.0%, 5 PM 9.2%, 6 PM 8.0%, 7 PM 9.0%, 8 PM 3.3%, 9 PM 5.2%.
+AFISE share of university sections in session, by hour (percent): 8 AM 13.3%, 9 AM 10.7%, 10 AM 10.1%, 11 AM 7.4%, 12 PM 4.6%, 1 PM 5.5%, 2 PM 4.4%, 3 PM 0.0%, 4 PM 0.0%, 5 PM 6.0%, 6 PM 5.4%, 7 PM 5.8%, 8 PM 1.6%, 9 PM 2.1%.
 
-Whole university (2026-12-25): 9497 registrations; AFISE share 11.4%. University credit hours 28973, AFISE 3261 (11.3%).
+Whole university (2026-12-25): 14941 registrations; AFISE share 7.3%. University credit hours 45469, AFISE 3261 (7.2%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
