@@ -168,7 +168,7 @@ def context(term: str, as_of: str, snap_all: pd.DataFrame, hist_all: pd.DataFram
                                           courses=("course", lambda x: ", ".join(sorted(set(x)))))
     lines.append(f"{term} AFISE instructors ranked by registrations (precomputed; TBA sections excluded):\n" +
                  ins.sort_values("registrations", ascending=False).to_csv())
-    # Every instructor across all the dashboard's subjects (AFISE plus PHIS and PHIT), as on the Faculty tab
+    # Every instructor across all the dashboard's subjects (AFISE plus PHIS and PHIT), as on the AFISE Faculty tab
     allsec = snap_all.assign(format=[en.modality(r) for r in snap_all.itertuples()])
     allsec = allsec[~en.is_tba(allsec["instructor"])]
     if len(allsec):
@@ -177,7 +177,7 @@ def context(term: str, as_of: str, snap_all: pd.DataFrame, hist_all: pd.DataFram
                                               in_person=("format", lambda x: int((x == "In person").sum())),
                                               subjects=("subject", lambda x: ", ".join(sorted(set(x)))),
                                               courses=("course", lambda x: ", ".join(sorted(set(x)))))
-        lines.append(f"{term} Faculty tab: every instructor across AFISE, PHIS and PHIT (precomputed; use this for questions "
+        lines.append(f"{term} AFISE Faculty tab: every instructor across AFISE, PHIS and PHIT (precomputed; use this for questions "
                      "about one instructor's total load or all their classes):\n" +
                      fa.sort_values("registrations", ascending=False).to_csv())
     ex = en.extra(snap_all)

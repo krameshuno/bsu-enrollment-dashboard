@@ -116,7 +116,7 @@ S Akinyele,14,1,1,ACCT 417
 V Boateng,5,2,2,INSS 558
 
 
-Fall 2026 Faculty tab: every instructor across AFISE, PHIS and PHIT (precomputed; use this for questions about one instructor's total load or all their classes):
+Fall 2026 AFISE Faculty tab: every instructor across AFISE, PHIS and PHIT (precomputed; use this for questions about one instructor's total load or all their classes):
 instructor,registrations,sections,online,in_person,subjects,courses
 H Haughton,141,5,0,5,BUIS,"BUIS 260, BUIS 360"
 S Manyara,125,5,0,5,ACCT,"ACCT 211, ACCT 212, ACCT 411"

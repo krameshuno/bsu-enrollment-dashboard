@@ -113,7 +113,7 @@ S Akinyele,5,1,1,ACCT 417
 R Duyile,3,1,0,FINA 222
 
 
-Spring 2027 Faculty tab: every instructor across AFISE, PHIS and PHIT (precomputed; use this for questions about one instructor's total load or all their classes):
+Spring 2027 AFISE Faculty tab: every instructor across AFISE, PHIS and PHIT (precomputed; use this for questions about one instructor's total load or all their classes):
 instructor,registrations,sections,online,in_person,subjects,courses
 H Haughton,88,4,0,4,BUIS,"BUIS 260, BUIS 360"
 E Osei,83,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 312"

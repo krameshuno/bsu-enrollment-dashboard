@@ -264,7 +264,7 @@ const TEMPLATE = __TEMPLATE__;
 const C = __COLORS__;
 const SUBJ_COLORS = {ACCT: C.blue, BUIS: C.magenta, ECON: C.gold, FINA: C.purple, INSS: C.orange, DANL: "#009D9A", PHIS: C.gold, PHIT: C.purple};
 const TABS = ["Overview", "Growth", "Courses", "Schedule", "University schedule", "University enrollment", "Rooms", "Changes", "All sections",
-              "Compare semesters", "PHIS & PHIT", "Faculty", "Data health"];
+              "Compare semesters", "PHIS & PHIT", "AFISE Faculty", "Data health"];
 let state = {term: DATA.newest || (DATA.terms[0] || {}).name, subjects: Object.keys(DATA.subjects), tab: "Overview", fac: null, inclWinter: false, inclSummer: false};
 
 // ---------- formatting ----------
@@ -702,7 +702,7 @@ const RENDER = {
     add(p, "h2", "PHIS and PHIT sections");
     table(p, secs, [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "ins2", label: "Instructor"}, {k: "st", label: "Status"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Limit", num: true}, {k: "m", label: "Meets"}, {k: "loc", label: "Room"}]);
   },
-  "Faculty"(p) {
+  "AFISE Faculty"(p) {
     const t = T(), allSel = Object.keys(DATA.subjects).every(x => state.subjects.includes(x));
     // Only the subjects picked above; PHIS and PHIT are included while every AFISE subject is picked.
     const inSel = s => state.subjects.includes(s.s) || (allSel && DATA.extra[s.s]);
@@ -716,7 +716,7 @@ const RENDER = {
     const modTxt = ss => ["In person", "Online", "Hybrid"].map(m => [m, ss.filter(s => s.mod === m).length]).filter(([, n]) => n).map(([m, n]) => `${n} ${m.toLowerCase()}`).join(" · ");
     grid.innerHTML = names.map(n => { const ss = ofFac(n), x = totals(ss);
       return `<button class="faccard${n === state.fac ? " on" : ""}" data-n="${esc(n)}"><b>${esc(n)}</b><span>${fmt(x.enrolled)} registrations · ${x.sections} section${x.sections === 1 ? "" : "s"} · ${pct(x.fill)} filled</span><span class="mod">${modTxt(ss)}</span></button>`; }).join("");
-    grid.querySelectorAll(".faccard").forEach(b => b.onclick = () => { state.fac = b.dataset.n; p.innerHTML = ""; RENDER["Faculty"](p); });
+    grid.querySelectorAll(".faccard").forEach(b => b.onclick = () => { state.fac = b.dataset.n; p.innerHTML = ""; RENDER["AFISE Faculty"](p); });
     const secs = ofFac(state.fac);
     if (!secs.length) { add(p, "div", `No sections listed for this instructor in ${t.name}.`, "note"); return; }
     add(p, "h2", state.fac);

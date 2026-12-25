@@ -197,7 +197,7 @@ def insight() -> str:
 st.info(insight())
 
 tabs = st.tabs(["Overview", "Growth", "Courses", "Schedule", "University schedule", "University enrollment", "Rooms", "Changes", "All sections",
-                "Compare semesters", "PHIS & PHIT", "Faculty", "Data health"])
+                "Compare semesters", "PHIS & PHIT", "AFISE Faculty", "Data health"])
 upto = en.daily_last(hist[hist["date"] <= as_of])
 n_days = upto["date"].nunique()
 
