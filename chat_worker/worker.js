@@ -16,8 +16,11 @@ const ALLOWED = [
   "https://buffett-value-check.firebaseapp.com",
   "https://econ-dashboard-8320.web.app",
   "https://econ-dashboard-8320.firebaseapp.com",
+  "https://useconomy.web.app",
+  "https://useconomy.firebaseapp.com",
 ];
-const ECON = new Set(["https://econ-dashboard-8320.web.app", "https://econ-dashboard-8320.firebaseapp.com"]);
+const ECON = new Set(["https://econ-dashboard-8320.web.app", "https://econ-dashboard-8320.firebaseapp.com",
+  "https://useconomy.web.app", "https://useconomy.firebaseapp.com"]);
 const BUFFETT = new Set(["https://buffett-value-check.web.app", "https://buffett-value-check.firebaseapp.com"]);
 
 function cors(origin) {
