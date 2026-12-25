@@ -410,6 +410,26 @@ function d3color(fill) {
 let PICK = null;
 window.addEventListener("message", e => { if (e.data && e.data.type === "pick" && PICK) PICK(e.data.key); });
 
+// One table of subjects (from the hourly collection) with their university shares; a click opens the class pop-up.
+// Used by the AFISE Overview and by PHIS & PHIT, so both read the same way as the University enrollment table.
+function glanceTable(p, t, subj, title) {
+  add(p, "h2", title);
+  add(p, "p", "<b>Click a subject</b> to see its classes, sections, instructors and enrollment. Shares are of every registration and credit hour at Bowie State on the latest university collection.", "cap");
+  const uk = t.uni ? t.uni.dates.length - 1 : -1, uT = uk >= 0 ? t.uni.university[uk] : null, uC = uk >= 0 && t.uni.uni_ch ? t.uni.uni_ch[uk] : null;
+  const ar = subj.map(r => ({...r, ch: Math.round(r.ch), rs: uT ? r.enrolled / uT * 100 : null, cs: uC ? r.ch / uC * 100 : null}));
+  const mE = Math.max(...ar.map(r => r.enrolled), 1), mC = Math.max(...ar.map(r => r.ch), 1);
+  const bar = (v, m, txt) => `<span class="bar"><i style="width:${Math.round((v || 0) / m * 100)}%"></i></span><span class="bn">${txt}</span>`;
+  const tw = h("div", {class: "tbl"}); p.appendChild(tw);
+  tw.innerHTML = `<table class="ut"><thead><tr><th class="t">Subject</th><th class="n">Courses</th><th class="n">Sections</th><th class="b">Registrations (share of the university)</th><th class="b">Credit hours (share of the university)</th><th class="b">Seats filled</th></tr></thead><tbody>` +
+    ar.map(r => `<tr data-s="${esc(r.s)}" title="Click to see ${esc(r.s)}'s classes"><td class="t"><a class="subj">${esc(r.s)}</a> <span class="muted">${esc(DATA.subjects[r.s] || (DATA.extra || {})[r.s] || "")}</span></td><td class="n">${r.courses}</td><td class="n">${r.sections}</td>` +
+      `<td class="b">${bar(r.enrolled, mE, fmt(r.enrolled))}<span class="sh">${r.rs == null ? "" : r.rs.toFixed(1) + "%"}</span></td>` +
+      `<td class="b">${bar(r.ch, mC, fmt(r.ch))}<span class="sh">${r.cs == null ? "" : r.cs.toFixed(1) + "%"}</span></td>` +
+      `<td class="b">${r.fill == null ? "" : bar(r.fill * 100, 100, Math.round(r.fill * 100) + "%")}</td></tr>`).join("") + "</tbody></table>";
+  tw.querySelectorAll("tbody tr").forEach(tr => tr.onclick = () => { const r = ar.find(x => x.s === tr.dataset.s);
+    subjectModal(t, r.s, {sec: r.sections, e: r.enrolled, rs: r.rs || 0, ch: r.ch, f: r.fill == null ? null : r.fill * 100}, afiseSecs(t, r.s)); });
+  return ar;
+}
+
 // The AFISE subjects currently selected with the buttons at the top, and a label for them
 const AFISE_CODES = ["ACCT", "BUIS", "ECON", "FINA", "INSS", "DANL"];
 function selAfise() { return AFISE_CODES.filter(s => state.subjects.includes(s)); }
@@ -553,20 +573,7 @@ const RENDER = {
     const sts = ["Open", "Wait List", "Closed"].filter(st => secs.some(s => s.st === st));
     heat(box(d), subj.map(r => r.s), sts, subj.map(r => sts.map(st => secs.filter(s => s.s === r.s && s.st === st).length)), {fmt: ".0f", legend: "Sections", color: C.purple, rowHeight: 34});
     // Every selected AFISE subject in one table; click one for its classes
-    add(p, "h2", "Every AFISE subject at a glance");
-    add(p, "p", "<b>Click a subject</b> to see its classes, sections, instructors and enrollment. Shares are of every registration and credit hour at Bowie State on the latest university collection.", "cap");
-    const uk = t.uni ? t.uni.dates.length - 1 : -1, uT = uk >= 0 ? t.uni.university[uk] : null, uC = uk >= 0 && t.uni.uni_ch ? t.uni.uni_ch[uk] : null;
-    const ar = subj.map(r => ({...r, ch: Math.round(r.ch), rs: uT ? r.enrolled / uT * 100 : null, cs: uC ? r.ch / uC * 100 : null}));
-    const mE = Math.max(...ar.map(r => r.enrolled), 1), mC = Math.max(...ar.map(r => r.ch), 1);
-    const bar = (v, m, txt) => `<span class="bar"><i style="width:${Math.round((v || 0) / m * 100)}%"></i></span><span class="bn">${txt}</span>`;
-    const tw = h("div", {class: "tbl"}); p.appendChild(tw);
-    tw.innerHTML = `<table class="ut"><thead><tr><th class="t">Subject</th><th class="n">Courses</th><th class="n">Sections</th><th class="b">Registrations (share of the university)</th><th class="b">Credit hours (share of the university)</th><th class="b">Seats filled</th></tr></thead><tbody>` +
-      ar.map(r => `<tr data-s="${esc(r.s)}" title="Click to see ${esc(r.s)}'s classes"><td class="t"><a class="subj">${esc(r.s)}</a> <span class="muted">${esc(DATA.subjects[r.s] || "")}</span></td><td class="n">${r.courses}</td><td class="n">${r.sections}</td>` +
-        `<td class="b">${bar(r.enrolled, mE, fmt(r.enrolled))}<span class="sh">${r.rs == null ? "" : r.rs.toFixed(1) + "%"}</span></td>` +
-        `<td class="b">${bar(r.ch, mC, fmt(r.ch))}<span class="sh">${r.cs == null ? "" : r.cs.toFixed(1) + "%"}</span></td>` +
-        `<td class="b">${r.fill == null ? "" : bar(r.fill * 100, 100, Math.round(r.fill * 100) + "%")}</td></tr>`).join("") + "</tbody></table>";
-    tw.querySelectorAll("tbody tr").forEach(tr => tr.onclick = () => { const r = ar.find(x => x.s === tr.dataset.s);
-      subjectModal(t, r.s, {sec: r.sections, e: r.enrolled, rs: r.rs || 0, ch: r.ch, f: r.fill == null ? null : r.fill * 100}, afiseSecs(t, r.s)); });
+    glanceTable(p, t, subj, "Every AFISE subject at a glance");
   },
   "Growth"(p) {
     const t = T(), subs = state.subjects.filter(s => t.subj[s]);
@@ -979,7 +986,13 @@ const RENDER = {
     const k = add(p, "div", "", "kpis");
     k.innerHTML = [["PHIS and PHIT registrations", fmt(x.enrolled), ""], ["Seats filled", pct(x.fill), `${fmt(x.capacity)} seats`], ["Sections", x.sections, `${x.open} open, ${x.closed} closed`]]
       .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
-    add(p, "p", "<b>By subject:</b> " + subj.map(r => `${r.s} has ${fmt(r.enrolled)} registrations in ${r.sections} sections`).join(", ") + ".");
+    const uk = t.uni ? t.uni.dates.length - 1 : -1;
+    if (uk >= 0) { const k2 = add(p, "div", "", "kpis");
+      const ch = sum(subj.map(r => r.ch)), uT = t.uni.university[uk], uC = t.uni.uni_ch ? t.uni.uni_ch[uk] : null;
+      k2.innerHTML = [["Share of university registrations", (x.enrolled / uT * 100).toFixed(1) + "%", `of ${fmt(uT)}`],
+        ["Credit hours", fmt(Math.round(ch)), uC ? (ch / uC * 100).toFixed(1) + "% of the university's credit hours" : ""]]
+        .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join(""); }
+    glanceTable(p, t, subj, "PHIS and PHIT at a glance");
     const [a, b] = cols2(p);
     add(a, "h2", "Registrations by subject"); hbar(box(a), subj.map(r => r.s), subj.map(r => r.enrolled), {colors: subj.map(r => SUBJ_COLORS[r.s]), xLabel: "Registrations"});
     add(b, "h2", "Registrations by course"); const cs = byCourse(secs).sort((m, n) => n.enrolled - m.enrolled);
