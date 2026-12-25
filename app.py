@@ -560,35 +560,49 @@ with tabs[5]:
                   delta_color="off")
         c4.metric("Seats filled", f"{uo['enrolled'].sum() / max(uo['capacity'].sum(), 1) * 100:.0f}%",
                   f"{int(uo['sections'].sum()):,} sections", delta_color="off")
-        rh = 18
+        top5 = uo.nlargest(5, "enrolled")
+        reg_total = max(uo["enrolled"].sum(), 1)
+        half = int((uo.sort_values("enrolled", ascending=False)["enrolled"].cumsum() < reg_total / 2).sum()) + 1
+        sized = uo[(uo["sections"] >= 5) & uo["fill"].notna()].sort_values("fill", ascending=False)
+        msg = (f"**Largest:** " + ", ".join(f"{r.subject} ({int(r.enrolled):,})" for r in top5.itertuples())
+               + f"; these five hold {top5['enrolled'].sum() / reg_total * 100:.0f}% of the registrations here, "
+               f"and {half} of {len(uo)} subjects hold half.")
+        if len(sized):
+            msg += ("  \n**Fullest** (5+ sections): " + ", ".join(f"{r.subject} {r.fill * 100:.0f}%" for r in sized.head(3).itertuples())
+                    + ". **Most empty seats:** " + ", ".join(f"{r.subject} {r.fill * 100:.0f}%" for r in sized.tail(3)[::-1].itertuples()) + ".")
+        st.info(msg)
+        st.subheader("Every subject at a glance")
+        st.caption("Click a column header to sort. Bars compare each subject with the largest one; seats filled is out "
+                   "of 100%.")
+        view = uo.sort_values("enrolled", ascending=False).assign(fill=lambda d: d["fill"] * 100)
+        st.dataframe(
+            view[["subject", "sections", "enrolled", "reg_share", "credit_hours", "ch_share", "fill"]],
+            hide_index=True, width="stretch", height=420,
+            column_config={
+                "subject": "Subject", "sections": "Sections",
+                "enrolled": st.column_config.ProgressColumn("Registrations", format="%d", min_value=0,
+                                                            max_value=int(view["enrolled"].max())),
+                "reg_share": st.column_config.NumberColumn("Share of university registrations", format="%.1f%%"),
+                "credit_hours": st.column_config.ProgressColumn("Credit hours", format="%.0f", min_value=0,
+                                                                max_value=float(view["credit_hours"].max())),
+                "ch_share": st.column_config.NumberColumn("Share of university credit hours", format="%.1f%%"),
+                "fill": st.column_config.ProgressColumn("Seats filled", format="%.0f%%", min_value=0, max_value=100),
+            })
+        top = 15
         a, b = st.columns(2)
         with a:
-            st.subheader("Registrations by subject")
-            d3c.hbar_chart(list(uo["subject"]), uo["enrolled"], fmt=",.0f", signed=False, x_label="Registrations",
-                           row_height=rh)
+            st.subheader(f"Top {top} subjects by registrations")
+            st.caption("Label: share of all university registrations.")
+            t1 = uo.nlargest(top, "enrolled")
+            d3c.hbar_chart([f"{r.subject} ({r.reg_share:.1f}%)" for r in t1.itertuples()], t1["enrolled"], fmt=",.0f",
+                           signed=False, x_label="Registrations", row_height=20)
         with b:
-            st.subheader("Share of seats filled by subject")
-            d3c.hbar_chart(list(uo["subject"]), uo["fill"] * 100, fmt=".0f", suffix="%", signed=False,
-                           x_label="Seats filled", row_height=rh)
-        a, b = st.columns(2)
-        with a:
-            st.subheader("Student credit hours by subject")
-            st.caption("Seats taken times course units.")
-            d3c.hbar_chart(list(uo["subject"]), uo["credit_hours"], fmt=",.0f", signed=False, x_label="Credit hours",
-                           row_height=rh)
-        with b:
-            st.subheader("Share of university registrations")
-            st.caption("Each subject's registrations as a percent of every registration at Bowie State.")
-            d3c.hbar_chart(list(uo["subject"]), uo["reg_share"], fmt=".1f", suffix="%", signed=False,
-                           x_label="Share of registrations", row_height=rh)
-        st.subheader("Share of university credit hours")
-        st.caption("Each subject's credit hours as a percent of all credit hours at Bowie State.")
-        d3c.hbar_chart(list(uo["subject"]), uo["ch_share"], fmt=".1f", suffix="%", signed=False,
-                       x_label="Share of credit hours", row_height=rh)
-        st.dataframe(uo.rename(columns={"subject": "Subject", "sections": "Sections", "enrolled": "Registrations",
-                                        "capacity": "Seats", "credit_hours": "Credit hours", "fill": "Fill",
-                                        "reg_share": "Share of registrations (%)", "ch_share": "Share of credit hours (%)"})
-                     .drop(columns=["date"]).round(3), hide_index=True, width="stretch")
+            st.subheader(f"Top {top} subjects by credit hours")
+            st.caption("Label: share of all university credit hours.")
+            t2 = uo.nlargest(top, "credit_hours")
+            d3c.hbar_chart([f"{r.subject} ({r.ch_share:.1f}%)" for r in t2.itertuples()], t2["credit_hours"], fmt=",.0f",
+                           signed=False, x_label="Credit hours", row_height=20)
+        st.caption(f"All {len(uo)} subjects, with every measure, are in the table above.")
 
 # ---------------------------------------------------------------------------
 # Rooms: which buildings and rooms are used, and when

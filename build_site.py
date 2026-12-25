@@ -236,6 +236,7 @@ PAGE = r"""<!doctype html>
   th { position: sticky; top: 0; background: var(--panel); cursor: pointer; } td.num, th.num { text-align: right; }
   .tbl { max-height: 560px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
   .bar { background: #333; border-radius: 3px; height: 8px; width: 90px; display:inline-block; vertical-align: middle; margin-right: 6px; }
+  .bn { display:inline-block; min-width: 46px; text-align:right; }
   .bar i { display:block; height:100%; background: var(--blue); border-radius: 3px; }
   input[type=search] { background:#161616; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 10px; font:inherit; width: 260px; }
   button { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
@@ -567,19 +568,49 @@ const RENDER = {
   "University enrollment"(p) {
     const t = T(), u = t.uni_subj;
     if (!u) { add(p, "div", `University enrollment by subject for ${t.name} fills in after the next all-subjects collection.`, "note"); return; }
-    const R = u.rows, col = i => R.map(r => r[i]), subs = col(0), S = a => a.reduce((x, y) => x + (y || 0), 0);
+    const R = u.rows, col = i => R.map(r => r[i]), S = a => a.reduce((x, y) => x + (y || 0), 0);
     add(p, "p", `Every subject at Bowie State except AFISE (ACCT, BUIS, DANL, ECON, FINA, INSS) and PHIS/PHIT, from the all-subjects collection on ${u.date}. Shares are of the whole university's registrations and credit hours, AFISE included, so these subjects add up to less than 100%.`, "cap");
     const k = add(p, "div", "", "kpis"), reg = S(col(2)), cap = S(col(3));
     k.innerHTML = [["Subjects", R.length, ""], ["Registrations", fmt(reg), S(col(6)).toFixed(1) + "% of the university"], ["Credit hours", fmt(Math.round(S(col(4)))), S(col(7)).toFixed(1) + "% of the university"], ["Seats filled", Math.round(reg / Math.max(cap, 1) * 100) + "%", fmt(S(col(1))) + " sections"]]
       .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
-    const rh = 18, [a, b] = cols2(p);
-    add(a, "h2", "Registrations by subject"); hbar(box(a), subs, col(2), {xLabel: "Registrations", rowHeight: rh});
-    add(b, "h2", "Share of seats filled by subject"); hbar(box(b), subs, col(5), {suffix: "%", fmt: ".0f", xLabel: "Seats filled", rowHeight: rh});
-    const [c, d] = cols2(p);
-    add(c, "h2", "Student credit hours by subject"); add(c, "p", "Seats taken times course units.", "cap"); hbar(box(c), subs, col(4), {xLabel: "Credit hours", rowHeight: rh});
-    add(d, "h2", "Share of university registrations"); add(d, "p", "Each subject's registrations as a percent of every registration at Bowie State.", "cap"); hbar(box(d), subs, col(6), {suffix: "%", fmt: ".1f", xLabel: "Share of registrations", rowHeight: rh});
-    add(p, "h2", "Share of university credit hours"); add(p, "p", "Each subject's credit hours as a percent of all credit hours at Bowie State.", "cap");
-    hbar(box(p), subs, col(7), {suffix: "%", fmt: ".1f", xLabel: "Share of credit hours", rowHeight: rh});
+    // Quick takeaways in one line each
+    const rows = R.map(r => ({s: r[0], sec: r[1], e: r[2], cap: r[3], ch: Math.round(r[4]), f: r[5], rs: r[6], cs: r[7]}));
+    const byE = rows.slice().sort((a, b) => b.e - a.e), top5 = byE.slice(0, 5), top5Share = S(top5.map(r => r.e)) / Math.max(reg, 1) * 100;
+    const sized = rows.filter(r => r.sec >= 5 && r.f != null), full = sized.slice().sort((a, b) => b.f - a.f), half = Math.ceil(rows.length / 2);
+    const n50 = (() => { let c = 0, n = 0; for (const r of byE) { c += r.e; n++; if (c >= reg / 2) break; } return n; })();
+    const ins = add(p, "div", "", "insight");
+    ins.innerHTML = `<b>Largest:</b> ${top5.map(r => `${esc(r.s)} (${fmt(r.e)})`).join(", ")}; these five hold ${top5Share.toFixed(0)}% of the registrations here, and ${n50} of ${rows.length} subjects hold half.` +
+      (full.length ? `<br><b>Fullest</b> (5+ sections): ${full.slice(0, 3).map(r => `${esc(r.s)} ${Math.round(r.f)}%`).join(", ")}. <b>Most empty seats:</b> ${full.slice(-3).reverse().map(r => `${esc(r.s)} ${Math.round(r.f)}%`).join(", ")}.` : "");
+    // Every subject in one sortable table with bars, instead of five long charts
+    add(p, "h2", "Every subject at a glance");
+    add(p, "p", "Click a column to sort (click again to reverse). Bars compare each subject with the largest one; the seats-filled bar is out of 100%. Type in the box to find a subject.", "cap");
+    const q = h("input", {type: "search", placeholder: "Find a subject, e.g. BIOL"}); p.appendChild(q);
+    const maxE = Math.max(...rows.map(r => r.e), 1), maxC = Math.max(...rows.map(r => r.ch), 1);
+    const barN = (v, m, txt) => `<span class="bar"><i style="width:${Math.round((v || 0) / m * 100)}%"></i></span><span class="bn">${txt}</span>`;
+    const wrap = h("div", {class: "tbl", style: "margin-top:8px"}); p.appendChild(wrap);
+    const cols = [["s", "Subject"], ["sec", "Sections"], ["e", "Registrations"], ["rs", "Share of university registrations"],
+                  ["ch", "Credit hours"], ["cs", "Share of university credit hours"], ["f", "Seats filled"]];
+    let sortK = "e", asc = false;
+    const draw = () => {
+      const qq = q.value.trim().toLowerCase();
+      const rs = rows.filter(r => !qq || r.s.toLowerCase().includes(qq)).sort((a, b) => { const x = a[sortK], y = b[sortK];
+        const d = (x == null) - (y == null) || (typeof x === "number" ? x - y : String(x).localeCompare(String(y))); return asc ? d : -d; });
+      wrap.innerHTML = `<table><thead><tr>${cols.map(([k, l]) => `<th data-k="${k}" class="${k === "s" ? "" : "num"}">${l}${sortK === k ? (asc ? " ▲" : " ▼") : ""}</th>`).join("")}</tr></thead><tbody>` +
+        rs.map((r, i) => `<tr><td><b>${esc(r.s)}</b></td><td class="num">${r.sec}</td>` +
+          `<td class="num">${barN(r.e, maxE, fmt(r.e))}</td><td class="num">${r.rs.toFixed(1)}%</td>` +
+          `<td class="num">${barN(r.ch, maxC, fmt(r.ch))}</td><td class="num">${r.cs.toFixed(1)}%</td>` +
+          `<td class="num">${r.f == null ? "" : barN(r.f, 100, Math.round(r.f) + "%")}</td></tr>`).join("") + "</tbody></table>";
+      wrap.querySelectorAll("th").forEach(th => th.onclick = () => { const kk = th.dataset.k; asc = sortK === kk ? !asc : kk === "s"; sortK = kk; draw(); });
+    };
+    q.oninput = draw; draw();
+    // Two short charts side by side for the picture at a glance
+    const [a, b] = cols2(p), top = 15;
+    add(a, "h2", `Top ${top} subjects by registrations`); add(a, "p", "Label: share of all university registrations.", "cap");
+    hbar(box(a), byE.slice(0, top).map(r => `${r.s} (${r.rs.toFixed(1)}%)`), byE.slice(0, top).map(r => r.e), {xLabel: "Registrations", rowHeight: 20});
+    const byC = rows.slice().sort((x, y) => y.ch - x.ch);
+    add(b, "h2", `Top ${top} subjects by credit hours`); add(b, "p", "Label: share of all university credit hours.", "cap");
+    hbar(box(b), byC.slice(0, top).map(r => `${r.s} (${r.cs.toFixed(1)}%)`), byC.slice(0, top).map(r => r.ch), {xLabel: "Credit hours", rowHeight: 20});
+    add(p, "p", `All ${rows.length} subjects, with every measure, are in the table above.`, "cap");
   },
   "Rooms"(p) {
     const t = T(), secs = afiseSections(t);
