@@ -167,7 +167,7 @@ AFISE registrations by collection day:
 2026-12-23: 1087
 2026-12-24: 1087
 
-Whole university (2026-12-24): 12881 registrations; AFISE share 8.4%. University credit hours 39271, AFISE 3261 (8.3%).
+Whole university (2026-12-24): 12880 registrations; AFISE share 8.4%. University credit hours 39268, AFISE 3261 (8.3%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
