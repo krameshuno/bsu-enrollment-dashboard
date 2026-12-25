@@ -624,21 +624,21 @@ with tabs[5]:
         _rows = picked.selection.rows if picked is not None else []
         if _rows:
             _subject_dialog(term, view.iloc[_rows[0]])
-        top = 15
-        a, b = st.columns(2)
-        with a:
-            st.subheader(f"Top {top} subjects by registrations")
-            st.caption("Label: share of all university registrations.")
-            t1 = uo.nlargest(top, "enrolled")
-            d3c.hbar_chart([f"{r.subject} ({r.reg_share:.1f}%)" for r in t1.itertuples()], t1["enrolled"], fmt=",.0f",
-                           signed=False, x_label="Registrations", row_height=20)
-        with b:
-            st.subheader(f"Top {top} subjects by credit hours")
-            st.caption("Label: share of all university credit hours.")
-            t2 = uo.nlargest(top, "credit_hours")
-            d3c.hbar_chart([f"{r.subject} ({r.ch_share:.1f}%)" for r in t2.itertuples()], t2["credit_hours"], fmt=",.0f",
-                           signed=False, x_label="Credit hours", row_height=20)
-        st.caption(f"All {len(uo)} subjects, with every measure, are in the table above.")
+        st.subheader("How the university's classes divide up, by subject")
+        st.caption("Every subject in the table is a tile, sized by its share. Purple: PHIS and PHIT. Blue: every other "
+                   "subject, darker when its seats are fuller. Hover a tile for its numbers.")
+        size_by = st.radio("Size tiles by", ["Registrations", "Credit hours"], horizontal=True, key="uni_tm")
+        ramp = ["#A6C8FF", "#78A9FF", "#4589FF", "#0F62FE", "#0043CE"]
+        col = "enrolled" if size_by == "Registrations" else "credit_hours"
+        share = "reg_share" if col == "enrolled" else "ch_share"
+        d3c.treemap_chart([{
+            "label": r.subject, "value": getattr(r, col),
+            "color": "#8A3FFC" if r.subject in config.EXTRA_SUBJECTS else
+            ("#6F6F6F" if pd.isna(r.fill) else ramp[min(4, int(max(0, r.fill * 100) // 20))]),
+            "share": float(getattr(r, share)),
+            "note": f"{int(r.sections)} sections · {'–' if pd.isna(r.fill) else f'{r.fill * 100:.0f}%'} of seats filled"}
+            for r in uo.itertuples()],
+            unit="registrations" if col == "enrolled" else "credit hours", share_of="the university")
 
 # ---------------------------------------------------------------------------
 # Rooms: which buildings and rooms are used, and when

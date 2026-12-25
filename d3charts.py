@@ -144,6 +144,12 @@ def dumbbell_chart(labels, a, b, *, a_name: str, b_name: str, fmt: str = ",.0f",
             34 + row_height * len(labels) + 40)
 
 
+def treemap_chart(items: list[dict], *, unit: str = "", fmt: str = ",.0f", height: int = 470, share_of: str = "") -> None:
+    """One tile per item, area = value. items: [{"label", "value", "color", "note", "share"}]."""
+    _render("treemap", {"items": [{**i, "value": float(i["value"] or 0)} for i in items], "unit": unit, "fmt": fmt,
+                        "shareOf": share_of}, height)
+
+
 def hbar_chart(labels, values, *, x_label: str = "", fmt: str = ".1f", suffix: str = "",
                row_height: int = 26, signed: bool = True, prefix: str = "",
                highlight: Sequence[str] = (), colors: Sequence[str] | None = None) -> None:
@@ -694,7 +700,36 @@ function drawHeatmap(spec, W, H) {
 }
 
 // ---------- boot ----------
-const DRAW = {line: drawLine, bar: drawBar, hbar: drawHBar, heatmap: drawHeatmap, dumbbell: drawDumbbell};
+function drawTreemap(spec, W, H) {
+  // One tile per item, area = value. spec.items: [{label, value, color, note, key}].
+  // A click sends {type: "pick", key} to the page that holds the chart.
+  const items = spec.items.filter(d => d.value > 0);
+  const root = d3.hierarchy({children: items}).sum(d => d.value || 0).sort((a, b) => b.value - a.value);
+  d3.treemap().size([W, H - 4]).paddingInner(2).round(true).tile(d3.treemapSquarify.ratio(1.4))(root);
+  const svg = d3.select("#chart").append("svg").attr("width", W).attr("height", H);
+  const f = d3.format(spec.fmt || ",.0f"), total = d3.sum(items, d => d.value);
+  // share: the item's own share when given (for example, of the whole university), else of the tiles shown
+  const pct = d => d.data.share != null ? `${d.data.share.toFixed(1)}%${spec.shareOf ? " of " + spec.shareOf : ""}`
+                                        : `${(d.value / total * 100).toFixed(1)}% of those shown`;
+  const g = svg.selectAll("g").data(root.leaves()).join("g").attr("transform", d => `translate(${d.x0},${d.y0})`)
+    .style("cursor", "pointer")
+    .on("mousemove", (ev, d) => showTip(`<b>${d.data.label}</b><br>${f(d.value)} ${spec.unit || ""} (${pct(d)})` +
+         (d.data.note ? `<br><span class="k">${d.data.note}</span>` : "") + `<br><span class="k">Click for its classes</span>`, ev))
+    .on("mouseleave", hideTip)
+    .on("click", (ev, d) => { try { window.parent.postMessage({type: "pick", key: d.data.key || d.data.label}, "*"); } catch (e) {} });
+  g.append("rect").attr("width", d => Math.max(0, d.x1 - d.x0)).attr("height", d => Math.max(0, d.y1 - d.y0)).attr("rx", 3)
+    .attr("fill", d => d.data.color || THEME.positive);
+  const ink = c => d3.lab(c).l > 60 ? "#161616" : "#F4F4F4";
+  g.each(function (d) {
+    const w = d.x1 - d.x0, h = d.y1 - d.y0, sel = d3.select(this), c = ink(d.data.color || THEME.positive);
+    if (w < 30 || h < 16) return;
+    const big = w > 70 && h > 34;
+    sel.append("text").attr("x", 5).attr("y", 14).attr("fill", c).attr("font-size", big ? 13 : 11).attr("font-weight", 700).text(d.data.label);
+    if (big) sel.append("text").attr("x", 5).attr("y", 29).attr("fill", c).attr("font-size", 11.5).text(`${f(d.value)} · ${d.data.share != null ? d.data.share.toFixed(1) : (d.value / total * 100).toFixed(1)}%`);
+  });
+}
+
+const DRAW = {line: drawLine, bar: drawBar, hbar: drawHBar, heatmap: drawHeatmap, dumbbell: drawDumbbell, treemap: drawTreemap};
 let lastW = 0;
 function render() {
   const el = document.getElementById("chart");

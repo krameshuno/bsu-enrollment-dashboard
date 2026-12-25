@@ -365,6 +365,15 @@ function table(pane, rows, columns) {
 }
 
 // ---------- data for the current choice ----------
+// Blue tiles: lighter when a subject's seats are emptier, darker when fuller (IBM blue ramp)
+function d3color(fill) {
+  const ramp = ["#A6C8FF", "#78A9FF", "#4589FF", "#0F62FE", "#0043CE"];
+  return fill == null ? "#6F6F6F" : ramp[Math.min(4, Math.floor(Math.max(0, fill) / 20))];
+}
+// A click inside a chart frame (treemap tiles) asks the page to open that subject's classes
+let PICK = null;
+window.addEventListener("message", e => { if (e.data && e.data.type === "pick" && PICK) PICK(e.data.key); });
+
 // The AFISE subjects currently selected with the buttons at the top, and a label for them
 const AFISE_CODES = ["ACCT", "BUIS", "ECON", "FINA", "INSS", "DANL"];
 function selAfise() { return AFISE_CODES.filter(s => state.subjects.includes(s)); }
@@ -704,16 +713,22 @@ const RENDER = {
         subjectModal(t, r.s, r, r.af ? afiseSecs(t, r.s) : null); });
     };
     q.oninput = draw; draw();
-    // Two short charts side by side; the selected AFISE subjects are always included and drawn in gold
-    const [a, b] = cols2(p), top = 15;
-    const topWith = key => { const srt = rows.slice().sort((x, y) => y[key] - x[key]), out = srt.slice(0, top);
-      mine.concat(rows.filter(r => r.ph)).forEach(m => { if (!out.includes(m)) out.push(m); }); return out.sort((x, y) => y[key] - x[key]); };
-    const tE = topWith("e"), tC = topWith("ch");
-    add(a, "h2", `Top ${top} subjects by registrations`); add(a, "p", `Label: share of all university registrations.${mine.length ? " Gold: the selected AFISE subjects." : ""} Purple: PHIS and PHIT. Both are always shown.`, "cap");
-    hbar(box(a), tE.map(r => `${r.s} (${r.rs.toFixed(1)}%)`), tE.map(r => r.e), {xLabel: "Registrations", rowHeight: 20, colors: tE.map(r => r.af ? C.gold : r.ph ? C.purple : C.blue)});
-    add(b, "h2", `Top ${top} subjects by credit hours`); add(b, "p", `Label: share of all university credit hours.${mine.length ? " Gold: the selected AFISE subjects." : ""} Purple: PHIS and PHIT. Both are always shown.`, "cap");
-    hbar(box(b), tC.map(r => `${r.s} (${r.cs.toFixed(1)}%)`), tC.map(r => r.ch), {xLabel: "Credit hours", rowHeight: 20, colors: tC.map(r => r.af ? C.gold : r.ph ? C.purple : C.blue)});
-    add(p, "p", `All ${rows.length} subjects shown, with every measure, are in the table above.`, "cap");
+    // The whole university in one picture: a tile per subject, sized by its registrations or credit hours
+    add(p, "h2", "How the university's classes divide up, by subject");
+    add(p, "p", `Every subject shown in the table is a tile, sized by its share of the university (the percent on each tile). 🟨 Gold: ${esc(lab)}. 🟪 Purple: PHIS and PHIT. 🟦 Blue: every other subject, darker when its seats are fuller. Hover a tile for its numbers; <b>click it to open its classes.</b>`, "cap");
+    const tg = add(p, "div", "", "cap"); let tmKey = state.tmKey || "e";
+    const tmBox = box(p);
+    const blue = f => d3color(f);
+    const drawTM = () => {
+      tmBox.innerHTML = "";
+      tg.innerHTML = "Size tiles by " + [["e", "Registrations"], ["ch", "Credit hours"]].map(([k, l]) => `<label style="margin-right:12px"><input type="radio" name="tmk" value="${k}" ${tmKey === k ? "checked" : ""}> ${l}</label>`).join("");
+      tg.querySelectorAll("input").forEach(i => i.onchange = () => { tmKey = state.tmKey = i.value; drawTM(); });
+      chart(tmBox, "treemap", {unit: tmKey === "e" ? "registrations" : "credit hours", fmt: ",.0f", shareOf: "the university",
+        items: rows.map(r => ({label: r.s, key: r.s, value: r[tmKey], share: tmKey === "e" ? r.rs : r.cs, color: r.af ? C.gold : r.ph ? C.purple : blue(r.f),
+          note: `${r.sec} sections · ${r.f == null ? "–" : Math.round(r.f) + "%"} of seats filled`}))}, 470);
+    };
+    drawTM();
+    PICK = key => { const r = rows.find(x => x.s === key); if (r) subjectModal(t, r.s, r, r.af ? afiseSecs(t, r.s) : null); };
   },
   "Rooms"(p) {
     const t = T(), secs = afiseSections(t);
