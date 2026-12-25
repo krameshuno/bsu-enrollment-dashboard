@@ -20,59 +20,59 @@
   "Spring 2027": {
     "available": true,
     "first_seen": "2026-12-16",
-    "last_checked": "2026-12-24",
+    "last_checked": "2026-12-25",
     "classes_posted": "2026-12-16",
     "first_class_day": "2027-01-25",
     "last_class_day": "2027-05-10",
     "sections": 101,
     "enrolled": 1087,
     "capacity": 2525,
-    "last_snapshot": "2026-12-24 23:51",
+    "last_snapshot": "2026-12-25 00:51",
     "phis_phit_sections": 10,
-    "phis_phit_enrolled": 58
+    "phis_phit_enrolled": 61
   },
   "Summer 2027": {
     "available": false,
     "first_seen": "2026-12-16",
-    "last_checked": "2026-12-24"
+    "last_checked": "2026-12-25"
   },
   "Fall 2027": {
     "available": false,
     "first_seen": "2026-12-16",
-    "last_checked": "2026-12-24"
+    "last_checked": "2026-12-25"
   },
   "Spring 2028": {
     "available": false,
     "first_seen": "2026-12-16",
-    "last_checked": "2026-12-24"
+    "last_checked": "2026-12-25"
   },
   "Summer 2028": {
     "available": false,
     "first_seen": "2026-12-16",
-    "last_checked": "2026-12-24"
+    "last_checked": "2026-12-25"
   },
   "Fall 2028": {
     "available": false,
     "first_seen": "2026-12-16",
-    "last_checked": "2026-12-24"
+    "last_checked": "2026-12-25"
   },
   "Winter 2027": {
     "available": true,
     "first_seen": "2026-12-18",
-    "last_checked": "2026-12-24",
+    "last_checked": "2026-12-25",
     "classes_posted": "2026-12-18",
     "first_class_day": "2027-01-04",
     "last_class_day": "2027-01-22",
     "sections": 7,
     "enrolled": 114,
     "capacity": 119,
-    "last_snapshot": "2026-12-24 23:51",
+    "last_snapshot": "2026-12-25 00:51",
     "phis_phit_sections": 0,
     "phis_phit_enrolled": 0
   },
   "Winter 2028": {
     "available": false,
     "first_seen": "2026-12-18",
-    "last_checked": "2026-12-24"
+    "last_checked": "2026-12-25"
   }
 }

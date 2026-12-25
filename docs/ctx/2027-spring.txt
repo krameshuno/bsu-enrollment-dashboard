@@ -1,4 +1,4 @@
-Semester: Spring 2027. Data as of Thu, Dec 24, 2026. Classes run 2027-01-25 to 2027-05-10.
+Semester: Spring 2027. Data as of Fri, Dec 25, 2026. Classes run 2027-01-25 to 2027-05-10.
 
 AFISE totals: 1087 registrations, 2525 seats, 101 sections, 54 courses.
 
@@ -134,7 +134,7 @@ R Obeidat,31,3,0,1,"BUIS, DANL, INSS","BUIS 462, DANL 280, INSS 662"
 K Lare-Lantone,26,2,0,2,ECON,"ECON 211, ECON 321"
 S Paylor,25,1,0,1,ACCT,ACCT 211
 M Sullivan,21,2,0,2,"BUIS, INSS","BUIS 475, INSS 675"
-A Zenebe,18,3,1,2,"INSS, PHIS","INSS 788, PHIS 362"
+A Zenebe,19,3,1,2,"INSS, PHIS","INSS 788, PHIS 362"
 B Toure,14,1,1,0,FINA,FINA 222
 S Williams,10,1,0,1,ACCT,ACCT 413
 A Ntembe,10,2,1,1,ECON,"ECON 483, ECON 522"
@@ -148,7 +148,7 @@ R Duyile,3,1,0,1,FINA,FINA 222
 
 PHIS and PHIT (not in AFISE totals):
 subject,registrations,seats,sections
-PHIS,46,180,7
+PHIS,49,180,7
 PHIT,12,75,3
 
 
@@ -166,6 +166,7 @@ AFISE registrations by collection day:
 2026-12-22: 1086
 2026-12-23: 1087
 2026-12-24: 1087
+2026-12-25: 1087
 
 AFISE registrations by subject and collection day (last 15 days):
 date,ACCT,BUIS,DANL,ECON,FINA,INSS
@@ -178,6 +179,7 @@ date,ACCT,BUIS,DANL,ECON,FINA,INSS
 2026-12-22,274,242,32,336,134,68
 2026-12-23,274,242,32,337,134,68
 2026-12-24,274,242,32,337,134,68
+2026-12-25,274,242,32,337,134,68
 
 
 UNIVERSITY SCHEDULE TAB (Spring 2027, every subject at Bowie State, latest collection): 1138 sections in 67 subjects; 883 have set meeting times, the rest are online or to be announced.
@@ -349,10 +351,10 @@ INSS,INSS 788,Information Systems Practicum II,191,A Zenebe,Tue : 5:00 PM-7:30 P
 INSS,INSS 788,Information Systems Practicum II,400,A Zenebe,To Be Announced,TBA,5,25,,Open,3.0,Online
 PHIS,PHIS 305,Programming for Healthcare,001,S Srinivasan,Tue Thu : 1:00 PM-2:15 PM,TBA,8,30,,Open,3.0,In person
 PHIS,PHIS 361,Public Health Information Systems Analysis & Design,101,H Alabsi,Thu : 5:00 PM-7:30 PM,TBA,5,25,,Open,3.0,In person
-PHIS,PHIS 362,Public Health Data Management,001,A Zenebe,Tue Thu : 11:00 AM-12:15 PM,TBA,11,25,,Open,3.0,In person
+PHIS,PHIS 362,Public Health Data Management,001,A Zenebe,Tue Thu : 11:00 AM-12:15 PM,TBA,12,25,,Open,3.0,In person
 PHIS,PHIS 367,Fundamentals of Public and Population Dava Privacy and Security,001,A Mangle,Tue Thu : 12:30 PM-1:45 PM,TBA,11,25,,Open,3.0,In person
-PHIS,PHIS 410,Public Health & Clinical Classifications systems,001,B Staff,Tue Thu : 9:30 AM-10:45 AM,TBA,9,25,,Open,3.0,In person
-PHIS,PHIS 475,Public Health Informatics Project Management,101,To Be Announced,Mon : 5:00 PM-7:30 PM,TBA,2,25,,Open,3.0,In person
+PHIS,PHIS 410,Public Health & Clinical Classifications systems,001,B Staff,Tue Thu : 9:30 AM-10:45 AM,TBA,10,25,,Open,3.0,In person
+PHIS,PHIS 475,Public Health Informatics Project Management,101,To Be Announced,Mon : 5:00 PM-7:30 PM,TBA,3,25,,Open,3.0,In person
 PHIS,PHIS 656,Adv Public Health Informatics,400,B Staff,To Be Announced,On-Line Course,0,25,,Open,3.0,In person
 PHIT,PHIT 285,Intro to Public Health Informatics and Technology,180,B Staff,Mon Wed Fri : 9:00 AM-9:50 AM,TBA,10,25,,Open,3.0,In person
 PHIT,PHIT 480,Big Data and Analytics Public Health,001,B Staff,Tue Thu : 12:30 PM-1:45 PM,TBA,0,25,,Open,3.0,In person

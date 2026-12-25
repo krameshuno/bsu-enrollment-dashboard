@@ -1,4 +1,4 @@
-Semester: Winter 2027. Data as of Thu, Dec 24, 2026. Classes run 2027-01-04 to 2027-01-22.
+Semester: Winter 2027. Data as of Fri, Dec 25, 2026. Classes run 2027-01-04 to 2027-01-22.
 
 AFISE totals: 114 registrations, 119 seats, 7 sections, 7 courses.
 
@@ -61,6 +61,7 @@ AFISE registrations by collection day:
 2026-12-22: 113
 2026-12-23: 114
 2026-12-24: 114
+2026-12-25: 114
 
 AFISE registrations by subject and collection day (last 15 days):
 date,BUIS,ECON,FINA
@@ -71,6 +72,7 @@ date,BUIS,ECON,FINA
 2026-12-22,14,82,17
 2026-12-23,14,83,17
 2026-12-24,14,83,17
+2026-12-25,14,83,17
 
 
 UNIVERSITY SCHEDULE TAB (Winter 2027, every subject at Bowie State, latest collection): 59 sections in 26 subjects; 8 have set meeting times, the rest are online or to be announced.

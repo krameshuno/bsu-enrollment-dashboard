@@ -1,4 +1,4 @@
-Semester: Spring 2027. Data as of Thu, Dec 24, 2026. Classes run 2027-01-25 to 2027-05-10.
+Semester: Spring 2027. Data as of Fri, Dec 25, 2026. Classes run 2027-01-25 to 2027-05-10.
 
 AFISE totals: 1087 registrations, 2525 seats, 101 sections, 54 courses.
 
@@ -134,7 +134,7 @@ R Obeidat,31,3,0,1,"BUIS, DANL, INSS","BUIS 462, DANL 280, INSS 662"
 K Lare-Lantone,26,2,0,2,ECON,"ECON 211, ECON 321"
 S Paylor,25,1,0,1,ACCT,ACCT 211
 M Sullivan,21,2,0,2,"BUIS, INSS","BUIS 475, INSS 675"
-A Zenebe,18,3,1,2,"INSS, PHIS","INSS 788, PHIS 362"
+A Zenebe,19,3,1,2,"INSS, PHIS","INSS 788, PHIS 362"
 B Toure,14,1,1,0,FINA,FINA 222
 S Williams,10,1,0,1,ACCT,ACCT 413
 A Ntembe,10,2,1,1,ECON,"ECON 483, ECON 522"
@@ -148,7 +148,7 @@ R Duyile,3,1,0,1,FINA,FINA 222
 
 PHIS and PHIT (not in AFISE totals):
 subject,registrations,seats,sections
-PHIS,46,180,7
+PHIS,49,180,7
 PHIT,12,75,3
 
 
@@ -166,6 +166,7 @@ AFISE registrations by collection day:
 2026-12-22: 1086
 2026-12-23: 1087
 2026-12-24: 1087
+2026-12-25: 1087
 
 Whole university (2026-12-25): 12881 registrations; AFISE share 8.4%. University credit hours 39272, AFISE 3261 (8.3%).
 
