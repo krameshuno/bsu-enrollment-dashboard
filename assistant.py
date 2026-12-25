@@ -32,12 +32,15 @@ SYSTEM = (
     "Answer for the semester the dashboard currently shows unless the question names another semester or asks for a "
     "comparison, and always name the semester your numbers come from. Every table is labelled with its semester; "
     "take numbers only from the tables of the semester you are answering about. For counts, totals, rankings and percentages, read them from the precomputed tables (By subject, "
-    "Courses ranked, Instructors ranked, Sections by format, Rooms, Undergraduate and graduate) instead of adding up "
+    "Courses ranked, Instructors ranked, Sections by format, Rooms, Undergraduate and graduate, UNIVERSITY ENROLLMENT "
+    "BY SUBJECT, University rankings, COURSES IN <subject>) instead of adding up "
     "rows yourself. If a question is about the dashboard but the data does not contain the answer, say that the "
     "dashboard's data does not include it; never use the refusal sentence for that. "
     "SCOPE: anything about this dashboard's data is in scope and must be answered from the data: "
     "registrations, enrollment, students, seats, fill rates, open or full sections, classes, sections, courses, "
-    "subjects (ACCT, BUIS, ECON, FINA, INSS, DANL, PHIS, PHIT), instructors and TBA sections, online or in-person "
+    "subjects (ACCT, BUIS, ECON, FINA, INSS, DANL, PHIS, PHIT, and every other university subject such as BIOL, "
+    "NURS, COSC, ENGL, PSYC or MATH), any course or instructor at the university, combined programs, "
+    "instructors and TBA sections, online or in-person "
     "format, meeting days, times and rooms, credit hours, the university share, semester dates, daily changes and "
     "comparisons between semesters, including short or casual questions such as 'econ numbers' or 'any full "
     "classes?'. When unsure whether a question is about the dashboard, assume it is and answer. Only refuse "
@@ -90,6 +93,73 @@ def university_schedule(term: str) -> list[str]:
         "AFISE share of university sections in session, by hour (percent): " +
         ", ".join(f"{h} {v}%" for h, v in share.items()) + ".",
     ]
+
+
+def university_context(term: str, full: bool = True) -> list[str]:
+    """Every subject at the university (AFISE included) on the latest all-subjects collection, with
+    rankings and the last day's change, so the chat can answer about any subject. The course-by-course
+    list for a subject is added by the page when a question names that subject."""
+    u = en.university_subjects(term, include_afise=True)
+    if u.empty:
+        return []
+    secs = en.load_university_sections(term)
+    courses = secs.groupby("subject")["catalog"].nunique() if len(secs) else pd.Series(dtype=int)
+    tot_e, tot_c, tot_cap, tot_s = int(u["enrolled"].sum()), u["credit_hours"].sum(), int(u["capacity"].sum()), int(u["sections"].sum())
+    d = str(u["date"].iloc[0])
+    out = [f"UNIVERSITY ENROLLMENT ({term}, all-subjects collection {d}; every subject at Bowie State, AFISE included): "
+           f"{tot_e} registrations, {tot_cap} seats ({tot_e / max(tot_cap, 1) * 100:.0f}% filled), {tot_s} sections, "
+           f"{int(courses.sum()) if len(courses) else 'unknown'} courses, {round(tot_c)} credit hours, {len(u)} subject areas."]
+    t = u.assign(courses=u["subject"].map(courses).fillna(0).astype(int),
+                 fill_pct=(u["fill"] * 100).round(0), reg_share_pct=u["reg_share"].round(2), ch_share_pct=u["ch_share"].round(2),
+                 credit_hours=u["credit_hours"].round(0).astype(int)).sort_values("enrolled", ascending=False)
+    t["rank"] = range(1, len(t) + 1)
+    out.append(f"UNIVERSITY ENROLLMENT BY SUBJECT ({term}, {d}; rank = rank by registrations):\n" +
+               t[["rank", "subject", "enrolled", "capacity", "fill_pct", "sections", "courses", "credit_hours",
+                  "reg_share_pct", "ch_share_pct"]].rename(columns={"enrolled": "registrations", "capacity": "seats"})
+               .to_csv(index=False))
+    def top(col, n=10, asc=False, label=""):
+        r = t.sort_values(col, ascending=asc).head(n)
+        return f"{label}: " + ", ".join(f"{x.subject} {getattr(x, col):g}" for x in r.itertuples())
+    out.append(f"University rankings ({term}, {d}):\n" + "\n".join([
+        top("enrolled", label="Most registrations"), top("credit_hours", label="Most credit hours"),
+        top("sections", label="Most sections"),
+        "Fullest (5+ sections, % of seats filled): " + ", ".join(f"{x.subject} {x.fill_pct:g}%" for x in t[t["sections"] >= 5].sort_values("fill_pct", ascending=False).head(10).itertuples()),
+        "Emptiest (5+ sections): " + ", ".join(f"{x.subject} {x.fill_pct:g}%" for x in t[t["sections"] >= 5].sort_values("fill_pct").head(10).itertuples())]))
+    # Change since the previous full collection day (tracking starts Dec 25, 2026)
+    hist = en.load_university(term)
+    if len(hist):
+        days = sorted(hist["date"].astype(str).unique())
+        if len(days) >= 2 and days[-2] >= "2026-12-25":
+            a = hist[hist["date"].astype(str) == days[-2]].set_index("subject")["enrolled"]
+            b = hist[hist["date"].astype(str) == days[-1]].set_index("subject")["enrolled"]
+            ch = (b - a.reindex(b.index).fillna(0)).sort_values()
+            out.append(f"University change from {days[-2]} to {days[-1]}: total {int(b.sum() - a.sum()):+d}. Biggest gains: " +
+                       ", ".join(f"{k} {int(v):+d}" for k, v in ch[ch > 0].tail(8)[::-1].items()) + ". Biggest drops: " +
+                       ", ".join(f"{k} {int(v):+d}" for k, v in ch[ch < 0].head(8).items()) + ".")
+        else:
+            out.append("University day-to-day change tracking starts 2026-12-25 (the first full count); no comparison yet.")
+    return out
+
+
+def university_courses(term: str) -> dict:
+    """Course-by-course lines for every subject, keyed by subject code (the page adds the ones a question names)."""
+    secs = en.load_university_sections(term)
+    if secs.empty:
+        return {}
+    if "instructor" not in secs:
+        secs = secs.assign(instructor=None)
+    if "title" not in secs:
+        secs = secs.assign(title=None)
+    out = {}
+    for subj, g in secs.groupby("subject"):
+        by = (g.groupby("catalog").agg(title=("title", "first"), sections=("class_nbr", "nunique"), registrations=("enrolled", "sum"),
+                                        seats=("capacity", "sum"),
+                                        instructors=("instructor", lambda v: "; ".join(sorted({str(x) for x in v.dropna() if str(x).strip()}))))
+              .reset_index().sort_values("registrations", ascending=False))
+        by.insert(0, "course", subj + " " + by.pop("catalog").astype(str))
+        by["fill_pct"] = (by["registrations"] / by["seats"].where(by["seats"] > 0) * 100).round(0)
+        out[subj] = f"COURSES IN {subj} ({term}, every course with its sections, registrations, seats and instructors):\n" + by.to_csv(index=False)
+    return out
 
 
 def list_models(token: str) -> list[str]:
@@ -206,6 +276,10 @@ def context(term: str, as_of: str, snap_all: pd.DataFrame, hist_all: pd.DataFram
     if len(subj) >= 2:
         if full:
             lines.append("AFISE registrations by subject and collection day (last 15 days):\n" + subj.tail(15).to_csv())
+    try:
+        lines += university_context(term, full)
+    except Exception as e:                       # the chat must still work without university data
+        lines.append(f"(university data unavailable: {e})")
     if full:
         lines += university_schedule(term)
     share = en.university_share(term, hist_all)

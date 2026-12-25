@@ -119,6 +119,10 @@ def _write_ctx(term, latest, snap, hist):
     except Exception as e:
         short = f"(summary unavailable: {e})"
     (d / f"{en.term_slug(term)}-summary.txt").write_text(short[:40000])
+    try:   # course-by-course lines per subject, added to a question that names a subject
+        (d / f"{en.term_slug(term)}-courses.json").write_text(json.dumps(assistant.university_courses(term)))
+    except Exception as e:
+        print(f"courses context skipped: {e}")
 
 
 def term_payload(term: str, info: dict) -> dict | None:
@@ -1341,6 +1345,25 @@ function initChat() {
     return `The dashboard currently shows ${cur.name}; questions that name no semester are about it.\n\n` +
       texts.map((t, i) => `===== ${[cur, ...others][i].name} =====\n${t}`).join("\n\n");
   }
+  // When a question names a subject (BIOL, nursing's NURS, ...), add that subject's course-by-course list
+  const courseCache = {};
+  async function subjectDetail(text) {
+    const cur = T();
+    if (!courseCache[cur.slug]) courseCache[cur.slug] = fetch(`ctx/${cur.slug}-courses.json?v=${encodeURIComponent(DATA.generated)}`).then(r => r.json()).catch(() => ({}));
+    const all = await courseCache[cur.slug];
+    const said = text + " " + chat.slice(-4).map(m => m.content).join(" ");
+    const words = new Set(said.toUpperCase().match(/[A-Z]{3,4}/g) || []);
+    // Plain names too: "biology", "nursing", "computer science" ...
+    const NAMES = {BIOL: /biolog/i, NURS: /nurs/i, COSC: /computer sci/i, ENGL: /english/i, PSYC: /psycholog/i, MATH: /\bmath/i,
+      CHEM: /chemist/i, HIST: /histor/i, COMM: /communicat/i, MGMT: /management/i, MKTG: /marketing/i, CRJU: /criminal/i,
+      SOCI: /sociolog/i, ACCT: /accounting/i, ECON: /econom/i, FINA: /financ/i, MUSC: /\bmusic/i, MUSA: /\bmusic/i, ART: /\bart\b/i,
+      SOWK: /social work/i, EDUC: /educat/i, PHIL: /philosoph/i, PHYS: /physics/i, SPAN: /spanish/i, FREN: /french/i,
+      INSS: /information sys/i, BUIS: /business info/i, DANL: /data anal/i, CTEC: /computer tech/i, HEED: /health ed/i,
+      PHIS: /public health/i, PHIT: /health info/i, SPM: /sport/i, THEA: /theat/i, CAAS: /africa/i, FRSE: /freshman|first.year/i};
+    Object.entries(NAMES).forEach(([c, re]) => { if (re.test(said)) words.add(c); });
+    const hit = Object.keys(all).filter(code => words.has(code)).slice(0, 4);
+    return hit.length ? "\n\n===== Course details for subjects named in the question =====\n" + hit.map(code => all[code]).join("\n") : "";
+  }
   async function ask(text) {
     text = (text || "").trim();
     if (!text || busy) return;
@@ -1351,7 +1374,7 @@ function initChat() {
     try {
       await loadModels();
       if (!models || !models.includes($("aiModel").value)) throw new Error("the model list could not be loaded");
-      const sys = DATA.system + "\n\nDATA\n" + await ctx();
+      const sys = DATA.system + "\n\nDATA\n" + await ctx() + await subjectDetail(text);
       const r = await fetch(DATA.chat_url + "/chat", { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ model: $("aiModel").value, messages: [{ role: "system", content: sys }, ...chat.slice(-8)] }) });
       if (!r.ok) throw new Error("the model service answered " + r.status);

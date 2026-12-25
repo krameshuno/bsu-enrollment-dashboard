@@ -75,6 +75,47 @@ date,BUIS,ECON,FINA
 2026-12-25,14,83,17
 
 
+UNIVERSITY ENROLLMENT (Winter 2027, all-subjects collection 2026-12-25; every subject at Bowie State, AFISE included): 743 registrations, 1345 seats (55% filled), 59 sections, 54 courses, 2308 credit hours, 26 subject areas.
+
+UNIVERSITY ENROLLMENT BY SUBJECT (Winter 2027, 2026-12-25; rank = rank by registrations):
+rank,subject,registrations,seats,fill_pct,sections,courses,credit_hours,reg_share_pct,ch_share_pct
+1,MATH,114,300,38.0,12,12,372,15.34,16.12
+2,HIST,89,115,77.0,5,3,267,11.98,11.57
+3,ECON,83,85,98.0,5,5,249,11.17,10.79
+4,BIOL,82,100,82.0,3,3,288,11.04,12.48
+5,COMM,55,100,55.0,4,4,165,7.4,7.15
+6,PSYC,40,50,80.0,2,2,120,5.38,5.2
+7,CRJU,38,90,42.0,6,3,114,5.11,4.94
+8,PHIL,36,50,72.0,2,2,108,4.85,4.68
+9,EDUC,29,85,34.0,3,3,87,3.9,3.77
+10,CAAS,19,25,76.0,1,1,57,2.56,2.47
+11,FINA,17,17,100.0,1,1,51,2.29,2.21
+12,ART,17,17,100.0,1,1,51,2.29,2.21
+13,MUSC,16,17,94.0,1,1,48,2.15,2.08
+14,GEOG,15,25,60.0,1,1,45,2.02,1.95
+15,BUIS,14,17,82.0,1,1,42,1.88,1.82
+16,MGMT,14,25,56.0,1,1,42,1.88,1.82
+17,MHCO,11,25,44.0,1,1,33,1.48,1.43
+18,SOCI,11,25,44.0,1,1,33,1.48,1.43
+19,THEA,8,17,47.0,1,1,24,1.08,1.04
+20,COUN,8,25,32.0,1,1,24,1.08,1.04
+21,MKTG,8,25,32.0,1,1,24,1.08,1.04
+22,COSC,7,25,28.0,1,1,28,0.94,1.21
+23,HURD,5,25,20.0,1,1,15,0.67,0.65
+24,ORGC,4,25,16.0,1,1,12,0.54,0.52
+25,HSAM,2,25,8.0,1,1,6,0.27,0.26
+26,SPSY,1,10,10.0,1,1,3,0.13,0.13
+
+
+University rankings (Winter 2027, 2026-12-25):
+Most registrations: MATH 114, HIST 89, ECON 83, BIOL 82, COMM 55, PSYC 40, CRJU 38, PHIL 36, EDUC 29, CAAS 19
+Most credit hours: MATH 372, BIOL 288, HIST 267, ECON 249, COMM 165, PSYC 120, CRJU 114, PHIL 108, EDUC 87, CAAS 57
+Most sections: MATH 12, CRJU 6, HIST 5, ECON 5, COMM 4, BIOL 3, EDUC 3, PSYC 2, PHIL 2, CAAS 1
+Fullest (5+ sections, % of seats filled): ECON 98%, HIST 77%, CRJU 42%, MATH 38%
+Emptiest (5+ sections): MATH 38%, CRJU 42%, HIST 77%, ECON 98%
+
+University day-to-day change tracking starts 2026-12-25 (the first full count); no comparison yet.
+
 UNIVERSITY SCHEDULE TAB (Winter 2027, every subject at Bowie State, latest collection): 59 sections in 26 subjects; 8 have set meeting times, the rest are online or to be announced.
 
 University sections meeting on each weekday (precomputed; a Mon/Wed class counts on both days): Mon 6, Tue 7, Wed 8, Thu 7. The busiest day is Wed.
