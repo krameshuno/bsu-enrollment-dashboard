@@ -474,17 +474,17 @@ Spring 2027,CTEC,298,Symbolic Computation using Big Data,1397,170,Lecture,Tue Th
 Spring 2027,CTEC,300,Database Architecture,1399,555,Lecture,Mon Wed : 7:00 PM-9:30 PM,3.0,C Staff,9,25,2026-12-25
 Spring 2027,CTEC,302,Computer Networking,1404,170,Lecture,Tue Thu : 11:00 AM-1:30 PM,3.0,J Vega,3,25,2026-12-25
 Spring 2027,CTEC,302,Computer Networking,1901,180,Lecture,Tue Thu : 4:00 PM-6:30 PM,3.0,M Hopkins,6,25,2026-12-25
-Spring 2027,CTEC,305,Server Administration I,1406,170,Lecture,Tue Thu : 11:00 AM-1:30 PM,3.0,R Agada,7,25,2026-12-25
+Spring 2027,CTEC,305,Server Administration I,1406,170,Lecture,Tue Thu : 11:00 AM-1:30 PM,3.0,R Agada,8,25,2026-12-25
 Spring 2027,CTEC,305,Server Administration I,1902,180,Lecture,Tue Thu : 11:00 AM-1:30 PM,3.0,P Chery,6,25,2026-12-25
 Spring 2027,CTEC,324,Database Appl Dev,1408,555,Lecture,Mon Wed : 7:00 PM-9:30 PM,3.0,D Stone,7,25,2026-12-25
 Spring 2027,CTEC,335,Network Protocols (TCP/IP),1411,170,Lecture,Tue Thu : 12:00 PM-2:30 PM,3.0,C Roberts,13,25,2026-12-25
 Spring 2027,CTEC,335,Network Protocols (TCP/IP),1904,180,Lecture,Tue Thu : 12:00 PM-2:30 PM,3.0,C Roberts,8,25,2026-12-25
 Spring 2027,CTEC,345,Foundations of Computer and Network Security,1907,180,Lecture,Mon Wed : 7:00 PM-9:30 PM,3.0,C Staff,5,25,2026-12-25
 Spring 2027,CTEC,345,Foundations of Computer and Network Security,1415,555,Lecture,Tue Thu : 7:35 PM-10:05 PM,3.0,B Tolbert,15,25,2026-12-25
-Spring 2027,CTEC,350,Principles and Methods of Intrusion Detection and Prevention,1418,170,Lecture,Mon Wed : 12:00 PM-2:30 PM,3.0,A Adedoyin,12,25,2026-12-25
+Spring 2027,CTEC,350,Principles and Methods of Intrusion Detection and Prevention,1418,170,Lecture,Mon Wed : 12:00 PM-2:30 PM,3.0,A Adedoyin,13,25,2026-12-25
 Spring 2027,CTEC,350,Principles and Methods of Intrusion Detection and Prevention,1909,180,Lecture,Mon Wed : 4:00 PM-6:30 PM,3.0,A Adedoyin,11,25,2026-12-25
 Spring 2027,CTEC,393,Internet Prog II,1911,180,Lecture,Mon Wed : 7:00 PM-9:30 PM,3.0,S Bengesi,1,25,2026-12-25
-Spring 2027,CTEC,402,Software and Operating System Security Approval Required,1671,170,Lecture,Mon Wed : 7:00 PM-9:30 PM,3.0,R Agada,9,25,2026-12-25
+Spring 2027,CTEC,402,Software and Operating System Security Approval Required,1671,170,Lecture,Mon Wed : 7:00 PM-9:30 PM,3.0,R Agada,10,25,2026-12-25
 Spring 2027,CTEC,402,Software and Operating System Security,1913,180,Lecture,Tue Thu : 7:00 PM-9:30 PM,3.0,S Bengesi,17,25,2026-12-25
 Spring 2027,CTEC,405,Server Administration II Approval Required,1672,170,Lecture,Tue Thu : 7:00 PM-9:30 PM,3.0,C Staff,6,25,2026-12-25
 Spring 2027,CTEC,405,Server Administration II,1919,180,Lecture,Mon Wed : 12:00 PM-2:30 PM,3.0,P Chery,1,25,2026-12-25
@@ -496,7 +496,7 @@ Spring 2027,CTEC,426,Expert Systems Using Big Data,2465,180,Lecture/Lab,Mon Wed 
 Spring 2027,CTEC,435,UNIX System Administration Approval Required,1673,170,Lecture,Mon Wed : 7:00 PM-9:30 PM,3.0,C Staff,7,25,2026-12-25
 Spring 2027,CTEC,435,UNIX System Administration,1937,180,Lecture,Mon Wed : 12:00 PM-2:50 PM,3.0,C Staff,4,25,2026-12-25
 Spring 2027,CTEC,445,Fundamentals of Cryptography and Applications Approval Required,1674,170,Lecture,Mon Wed : 4:00 PM-6:30 PM,3.0,C Staff,11,25,2026-12-25
-Spring 2027,CTEC,445,Fundamentals of Cryptography and Applications,1939,180,Lecture,Mon Wed : 4:00 PM-6:30 PM,3.0,C Staff,11,25,2026-12-25
+Spring 2027,CTEC,445,Fundamentals of Cryptography and Applications,1939,180,Lecture,Mon Wed : 4:00 PM-6:30 PM,3.0,C Staff,12,25,2026-12-25
 Spring 2027,CTEC,450,Case Studies in Computer Security Approval Required,1675,170,Lecture,Mon Wed : 7:00 PM-9:30 PM,3.0,C Staff,14,25,2026-12-25
 Spring 2027,CTEC,450,Case Studies in Computer Security,1941,180,Lecture,Mon Wed : 12:00 PM-2:30 PM,3.0,C Staff,12,25,2026-12-25
 Spring 2027,CTEC,475,Cloud Computing,1942,180,Lecture,Mon Wed : 7:00 PM-9:30 PM,3.0,C Staff,11,25,2026-12-25
@@ -508,7 +508,7 @@ Spring 2027,CTEC,711,IoT Capstone I,2373,555,Lecture,Tue Thu : 5:00 PM-7:30 PM,3
 Spring 2027,CTEC,720,Master's Thesis Research I Approval Required,2374,555,Lecture,To Be Announced,3.0,To Be Announced,1,5,2026-12-25
 Spring 2027,CTEC,720,Master's Thesis Research I Approval Required,2503,558,Lecture,To Be Announced,3.0,To Be Announced,1,5,2026-12-25
 Spring 2027,CTEC,721,Master's Thesis Research II Approval Required,2377,555,Lecture,To Be Announced,3.0,C Staff,2,5,2026-12-25
-Spring 2027,DANL,280,Fundamentals of Data Science and Analytics,2157,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,R Obeidat,24,25,2026-12-25
+Spring 2027,DANL,280,Fundamentals of Data Science and Analytics,2157,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,R Obeidat,25,25,2026-12-25
 Spring 2027,DANL,340,Visualization and Visual Analytics,2158,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,B Staff,7,25,2026-12-25
 Spring 2027,DANL,480,Big Data Analytics,2159,121,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,B Staff,1,25,2026-12-25
 Spring 2027,ECED,301,Theory & Practices in Early Childhood Education Approval Required,1664,5,Lecture,Mon Wed : 3:00 PM-4:20 PM,3.0,A Charles-Strowbridge,5,25,2026-12-25
