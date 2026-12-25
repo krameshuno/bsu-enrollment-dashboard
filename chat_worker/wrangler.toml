@@ -8,3 +8,12 @@ workers_dev = true
 name = "LIMIT"
 namespace_id = "1001"
 simple = { limit = 20, period = 60 }
+
+# Daily usage counts (how often the chat is opened and asked), kept in one SQLite Durable Object (free plan)
+[[durable_objects.bindings]]
+name = "USAGE"
+class_name = "Usage"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Usage"]

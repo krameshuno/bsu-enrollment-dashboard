@@ -1201,6 +1201,26 @@ const RENDER = {
     const rows = Object.entries(DATA.terms_meta).sort((a, b) => (b[1].first_seen || "").localeCompare(a[1].first_seen || "") || a[0].localeCompare(b[0]))
       .map(([n, i]) => ({n, posted: i.available ? "Yes" : "Not yet", checked: i.last_checked || "", last: i.last_snapshot ? fmtDay(i.last_snapshot) : "", sections: i.sections, fin: i.final_stamp ? fmtDay(i.final_stamp) : ""}));
     table(p, rows, [{k: "n", label: "Semester"}, {k: "posted", label: "Classes posted"}, {k: "checked", label: "Last checked"}, {k: "last", label: "Last collection"}, {k: "sections", label: "AFISE sections", num: true}, {k: "fin", label: "Final recorded"}]);
+    if (DATA.chat_url) {
+      add(p, "h2", "Ask AI use");
+      add(p, "p", "How often people open the chat and ask questions, by day, and where they started: the question box under the summary or the Ask AI tab on the right edge. Only counts are kept: no questions, names or addresses.", "cap");
+      const box = add(p, "div", "Loading…", "note");
+      fetch(DATA.chat_url + "/usage").then(r => r.json()).then(u => {
+        const days = {};
+        for (const [k, n] of Object.entries(u)) {
+          const [d, site, ev, sr] = k.split("|"); if (site !== "afise") continue;
+          const r = days[d] = days[d] || {d, open_box: 0, open_tab: 0, ask: 0, ask_box: 0};
+          if (ev === "open") r[sr === "box" ? "open_box" : "open_tab"] += n;
+          if (ev === "ask") { r.ask += n; if (sr === "box") r.ask_box += n; }
+        }
+        const rows = Object.values(days).sort((a, b) => b.d.localeCompare(a.d)).map(r => ({...r, day: fmtDay(r.d)}));
+        box.remove();
+        if (!rows.length) { add(p, "div", "No chats counted yet. Counting started Dec 25, 2026.", "note"); return; }
+        table(p, rows.slice(0, 30), [{k: "day", label: "Day"}, {k: "open_box", label: "Opened from the question box", num: true},
+          {k: "open_tab", label: "Opened from the Ask AI tab", num: true}, {k: "ask", label: "Questions asked", num: true},
+          {k: "ask_box", label: "Questions started in the box", num: true}]);
+      }).catch(() => { box.textContent = "Usage counts could not be loaded right now."; });
+    }
     const lr = DATA.last_run || {};
     if (lr.date) add(p, "div", `Last run: ${fmtDay(lr.date)} (${lr.mode || "daily"}), collected ${(lr.collected || []).join(", ") || "nothing new"}.` + ((lr.failed || []).length ? ` Failed: ${lr.failed.join(", ")}; a retry is scheduled.` : ""), (lr.failed || []).length ? "note warn" : "note ok");
   },
@@ -1298,6 +1318,13 @@ function initChat() {
   <div class="ai-foot">AI models hosted free by the <a href="https://nationalresearchplatform.org/" target="_blank" rel="noopener">National Research Platform (NRP)</a>. Answers can be wrong; check important numbers on the page.</div>
 </div>`);
   if (!DATA.chat_url) return;
+  // A question box right under the summary, where people already look; it opens the chat with their question
+  document.getElementById("insight").insertAdjacentHTML("afterend", `<form class="ask-box" id="askBox">
+  <div class="ask-row"><span class="ask-ic">💬</span><input id="askIn" type="text" autocomplete="off"
+    placeholder="Ask a question about AFISE or university enrollment, e.g. How many students take Nursing?">
+    <button type="submit">Ask AI</button></div>
+  <div class="ask-chips"><span>Try:</span>${["Which classes are almost full?", "Who teaches COSC 112?", "What share of the university is AFISE?"]
+    .map(t => `<button type="button" class="ask-chip">${t}</button>`).join("")}</div></form>`);
   const $ = id => document.getElementById(id), pop = $("aiPop"), log = $("aiLog"), q = $("aiQ");
   const HINTS = ["How many students are registered in Nursing?", "Which classes are almost full?", "What share of the university is AFISE?",
     "Who teaches COSC 112?", "Which subjects have the most credit hours?", "Compare AFISE with last semester"];
@@ -1380,7 +1407,7 @@ function initChat() {
       if (!models || !models.includes($("aiModel").value)) throw new Error("the model list could not be loaded");
       const sys = DATA.system + "\n\nDATA\n" + await ctx() + await subjectDetail(text);
       const r = await fetch(DATA.chat_url + "/chat", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ model: $("aiModel").value, messages: [{ role: "system", content: sys }, ...chat.slice(-8)] }) });
+        body: JSON.stringify({ model: $("aiModel").value, src, messages: [{ role: "system", content: sys }, ...chat.slice(-8)] }) });
       if (!r.ok) throw new Error("the model service answered " + r.status);
       const rd = r.body.getReader(), dec = new TextDecoder(); let buf = "";
       for (;;) {
@@ -1398,11 +1425,17 @@ function initChat() {
     out.innerHTML = md(answer); chat.push({ role: "assistant", content: answer });
     busy = false; $("aiSend").disabled = false; log.scrollTop = log.scrollHeight; q.focus();
   }
+  // Where a chat started (question box, edge tab, a suggestion), counted by the relay with no personal data
+  let src = "tab";
+  const hit = from => { src = from; fetch(DATA.chat_url + "/hit", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ev: "open", src: from }) }).catch(() => {}); };
   const open = v => { pop.hidden = !v; if (v) { loadModels(); if (!log.children.length) reset(); q.focus(); } };
-  $("aiFab").onclick = e => { e.preventDefault(); $("aiNudge").hidden = true; open(pop.hidden); };
-  // A one-time hint for first-time visitors, so they know they can ask questions
-  try { if (!localStorage.getItem("aiNudged")) { setTimeout(() => { if (pop.hidden) $("aiNudge").hidden = false; }, 2500);
-    setTimeout(() => { $("aiNudge").hidden = true; }, 14000); localStorage.setItem("aiNudged", "1"); } } catch (e) {}
+  $("aiFab").onclick = e => { e.preventDefault(); $("aiNudge").hidden = true; if (pop.hidden) hit("tab"); open(pop.hidden); };
+  const fromBox = t => { t = (t || "").trim(); $("aiNudge").hidden = true; if (pop.hidden) hit("box"); else src = "box";
+    open(true); if (t) { ask(t); $("askIn").value = ""; } };
+  if (matchMedia("(max-width:700px)").matches) $("askIn").placeholder = "Ask about enrollment…";
+  $("askBox").onsubmit = e => { e.preventDefault(); fromBox($("askIn").value); };
+  document.querySelectorAll(".ask-chip").forEach(b => b.onclick = () => fromBox(b.textContent));
   $("aiNudgeX").onclick = () => { $("aiNudge").hidden = true; };
   $("aiX").onclick = () => open(false);
   $("aiNew").onclick = reset;
@@ -1415,6 +1448,24 @@ function initChat() {
 <style>
 .ai-fab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:1001;background:#0f62fe;color:#fff;padding:14px 9px;border-radius:12px 0 0 12px;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:-4px 4px 16px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px}
 .ai-fab:hover{background:#0043ce;padding-right:12px}
+.ask-box{margin:12px 0 4px;background:#1a2233;border:1px solid #2f3d5c;border-radius:10px;padding:12px 14px}
+.ask-row{display:flex;gap:10px;align-items:center}
+.ask-ic{font-size:20px}
+.ask-row input{flex:1;min-width:0;background:#0f1522;border:1px solid #3b4a6b;color:#f4f4f4;border-radius:8px;padding:11px 12px;font-size:15px}
+.ask-row input:focus{outline:2px solid #0f62fe;border-color:#0f62fe}
+.ask-row button{background:#0f62fe;color:#fff;border:0;border-radius:8px;padding:11px 18px;font-weight:700;cursor:pointer;font-size:15px}
+.ask-row button:hover{background:#0043ce}
+.ask-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:13px;color:#a8a8a8}
+.ask-chip{background:#262f45;color:#d0e2ff;border:1px solid #3b4a6b;border-radius:999px;padding:5px 12px;cursor:pointer;font-size:13px}
+.ask-chip:hover{background:#0f62fe;color:#fff;border-color:#0f62fe}
+@media (max-width:700px){
+  .ai-fab{top:auto;bottom:18px;right:18px;transform:none;border-radius:999px;padding:14px;flex-direction:row}
+  .ai-fab:hover{padding-right:14px}
+  .ai-ft{display:none}
+  .ai-nudge{display:none!important}
+  .ai-pop{right:8px!important;left:8px;bottom:8px!important;width:auto!important;height:calc(100vh - 16px)!important}
+  .ask-row button{padding:11px 12px}
+}
 .ai-ft{writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.5px}
 .ai-nudge{position:fixed;right:52px;top:calc(50% - 30px);z-index:1001;background:#f4f4f4;color:#161616;padding:10px 32px 10px 14px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.4);max-width:240px;font-size:14px}
 .ai-nudge[hidden]{display:none}

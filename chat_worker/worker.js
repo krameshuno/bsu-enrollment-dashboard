@@ -3,7 +3,9 @@
 // it), so it sends questions here; this Worker adds the token (a Worker secret) and passes the
 // request to NRP's OpenAI-compatible API, streaming the answer back.
 //   GET  /models -> the models NRP has running
-//   POST /chat   -> {model, messages} -> streamed chat completion (server-sent events)
+//   POST /chat   -> {model, messages, src} -> streamed chat completion (server-sent events)
+//   POST /hit    -> {ev: "open", src} -> counts one chat opening
+//   GET  /usage  -> daily counts of chat openings and questions (no questions, IPs or other personal data are kept)
 
 const NRP = "https://ellm.nrp-nautilus.io/v1";
 const ALLOWED = [
@@ -36,11 +38,40 @@ function cors(origin) {
 // The models the dashboards offer, all hosted by the National Research Platform (NRP): small, fast and free.
 const MODELS = ["gemma4-12b", "qwen3-small", "gpt-oss"];
 
+// Usage counts live in one Durable Object (SQLite storage, free plan). Each key is day|site|event|source -> count.
+export class Usage {
+  constructor(state) { this.state = state; }
+  async fetch(request) {
+    if (request.method === "POST") {
+      const { key } = await request.json();
+      const n = (await this.state.storage.get(key)) || 0;
+      await this.state.storage.put(key, n + 1);
+      return new Response("ok");
+    }
+    const all = await this.state.storage.list();
+    return new Response(JSON.stringify(Object.fromEntries(all)), { headers: { "Content-Type": "application/json" } });
+  }
+}
+const SRC = new Set(["box", "tab", "hint", "chat"]);
+function siteOf(origin) { return ECON.has(origin) ? "econ" : BUFFETT.has(origin) ? "buffett" : "afise"; }
+function count(env, ctx, origin, ev, src) {
+  if (!env.USAGE) return;
+  const day = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);   // the Eastern day (close enough)
+  const key = `${day}|${siteOf(origin)}|${ev}|${SRC.has(src) ? src : "chat"}`;
+  const stub = env.USAGE.get(env.USAGE.idFromName("all"));
+  ctx.waitUntil(stub.fetch("https://usage/", { method: "POST", body: JSON.stringify({ key }) }).catch(() => {}));
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const origin = request.headers.get("Origin") || "";
     const h = cors(origin);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: h });
+    if (new URL(request.url).pathname === "/usage" && request.method === "GET") {
+      if (!env.USAGE) return new Response("{}", { headers: { ...h, "Content-Type": "application/json" } });
+      const r = await env.USAGE.get(env.USAGE.idFromName("all")).fetch("https://usage/");
+      return new Response(await r.text(), { headers: { ...h, "Content-Type": "application/json", "Cache-Control": "no-store" } });
+    }
     if (!ALLOWED.includes(origin)) return new Response("Not allowed", { status: 403, headers: h });
     // Origin can be faked outside a browser, so also cap use per visitor: 20 requests a minute per IP.
     if (env.LIMIT) {
@@ -81,9 +112,16 @@ export default {
       return new Response(body, { status: r.ok ? 200 : r.status, headers: { ...h, "Content-Type": "application/json" } });
     }
 
+    if (url.pathname === "/hit" && request.method === "POST") {
+      const b = await request.json().catch(() => ({}));
+      if (b.ev === "open") count(env, ctx, origin, "open", b.src);
+      return new Response(null, { status: 204, headers: h });
+    }
+
     if (url.pathname === "/chat" && request.method === "POST") {
       let body;
       try { body = await request.json(); } catch { return new Response("Bad request", { status: 400, headers: h }); }
+      count(env, ctx, origin, "ask", body.src);
       if (!MODELS.includes(body.model)) body.model = MODELS[0];   // only the offered models, whatever the caller sends
       // The relay always adds its own scope rule, so a caller can't turn it into a general chatbot. It goes at the
       // end of the system message, after the dashboard data, and answers by default: refusing only what is clearly
