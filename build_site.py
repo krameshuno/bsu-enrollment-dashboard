@@ -310,6 +310,7 @@ PAGE = r"""<!doctype html>
   tbody.cg tr.crs { cursor: pointer; } tbody.cg tr.crs:hover td { background: #262626; }
   tbody.cg tr.secrow { display: none; } tbody.cg.open tr.secrow { display: table-row; }
   .car { display: inline-block; width: 14px; color: var(--muted); transition: transform .15s; } tbody.cg.open .car { transform: rotate(90deg); }
+  .fq { background: #0f1522; border: 1px solid #3b4a6b; color: #f4f4f4; border-radius: 8px; padding: 8px 12px; margin: 4px 0 10px; width: min(320px, 100%); }
   .mh { display: flex; justify-content: space-between; align-items: center; } .mh h2 { margin: 0; }
   .msum { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0; color: var(--muted); } .msum b { color: var(--text); }
   .mt { max-height: none; } .mt td, .mt th { white-space: normal; } .mt th.n, .mt td.n { text-align: right; }
@@ -533,6 +534,20 @@ function subjectModal(t, subj, sum, own) {
   const mq = m.querySelector(".mq");
   if (mq) mq.oninput = () => { const v = mq.value.trim().toLowerCase();
     groups.forEach(gb => { gb.style.display = !v || gb.dataset.q.includes(v) ? "" : "none"; if (v) gb.classList.add("open"); }); };
+}
+
+// A general pop-up: fixed top (title, summary, Close) and a scrolling body that fill(body) draws into
+function panelModal(title, sumHtml, fill) {
+  document.querySelector(".modal-bg")?.remove();
+  const bg = h("div", {class: "modal-bg"}), m = h("div", {class: "modal", role: "dialog", "aria-modal": "true"});
+  bg.appendChild(m); document.body.appendChild(bg);
+  const close = () => { bg.remove(); document.removeEventListener("keydown", onKey); };
+  const onKey = e => { if (e.key === "Escape") close(); };
+  document.addEventListener("keydown", onKey); bg.onclick = e => { if (e.target === bg) close(); };
+  m.innerHTML = `<div class="mtop"><div class="mh"><h2>${esc(title)}</h2><button class="mx" aria-label="Close">✕ Close</button></div>` +
+    (sumHtml ? `<div class="msum">${sumHtml}</div>` : "") + `</div><div class="mbody"></div>`;
+  m.querySelector(".mx").onclick = close; m.querySelector(".mx").focus();
+  fill(m.querySelector(".mbody"));
 }
 
 function T() { return DATA.terms.find(t => t.name === state.term) || DATA.terms[0]; }
@@ -939,6 +954,45 @@ const RENDER = {
         line(box(b), ix.map(i => uh.dates[i]), [{label: "Share of registrations", color: C.gold, values: se}, {label: "Share of credit hours", color: C.magenta, values: sc}],
           {yLabel: "Group share of the university", fmt: ".1f", suffix: "%", height: 300});
       } else add(b, "div", `Tracking starts ${FULL_COUNT_DAY}, the first day every subject was counted in full. The trend appears after the next daily collection.`, "note");
+      // 6. Everyone who teaches in the combination: cards here, each card's charts in a pop-up window
+      const TBA = "Staff / not assigned yet", tbaRe = /staff|to be announced|\btba\b/i;
+      const rows = []; g.forEach(r => (((t.uni_secs || {})[r.s]) || afiseSecs(t, r.s)).forEach(([cat, title, sec, comp, meet, e, cap, ins]) =>
+        rows.push({s: r.s, cat, title, sec, comp, e: e || 0, cap: cap || 0, ins: !(ins || "").trim() || tbaRe.test(ins) ? TBA : ins.trim()})));
+      const fac = {}; rows.forEach(x => { const f = fac[x.ins] || (fac[x.ins] = {n: x.ins, rows: [], e: 0, cap: 0, subj: new Set()});
+        f.rows.push(x); f.e += x.e; f.cap += x.cap; f.subj.add(x.s); });
+      const fl = Object.values(fac).sort((a, b) => (a.n === TBA) - (b.n === TBA) || b.e - a.e);
+      const fb = box(below);
+      add(fb, "h2", `6. Who teaches in ${g.length === 1 ? g[0].s : "these programs"} (${fl.filter(f => f.n !== TBA).length} instructors)`);
+      if (!rows.length) { add(fb, "div", "Instructors appear after the next all-subjects collection.", "note"); return; }
+      add(fb, "p", "Sorted by registrations. Sections with no named instructor are grouped in the last card. <b>Click a card</b> to open that instructor's charts in a pop-up window.", "cap");
+      const fq = add(fb, "input", "", "fq"); fq.type = "search"; fq.placeholder = "Find an instructor";
+      const fg = add(fb, "div", "", "faccards");
+      const pctTxt = (e, c) => c ? Math.round(e / c * 100) + "%" : "–";
+      fg.innerHTML = fl.map((f, i) => `<button class="faccard" data-i="${i}"><b>${esc(f.n)}</b><span>${fmt(f.e)} registrations · ${f.rows.length} section${f.rows.length === 1 ? "" : "s"} · ${pctTxt(f.e, f.cap)} filled</span><span class="mod">${[...f.subj].sort().join(", ")}</span></button>`).join("");
+      fq.oninput = () => { const v = fq.value.trim().toLowerCase(); fg.querySelectorAll(".faccard").forEach(c => c.style.display = !v || fl[c.dataset.i].n.toLowerCase().includes(v) ? "" : "none"); };
+      fg.querySelectorAll(".faccard").forEach(c => c.onclick = () => {
+        fg.querySelectorAll(".faccard").forEach(o => o.classList.toggle("on", o === c));
+        const f = fl[c.dataset.i], grad = x => parseInt(x.cat, 10) >= 500;
+        panelModal(`${f.n} · ${t.name}`, `<span><b>${fmt(f.e)}</b> registrations</span><span><b>${f.rows.length}</b> sections</span><span><b>${pctTxt(f.e, f.cap)}</b> of seats filled</span><span>${[...f.subj].sort().join(", ")}</span>`, pn => {
+          const k = add(pn, "div", "", "kpis");
+          k.innerHTML = [["Registrations", fmt(f.e), `${(f.e / Math.max(ge, 1) * 100).toFixed(1)}% of the combination's ${fmt(ge)}`], ["Seats still open", fmt(Math.max(f.cap - f.e, 0)), "seats left before sections fill"], ["Seats filled", pctTxt(f.e, f.cap), `${fmt(f.cap)} seats`]]
+            .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+          const [pa, pb] = cols2(pn);
+          const ps = [...f.subj].sort((a, b) => S(f.rows.filter(x => x.s === b).map(x => x.e)) - S(f.rows.filter(x => x.s === a).map(x => x.e)));
+          add(pa, "h2", "Registrations by program");
+          hbar(box(pa), ps, ps.map(sj => S(f.rows.filter(x => x.s === sj).map(x => x.e))), {xLabel: "Registrations", rowHeight: 26, colors: ps.map(() => C.gold)});
+          const ug = S(f.rows.filter(x => !grad(x)).map(x => x.e)), gr = S(f.rows.filter(grad).map(x => x.e));
+          add(pb, "h2", "Undergraduate and graduate");
+          hbar(box(pb), ["Undergraduate", "Graduate"], [ug, gr], {xLabel: "Registrations", rowHeight: 26, colors: [C.blue, C.purple]});
+          add(pn, "p", "Graduate means course numbers 500 and above.", "cap");
+          const ms = [...f.rows].sort((a, b) => b.e - a.e);
+          add(pn, "h2", "Registrations in each class");
+          hbar(box(pn), ms.map(x => `${x.s} ${x.cat}-${x.sec} (${fmt(x.e)}/${fmt(x.cap)})`), ms.map(x => x.e), {xLabel: "Registrations", rowHeight: 22, colors: ms.map(x => x.cap && x.e >= x.cap ? C.magenta : C.blue)});
+          add(pn, "p", "Each bar is one section, with registrations / seat limit; full sections are pink. Cross-listed sections appear as separate bars.", "cap");
+          table(pn, ms.map(x => ({c: `${x.s} ${x.cat}`, t: x.title || "", sec: x.sec, comp: x.comp || "", e: x.e, cap: x.cap, f: pctTxt(x.e, x.cap)})),
+            [{k: "c", label: "Course"}, {k: "t", label: "Title"}, {k: "sec", label: "Section"}, {k: "comp", label: "Type"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Seats", num: true}, {k: "f", label: "Filled"}]);
+        });
+      });
     };
     drawPick(); drawOut();
   },
@@ -1160,41 +1214,45 @@ const RENDER = {
     const t = T(), allSel = Object.keys(DATA.subjects).every(x => state.subjects.includes(x));
     // Only the subjects picked above; PHIS and PHIT are included while every AFISE subject is picked.
     const inSel = s => state.subjects.includes(s.s) || (allSel && DATA.extra[s.s]);
-    add(p, "p", `Every instructor the class search lists for AFISE, PHIS and PHIT sections in ${t.name}. Sections listed with no named instructor ("Staff", "To Be Announced" or blank) are grouped in the TBA card. Click a card to see the details.`, "cap");
+    add(p, "p", `Every instructor the class search lists for AFISE, PHIS and PHIT sections in ${t.name}. Sections listed with no named instructor ("Staff", "To Be Announced" or blank) are grouped in the TBA card. <b>Click a card</b> to open that instructor's charts in a pop-up window.`, "cap");
     const TBA_RE = /staff|to be announced|\btba\b/i, isTba = s => !(s.ins || "").trim() || TBA_RE.test(s.ins);
     const ofFac = n => t.sections.filter(s => inSel(s) && (n === t.tba ? isTba(s) : (s.ins || "").trim() === n));
     const names = (t.fac_names || []).filter(n => ofFac(n).length);
     const re = new RegExp(DATA.faculty_match, "i");
-    if (!names.includes(state.fac)) state.fac = names.find(n => re.test(n)) || names[0];
+    if (!names.includes(state.fac)) state.fac = null;     // no card is picked until someone clicks one
     const grid = add(p, "div", "", "faccards");
     const modTxt = ss => ["In person", "Online", "Hybrid"].map(m => [m, ss.filter(s => s.mod === m).length]).filter(([, n]) => n).map(([m, n]) => `${n} ${m.toLowerCase()}`).join(" · ");
     grid.innerHTML = names.map(n => { const ss = ofFac(n), x = totals(ss);
       return `<button class="faccard${n === state.fac ? " on" : ""}" data-n="${esc(n)}"><b>${esc(n)}</b><span>${fmt(x.enrolled)} registrations · ${x.sections} section${x.sections === 1 ? "" : "s"} · ${pct(x.fill)} filled</span><span class="mod">${modTxt(ss)}</span></button>`; }).join("");
-    grid.querySelectorAll(".faccard").forEach(b => b.onclick = () => { state.fac = b.dataset.n; p.innerHTML = ""; RENDER["AFISE Faculty"](p); });
-    const secs = ofFac(state.fac);
-    if (!secs.length) { add(p, "div", `No sections listed for this instructor in ${t.name}.`, "note"); return; }
-    add(p, "h2", state.fac);
-    add(p, "p", `<b>Sections by format:</b> ${modTxt(secs) || "none"}. ` + "Online means an online room or no set meeting times; in person means set meeting times (the class search's instruction mode is used once it is read).", "cap");
-    if (state.fac === t.tba) { const c = {}; secs.forEach(s => { const k = (s.ins || "").trim() || "(blank)"; c[k] = (c[k] || 0) + 1; });
-      add(p, "p", `<b>${secs.length} sections</b> have no instructor assigned yet: ${Object.entries(c).map(([k, v]) => `${esc(k)} (${v})`).join(", ")}.`); }
-    const x = totals(secs), k = add(p, "div", "", "kpis");
-    k.innerHTML = [["Registrations", fmt(x.enrolled), "seats taken across these sections"], ["Seats still open", fmt(Math.max(x.capacity - x.enrolled, 0)), "seats left before sections fill"], ["Seats filled", pct(x.fill), `${fmt(x.capacity)} seats`]]
-      .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
-    add(p, "p", "Cross-listed sections are listed separately in the class search, so the section count can be higher than the number of classes taught. Registrations add up correctly either way: each registration is one seat in one section.", "cap");
-    const kind = s => (s.lv || "").startsWith("Graduate") ? "Graduate" : "Undergraduate", kinds = ["Undergraduate", "Graduate"];
-    const kv = kinds.map(k => sum(secs.filter(s => kind(s) === k).map(s => s.e))), kt = Math.max(sum(kv), 1);
-    add(p, "h2", "Undergraduate and graduate registrations");
-    add(p, "p", kinds.map((k, i) => `<b>${k}:</b> ${fmt(kv[i])} registrations (${Math.round(kv[i] / kt * 100)}%)`).join(" · "));
-    const [ka, kb] = cols2(p);
-    hbar(box(ka), kinds, kv, {colors: [C.blue, C.purple], xLabel: "Registrations"});
-    const ksub = [...Object.keys(DATA.subjects), ...Object.keys(DATA.extra)].filter(s => secs.some(x => x.s === s));
-    heat(box(kb), ksub, kinds, ksub.map(s => kinds.map(k => sum(secs.filter(x => x.s === s && kind(x) === k).map(x => x.e)))), {legend: "Registrations", rowHeight: 34});
-    add(p, "p", "Graduate means course numbers 500 and above. Rows are subjects (BUIS, INSS, PHIS, PHIT and any other subject taught).", "cap");
-    const ms = [...secs].sort((a, b) => (b.e || 0) - (a.e || 0));
-    add(p, "h2", "Registrations in each class");
-    hbar(box(p), ms.map(x => `${x.c}-${x.sec} (${fmt(x.e || 0)}/${fmt(x.cap || 0)})`), ms.map(x => x.e || 0), {colors: ms.map(x => SUBJ_COLORS[x.s] || C.blue), xLabel: "Registrations"});
-    add(p, "p", "Each bar is one section, with registrations / seat limit. Cross-listed sections appear as separate bars.", "cap");
-    if (t.dates.length >= 2) { add(p, "h2", "Registrations over time"); line(box(p), t.dates, [{label: "Registrations", color: C.blue, values: t.fac_daily[state.fac]}], {yLabel: "Registrations"}); }
+    grid.querySelectorAll(".faccard").forEach(b => b.onclick = () => { state.fac = b.dataset.n;
+      grid.querySelectorAll(".faccard").forEach(c => c.classList.toggle("on", c === b)); facModal(b.dataset.n); });
+    const facModal = name => {
+      const secs = ofFac(name), x = totals(secs);
+      panelModal(`${name} · ${t.name}`, `<span><b>${fmt(x.enrolled)}</b> registrations</span><span><b>${x.sections}</b> section${x.sections === 1 ? "" : "s"}</span><span><b>${pct(x.fill)}</b> of seats filled</span><span>${modTxt(secs) || ""}</span>`, p => {
+        if (!secs.length) { add(p, "div", `No sections listed for this instructor in ${t.name}.`, "note"); return; }
+        add(p, "p", `<b>Sections by format:</b> ${modTxt(secs) || "none"}. ` + "Online means an online room or no set meeting times; in person means set meeting times (the class search's instruction mode is used once it is read).", "cap");
+        if (name === t.tba) { const c = {}; secs.forEach(s => { const k = (s.ins || "").trim() || "(blank)"; c[k] = (c[k] || 0) + 1; });
+          add(p, "p", `<b>${secs.length} sections</b> have no instructor assigned yet: ${Object.entries(c).map(([k, v]) => `${esc(k)} (${v})`).join(", ")}.`); }
+        const k = add(p, "div", "", "kpis");
+        k.innerHTML = [["Registrations", fmt(x.enrolled), "seats taken across these sections"], ["Seats still open", fmt(Math.max(x.capacity - x.enrolled, 0)), "seats left before sections fill"], ["Seats filled", pct(x.fill), `${fmt(x.capacity)} seats`]]
+          .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+        add(p, "p", "Cross-listed sections are listed separately in the class search, so the section count can be higher than the number of classes taught. Registrations add up correctly either way: each registration is one seat in one section.", "cap");
+        const kind = s => (s.lv || "").startsWith("Graduate") ? "Graduate" : "Undergraduate", kinds = ["Undergraduate", "Graduate"];
+        const kv = kinds.map(k => sum(secs.filter(s => kind(s) === k).map(s => s.e))), kt = Math.max(sum(kv), 1);
+        add(p, "h2", "Undergraduate and graduate registrations");
+        add(p, "p", kinds.map((k, i) => `<b>${k}:</b> ${fmt(kv[i])} registrations (${Math.round(kv[i] / kt * 100)}%)`).join(" · "));
+        const [ka, kb] = cols2(p);
+        hbar(box(ka), kinds, kv, {colors: [C.blue, C.purple], xLabel: "Registrations"});
+        const ksub = [...Object.keys(DATA.subjects), ...Object.keys(DATA.extra)].filter(s => secs.some(x => x.s === s));
+        heat(box(kb), ksub, kinds, ksub.map(s => kinds.map(k => sum(secs.filter(x => x.s === s && kind(x) === k).map(x => x.e)))), {legend: "Registrations", rowHeight: 34});
+        add(p, "p", "Graduate means course numbers 500 and above. Rows are subjects (BUIS, INSS, PHIS, PHIT and any other subject taught).", "cap");
+        const ms = [...secs].sort((a, b) => (b.e || 0) - (a.e || 0));
+        add(p, "h2", "Registrations in each class");
+        hbar(box(p), ms.map(x => `${x.c}-${x.sec} (${fmt(x.e || 0)}/${fmt(x.cap || 0)})`), ms.map(x => x.e || 0), {colors: ms.map(x => SUBJ_COLORS[x.s] || C.blue), xLabel: "Registrations"});
+        add(p, "p", "Each bar is one section, with registrations / seat limit. Cross-listed sections appear as separate bars.", "cap");
+        if (t.dates.length >= 2) { add(p, "h2", "Registrations over time"); line(box(p), t.dates, [{label: "Registrations", color: C.blue, values: t.fac_daily[name]}], {yLabel: "Registrations"}); }
+      });
+    };
   },
   "Data health"(p) {
     add(p, "h2", "Collection status"); add(p, "p", "Classes are read from Bowie State's class search every morning and night; a failed collection keeps the last good data and is retried two hours later.", "cap");
