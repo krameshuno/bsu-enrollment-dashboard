@@ -1,60 +1,60 @@
-term,subject,catalog,title,class_nbr,section,component,meetings,units,instructor,enrolled,capacity
-Winter 2027,ART,299,Art Survey,1053,555,Lecture,To Be Announced,3.0,R May,17,17
-Winter 2027,BIOL,101,Biological Science,1016,555,Lecture/Lab,To Be Announced,4.0,A Osano,31,30
-Winter 2027,BIOL,203,Oceanus,1017,555,Lecture,To Be Announced,3.0,E Olebara,40,40
-Winter 2027,BIOL,411,Endocrinology,1018,555,Lecture/Lab,To Be Announced,4.0,D Rayfield,11,30
-Winter 2027,BUIS,360,Infor Systems For Mgmt,1027,555,Lecture,To Be Announced,3.0,S Srinivasan,14,17
-Winter 2027,CAAS,282,Child Abuse & Family Violence,1055,555,Lecture,To Be Announced,3.0,C McKinzie Bishop,19,25
-Winter 2027,COMM,101,Oral Communications,1002,555,Lecture,To Be Announced,3.0,T Dunn-Square,25,25
-Winter 2027,COMM,103,Public Speaking,1068,555,Lecture,To Be Announced,3.0,A Krishnasamy,12,25
-Winter 2027,COMM,240,Introduction to Mass Communications,1003,555,Lecture,To Be Announced,3.0,T Dunn-Square,12,25
-Winter 2027,COMM,303,Intercultural Communications,1011,555,Lecture,To Be Announced,3.0,U Onuzulike,6,25
-Winter 2027,COSC,112,Computer Science I,1073,556,Lecture/Lab,To Be Announced,4.0,To Be Announced,7,25
-Winter 2027,COUN,762,Drug and Alcohol Counseling,1039,555,Lecture,Mon Tue Wed Thu : 5:00 PM-5:50 PM,3.0,W Leggett,8,25
-Winter 2027,CRJU,325,Multicultural Issues in Criminal Justice Approval Required,1007,401,Lecture,To Be Announced,3.0,S Theodore-Lewis,2,10
-Winter 2027,CRJU,325,Multicultural Issues in Criminal Justice,1006,555,Lecture,To Be Announced,3.0,S Theodore-Lewis,13,20
-Winter 2027,CRJU,410,Special Topics in Criminal Justice Approval Required,1005,401,Lecture,To Be Announced,3.0,A Raza,3,10
-Winter 2027,CRJU,410,Special Topics in Criminal Justice,1004,555,Lecture,To Be Announced,3.0,A Raza,7,20
-Winter 2027,CRJU,412,Professionl Ethics Approval Required,1009,401,Lecture,To Be Announced,3.0,A Adkins,3,10
-Winter 2027,CRJU,412,Professionl Ethics,1008,555,Lecture,To Be Announced,3.0,A Adkins,10,20
-Winter 2027,ECON,211,Principles of Macroeconomics,1021,555,Lecture,To Be Announced,3.0,L McNeil,16,17
-Winter 2027,ECON,212,Prin of Microeconomics,1022,555,Lecture,Mon Tue Wed Thu : 9:00 AM-12:30 PM,3.0,E Faux,17,17
-Winter 2027,ECON,321,"Money, Banking and Financial Markets",1023,555,Lecture,To Be Announced,3.0,T Badibanga,12,17
-Winter 2027,ECON,351,Bus/Econ Stat I,1024,555,Lecture,To Be Announced,3.0,T Badibanga,18,17
-Winter 2027,ECON,483,Quantitative Methods Dm,1025,555,Lecture,To Be Announced,3.0,A Ntembe,20,17
-Winter 2027,EDUC,507,Advanced Human Growth and Development,1041,555,Lecture,Mon Tue Wed Thu : 5:00 PM-10:00 PM,3.0,F Williams,5,25
-Winter 2027,EDUC,560,Processes and Acquisition of Reading Approval Required,1077,555,Lecture,Mon Tue Wed Thu : 5:00 PM-9:00 PM,3.0,D Mercadel,11,30
-Winter 2027,EDUC,633,Literature For Children Approval Required,1078,555,Lecture,To Be Announced,3.0,D Mercadel,13,30
-Winter 2027,FINA,320,Principles Of Finance,1020,400,Lecture,To Be Announced,3.0,S Sengupta,17,17
-Winter 2027,GEOG,101,Elements Of Geography I,1056,555,Lecture,To Be Announced,3.0,S Reddy,15,25
-Winter 2027,HIST,114,African American History to 1865,1059,555,Lecture,To Be Announced,3.0,K Cook-Bell,22,20
-Winter 2027,HIST,114,African American History to 1865,1069,557,Lecture,To Be Announced,3.0,S Miller,11,30
-Winter 2027,HIST,115,African American History since 1865,1060,555,Lecture,To Be Announced,3.0,K Cook-Bell,13,20
-Winter 2027,HIST,115,African American History since 1865,1061,556,Lecture,To Be Announced,3.0,D Reed,16,20
-Winter 2027,HIST,441,The Military Exp In Amer,1062,555,Lecture,To Be Announced,3.0,D Graham,27,25
-Winter 2027,HSAM,202,Health Care Management I,1014,555,Lecture,To Be Announced,3.0,M Uzukwu,2,25
-Winter 2027,HURD,700,Special Topics,1047,191,Practicum,Wed : 5:00 PM-10:00 PM,3.0,A Ayodeji-Ogundiran,5,25
-Winter 2027,MATH,90,Preparation for College Mathematics,1028,555,Lecture/Lab,To Be Announced,3.0,V Mosley,21,25
-Winter 2027,MATH,125,College Algebra,1029,555,Lecture/Lab,To Be Announced,3.0,A Djaouga,12,25
-Winter 2027,MATH,127,Introduction to Mathematical Ideas,1034,555,Lecture,To Be Announced,3.0,K Cofield,1,25
-Winter 2027,MATH,128,Elementary Geometry,1037,555,Lecture,To Be Announced,3.0,O Udeme,9,25
-Winter 2027,MATH,129,Math For Elem Sch Teach,1038,555,Lecture,To Be Announced,4.0,O Udeme,7,25
-Winter 2027,MATH,141,Precalculus I,1035,555,Lecture,To Be Announced,3.0,M Etefa,9,25
-Winter 2027,MATH,142,Precalculus II,1036,555,Lecture,To Be Announced,3.0,D Perkins,8,25
-Winter 2027,MATH,155,Intro Probability & Statistics,1030,555,Lecture,To Be Announced,3.0,J Tolson,14,25
-Winter 2027,MATH,215,Elements Of Calculus,1033,555,Lecture,To Be Announced,4.0,S Constantin,5,25
-Winter 2027,MATH,225,Calculus I,1032,555,Lecture,To Be Announced,4.0,E Klimova,9,25
-Winter 2027,MATH,226,Calculus II,1052,555,Lecture,To Be Announced,4.0,M Mahdavi,9,25
-Winter 2027,MATH,228,Linear Algebra,1031,555,Lecture,To Be Announced,3.0,C Liu,10,25
-Winter 2027,MGMT,347,Management Problems,1044,1,Lecture,To Be Announced,3.0,R Lowery,14,25
-Winter 2027,MHCO,744,Psychodynamics of Psychopathology,1042,555,Lecture,Mon Tue Wed Thu : 5:00 PM-10:00 PM,3.0,N Ham,11,25
-Winter 2027,MKTG,231,Principles Of Marketing,1064,555,Lecture,To Be Announced,3.0,E Carter,8,25
-Winter 2027,MUSC,347,Popular Music History,1051,555,Lecture,To Be Announced,3.0,W Smith,16,17
-Winter 2027,ORGC,735,Organizational Publicat,1010,555,Laboratory,To Be Announced,3.0,U Onuzulike,4,25
-Winter 2027,PHIL,101,Intro To Philosophy,1057,555,Lecture,To Be Announced,3.0,J Shook,11,25
-Winter 2027,PHIL,103,Intro Princ Of Reasoning,1058,555,Lecture,To Be Announced,3.0,B Arah,25,25
-Winter 2027,PSYC,101,General Psychology,1026,555,Lecture,To Be Announced,3.0,K Kardiasmenos,19,25
-Winter 2027,PSYC,309,History Of Psychology,1015,555,Lecture,To Be Announced,3.0,J Bryant,21,25
-Winter 2027,SOCI,412,Meth Of Soc Research,1054,555,Lecture,To Be Announced,3.0,C McKinzie Bishop,11,25
-Winter 2027,SPSY,501,Introduction to School Psychology,1075,555,Lecture,Tue Wed Thu : 9:00 AM-2:00 PM,3.0,A Nortey,1,10
-Winter 2027,THEA,110,Pilates Fitness,1049,555,Lecture,Mon Tue Wed Thu : 10:00 AM-1:50 PM,3.0,J Dorsey,8,17
+term,subject,catalog,title,class_nbr,section,component,meetings,units,instructor,enrolled,capacity,date
+Winter 2027,ART,299,Art Survey,1053,555,Lecture,To Be Announced,3.0,R May,17,17,2026-12-25
+Winter 2027,BIOL,101,Biological Science,1016,555,Lecture/Lab,To Be Announced,4.0,A Osano,31,30,2026-12-25
+Winter 2027,BIOL,203,Oceanus,1017,555,Lecture,To Be Announced,3.0,E Olebara,40,40,2026-12-25
+Winter 2027,BIOL,411,Endocrinology,1018,555,Lecture/Lab,To Be Announced,4.0,D Rayfield,11,30,2026-12-25
+Winter 2027,BUIS,360,Infor Systems For Mgmt,1027,555,Lecture,To Be Announced,3.0,S Srinivasan,14,17,2026-12-25
+Winter 2027,CAAS,282,Child Abuse & Family Violence,1055,555,Lecture,To Be Announced,3.0,C McKinzie Bishop,19,25,2026-12-25
+Winter 2027,COMM,101,Oral Communications,1002,555,Lecture,To Be Announced,3.0,T Dunn-Square,25,25,2026-12-25
+Winter 2027,COMM,103,Public Speaking,1068,555,Lecture,To Be Announced,3.0,A Krishnasamy,12,25,2026-12-25
+Winter 2027,COMM,240,Introduction to Mass Communications,1003,555,Lecture,To Be Announced,3.0,T Dunn-Square,12,25,2026-12-25
+Winter 2027,COMM,303,Intercultural Communications,1011,555,Lecture,To Be Announced,3.0,U Onuzulike,6,25,2026-12-25
+Winter 2027,COSC,112,Computer Science I,1073,556,Lecture/Lab,To Be Announced,4.0,To Be Announced,7,25,2026-12-25
+Winter 2027,COUN,762,Drug and Alcohol Counseling,1039,555,Lecture,Mon Tue Wed Thu : 5:00 PM-5:50 PM,3.0,W Leggett,8,25,2026-12-25
+Winter 2027,CRJU,325,Multicultural Issues in Criminal Justice Approval Required,1007,401,Lecture,To Be Announced,3.0,S Theodore-Lewis,2,10,2026-12-25
+Winter 2027,CRJU,325,Multicultural Issues in Criminal Justice,1006,555,Lecture,To Be Announced,3.0,S Theodore-Lewis,13,20,2026-12-25
+Winter 2027,CRJU,410,Special Topics in Criminal Justice Approval Required,1005,401,Lecture,To Be Announced,3.0,A Raza,3,10,2026-12-25
+Winter 2027,CRJU,410,Special Topics in Criminal Justice,1004,555,Lecture,To Be Announced,3.0,A Raza,7,20,2026-12-25
+Winter 2027,CRJU,412,Professionl Ethics Approval Required,1009,401,Lecture,To Be Announced,3.0,A Adkins,3,10,2026-12-25
+Winter 2027,CRJU,412,Professionl Ethics,1008,555,Lecture,To Be Announced,3.0,A Adkins,10,20,2026-12-25
+Winter 2027,ECON,211,Principles of Macroeconomics,1021,555,Lecture,To Be Announced,3.0,L McNeil,16,17,2026-12-25
+Winter 2027,ECON,212,Prin of Microeconomics,1022,555,Lecture,Mon Tue Wed Thu : 9:00 AM-12:30 PM,3.0,E Faux,17,17,2026-12-25
+Winter 2027,ECON,321,"Money, Banking and Financial Markets",1023,555,Lecture,To Be Announced,3.0,T Badibanga,12,17,2026-12-25
+Winter 2027,ECON,351,Bus/Econ Stat I,1024,555,Lecture,To Be Announced,3.0,T Badibanga,18,17,2026-12-25
+Winter 2027,ECON,483,Quantitative Methods Dm,1025,555,Lecture,To Be Announced,3.0,A Ntembe,20,17,2026-12-25
+Winter 2027,EDUC,507,Advanced Human Growth and Development,1041,555,Lecture,Mon Tue Wed Thu : 5:00 PM-10:00 PM,3.0,F Williams,5,25,2026-12-25
+Winter 2027,EDUC,560,Processes and Acquisition of Reading Approval Required,1077,555,Lecture,Mon Tue Wed Thu : 5:00 PM-9:00 PM,3.0,D Mercadel,11,30,2026-12-25
+Winter 2027,EDUC,633,Literature For Children Approval Required,1078,555,Lecture,To Be Announced,3.0,D Mercadel,13,30,2026-12-25
+Winter 2027,FINA,320,Principles Of Finance,1020,400,Lecture,To Be Announced,3.0,S Sengupta,17,17,2026-12-25
+Winter 2027,GEOG,101,Elements Of Geography I,1056,555,Lecture,To Be Announced,3.0,S Reddy,15,25,2026-12-25
+Winter 2027,HIST,114,African American History to 1865,1059,555,Lecture,To Be Announced,3.0,K Cook-Bell,22,20,2026-12-25
+Winter 2027,HIST,114,African American History to 1865,1069,557,Lecture,To Be Announced,3.0,S Miller,11,30,2026-12-25
+Winter 2027,HIST,115,African American History since 1865,1060,555,Lecture,To Be Announced,3.0,K Cook-Bell,13,20,2026-12-25
+Winter 2027,HIST,115,African American History since 1865,1061,556,Lecture,To Be Announced,3.0,D Reed,16,20,2026-12-25
+Winter 2027,HIST,441,The Military Exp In Amer,1062,555,Lecture,To Be Announced,3.0,D Graham,27,25,2026-12-25
+Winter 2027,HSAM,202,Health Care Management I,1014,555,Lecture,To Be Announced,3.0,M Uzukwu,2,25,2026-12-25
+Winter 2027,HURD,700,Special Topics,1047,191,Practicum,Wed : 5:00 PM-10:00 PM,3.0,A Ayodeji-Ogundiran,5,25,2026-12-25
+Winter 2027,MATH,90,Preparation for College Mathematics,1028,555,Lecture/Lab,To Be Announced,3.0,V Mosley,21,25,2026-12-25
+Winter 2027,MATH,125,College Algebra,1029,555,Lecture/Lab,To Be Announced,3.0,A Djaouga,12,25,2026-12-25
+Winter 2027,MATH,127,Introduction to Mathematical Ideas,1034,555,Lecture,To Be Announced,3.0,K Cofield,1,25,2026-12-25
+Winter 2027,MATH,128,Elementary Geometry,1037,555,Lecture,To Be Announced,3.0,O Udeme,9,25,2026-12-25
+Winter 2027,MATH,129,Math For Elem Sch Teach,1038,555,Lecture,To Be Announced,4.0,O Udeme,7,25,2026-12-25
+Winter 2027,MATH,141,Precalculus I,1035,555,Lecture,To Be Announced,3.0,M Etefa,9,25,2026-12-25
+Winter 2027,MATH,142,Precalculus II,1036,555,Lecture,To Be Announced,3.0,D Perkins,8,25,2026-12-25
+Winter 2027,MATH,155,Intro Probability & Statistics,1030,555,Lecture,To Be Announced,3.0,J Tolson,14,25,2026-12-25
+Winter 2027,MATH,215,Elements Of Calculus,1033,555,Lecture,To Be Announced,4.0,S Constantin,5,25,2026-12-25
+Winter 2027,MATH,225,Calculus I,1032,555,Lecture,To Be Announced,4.0,E Klimova,9,25,2026-12-25
+Winter 2027,MATH,226,Calculus II,1052,555,Lecture,To Be Announced,4.0,M Mahdavi,9,25,2026-12-25
+Winter 2027,MATH,228,Linear Algebra,1031,555,Lecture,To Be Announced,3.0,C Liu,10,25,2026-12-25
+Winter 2027,MGMT,347,Management Problems,1044,1,Lecture,To Be Announced,3.0,R Lowery,14,25,2026-12-25
+Winter 2027,MHCO,744,Psychodynamics of Psychopathology,1042,555,Lecture,Mon Tue Wed Thu : 5:00 PM-10:00 PM,3.0,N Ham,11,25,2026-12-25
+Winter 2027,MKTG,231,Principles Of Marketing,1064,555,Lecture,To Be Announced,3.0,E Carter,8,25,2026-12-25
+Winter 2027,MUSC,347,Popular Music History,1051,555,Lecture,To Be Announced,3.0,W Smith,16,17,2026-12-25
+Winter 2027,ORGC,735,Organizational Publicat,1010,555,Laboratory,To Be Announced,3.0,U Onuzulike,4,25,2026-12-25
+Winter 2027,PHIL,101,Intro To Philosophy,1057,555,Lecture,To Be Announced,3.0,J Shook,11,25,2026-12-25
+Winter 2027,PHIL,103,Intro Princ Of Reasoning,1058,555,Lecture,To Be Announced,3.0,B Arah,25,25,2026-12-25
+Winter 2027,PSYC,101,General Psychology,1026,555,Lecture,To Be Announced,3.0,K Kardiasmenos,19,25,2026-12-25
+Winter 2027,PSYC,309,History Of Psychology,1015,555,Lecture,To Be Announced,3.0,J Bryant,21,25,2026-12-25
+Winter 2027,SOCI,412,Meth Of Soc Research,1054,555,Lecture,To Be Announced,3.0,C McKinzie Bishop,11,25,2026-12-25
+Winter 2027,SPSY,501,Introduction to School Psychology,1075,555,Lecture,Tue Wed Thu : 9:00 AM-2:00 PM,3.0,A Nortey,1,10,2026-12-25
+Winter 2027,THEA,110,Pilates Fitness,1049,555,Lecture,Mon Tue Wed Thu : 10:00 AM-1:50 PM,3.0,J Dorsey,8,17,2026-12-25
