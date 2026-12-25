@@ -35,7 +35,7 @@ jobs:
       - name: Install dependencies and a headless browser
         run: |
           pip install -r requirements.txt playwright==1.49.1 firebase-admin==7.8.0
-          python -m playwright install --with-deps chromium
+          for i in 1 2 3; do python -m playwright install --with-deps chromium && break; echo "Browser download failed, trying again"; sleep 20; done
       - name: Collect this shard
         continue-on-error: true
         run: python collect_university.py --shard ${{ matrix.shard }} --shards 20

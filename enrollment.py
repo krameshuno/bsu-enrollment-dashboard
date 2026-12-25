@@ -616,6 +616,15 @@ def load_university_sections(term: str) -> pd.DataFrame:
     return pd.read_csv(path, dtype={"class_nbr": str, "catalog": str, "section": str})
 
 
+def load_university_sections_prev(term: str) -> pd.DataFrame:
+    """The previous day's copy of every university section (kept by the all-subjects collection),
+    for comparing sections from one collection to the next. Empty until two days have run."""
+    path = config.DATA_DIR / "university" / "sections" / f"{term_slug(term)}-prev.csv"
+    if not path.exists():
+        return pd.DataFrame(columns=["term", "subject", "catalog", "class_nbr", "section", "enrolled", "capacity"])
+    return pd.read_csv(path, dtype={"class_nbr": str, "catalog": str, "section": str})
+
+
 def university_subjects(term: str, include_afise: bool = False) -> pd.DataFrame:
     """Every subject outside AFISE, PHIS and PHIT (all of them with include_afise) on the latest all-subjects collection day, with its
     share of the whole university's registrations and credit hours (the shares use the university

@@ -83,7 +83,22 @@ def _uni_hist(term):
     dates = sorted(u["date"].astype(str).unique())
     e = u.pivot_table(index="subject", columns="date", values="enrolled", aggfunc="sum").reindex(columns=dates)
     ch = u.pivot_table(index="subject", columns="date", values="credit_hours", aggfunc="sum").reindex(columns=dates)
-    return {"dates": dates, "tot_e": [_num(v) for v in e.sum()], "tot_ch": [_num(v) for v in ch.sum()],
+    # Before Dec 25, 2026 the collector read only the first 50 results of a subject, so a subject
+    # showing exactly 50 sections on a day may have been undercounted that day.
+    capped = {}
+    if "sections" in u:
+        latest = u[u["date"].astype(str) == dates[-1]].set_index("subject")["sections"]
+        for d in dates:
+            if d >= "2026-12-25":
+                capped[d] = []
+                continue
+            day = u[u["date"].astype(str) == d].set_index("subject")["sections"]
+            capped[d] = sorted(s for s, n in day.items() if n == 50 or latest.get(s, n) >= n + 5)
+    return {"dates": dates, "capped": capped,
+            "tot_e": [_num(v) for v in e.sum()], "tot_ch": [_num(v) for v in ch.sum()],
+            "sec": {k: [_num(v) for v in row] for k, row in
+                    u.pivot_table(index="subject", columns="date", values="sections", aggfunc="sum").reindex(columns=dates).iterrows()}
+            if "sections" in u else {},
             "e": {k: [_num(v) for v in row] for k, row in e.iterrows()},
             "ch": {k: [_num(v) for v in row] for k, row in ch.iterrows()}}
 
@@ -130,7 +145,14 @@ def term_payload(term: str, info: dict) -> dict | None:
         uni_secs.setdefault(r.subject, []).append([
             str(r.catalog), None if pd.isna(title) else str(title), str(r.section),
             None if pd.isna(r.component) else str(r.component), None if pd.isna(r.meetings) else str(r.meetings),
-            _num(r.enrolled), _num(r.capacity), None if ins is None or pd.isna(ins) or not str(ins).strip() else str(ins)])
+            _num(r.enrolled), _num(r.capacity), None if ins is None or pd.isna(ins) or not str(ins).strip() else str(ins),
+            str(r.class_nbr)])
+    # The previous day's sections, keyed by class number, for the University Changes tab
+    prev_u = en.load_university_sections_prev(term)
+    uni_prev = {"date": str(prev_u["date"].iloc[0]) if "date" in prev_u and len(prev_u) else None,
+                "rows": {str(r.class_nbr): [r.subject, str(r.catalog), str(r.section), _num(r.enrolled), _num(r.capacity),
+                                            None if pd.isna(getattr(r, "title", None)) else str(r.title)]
+                         for r in prev_u.itertuples()}} if len(prev_u) else None
     daily = en.daily_last(hist)
     dates = sorted(daily["date"].unique())
     by = daily.groupby(["date", "subject"])[["enrolled", "capacity"]].sum()
@@ -155,6 +177,8 @@ def term_payload(term: str, info: dict) -> dict | None:
         "uni_subj": _uni_subjects(term),
         "uni_secs": uni_secs,
         "uni_hist": _uni_hist(term),
+        "uni_prev": uni_prev,
+        "uni_secs_date": str(usec["date"].iloc[0]) if "date" in usec and len(usec) else None,
         "name": term, "slug": en.term_slug(term), "info": {k: _clean(v) for k, v in info.items()},
         "latest": latest, "prev": prev, "week": week if week != latest else None,
         "sections": section_records(snap),
@@ -329,7 +353,7 @@ const DATA = JSON.parse(document.getElementById("data").textContent);
 const TEMPLATE = __TEMPLATE__;
 const C = __COLORS__;
 const SUBJ_COLORS = {ACCT: C.blue, BUIS: C.magenta, ECON: C.gold, FINA: C.purple, INSS: C.orange, DANL: "#009D9A", PHIS: C.gold, PHIT: C.purple};
-const TABS = ["Overview", "Growth", "Courses", "Schedule", "University schedule", "University enrollment", "Subject group", "Rooms", "Changes", "All sections",
+const TABS = ["Overview", "Growth", "Courses", "Schedule", "University schedule", "University enrollment", "Subject group", "University changes", "University semesters", "Rooms", "Changes", "All sections",
               "Compare semesters", "PHIS & PHIT", "AFISE Faculty", "Data health"];
 let state = {term: DATA.newest || (DATA.terms[0] || {}).name, subjects: Object.keys(DATA.subjects), tab: "Overview", fac: null, inclWinter: false, inclSummer: false};
 
@@ -433,6 +457,15 @@ function glanceTable(p, t, subj, title) {
   return ar;
 }
 
+// How the university's registrations moved since the previous all-subjects collection day.
+// Days before Dec 25, 2026 read only the first 50 results of a subject, so a jump from such a day is flagged.
+function uniChange(t) {
+  const uh = t.uni_hist; if (!uh || uh.dates.length < 2) return "first collection";
+  const k = uh.dates.length - 1, d = uh.tot_e[k] - uh.tot_e[k - 1], pd = uh.dates[k - 1];
+  const short = uh.capped[pd] || [];
+  return short.length ? `${signed(d)} since ${pd}, mostly a fuller count of ${short.join(", ")}` : `${signed(d)} since ${pd}`;
+}
+
 // The AFISE subjects currently selected with the buttons at the top, and a label for them
 const AFISE_CODES = ["ACCT", "BUIS", "ECON", "FINA", "INSS", "DANL"];
 function selAfise() { return AFISE_CODES.filter(s => state.subjects.includes(s)); }
@@ -519,7 +552,7 @@ function renderHeader() {
     const ur = us.rows, ue = sum(ur.map(r => r[2])), ucap = sum(ur.map(r => r[3])), usec = sum(ur.map(r => r[1]));
     const ucourses = Object.values(t.uni_secs || {}).reduce((n, list) => n + new Set(list.map(x => x[0])).size, 0);
     uk.innerHTML = [
-      ["University registrations", fmt(ue), `AFISE is ${(tot.enrolled / Math.max(ue, 1) * 100).toFixed(1)}% · all-subjects collection ${us.date}`],
+      ["University registrations", fmt(ue), uniChange(t) + ` · AFISE is ${(tot.enrolled / Math.max(ue, 1) * 100).toFixed(1)}%`],
       ["University seats filled", pct(ue / Math.max(ucap, 1)), `${fmt(ucap)} seats in total`],
       ["University sections", fmt(usec), `${fmt(Math.round(sum(ur.map(r => r[4]))))} credit hours`],
       ["University courses", ucourses ? fmt(ucourses) : "–", `${ur.length} subject areas`],
@@ -878,6 +911,92 @@ const RENDER = {
     };
     drawPick(); drawOut();
   },
+  "University changes"(p) {
+    const t = T(), uh = t.uni_hist;
+    if (!uh || uh.dates.length < 2) { add(p, "div", "Changes appear after the second all-subjects collection.", "note"); return; }
+    const k = uh.dates.length - 1, pd = uh.dates[k - 1], nd = uh.dates[k];
+    add(p, "h2", `What changed across the university from ${pd} to ${nd}`);
+    const short = uh.capped[pd] || [];
+    if (short.length) add(p, "div", `Heads up: until Dec 25, 2026 the collector read only the first page (50 results) of each subject's search. ${short.join(", ")} grew mostly because they are now counted in full, not because students registered.`, "note");
+    const subs = Object.keys(uh.e).map(s => ({s, b: uh.e[s][k - 1], e: uh.e[s][k], cb: Math.round((uh.ch[s] || [])[k - 1] || 0), ce: Math.round((uh.ch[s] || [])[k] || 0)}))
+      .filter(r => r.b != null || r.e != null).map(r => ({...r, d: (r.e || 0) - (r.b || 0), dc: r.ce - r.cb, note: short.includes(r.s) ? "fuller count" : ""}));
+    const dT = uh.tot_e[k] - uh.tot_e[k - 1], dC = Math.round(uh.tot_ch[k] - uh.tot_ch[k - 1]);
+    const kp = add(p, "div", "", "kpis");
+    kp.innerHTML = [["Total registrations", fmt(uh.tot_e[k]), `${signed(dT)} since ${pd}`], ["Total credit hours", fmt(Math.round(uh.tot_ch[k])), `${signed(dC)} since ${pd}`],
+      ["Subjects that gained", subs.filter(r => r.d > 0).length, "registrations up"], ["Subjects that lost", subs.filter(r => r.d < 0).length, "registrations down"]]
+      .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join("");
+    const moved = subs.filter(r => r.d !== 0 || r.dc !== 0).sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
+    const [a, b] = cols2(p);
+    add(a, "h3", "Biggest changes by subject");
+    if (moved.length) hbar(box(a), moved.slice(0, 15).map(r => r.s + (r.note ? " *" : "")), moved.slice(0, 15).map(r => r.d), {xLabel: "Change in registrations", rowHeight: 20, colors: moved.slice(0, 15).map(r => r.d >= 0 ? C.blue : C.orange)});
+    else add(a, "p", "No subject's registrations changed.");
+    add(b, "h3", "Every subject that changed");
+    if (moved.length) table(b, moved, [{k: "s", label: "Subject"}, {k: "b", label: "Before", num: true}, {k: "e", label: "Now", num: true}, {k: "d", label: "Change", num: true}, {k: "dc", label: "Credit hours change", num: true}, {k: "note", label: "Note"}]);
+    else add(b, "p", "Nothing changed.");
+    // Section by section, when the previous day's sections were kept
+    const up = t.uni_prev, now = [];
+    Object.entries(t.uni_secs || {}).forEach(([s, list]) => list.forEach(x => now.push({s, c: `${s} ${x[0]}`, t: x[1], sec: x[2], e: x[5], cap: x[6], n: x[8]})));
+    add(p, "h2", "Section by section");
+    if (!up || !up.rows) { add(p, "p", "Section-by-section changes start with the next all-subjects collection, which keeps the previous day's sections to compare against.", "cap"); return; }
+    add(p, "p", `Comparing the sections collected on ${up.date || pd} with ${t.uni_secs_date || nd}.`, "cap");
+    const pr = up.rows, nowN = new Set(now.map(x => x.n));
+    const ch = now.filter(x => pr[x.n] && (pr[x.n][3] !== x.e || pr[x.n][4] !== x.cap)).map(x => ({...x, b: pr[x.n][3], d: (x.e || 0) - (pr[x.n][3] || 0), capb: pr[x.n][4]})).sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
+    const added = now.filter(x => !pr[x.n]), removed = Object.entries(pr).filter(([n]) => !nowN.has(n)).map(([n, v]) => ({c: `${v[0]} ${v[1]}`, sec: v[2], t: v[5], e: v[3], cap: v[4]}));
+    const fl = add(p, "div", "", "cap"); fl.innerHTML = `<b>${ch.length}</b> sections changed · <b>${added.length}</b> new · <b>${removed.length}</b> no longer listed`;
+    if (ch.length) table(p, ch, [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "b", label: "Before", num: true}, {k: "e", label: "Now", num: true}, {k: "d", label: "Change", num: true}, {k: "cap", label: "Limit", num: true}]);
+    const [c1, c2] = cols2(p);
+    if (added.length) { add(c1, "h3", "New sections"); table(c1, added, [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Limit", num: true}]); }
+    if (removed.length) { add(c2, "h3", "Sections no longer listed"); table(c2, removed, [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Limit", num: true}]); }
+  },
+  "University semesters"(p) {
+    // Each semester's latest all-subjects collection, for every subject at the university
+    const keep = n => !((n.startsWith("Winter") && !state.inclWinter) || (n.startsWith("Summer") && !state.inclSummer));
+    const ts = DATA.terms.slice().reverse().filter(t => t.uni_hist && keep(t.name));
+    add(p, "h2", "University registrations in each semester");
+    add(p, "p", "Each semester's latest all-subjects collection. A registration is one seat taken in one section. Semesters still registering are counts so far.", "cap");
+    const ck = add(p, "div", "", "cap");
+    ck.innerHTML = `<label><input type="checkbox" id="ucW" ${state.inclWinter ? "checked" : ""}> Include Winter</label> &nbsp; <label><input type="checkbox" id="ucS" ${state.inclSummer ? "checked" : ""}> Include Summer</label>`;
+    const redo = () => { state.inclWinter = ck.querySelector("#ucW").checked; state.inclSummer = ck.querySelector("#ucS").checked; p.innerHTML = ""; RENDER["University semesters"](p); };
+    ck.querySelector("#ucW").onchange = redo; ck.querySelector("#ucS").onchange = redo;
+    if (!ts.length) { add(p, "div", "University numbers appear after the first all-subjects collection.", "note"); return; }
+    const last = t => t.uni_hist.dates.length - 1;
+    const val = (t, s) => (t.uni_hist.e[s] || [])[last(t)] || 0;
+    const capd = t => t.uni_hist.capped[t.uni_hist.dates[last(t)]] || [];
+    const [a, b] = cols2(p);
+    add(a, "h3", "Total registrations");
+    hbar(box(a), ts.map(t => t.name + (capd(t).length ? " *" : "")), ts.map(t => t.uni_hist.tot_e[last(t)]), {highlight: [state.term], xLabel: "Registrations, every subject", rowHeight: 30});
+    add(b, "h3", "Total credit hours");
+    hbar(box(b), ts.map(t => t.name + (capd(t).length ? " *" : "")), ts.map(t => Math.round(t.uni_hist.tot_ch[last(t)])), {highlight: [state.term], xLabel: "Credit hours, every subject", rowHeight: 30, colors: ts.map(() => C.magenta)});
+    const flagged = ts.filter(t => capd(t).length);
+    if (flagged.length) add(p, "p", "* Collected before Dec 25, 2026, when only the first page (50 results) of each subject's search was read: " + flagged.map(t => `${t.name} (${capd(t).join(", ")})`).join("; ") + " may be undercounted.", "cap");
+    if (ts.length < 2) { add(p, "p", "The comparison below needs a second semester with an all-subjects collection.", "cap"); return; }
+    add(p, "h2", "Difference between two semesters, every subject");
+    const names = ts.map(t => t.name);
+    if (!names.includes(state.udA)) state.udA = names[names.length - 2];
+    if (!names.includes(state.udB)) state.udB = names[names.length - 1];
+    const pick = add(p, "div", "", "cap");
+    const opts = v => names.map(n => `<option${n === v ? " selected" : ""}>${esc(n)}</option>`).join("");
+    pick.innerHTML = `First semester <select id="udA">${opts(state.udA)}</select> &nbsp; Second semester <select id="udB">${opts(state.udB)}</select> &nbsp; Click a column heading to sort.`;
+    const holder = box(p);
+    const draw = () => {
+      holder.innerHTML = "";
+      const A = ts.find(t => t.name === state.udA), B = ts.find(t => t.name === state.udB);
+      const subs = [...new Set([...Object.keys(A.uni_hist.e), ...Object.keys(B.uni_hist.e)])];
+      const rows = subs.map(s => ({s, a: val(A, s), b: val(B, s), d: val(B, s) - val(A, s), pct: val(A, s) ? Math.round((val(B, s) - val(A, s)) / val(A, s) * 100) : null,
+        note: capd(A).includes(s) || capd(B).includes(s) ? "may be undercounted" : ""})).filter(r => r.a || r.b).sort((x, y) => Math.abs(y.d) - Math.abs(x.d));
+      const tA = A.uni_hist.tot_e[last(A)], tB = B.uni_hist.tot_e[last(B)];
+      add(holder, "p", `<b>Total:</b> ${fmt(tA)} in ${esc(A.name)} → ${fmt(tB)} in ${esc(B.name)} (${signed(tB - tA)}). <b>${rows.filter(r => r.d > 0).length}</b> subjects up, <b>${rows.filter(r => r.d < 0).length}</b> down.`);
+      const [x, y] = cols2(holder);
+      add(x, "h3", "Biggest moves");
+      const top = rows.slice(0, 15);
+      hbar(box(x), top.map(r => r.s + (r.note ? " *" : "")), top.map(r => r.d), {xLabel: `Change, ${A.name} → ${B.name}`, rowHeight: 20, colors: top.map(r => r.d >= 0 ? C.blue : C.orange)});
+      add(y, "h3", "Every subject");
+      table(y, rows, [{k: "s", label: "Subject"}, {k: "a", label: A.name, num: true}, {k: "b", label: B.name, num: true}, {k: "d", label: "Change", num: true}, {k: "pct", label: "Change %", num: true}, {k: "note", label: "Note"}]);
+    };
+    pick.querySelector("#udA").onchange = e => { state.udA = e.target.value; draw(); };
+    pick.querySelector("#udB").onchange = e => { state.udB = e.target.value; draw(); };
+    draw();
+  },
   "Rooms"(p) {
     const t = T(), secs = afiseSections(t);
     if (!secs.some(s => s.b)) { add(p, "div", "Rooms are read from each class's details; this view fills in after the next collection.", "note"); return; }
@@ -1060,9 +1179,10 @@ const RENDER = {
 const GROUPS = [
   // PHIS & PHIT sits with AFISE for navigation only; its numbers never count toward AFISE totals
   ["AFISE", ["Overview", "Growth", "Courses", "Schedule", "Rooms", "Changes", "All sections", "Compare semesters", "AFISE Faculty", "PHIS & PHIT"]],
-  ["University", ["University enrollment", "Subject group", "University schedule"]],
+  ["University", ["University enrollment", "Subject group", "University schedule", "University changes", "University semesters"]],
   ["Data health", ["Data health"]],
 ];
+const LABEL = {"University changes": "Changes", "University semesters": "Compare semesters"};   // shorter names on the tab buttons
 const groupOf = name => (GROUPS.find(([, ts]) => ts.includes(name)) || GROUPS[0])[0];
 const lastIn = {};                     // the last tab used in each group, so switching back returns to it
 // AFISE subject buttons sit right under the group buttons, for the groups that use them (built once, kept across redraws)
@@ -1082,7 +1202,7 @@ function renderTabs() {
     gRow.querySelectorAll(".gtab").forEach(x => x.classList.toggle("on", x.dataset.g === g));
     subjRow.style.display = g === "AFISE" ? "" : "none";     // the University tabs always cover every subject
     sRow.innerHTML = "";
-    list.forEach(n => { const tb = h("div", {class: "tab" + (n === name ? " on" : "")}, esc(n)); tb.onclick = () => show(n); sRow.appendChild(tb); });
+    list.forEach(n => { const tb = h("div", {class: "tab" + (n === name ? " on" : "")}, esc(LABEL[n] || n)); tb.onclick = () => show(n); sRow.appendChild(tb); });
     sRow.style.display = list.length > 1 ? "" : "none";
     Object.entries(paneOf).forEach(([n, pn]) => pn.classList.toggle("on", n === name));
     const pane = paneOf[name]; if (!pane.dataset.done) { RENDER[name](pane); pane.dataset.done = 1; }

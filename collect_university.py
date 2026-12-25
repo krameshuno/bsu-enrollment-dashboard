@@ -131,6 +131,27 @@ def combine(shard_dir: str) -> int:
         print("No shard data.")
         return 1
     df = pd.concat(frames).drop_duplicates(["term", "class_nbr"])
+    # A shard can fail (for example, its browser download breaks) or read a subject only in part.
+    # Rather than let a subject's numbers drop for that reason, keep the last copy of any subject
+    # that is missing today or came back with far fewer sections, and say so in the log.
+    kept = []
+    for term in df["term"].unique():
+        path = OUT_DIR / "sections" / f"{en.term_slug(term)}.csv"
+        if not path.exists():
+            continue
+        try:
+            old = pd.read_csv(path, dtype={"class_nbr": str})
+        except Exception:
+            continue
+        new_n = df[df["term"] == term].groupby("subject")["class_nbr"].nunique()
+        old_n = old.groupby("subject")["class_nbr"].nunique()
+        short = [s for s, n in old_n.items() if n >= 5 and new_n.get(s, 0) < 0.6 * n]
+        if short:
+            print(f"{term}: kept the last copy of {', '.join(short)} (today's read came back short or missing)")
+            df = df[~((df["term"] == term) & df["subject"].isin(short))]
+            kept.append(old[old["subject"].isin(short)].drop(columns=["date"], errors="ignore"))
+    if kept:
+        df = pd.concat([df] + kept, ignore_index=True)
     units = pd.to_numeric(df.get("units"), errors="coerce").fillna(3.0) if "units" in df else 3.0
     df["credit_hours"] = pd.to_numeric(df["enrolled"], errors="coerce").fillna(0) * units
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -141,8 +162,18 @@ def combine(shard_dir: str) -> int:
         for term, g in df.groupby("term"):
             keep = [c for c in ["term", "subject", "catalog", "title", "class_nbr", "section", "component", "meetings",
                                 "units", "instructor", "enrolled", "capacity"] if c in g]
-            g[keep].sort_values(["subject", "catalog", "section"]).to_csv(
-                OUT_DIR / "sections" / f"{en.term_slug(term)}.csv", index=False)
+            path = OUT_DIR / "sections" / f"{en.term_slug(term)}.csv"
+            # Keep the last earlier day's copy beside it, so the Changes tab can compare sections
+            # (a second run on the same day replaces today's copy and leaves the earlier day alone).
+            if path.exists():
+                try:
+                    old = pd.read_csv(path, dtype={"class_nbr": str})
+                    old_day = str(old["date"].iloc[0]) if "date" in old and len(old) else "earlier"
+                    if old_day != TODAY.isoformat():
+                        old.to_csv(OUT_DIR / "sections" / f"{en.term_slug(term)}-prev.csv", index=False)
+                except Exception as exc:
+                    print(f"{term}: could not keep the previous sections: {exc}")
+            g[keep].sort_values(["subject", "catalog", "section"]).assign(date=TODAY.isoformat()).to_csv(path, index=False)
     for term, g in df.groupby("term"):
         day = (g.groupby("subject").agg(sections=("class_nbr", "nunique"), enrolled=("enrolled", "sum"),
                                         capacity=("capacity", "sum"),
