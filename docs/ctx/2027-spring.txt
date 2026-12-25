@@ -92,7 +92,7 @@ B Mcneal,51,4,0,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
 S Srinivasan,50,5,3,"BUIS 305, BUIS 362, BUIS 400, INSS 785"
 E Faux,49,4,0,"ECON 212, ECON 321, ECON 351, ECON 483"
 S Manyara,47,4,0,"ACCT 211, ACCT 212, ACCT 411"
-J Mulusa,42,2,0,"ECON 211, ECON 212"
+J Mulusa,43,2,0,"ECON 211, ECON 212"
 T Assefa,39,3,1,"FINA 320, FINA 323, FINA 424"
 S Sengupta,37,4,1,"FINA 320, FINA 422, FINA 520"
 T Haque Simu,32,4,0,"FINA 222, FINA 320, FINA 421"
@@ -125,7 +125,7 @@ T Badibanga,55,4,0,4,ECON,"ECON 211, ECON 321, ECON 351, ECON 483"
 B Mcneal,51,4,0,4,ACCT,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
 E Faux,49,4,0,4,ECON,"ECON 212, ECON 321, ECON 351, ECON 483"
 S Manyara,47,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 411"
-J Mulusa,42,2,0,2,ECON,"ECON 211, ECON 212"
+J Mulusa,43,2,0,2,ECON,"ECON 211, ECON 212"
 T Assefa,39,3,1,2,FINA,"FINA 320, FINA 323, FINA 424"
 S Sengupta,37,4,1,2,FINA,"FINA 320, FINA 422, FINA 520"
 T Haque Simu,32,4,0,2,FINA,"FINA 222, FINA 320, FINA 421"
@@ -284,10 +284,10 @@ DANL,DANL 340,Visualization and Visual Analytics,001,B Staff,Mon Wed Fri : 11:00
 DANL,DANL 480,Big Data Analytics,121,B Staff,Tue Thu : 12:30 PM-1:45 PM,TBA,1,25,,Open,3.0,In person
 ECON,ECON 211,Principles of Macroeconomics,001,K Lare-Lantone,Tue Thu : 11:00 AM-12:15 PM,TBA,25,25,,Closed,3.0,In person
 ECON,ECON 211,Principles of Macroeconomics,002,L McNeil,Mon Wed Fri : 1:00 PM-1:50 PM,TBA,25,25,,Closed,3.0,In person
-ECON,ECON 211,Principles of Macroeconomics,003,J Mulusa,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,16,25,,Open,3.0,In person
+ECON,ECON 211,Principles of Macroeconomics,003,J Mulusa,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,17,25,,Open,3.0,In person
 ECON,ECON 211,Principles of Macroeconomics,004,T Badibanga,Tue Thu : 12:30 PM-1:45 PM,TBA,24,25,,Open,3.0,In person
 ECON,ECON 211,Principles of Macroeconomics,005,A Staff,Mon Wed Fri : 8:00 AM-8:50 AM,TBA,8,25,,Open,3.0,In person
-ECON,ECON 211,Principles of Macroeconomics,101,A Staff,Wed : 5:00 PM-7:30 PM,TBA,6,25,,Open,3.0,In person
+ECON,ECON 211,Principles of Macroeconomics,101,A Staff,Wed : 5:00 PM-7:30 PM,TBA,5,25,,Open,3.0,In person
 ECON,ECON 212,Prin of Microeconomics,001,A Staff,Tue Thu : 12:30 PM-1:45 PM,TBA,26,25,,Closed,3.0,In person
 ECON,ECON 212,Prin of Microeconomics,002,J Mulusa,Mon Wed Fri : 10:00 AM-10:50 AM,TBA,26,25,,Closed,3.0,In person
 ECON,ECON 212,Prin of Microeconomics,100,E Faux,Wed : 5:00 PM-7:30 PM,TBA,25,25,,Closed,3.0,In person
