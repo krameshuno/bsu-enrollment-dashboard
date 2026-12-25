@@ -1,15 +1,15 @@
 Semester: Spring 2027. Data as of Fri, Dec 25, 2026. Classes run 2027-01-25 to 2027-05-10.
 
-AFISE totals: 1087 registrations, 2525 seats, 101 sections, 54 courses.
+AFISE totals: 1088 registrations, 2525 seats, 101 sections, 54 courses.
 
-Open sections 85, closed (full) sections 16, seats still open 1438, fill 43.0%, average registrations per section 10.8.
+Open sections 85, closed (full) sections 16, seats still open 1437, fill 43.1%, average registrations per section 10.8.
 
 Spring 2027 by subject (precomputed; use these instead of adding up rows):
 subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
 ACCT,274,500,20,5,2,18,0,54.8,226
 BUIS,242,325,13,5,3,9,0,74.5,83
 DANL,32,75,3,0,0,2,2,42.7,43
-ECON,337,700,28,6,5,23,10,48.1,363
+ECON,338,700,28,6,5,23,10,48.3,362
 FINA,134,350,14,0,3,8,1,38.3,216
 INSS,68,575,23,0,16,5,7,11.8,507
 
@@ -19,7 +19,7 @@ Sections by format: In person 65, Online 29, Hybrid 7. Sections with no instruct
 Spring 2027 undergraduate (course numbers below 500) and graduate (500 and above):
 level,registrations,sections
 Graduate,81,24
-Undergraduate,1006,77
+Undergraduate,1007,77
 
 
 Spring 2027 courses ranked by registrations (precomputed):
@@ -43,8 +43,8 @@ INSS 573,Digital Innovation & Entrepreneurship,21,75,3
 BUIS 362,Database For Business,19,25,1
 INSS 540,Information Systems Analysis and Design,18,50,2
 BUIS 475,Information Systems Proj Mgmt,17,25,1
+ECON 341,International Trade and Finance,13,25,1
 ACCT 316,Corp & Partnership Acct,13,25,1
-ECON 341,International Trade and Finance,12,25,1
 ACCT 413,Gvt & Institutional Acct,10,25,1
 ACCT 312,Inter Accounting II,9,25,1
 ACCT 411,Advanced Accounting I,8,25,1
@@ -86,7 +86,7 @@ H Haughton,88,4,0,"BUIS 260, BUIS 360"
 E Osei,83,4,0,"ACCT 211, ACCT 212, ACCT 312"
 H Alabsi,62,3,2,"BUIS 360, INSS 540"
 A Mangle,58,7,5,"BUIS 463, INSS 573, INSS 778"
-L McNeil,56,4,0,"ECON 211, ECON 341, ECON 351, ECON 422"
+L McNeil,57,4,0,"ECON 211, ECON 341, ECON 351, ECON 422"
 T Badibanga,55,4,0,"ECON 211, ECON 321, ECON 351, ECON 483"
 B Mcneal,51,4,0,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
 S Srinivasan,50,5,3,"BUIS 305, BUIS 362, BUIS 400, INSS 785"
@@ -120,7 +120,7 @@ E Osei,83,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 312"
 A Mangle,69,8,5,3,"BUIS, INSS, PHIS","BUIS 463, INSS 573, INSS 778, PHIS 367"
 H Alabsi,67,4,2,2,"BUIS, INSS, PHIS","BUIS 360, INSS 540, PHIS 361"
 S Srinivasan,60,7,4,3,"BUIS, INSS, PHIS, PHIT","BUIS 305, BUIS 362, BUIS 400, INSS 785, PHIS 305, PHIT 485"
-L McNeil,56,4,0,4,ECON,"ECON 211, ECON 341, ECON 351, ECON 422"
+L McNeil,57,4,0,4,ECON,"ECON 211, ECON 341, ECON 351, ECON 422"
 T Badibanga,55,4,0,4,ECON,"ECON 211, ECON 321, ECON 351, ECON 483"
 B Mcneal,51,4,0,4,ACCT,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
 E Faux,49,4,0,4,ECON,"ECON 212, ECON 321, ECON 351, ECON 483"
@@ -166,7 +166,7 @@ AFISE registrations by collection day:
 2026-12-22: 1086
 2026-12-23: 1087
 2026-12-24: 1087
-2026-12-25: 1087
+2026-12-25: 1088
 
 AFISE registrations by subject and collection day (last 15 days):
 date,ACCT,BUIS,DANL,ECON,FINA,INSS
@@ -179,7 +179,7 @@ date,ACCT,BUIS,DANL,ECON,FINA,INSS
 2026-12-22,274,242,32,336,134,68
 2026-12-23,274,242,32,337,134,68
 2026-12-24,274,242,32,337,134,68
-2026-12-25,274,242,32,337,134,68
+2026-12-25,274,242,32,338,134,68
 
 
 UNIVERSITY ENROLLMENT (Spring 2027, all-subjects collection 2026-12-25; every subject at Bowie State, AFISE included): 14942 registrations, 33525 seats (45% filled), 1463 sections, 849 courses, 45472 credit hours, 67 subject areas.
@@ -322,11 +322,11 @@ All other subjects,15,74,107,133,149,118,47,40,56,162,167,166,41,35
 
 AFISE share of university sections in session, by hour (percent): 8 AM 13.3%, 9 AM 10.7%, 10 AM 10.1%, 11 AM 7.4%, 12 PM 4.6%, 1 PM 5.5%, 2 PM 4.4%, 3 PM 0.0%, 4 PM 0.0%, 5 PM 6.0%, 6 PM 5.4%, 7 PM 5.8%, 8 PM 1.6%, 9 PM 2.1%.
 
-Whole university (2026-12-25): 14942 registrations; AFISE share 7.3%. University credit hours 45472, AFISE 3261 (7.2%).
+Whole university (2026-12-25): 14942 registrations; AFISE share 7.3%. University credit hours 45472, AFISE 3264 (7.2%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
-Winter 2027: 114 AFISE registrations (latest)
+Winter 2027: 115 AFISE registrations (latest)
 
 Spring 2027 every section (registrations = enrolled; location is the room; waitlist is students waiting):
 subject,course,title,section,instructor,meetings,location,enrolled,capacity,waitlist,status,units,format
@@ -382,7 +382,7 @@ ECON,ECON 321,"Money, Banking and Financial Markets",002,T Badibanga,Tue Thu : 9
 ECON,ECON 321,"Money, Banking and Financial Markets",101,K Lare-Lantone,Mon : 5:00 PM-7:30 PM,TBA,1,25,,Open,3.0,In person
 ECON,ECON 321,"Money, Banking and Financial Markets",102,A Staff,Mon : 5:00 PM-7:30 PM,TBA,0,25,,Open,3.0,In person
 ECON,ECON 321,"Money, Banking and Financial Markets",555,A Staff,To Be Announced,TBA,19,25,,Open,3.0,Online
-ECON,ECON 341,International Trade and Finance,001,L McNeil,Mon Wed Fri : 10:00 AM-10:50 AM,TBA,12,25,,Open,3.0,In person
+ECON,ECON 341,International Trade and Finance,001,L McNeil,Mon Wed Fri : 10:00 AM-10:50 AM,TBA,13,25,,Open,3.0,In person
 ECON,ECON 351,Bus/Econ Stat I,001,E Faux,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,9,25,,Open,3.0,In person
 ECON,ECON 351,Bus/Econ Stat I,002,T Badibanga,Tue Thu : 11:00 AM-12:15 PM,TBA,17,25,,Open,3.0,In person
 ECON,ECON 351,Bus/Econ Stat I,100,L McNeil,Tue : 5:00 PM-7:30 PM,TBA,12,25,,Open,3.0,In person

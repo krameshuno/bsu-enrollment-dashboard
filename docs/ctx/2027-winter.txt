@@ -1,13 +1,13 @@
 Semester: Winter 2027. Data as of Fri, Dec 25, 2026. Classes run 2027-01-04 to 2027-01-22.
 
-AFISE totals: 114 registrations, 119 seats, 7 sections, 7 courses.
+AFISE totals: 115 registrations, 119 seats, 7 sections, 7 courses.
 
-Open sections 3, closed (full) sections 4, seats still open 5, fill 95.8%, average registrations per section 16.3.
+Open sections 2, closed (full) sections 5, seats still open 4, fill 96.6%, average registrations per section 16.4.
 
 Winter 2027 by subject (precomputed; use these instead of adding up rows):
 subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
 BUIS,14,17,1,0,1,0,0,82.4,3
-ECON,83,85,5,3,5,0,0,97.6,2
+ECON,84,85,5,4,5,0,0,98.8,1
 FINA,17,17,1,1,1,0,0,100.0,0
 
 
@@ -15,16 +15,16 @@ Sections by format: Online 7. Sections with no instructor assigned (TBA, Staff o
 
 Winter 2027 undergraduate (course numbers below 500) and graduate (500 and above):
 level,registrations,sections
-Undergraduate,114,7
+Undergraduate,115,7
 
 
 Winter 2027 courses ranked by registrations (precomputed):
 course,title,registrations,seats,sections
 ECON 483,Quantitative Methods Dm,20,17,1
 ECON 351,Bus/Econ Stat I,18,17,1
-ECON 212,Prin of Microeconomics,17,17,1
+ECON 211,Principles of Macroeconomics,17,17,1
 FINA 320,Principles Of Finance,17,17,1
-ECON 211,Principles of Macroeconomics,16,17,1
+ECON 212,Prin of Microeconomics,17,17,1
 BUIS 360,Infor Systems For Mgmt,14,17,1
 ECON 321,"Money, Banking and Financial Markets",12,17,1
 
@@ -34,8 +34,8 @@ instructor,registrations,sections,online,courses
 T Badibanga,30,2,2,"ECON 321, ECON 351"
 A Ntembe,20,1,1,ECON 483
 E Faux,17,1,1,ECON 212
+L McNeil,17,1,1,ECON 211
 S Sengupta,17,1,1,FINA 320
-L McNeil,16,1,1,ECON 211
 S Srinivasan,14,1,1,BUIS 360
 
 
@@ -44,8 +44,8 @@ instructor,registrations,sections,online,in_person,subjects,courses
 T Badibanga,30,2,2,0,ECON,"ECON 321, ECON 351"
 A Ntembe,20,1,1,0,ECON,ECON 483
 E Faux,17,1,1,0,ECON,ECON 212
+L McNeil,17,1,1,0,ECON,ECON 211
 S Sengupta,17,1,1,0,FINA,FINA 320
-L McNeil,16,1,1,0,ECON,ECON 211
 S Srinivasan,14,1,1,0,BUIS,BUIS 360
 
 
@@ -61,7 +61,7 @@ AFISE registrations by collection day:
 2026-12-22: 113
 2026-12-23: 114
 2026-12-24: 114
-2026-12-25: 114
+2026-12-25: 115
 
 AFISE registrations by subject and collection day (last 15 days):
 date,BUIS,ECON,FINA
@@ -72,7 +72,7 @@ date,BUIS,ECON,FINA
 2026-12-22,14,82,17
 2026-12-23,14,83,17
 2026-12-24,14,83,17
-2026-12-25,14,83,17
+2026-12-25,14,84,17
 
 
 UNIVERSITY ENROLLMENT (Winter 2027, all-subjects collection 2026-12-25; every subject at Bowie State, AFISE included): 743 registrations, 1345 seats (55% filled), 59 sections, 54 courses, 2308 credit hours, 26 subject areas.
@@ -152,16 +152,16 @@ THEA,0,4,4,4,4,0,0,0,0,0
 
 AFISE share of university sections in session, by hour (percent): 9 AM 57.1%, 10 AM 36.4%, 11 AM 36.4%, 12 PM 36.4%, 1 PM 0.0%, 5 PM 0.0%, 6 PM 0.0%, 7 PM 0.0%, 8 PM 0.0%, 9 PM 0.0%.
 
-Whole university (2026-12-25): 743 registrations; AFISE share 15.3%. University credit hours 2308, AFISE 342 (14.8%).
+Whole university (2026-12-25): 743 registrations; AFISE share 15.5%. University credit hours 2308, AFISE 345 (14.9%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
-Spring 2027: 1087 AFISE registrations (latest)
+Spring 2027: 1088 AFISE registrations (latest)
 
 Winter 2027 every section (registrations = enrolled; location is the room; waitlist is students waiting):
 subject,course,title,section,instructor,meetings,location,enrolled,capacity,waitlist,status,units,format
 BUIS,BUIS 360,Infor Systems For Mgmt,555,S Srinivasan,To Be Announced,On-Line Course,14,17,,Open,3.0,Online
-ECON,ECON 211,Principles of Macroeconomics,555,L McNeil,To Be Announced,TBA,16,17,,Open,3.0,Online
+ECON,ECON 211,Principles of Macroeconomics,555,L McNeil,To Be Announced,TBA,17,17,,Closed,3.0,Online
 ECON,ECON 212,Prin of Microeconomics,555,E Faux,Mon Tue Wed Thu : 9:00 AM-12:30 PM,TBA,17,17,,Closed,3.0,Online
 ECON,ECON 321,"Money, Banking and Financial Markets",555,T Badibanga,To Be Announced,TBA,12,17,,Open,3.0,Online
 ECON,ECON 351,Bus/Econ Stat I,555,T Badibanga,To Be Announced,TBA,18,17,,Closed,3.0,Online
