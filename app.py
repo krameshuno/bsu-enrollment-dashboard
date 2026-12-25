@@ -231,8 +231,8 @@ def insight() -> str:
 
 st.info(insight())
 
-tabs = st.tabs(["Overview", "Growth", "Courses", "Schedule", "University schedule", "University enrollment", "Rooms", "Changes", "All sections",
-                "Compare semesters", "PHIS & PHIT", "AFISE Faculty", "Data health"])
+tabs = st.tabs(["Overview", "Growth", "Courses", "Schedule", "University schedule", "University enrollment", "Subject group", "Rooms", "Changes",
+                "All sections", "Compare semesters", "PHIS & PHIT", "AFISE Faculty", "Data health"])
 upto = en.daily_last(hist[hist["date"] <= as_of])
 n_days = upto["date"].nunique()
 
@@ -645,9 +645,55 @@ with tabs[5]:
             unit="registrations" if col == "enrolled" else "credit hours", share_of="the university")
 
 # ---------------------------------------------------------------------------
-# Rooms: which buildings and rooms are used, and when
+# Subject group: any subjects offered this semester, added up, with their share of the university
 # ---------------------------------------------------------------------------
 with tabs[6]:
+    ua = en.university_subjects(term, include_afise=True)
+    if ua.empty:
+        st.info(f"Subject groups for {term} fill in after the next all-subjects collection.")
+    else:
+        st.caption("Choose any subjects offered this semester to see what they add up to: registrations and credit "
+                   f"hours together, and their share of the whole university (all-subjects collection on {ua['date'].iloc[0]}).")
+        options = sorted(ua["subject"])
+        default = [s for s in subjects if s in options]
+        group = st.multiselect("Subjects in the group", options, default=default, key="subject_group")
+        if not group:
+            st.info("Choose one or more subjects.")
+        else:
+            g = ua[ua["subject"].isin(group)]
+            tot_e, tot_c, tot_s = ua["enrolled"].sum(), ua["credit_hours"].sum(), ua["sections"].sum()
+            ge, gc, gs, gcap = g["enrolled"].sum(), g["credit_hours"].sum(), g["sections"].sum(), g["capacity"].sum()
+            c1, c2, c3, c4 = st.columns(4)
+            c1.metric("Registrations", f"{int(ge):,}", f"{ge / tot_e * 100:.1f}% of the university", delta_color="off")
+            c2.metric("Credit hours", f"{gc:,.0f}", f"{gc / tot_c * 100:.1f}% of the university", delta_color="off")
+            c3.metric("Sections", f"{int(gs):,}", f"{gs / tot_s * 100:.1f}% of {int(tot_s):,}", delta_color="off")
+            c4.metric("Seats filled", f"{ge / max(gcap, 1) * 100:.0f}%", f"{int(ge):,} of {int(gcap):,} seats", delta_color="off")
+            a, b = st.columns(2)
+            with a:
+                st.subheader("Share of the university")
+                d3c.hbar_chart(["Group: registrations", "Rest: registrations", "Group: credit hours", "Rest: credit hours"],
+                               [ge / tot_e * 100, 100 - ge / tot_e * 100, gc / tot_c * 100, 100 - gc / tot_c * 100],
+                               fmt=".1f", suffix="%", signed=False, x_label="Percent of the university", row_height=30,
+                               colors=[d3c.GOLD, "#6f6f6f", d3c.MAGENTA, "#6f6f6f"])
+            with b:
+                st.subheader("What each subject brings")
+                gg = g.sort_values("enrolled", ascending=False)
+                d3c.hbar_chart([f"{r.subject} ({r.reg_share:.1f}%)" for r in gg.itertuples()], gg["enrolled"], fmt=",.0f",
+                               signed=False, x_label="Registrations", row_height=22, colors=[d3c.GOLD] * len(gg))
+            uh = en.load_university(term)
+            if uh["date"].nunique() >= 2 and "credit_hours" in uh:
+                days = uh.groupby("date")[["enrolled", "credit_hours"]].sum()
+                mine = uh[uh["subject"].isin(group)].groupby("date")[["enrolled", "credit_hours"]].sum().reindex(days.index).fillna(0)
+                st.subheader("The group's share over time")
+                d3c.line_chart(list(days.index.astype(str)), [
+                    {"label": "Share of registrations", "values": list(mine["enrolled"] / days["enrolled"] * 100), "color": d3c.GOLD},
+                    {"label": "Share of credit hours", "values": list(mine["credit_hours"] / days["credit_hours"] * 100), "color": d3c.MAGENTA}],
+                    y_label="Group share of the university", fmt=".1f", suffix="%")
+
+# ---------------------------------------------------------------------------
+# Rooms: which buildings and rooms are used, and when
+# ---------------------------------------------------------------------------
+with tabs[7]:
     if snap["building"].isna().all():
         st.info("Rooms are read from each class's details starting with the next collection "
                 "(every morning and night). This view fills in then.")
@@ -737,7 +783,7 @@ with tabs[6]:
 # ---------------------------------------------------------------------------
 # Changes
 # ---------------------------------------------------------------------------
-with tabs[7]:
+with tabs[8]:
     if not prev_day:
         st.info("Changes appear after the second collection.")
     else:
@@ -772,7 +818,7 @@ with tabs[7]:
 # ---------------------------------------------------------------------------
 # All sections
 # ---------------------------------------------------------------------------
-with tabs[8]:
+with tabs[9]:
     table = snap.copy()
     table["Fill"] = table["enrolled"] / table["capacity"].where(table["capacity"] > 0)
     for label, base in (("Change (day)", prev if prev_day else None), ("Change (week)", week)):
@@ -793,7 +839,7 @@ with tabs[8]:
 # ---------------------------------------------------------------------------
 # Compare semesters
 # ---------------------------------------------------------------------------
-with tabs[9]:
+with tabs[10]:
     st.subheader("Registrations by subject in each semester")
     st.caption("A registration is one seat taken in one section, so a student taking three of these courses "
                "counts three times. The public class search does not show how many distinct students there "
@@ -865,7 +911,7 @@ with tabs[9]:
 # ---------------------------------------------------------------------------
 # PHIS and PHIT: shown on their own, never added to the AFISE numbers
 # ---------------------------------------------------------------------------
-with tabs[10]:
+with tabs[11]:
     xall = en.extra(hist_all)
     xsnap = en.snapshot(xall, as_of) if len(xall) and as_of in set(xall["date"]) else (en.snapshot(xall) if len(xall) else xall)
     st.caption("Public Health Informatics (PHIS) and Public Health Informatics and Technology (PHIT). "
@@ -905,7 +951,7 @@ with tabs[10]:
 # ---------------------------------------------------------------------------
 # One faculty member's classes (all subjects, PHIS and PHIT included)
 # ---------------------------------------------------------------------------
-with tabs[11]:
+with tabs[12]:
     all_snap = en.snapshot(hist_all, as_of) if as_of in set(hist_all["date"]) else en.snapshot(hist_all)
     # Only the subjects picked above; PHIS and PHIT are included while every AFISE subject is picked.
     _keep = set(subjects) | (set(config.EXTRA_SUBJECTS) if set(config.SUBJECTS) <= set(subjects) else set())
@@ -984,7 +1030,7 @@ with tabs[11]:
 # ---------------------------------------------------------------------------
 # Data health
 # ---------------------------------------------------------------------------
-with tabs[12]:
+with tabs[13]:
     st.subheader("Collection status")
     st.caption("Classes are read from Bowie State's class search every morning and night; a failed "
                "collection keeps the last good data and is retried two hours later.")

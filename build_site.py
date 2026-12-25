@@ -74,6 +74,20 @@ def _uni_subjects(term):
                       round(float(r.ch_share), 2), bool(r.afise)] for r in u.itertuples()]}
 
 
+def _uni_hist(term):
+    """Each subject's registrations and credit hours on every all-subjects collection day, for the
+    Subject group tab's trend (university totals are the sum over all subjects that day)."""
+    u = en.load_university(term)
+    if u.empty or "credit_hours" not in u:
+        return None
+    dates = sorted(u["date"].astype(str).unique())
+    e = u.pivot_table(index="subject", columns="date", values="enrolled", aggfunc="sum").reindex(columns=dates)
+    ch = u.pivot_table(index="subject", columns="date", values="credit_hours", aggfunc="sum").reindex(columns=dates)
+    return {"dates": dates, "tot_e": [_num(v) for v in e.sum()], "tot_ch": [_num(v) for v in ch.sum()],
+            "e": {k: [_num(v) for v in row] for k, row in e.iterrows()},
+            "ch": {k: [_num(v) for v in row] for k, row in ch.iterrows()}}
+
+
 def _write_ctx(term, latest, snap, hist):
     """Save the chat's data context for this semester (fetched by the page only when someone asks)."""
     import assistant
@@ -140,6 +154,7 @@ def term_payload(term: str, info: dict) -> dict | None:
         "uni_sched": uni_sched,
         "uni_subj": _uni_subjects(term),
         "uni_secs": uni_secs,
+        "uni_hist": _uni_hist(term),
         "name": term, "slug": en.term_slug(term), "info": {k: _clean(v) for k, v in info.items()},
         "latest": latest, "prev": prev, "week": week if week != latest else None,
         "sections": section_records(snap),
@@ -262,6 +277,9 @@ PAGE = r"""<!doctype html>
   tr.afrow td { background: #2b2410; } .tag { font-size: 11px; background: #b28600; color: #161616; border-radius: 4px; padding: 1px 5px; margin-left: 6px; font-weight: 600; }
   .bar.gold i { background: #F1C21B; } .tag.ph { background: #8A3FFC; color: #fff; }
   .muted { color: var(--muted); font-size: 13px; }
+  .pick { max-height: 420px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; padding: 6px; margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; }
+  .pk { padding: 4px 6px; border-radius: 6px; cursor: pointer; white-space: nowrap; } .pk.on { background: #2b2410; outline: 1px solid #b28600; }
+  .k2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bn { display:inline-block; min-width: 46px; text-align:right; }
   .bar i { display:block; height:100%; background: var(--blue); border-radius: 3px; }
   input[type=search] { background:#161616; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 10px; font:inherit; width: 260px; }
@@ -290,7 +308,7 @@ const DATA = JSON.parse(document.getElementById("data").textContent);
 const TEMPLATE = __TEMPLATE__;
 const C = __COLORS__;
 const SUBJ_COLORS = {ACCT: C.blue, BUIS: C.magenta, ECON: C.gold, FINA: C.purple, INSS: C.orange, DANL: "#009D9A", PHIS: C.gold, PHIT: C.purple};
-const TABS = ["Overview", "Growth", "Courses", "Schedule", "University schedule", "University enrollment", "Rooms", "Changes", "All sections",
+const TABS = ["Overview", "Growth", "Courses", "Schedule", "University schedule", "University enrollment", "Subject group", "Rooms", "Changes", "All sections",
               "Compare semesters", "PHIS & PHIT", "AFISE Faculty", "Data health"];
 let state = {term: DATA.newest || (DATA.terms[0] || {}).name, subjects: Object.keys(DATA.subjects), tab: "Overview", fac: null, inclWinter: false, inclSummer: false};
 
@@ -730,6 +748,71 @@ const RENDER = {
     };
     drawTM();
     PICK = key => { const r = rows.find(x => x.s === key); if (r) subjectModal(t, r.s, r, r.af ? afiseSecs(t, r.s) : null); };
+  },
+  "Subject group"(p) {
+    const t = T(), u = t.uni_subj;
+    if (!u) { add(p, "div", `Subject groups for ${t.name} fill in after the next all-subjects collection.`, "note"); return; }
+    const all = u.rows.map(r => ({s: r[0], sec: r[1], e: r[2], cap: r[3], ch: Math.round(r[4]), f: r[5], rs: r[6], cs: r[7], af: !!r[8], ph: r[0] in (DATA.extra || {})}))
+      .sort((a, b) => a.s.localeCompare(b.s));
+    const codes = new Set(all.map(r => r.s)), S = a => a.reduce((x, y) => x + (y || 0), 0);
+    const totE = S(all.map(r => r.e)), totC = S(all.map(r => r.ch)), totSec = S(all.map(r => r.sec));
+    // Only subjects offered this semester can be chosen; the default group is the AFISE subjects selected at the top
+    if (!state.grp || !state.grp.every(s => codes.has(s))) state.grp = selAfise().filter(s => codes.has(s));
+    add(p, "p", `Choose any subjects offered this semester to see what they add up to: their registrations and credit hours together, and their share of the whole university. Figures come from the all-subjects collection on ${u.date}, the same source as the University enrollment tab.`, "cap");
+    const [left, right] = cols2(p);
+    add(left, "h2", "1. Choose subjects");
+    const qb = h("div", {style: "display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px"});
+    const quick = [["AFISE subjects", () => all.filter(r => r.af).map(r => r.s)], ["PHIS & PHIT", () => all.filter(r => r.ph).map(r => r.s)],
+                   ["Largest 10", () => all.slice().sort((a, b) => b.e - a.e).slice(0, 10).map(r => r.s)], ["Clear", () => []]];
+    quick.forEach(([l, f]) => { const b = h("button", {}, l); b.onclick = () => { state.grp = f(); drawPick(); drawOut(); }; qb.appendChild(b); });
+    left.appendChild(qb);
+    const q = h("input", {type: "search", placeholder: "Find a subject, e.g. BIOL"}); left.appendChild(q);
+    const pickBox = h("div", {class: "pick"}); left.appendChild(pickBox);
+    const out = box(right);
+    const drawPick = () => {
+      const qq = q.value.trim().toLowerCase();
+      pickBox.innerHTML = all.filter(r => !qq || r.s.toLowerCase().includes(qq)).map(r => `<label class="pk${state.grp.includes(r.s) ? " on" : ""}"><input type="checkbox" value="${esc(r.s)}" ${state.grp.includes(r.s) ? "checked" : ""}> <b>${esc(r.s)}</b> <span class="muted">${fmt(r.e)}</span>${r.af ? ' <span class="tag">AFISE</span>' : r.ph ? ' <span class="tag ph">PHIS/PHIT</span>' : ""}</label>`).join("") || `<p class="cap">No subject matches.</p>`;
+      pickBox.querySelectorAll("input").forEach(i => i.onchange = () => {
+        state.grp = i.checked ? [...new Set([...state.grp, i.value])] : state.grp.filter(x => x !== i.value); drawPick(); drawOut(); });
+    };
+    q.oninput = drawPick;
+    const below = box(p);
+    const drawOut = () => {
+      out.innerHTML = ""; below.innerHTML = "";
+      const g = all.filter(r => state.grp.includes(r.s));
+      add(out, "h2", `2. What ${g.length ? (g.length === 1 ? g[0].s : `these ${g.length} subjects`) : "they"} add up to`);
+      if (!g.length) { add(out, "div", "Choose one or more subjects on the left.", "note"); return; }
+      const ge = S(g.map(r => r.e)), gc = S(g.map(r => r.ch)), gs = S(g.map(r => r.sec)), gcap = S(g.map(r => r.cap));
+      add(out, "p", `<b>Group:</b> ${g.map(r => esc(r.s)).join(", ")}`, "cap");
+      const k = add(out, "div", "", "kpis k2");
+      k.innerHTML = [["Registrations", fmt(ge), `${(ge / Math.max(totE, 1) * 100).toFixed(1)}% of the university's ${fmt(totE)}`],
+        ["Credit hours", fmt(gc), `${(gc / Math.max(totC, 1) * 100).toFixed(1)}% of the university's ${fmt(totC)}`],
+        ["Sections", fmt(gs), `${(gs / Math.max(totSec, 1) * 100).toFixed(1)}% of ${fmt(totSec)} sections`],
+        ["Seats filled", gcap ? Math.round(ge / gcap * 100) + "%" : "–", `${fmt(ge)} of ${fmt(gcap)} seats`]]
+        .map(([l, v, d], i) => `<div class="kpi${i < 2 ? " hl" : ""}"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+      add(out, "h3", "Share of the university");
+      hbar(box(out), ["Group: registrations", "Rest: registrations", "Group: credit hours", "Rest: credit hours"],
+        [ge / totE * 100, 100 - ge / totE * 100, gc / totC * 100, 100 - gc / totC * 100],
+        {suffix: "%", fmt: ".1f", xLabel: "Percent of the university", rowHeight: 30, colors: [C.gold, "#6f6f6f", C.magenta, "#6f6f6f"]});
+      // Below, side by side: what each subject brings to the group, and how the group's share has moved
+      const [a, b] = cols2(below);
+      const gg = g.slice().sort((x, y) => y.e - x.e);
+      add(a, "h2", "3. What each subject brings");
+      add(a, "p", "Registrations and credit hours by subject; the label is each subject's share of the university.", "cap");
+      hbar(box(a), gg.map(r => `${r.s} (${r.rs.toFixed(1)}%)`), gg.map(r => r.e), {xLabel: "Registrations", rowHeight: 22, colors: gg.map(() => C.gold)});
+      const gch = g.slice().sort((x, y) => y.ch - x.ch);
+      hbar(box(a), gch.map(r => `${r.s} (${r.cs.toFixed(1)}%)`), gch.map(r => r.ch), {xLabel: "Credit hours", rowHeight: 22, colors: gch.map(() => C.magenta)});
+      add(b, "h2", "4. The group's share over time");
+      const uh = t.uni_hist;
+      if (uh && uh.dates.length >= 2) {
+        const se = uh.dates.map((_, i) => uh.tot_e[i] ? S(g.map(r => (uh.e[r.s] || [])[i] || 0)) / uh.tot_e[i] * 100 : null);
+        const sc = uh.dates.map((_, i) => uh.tot_ch[i] ? S(g.map(r => (uh.ch[r.s] || [])[i] || 0)) / uh.tot_ch[i] * 100 : null);
+        add(b, "p", `One point per all-subjects collection (${uh.dates.length} so far).`, "cap");
+        line(box(b), uh.dates, [{label: "Share of registrations", color: C.gold, values: se}, {label: "Share of credit hours", color: C.magenta, values: sc}],
+          {yLabel: "Group share of the university", fmt: ".1f", suffix: "%", height: 300});
+      } else add(b, "div", "The trend appears after the second all-subjects collection.", "note");
+    };
+    drawPick(); drawOut();
   },
   "Rooms"(p) {
     const t = T(), secs = afiseSections(t);
