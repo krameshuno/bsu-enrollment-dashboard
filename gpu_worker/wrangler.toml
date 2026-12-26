@@ -1,0 +1,5 @@
+# Live GPU list for the NRP GPU dashboard; deployed by .github/workflows/chat_worker.yml
+name = "nrp-gpus-live"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
