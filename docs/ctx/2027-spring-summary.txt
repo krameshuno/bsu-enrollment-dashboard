@@ -1,13 +1,13 @@
 Semester: Spring 2027. Data as of Sat, Dec 26, 2026. Classes run 2027-01-25 to 2027-05-10.
 
-AFISE totals: 1086 registrations, 2525 seats, 101 sections, 54 courses.
+AFISE totals: 1087 registrations, 2525 seats, 101 sections, 54 courses.
 
-Open sections 86, closed (full) sections 15, seats still open 1439, fill 43.0%, average registrations per section 10.8.
+Open sections 86, closed (full) sections 15, seats still open 1438, fill 43.0%, average registrations per section 10.8.
 
 Spring 2027 by subject (precomputed; use these instead of adding up rows):
 subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
 ACCT,272,500,20,4,2,18,0,54.4,228
-BUIS,241,325,13,5,3,9,0,74.2,84
+BUIS,242,325,13,5,3,9,0,74.5,83
 DANL,32,75,3,0,0,2,2,42.7,43
 ECON,338,700,28,6,5,23,10,48.3,362
 FINA,134,350,14,0,3,8,1,38.3,216
@@ -19,7 +19,7 @@ Sections by format: In person 65, Online 29, Hybrid 7. Sections with no instruct
 Spring 2027 undergraduate (course numbers below 500) and graduate (500 and above):
 level,registrations,sections
 Graduate,82,24
-Undergraduate,1004,77
+Undergraduate,1005,77
 
 
 Spring 2027 courses ranked by registrations (precomputed):
@@ -55,14 +55,14 @@ DANL 340,Visualization and Visual Analytics,7,25,1
 ACCT 315,Income Tax Accounting,7,25,1
 ACCT 611,Accounting for Decision Making,7,25,1
 INSS 788,Information Systems Practicum II,7,50,2
-ACCT 311,Inter Accounting I,6,25,1
-FINA 520,Financial Management,6,25,1
 BUIS 462,Decision Science and Analytics,6,25,1
+FINA 520,Financial Management,6,25,1
+BUIS 305,Fundamentals of Programming and Application Development for Business,6,25,1
 ACCT 412,Advanced Accounting II,6,25,1
-INSS 725,Issues in Information Sys Management,6,50,2
+ACCT 311,Inter Accounting I,6,25,1
 ACCT 416,Managerial Accounting,6,25,1
+INSS 725,Issues in Information Sys Management,6,50,2
 ACCT 417,Accounting Systems,5,25,1
-BUIS 305,Fundamentals of Programming and Application Development for Business,5,25,1
 INSS 675,Information Systems Project Management,5,50,2
 FINA 422,Investments,5,25,1
 INSS 515,Principles and Practices of Information Systems Development,5,50,2
@@ -88,9 +88,9 @@ H Alabsi,62,3,2,"BUIS 360, INSS 540"
 A Mangle,58,7,5,"BUIS 463, INSS 573, INSS 778"
 L McNeil,57,4,0,"ECON 211, ECON 341, ECON 351, ECON 422"
 T Badibanga,55,4,0,"ECON 211, ECON 321, ECON 351, ECON 483"
-S Srinivasan,51,5,3,"BUIS 305, BUIS 362, BUIS 400, INSS 785"
+S Srinivasan,52,5,3,"BUIS 305, BUIS 362, BUIS 400, INSS 785"
+E Faux,50,4,0,"ECON 212, ECON 321, ECON 351, ECON 483"
 B Mcneal,50,4,0,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
-E Faux,49,4,0,"ECON 212, ECON 321, ECON 351, ECON 483"
 S Manyara,47,4,0,"ACCT 211, ACCT 212, ACCT 411"
 J Mulusa,43,2,0,"ECON 211, ECON 212"
 T Assefa,39,3,1,"FINA 320, FINA 323, FINA 424"
@@ -102,8 +102,8 @@ K Lare-Lantone,26,2,0,"ECON 211, ECON 321"
 S Paylor,25,1,0,ACCT 211
 M Sullivan,21,2,0,"BUIS 475, INSS 675"
 B Toure,14,1,1,FINA 222
-A Ntembe,10,2,1,"ECON 483, ECON 522"
 S Williams,10,1,0,ACCT 413
+A Ntembe,9,2,1,"ECON 483, ECON 522"
 D Anyiwo,9,4,2,"INSS 515, INSS 725, INSS 780"
 S Afolabi,8,1,0,ACCT 418
 A Zenebe,7,2,1,INSS 788
@@ -119,11 +119,11 @@ H Haughton,87,4,0,4,BUIS,"BUIS 260, BUIS 360"
 E Osei,82,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 312"
 A Mangle,69,8,5,3,"BUIS, INSS, PHIS","BUIS 463, INSS 573, INSS 778, PHIS 367"
 H Alabsi,67,4,2,2,"BUIS, INSS, PHIS","BUIS 360, INSS 540, PHIS 361"
-S Srinivasan,61,7,4,3,"BUIS, INSS, PHIS, PHIT","BUIS 305, BUIS 362, BUIS 400, INSS 785, PHIS 305, PHIT 485"
+S Srinivasan,62,7,4,3,"BUIS, INSS, PHIS, PHIT","BUIS 305, BUIS 362, BUIS 400, INSS 785, PHIS 305, PHIT 485"
 L McNeil,57,4,0,4,ECON,"ECON 211, ECON 341, ECON 351, ECON 422"
 T Badibanga,55,4,0,4,ECON,"ECON 211, ECON 321, ECON 351, ECON 483"
+E Faux,50,4,0,4,ECON,"ECON 212, ECON 321, ECON 351, ECON 483"
 B Mcneal,50,4,0,4,ACCT,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
-E Faux,49,4,0,4,ECON,"ECON 212, ECON 321, ECON 351, ECON 483"
 S Manyara,47,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 411"
 J Mulusa,43,2,0,2,ECON,"ECON 211, ECON 212"
 T Assefa,39,3,1,2,FINA,"FINA 320, FINA 323, FINA 424"
@@ -137,7 +137,7 @@ M Sullivan,21,2,0,2,"BUIS, INSS","BUIS 475, INSS 675"
 A Zenebe,19,3,1,2,"INSS, PHIS","INSS 788, PHIS 362"
 B Toure,14,1,1,0,FINA,FINA 222
 S Williams,10,1,0,1,ACCT,ACCT 413
-A Ntembe,10,2,1,1,ECON,"ECON 483, ECON 522"
+A Ntembe,9,2,1,1,ECON,"ECON 483, ECON 522"
 D Anyiwo,9,4,2,2,INSS,"INSS 515, INSS 725, INSS 780"
 S Afolabi,8,1,0,1,ACCT,ACCT 418
 F Knight,7,1,0,1,ACCT,ACCT 315
@@ -167,7 +167,7 @@ AFISE registrations by collection day:
 2026-12-23: 1087
 2026-12-24: 1087
 2026-12-25: 1085
-2026-12-26: 1086
+2026-12-26: 1087
 
 UNIVERSITY ENROLLMENT (Spring 2027, all-subjects collection 2026-12-26; every subject at Bowie State, AFISE included): 14953 registrations, 33525 seats (45% filled), 1463 sections, 849 courses, 45509 credit hours, 67 subject areas.
 
@@ -251,7 +251,7 @@ Emptiest (5+ sections): CRTL 5%, HURD 6%, INSS 12%, MUSA 14%, ORGC 16%, PUAD 19%
 
 University change from 2026-12-25 to 2026-12-26: total +2. Biggest gains: ART +1, NURS +1, INSS +1, COMM +1, COSC +1. Biggest drops: MGMT -2, PUAD -1.
 
-Whole university (2026-12-26): 14953 registrations; AFISE share 7.3%. University credit hours 45509, AFISE 3258 (7.2%).
+Whole university (2026-12-26): 14953 registrations; AFISE share 7.3%. University credit hours 45509, AFISE 3261 (7.2%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
