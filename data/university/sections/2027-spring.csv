@@ -113,7 +113,7 @@ Spring 2027,BUAD,398,Internship Approval Required,2426,2,Field Studies,To Be Ann
 Spring 2027,BUIS,260,Computer App In Business,2143,1,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,H Haughton,15,25,2026-12-26
 Spring 2027,BUIS,260,Computer App In Business,2144,2,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,H Haughton,25,25,2026-12-26
 Spring 2027,BUIS,260,Computer App In Business,2145,121,Lecture,Mon : 5:00 PM-7:30 PM,3.0,H Haughton,22,25,2026-12-26
-Spring 2027,BUIS,305,Fundamentals of Programming and Application Development for Business,2146,1,Lecture,Tue Thu : 1:00 PM-2:15 PM,3.0,S Srinivasan,5,25,2026-12-26
+Spring 2027,BUIS,305,Fundamentals of Programming and Application Development for Business,2146,1,Lecture,Tue Thu : 1:00 PM-2:15 PM,3.0,S Srinivasan,6,25,2026-12-26
 Spring 2027,BUIS,360,Infor Systems For Mgmt,2147,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,H Haughton,25,25,2026-12-26
 Spring 2027,BUIS,360,Infor Systems For Mgmt,2148,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,H Alabsi,20,25,2026-12-26
 Spring 2027,BUIS,360,Infor Systems For Mgmt,2149,555,Lecture,To Be Announced,3.0,H Alabsi,25,25,2026-12-26
@@ -542,8 +542,8 @@ Spring 2027,ECON,351,Bus/Econ Stat I,2132,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,
 Spring 2027,ECON,351,Bus/Econ Stat I,2133,100,Lecture,Tue : 5:00 PM-7:30 PM,3.0,L McNeil,12,25,2026-12-26
 Spring 2027,ECON,422,Public Finance and Budgeting,2134,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,L McNeil,7,25,2026-12-26
 Spring 2027,ECON,423,Monetary And Fiscal Policy,2135,100,Lecture,Thu : 5:00 PM-7:30 PM,3.0,A Staff,3,25,2026-12-26
-Spring 2027,ECON,483,Quantitative Methods Dm,2136,1,Lecture,Tue Thu : 8:00 AM-9:15 AM,3.0,A Ntembe,9,25,2026-12-26
-Spring 2027,ECON,483,Quantitative Methods Dm,2137,2,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,E Faux,5,25,2026-12-26
+Spring 2027,ECON,483,Quantitative Methods Dm,2136,1,Lecture,Tue Thu : 8:00 AM-9:15 AM,3.0,A Ntembe,8,25,2026-12-26
+Spring 2027,ECON,483,Quantitative Methods Dm,2137,2,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,E Faux,6,25,2026-12-26
 Spring 2027,ECON,483,Quantitative Methods Dm,2138,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,T Badibanga,3,25,2026-12-26
 Spring 2027,ECON,483,Quantitative Methods Dm,2139,555,Lecture,To Be Announced,3.0,A Staff,25,25,2026-12-26
 Spring 2027,ECON,493,Elements of Econometrics,2140,1,Lecture/Lab,Tue Thu : 12:30 PM-1:45 PM,3.0,A Staff,3,25,2026-12-26
@@ -561,7 +561,7 @@ Spring 2027,EDAD,835,Research Designs & Meth,2212,401,Lecture/Lab,Thu : 6:00 PM-
 Spring 2027,EDAD,835,Research Designs & Meth,2197,500,Lecture/Lab,Tue : 6:00 PM-9:00 PM,3.0,S Lee,14,20,2026-12-26
 Spring 2027,EDAD,840,Ldshp/Tech In Global Inf,2452,400,Lecture,Mon : 5:00 AM-10:30 PM,3.0,To Be Announced,7,25,2026-12-26
 Spring 2027,EDAD,843,Change Management Seminar,2217,400,Lecture,Wed : 5:00 PM-10:30 PM,3.0,A Berry,8,15,2026-12-26
-Spring 2027,EDAD,845,Managing Financial Res,2200,250,Lecture,Tue : 5:00 PM-10:30 PM,3.0,To Be Announced,17,25,2026-12-26
+Spring 2027,EDAD,845,Managing Financial Res,2200,250,Lecture,Tue : 5:00 PM-10:30 PM,3.0,To Be Announced,18,25,2026-12-26
 Spring 2027,EDAD,845,Managing Financial Res,2211,255,Lecture,Thu : 5:00 PM-10:30 PM,3.0,To Be Announced,3,25,2026-12-26
 Spring 2027,EDAD,850,Interdisciplinary Sem,2208,400,Lecture,Sat : 5:00 AM-2:00 PM,3.0,A Berry,11,20,2026-12-26
 Spring 2027,EDAD,899,Comp Exam-Edad,2216,400,Lecture,Sat : 1:30 PM-3:30 PM,0.0,A Hilliard,30,30,2026-12-26
@@ -727,14 +727,14 @@ Spring 2027,FRSE,101,Freshman Seminar Approval Required,1136,1,Lecture,Mon Wed F
 Spring 2027,FRSE,101,Freshman Seminar Approval Required,1137,555,Lecture,To Be Announced,3.0,A Nickens,22,50,2026-12-26
 Spring 2027,GEOG,101,Elements Of Geography I,1914,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,S Reddy,15,25,2026-12-26
 Spring 2027,GEOG,101,Elements Of Geography I,1915,2,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,P Muraya,7,25,2026-12-26
-Spring 2027,GEOG,101,Elements Of Geography I,1916,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,S Reddy,14,25,2026-12-26
+Spring 2027,GEOG,101,Elements Of Geography I,1916,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,S Reddy,13,25,2026-12-26
 Spring 2027,GEOG,101,Elements Of Geography I,1917,555,Lecture,To Be Announced,3.0,S Reddy,30,30,2026-12-26
 Spring 2027,GEOG,211,Economic Geography,1920,555,Lecture,To Be Announced,3.0,P Muraya,4,25,2026-12-26
 Spring 2027,GEOG,220,Geography Of Africa,1921,555,Lecture,To Be Announced,3.0,S Reddy,7,25,2026-12-26
 Spring 2027,GOVT,130,Intro To Political Sci,1944,1,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,W Jackson,16,25,2026-12-26
 Spring 2027,GOVT,130,Intro To Political Sci,1945,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,W Jackson,9,25,2026-12-26
 Spring 2027,GOVT,140,Intro To Comp Politics,1946,1,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,D Robertson,11,25,2026-12-26
-Spring 2027,GOVT,240,Black Politics,1947,555,Lecture,To Be Announced,3.0,D Robertson,10,25,2026-12-26
+Spring 2027,GOVT,240,Black Politics,1947,555,Lecture,To Be Announced,3.0,D Robertson,11,25,2026-12-26
 Spring 2027,GOVT,283,Policy Analysis and Social Justice,1950,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,C Walker,11,25,2026-12-26
 Spring 2027,GOVT,300,Women and Politics,1948,555,Lecture,To Be Announced,3.0,C Walker,20,25,2026-12-26
 Spring 2027,GOVT,316,Modern Political Phil,2538,575,Lecture,Thu : 5:00 PM-7:30 PM,3.0,C Walker,2,25,2026-12-26
@@ -986,7 +986,7 @@ Spring 2027,MKTG,337,Advertising,1091,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,Y Ca
 Spring 2027,MKTG,341,Entertainment Marketing,1997,101,Lecture,Mon Wed Fri : 1:00 PM-3:50 PM,3.0,A Reynolds,12,30,2026-12-26
 Spring 2027,MKTG,350,Fashion Marketing,1998,101,Lecture,Tue Thu : 10:00 AM-12:50 PM,3.0,E Carter,5,25,2026-12-26
 Spring 2027,MKTG,420,Social Media Marketing,1093,101,Lecture,To Be Announced,3.0,A Mishra,30,30,2026-12-26
-Spring 2027,MKTG,430,Marketing Research,1094,555,Lecture,To Be Announced,3.0,E Carter,11,30,2026-12-26
+Spring 2027,MKTG,430,Marketing Research,1094,555,Lecture,To Be Announced,3.0,E Carter,12,30,2026-12-26
 Spring 2027,MKTG,431,International Marketing,2000,101,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,G Acikdilli,7,30,2026-12-26
 Spring 2027,MKTG,438,Marketing Strategy,1999,555,Lecture,To Be Announced,3.0,To Be Announced,6,30,2026-12-26
 Spring 2027,MKTG,538,Marketing Management,1123,192,Lecture,Wed : 5:00 PM-10:00 PM,3.0,G Acikdilli,7,25,2026-12-26
@@ -1354,9 +1354,6 @@ Spring 2027,SOWK,302,Social Work Research Approval Required,1013,100,Lecture,Tue
 Spring 2027,SOWK,303,Poverty: Myths and Realities Approval Required,2470,555,Lecture,To Be Announced,3.0,M Green,8,15,2026-12-26
 Spring 2027,SOWK,306,Social Work With Black Families,1014,555,Lecture,To Be Announced,3.0,M Green,19,17,2026-12-26
 Spring 2027,SOWK,309,Social Work And Addictions,1015,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,E Perkins,3,17,2026-12-26
-Spring 2027,SOWK,309,Social Work And Addictions,1016,555,Lecture,To Be Announced,3.0,E Perkins,17,17,2026-12-26
-Spring 2027,SOWK,312,"Religion,Spirituality and Helping Professions",1017,555,Lecture,To Be Announced,3.0,M Sermon,18,17,2026-12-26
-Spring 2027,SOWK,316,Social Work and HIV/AIDS,1018,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,E Perkins,0,17,2026-12-26
 Spring 2027,SOWK,400,Social Work Methods I Approval Required,1019,1,Lecture/Lab,Tue Thu : 12:30 PM-1:45 PM,3.0,M Sermon,16,17,2026-12-26
 Spring 2027,SOWK,400,Social Work Methods I Approval Required,1020,100,Lecture/Lab,Thu : 5:00 PM-7:30 PM,3.0,M Sermon,11,17,2026-12-26
 Spring 2027,SOWK,403,Field Instruction II & Seminar Approval Required,1021,100,Lecture/Lab,Thu : 5:30 PM-7:00 PM,5.0,D Gwynn,13,15,2026-12-26
