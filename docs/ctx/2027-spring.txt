@@ -1,8 +1,8 @@
-Semester: Spring 2027. Data as of Fri, Dec 25, 2026. Classes run 2027-01-25 to 2027-05-10.
+Semester: Spring 2027. Data as of Sat, Dec 26, 2026. Classes run 2027-01-25 to 2027-05-10.
 
-AFISE totals: 1085 registrations, 2525 seats, 101 sections, 54 courses.
+AFISE totals: 1086 registrations, 2525 seats, 101 sections, 54 courses.
 
-Open sections 86, closed (full) sections 15, seats still open 1440, fill 43.0%, average registrations per section 10.7.
+Open sections 86, closed (full) sections 15, seats still open 1439, fill 43.0%, average registrations per section 10.8.
 
 Spring 2027 by subject (precomputed; use these instead of adding up rows):
 subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
@@ -11,14 +11,14 @@ BUIS,241,325,13,5,3,9,0,74.2,84
 DANL,32,75,3,0,0,2,2,42.7,43
 ECON,338,700,28,6,5,23,10,48.3,362
 FINA,134,350,14,0,3,8,1,38.3,216
-INSS,68,575,23,0,16,5,7,11.8,507
+INSS,69,575,23,0,16,5,7,12.0,506
 
 
 Sections by format: In person 65, Online 29, Hybrid 7. Sections with no instructor assigned (TBA, Staff or blank): 20.
 
 Spring 2027 undergraduate (course numbers below 500) and graduate (500 and above):
 level,registrations,sections
-Graduate,81,24
+Graduate,82,24
 Undergraduate,1004,77
 
 
@@ -77,7 +77,7 @@ DANL 480,Big Data Analytics,1,25,1
 INSS 400,Introduction to Information Systems,1,50,2
 INSS 778,Information Systems Risk Management,1,50,2
 INSS 780,Information Systems Practicum,1,50,2
-INSS 785,Special Topics,0,50,2
+INSS 785,Special Topics,1,50,2
 
 
 Spring 2027 AFISE instructors ranked by registrations (precomputed; TBA sections excluded):
@@ -88,7 +88,7 @@ H Alabsi,62,3,2,"BUIS 360, INSS 540"
 A Mangle,58,7,5,"BUIS 463, INSS 573, INSS 778"
 L McNeil,57,4,0,"ECON 211, ECON 341, ECON 351, ECON 422"
 T Badibanga,55,4,0,"ECON 211, ECON 321, ECON 351, ECON 483"
-S Srinivasan,50,5,3,"BUIS 305, BUIS 362, BUIS 400, INSS 785"
+S Srinivasan,51,5,3,"BUIS 305, BUIS 362, BUIS 400, INSS 785"
 B Mcneal,50,4,0,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
 E Faux,49,4,0,"ECON 212, ECON 321, ECON 351, ECON 483"
 S Manyara,47,4,0,"ACCT 211, ACCT 212, ACCT 411"
@@ -119,7 +119,7 @@ H Haughton,87,4,0,4,BUIS,"BUIS 260, BUIS 360"
 E Osei,82,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 312"
 A Mangle,69,8,5,3,"BUIS, INSS, PHIS","BUIS 463, INSS 573, INSS 778, PHIS 367"
 H Alabsi,67,4,2,2,"BUIS, INSS, PHIS","BUIS 360, INSS 540, PHIS 361"
-S Srinivasan,60,7,4,3,"BUIS, INSS, PHIS, PHIT","BUIS 305, BUIS 362, BUIS 400, INSS 785, PHIS 305, PHIT 485"
+S Srinivasan,61,7,4,3,"BUIS, INSS, PHIS, PHIT","BUIS 305, BUIS 362, BUIS 400, INSS 785, PHIS 305, PHIT 485"
 L McNeil,57,4,0,4,ECON,"ECON 211, ECON 341, ECON 351, ECON 422"
 T Badibanga,55,4,0,4,ECON,"ECON 211, ECON 321, ECON 351, ECON 483"
 B Mcneal,50,4,0,4,ACCT,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
@@ -167,6 +167,7 @@ AFISE registrations by collection day:
 2026-12-23: 1087
 2026-12-24: 1087
 2026-12-25: 1085
+2026-12-26: 1086
 
 AFISE registrations by subject and collection day (last 15 days):
 date,ACCT,BUIS,DANL,ECON,FINA,INSS
@@ -180,6 +181,7 @@ date,ACCT,BUIS,DANL,ECON,FINA,INSS
 2026-12-23,274,242,32,337,134,68
 2026-12-24,274,242,32,337,134,68
 2026-12-25,272,241,32,338,134,68
+2026-12-26,272,241,32,338,134,69
 
 
 UNIVERSITY ENROLLMENT (Spring 2027, all-subjects collection 2026-12-26; every subject at Bowie State, AFISE included): 14951 registrations, 33525 seats (45% filled), 1463 sections, 849 courses, 45503 credit hours, 67 subject areas.
@@ -322,7 +324,7 @@ All other subjects,15,74,107,133,149,118,47,40,56,162,167,166,41,35
 
 AFISE share of university sections in session, by hour (percent): 8 AM 13.3%, 9 AM 10.7%, 10 AM 10.1%, 11 AM 7.4%, 12 PM 4.6%, 1 PM 5.5%, 2 PM 4.4%, 3 PM 0.0%, 4 PM 0.0%, 5 PM 6.0%, 6 PM 5.4%, 7 PM 5.8%, 8 PM 1.6%, 9 PM 2.1%.
 
-Whole university (2026-12-26): 14951 registrations; AFISE share 7.3%. University credit hours 45503, AFISE 3255 (7.2%).
+Whole university (2026-12-26): 14951 registrations; AFISE share 7.3%. University credit hours 45503, AFISE 3258 (7.2%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
@@ -427,7 +429,7 @@ INSS,INSS 778,Information Systems Risk Management,400,A Mangle,To Be Announced,T
 INSS,INSS 778,Information Systems Risk Management,555,A Mangle,To Be Announced,TBA,1,25,,Open,3.0,Online
 INSS,INSS 780,Information Systems Practicum,191,D Anyiwo,Tue : 5:00 PM-7:30 PM,TBA,0,25,,Open,3.0,In person
 INSS,INSS 780,Information Systems Practicum,400,To Be Announced,To Be Announced,,1,25,,Open,3.0,Online
-INSS,INSS 785,Special Topics,400,S Srinivasan,To Be Announced,TBA,0,25,,Open,3.0,Online
+INSS,INSS 785,Special Topics,400,S Srinivasan,To Be Announced,TBA,1,25,,Open,3.0,Online
 INSS,INSS 785,Special Topics,555,S Srinivasan,To Be Announced,TBA,0,25,,Open,3.0,Online
 INSS,INSS 788,Information Systems Practicum II,191,A Zenebe,Tue : 5:00 PM-7:30 PM,TBA,2,25,,Open,3.0,In person
 INSS,INSS 788,Information Systems Practicum II,400,A Zenebe,To Be Announced,TBA,5,25,,Open,3.0,Online
