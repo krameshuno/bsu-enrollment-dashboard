@@ -15,7 +15,7 @@ Spring 2027,ACCT,316,Corp & Partnership Acct,2032,1,Lecture,Mon Wed Fri : 10:00 
 Spring 2027,ACCT,411,Advanced Accounting I,2033,100,Lecture,Wed : 5:00 PM-7:30 PM,3.0,S Manyara,8,25,2026-12-25
 Spring 2027,ACCT,412,Advanced Accounting II,2034,1,Lecture,Thu : 10:00 AM-12:30 PM,3.0,B Mcneal,6,25,2026-12-25
 Spring 2027,ACCT,413,Gvt & Institutional Acct,2142,100,Lecture,Thu : 5:00 PM-7:30 PM,3.0,S Williams,10,25,2026-12-25
-Spring 2027,ACCT,416,Managerial Accounting,2035,1,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,B Mcneal,7,25,2026-12-25
+Spring 2027,ACCT,416,Managerial Accounting,2035,1,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,B Mcneal,6,25,2026-12-25
 Spring 2027,ACCT,417,Accounting Systems,2036,555,Lecture,Mon : 7:30 PM-10:00 PM,3.0,S Akinyele,5,25,2026-12-25
 Spring 2027,ACCT,418,Auditing,2037,1,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,S Afolabi,8,25,2026-12-25
 Spring 2027,ACCT,611,Accounting for Decision Making,2038,555,Lecture,Mon : 7:30 PM-10:00 PM,3.0,M Yomi,7,25,2026-12-25
@@ -147,7 +147,7 @@ Spring 2027,CHEM,107,General Chemistry I (Lecture/Lab),2540,102,Lecture,Tue : 6:
 Spring 2027,CHEM,107,General Chemistry I (Lecture/Lab),2469,555,Lecture,To Be Announced; Tue Thu : 5:00 PM-6:15 PM,4.0,A Abedi,27,27,2026-12-25
 Spring 2027,CHEM,108,General Chemistry II (Lecture/Lab),2066,1,Lecture,Tue : 9:00 AM-11:00 AM; Tue Thu : 11:00 AM-12:15 PM,4.0,M Moharerrzadeh,16,25,2026-12-25
 Spring 2027,CHEM,108,General Chemistry II (Lecture/Lab),2067,2,Lecture,Thu : 9:00 AM-11:00 AM; Tue Thu : 11:00 AM-12:15 PM,4.0,M Moharerrzadeh,7,25,2026-12-25
-Spring 2027,CHEM,108,General Chemistry II (Lecture/Lab),2068,101,Lecture,Wed : 5:00 PM-7:30 PM; Mon : 5:00 PM-7:00 PM,4.0,C Harris,23,25,2026-12-25
+Spring 2027,CHEM,108,General Chemistry II (Lecture/Lab),2068,101,Lecture,Wed : 5:00 PM-7:30 PM; Mon : 5:00 PM-7:00 PM,4.0,C Harris,24,25,2026-12-25
 Spring 2027,CHEM,201,Organic Chemistry I,2069,1,Lecture,Tue : 8:05 AM-11:00 AM; Mon Wed : 8:05 AM-9:20 AM,4.0,A Anderson,24,25,2026-12-25
 Spring 2027,CHEM,201,Organic Chemistry I,2070,2,Lecture,Thu : 8:05 AM-11:00 AM; Mon Wed : 8:05 AM-9:20 AM,4.0,A Anderson,7,25,2026-12-25
 Spring 2027,CHEM,202,Organic Chemistry II,2079,1,Lecture,Thu Fri : 12:00 PM-1:15 PM; Tue : 12:00 PM-2:00 PM,4.0,E Bonsu,27,27,2026-12-25
@@ -471,8 +471,8 @@ Spring 2027,CTEC,293,Edge Technology,1383,170,Lecture,Mon Wed : 11:00 AM-1:30 PM
 Spring 2027,CTEC,294,PC Architecture,1392,170,Lecture,Mon Wed : 4:00 PM-6:30 PM,3.0,C Dixon,8,25,2026-12-25
 Spring 2027,CTEC,294,PC Architecture Approval Required,1670,180,Lecture,Mon Wed : 4:00 PM-6:30 PM,3.0,C Dixon,1,25,2026-12-25
 Spring 2027,CTEC,298,Symbolic Computation using Big Data,1397,170,Lecture,Tue Thu : 12:00 PM-2:30 PM,3.0,C Staff,5,25,2026-12-25
-Spring 2027,CTEC,300,Database Architecture,1399,555,Lecture,Mon Wed : 7:00 PM-9:30 PM,3.0,C Staff,9,25,2026-12-25
-Spring 2027,CTEC,302,Computer Networking,1404,170,Lecture,Tue Thu : 11:00 AM-1:30 PM,3.0,J Vega,3,25,2026-12-25
+Spring 2027,CTEC,300,Database Architecture,1399,555,Lecture,Mon Wed : 7:00 PM-9:30 PM,3.0,C Staff,10,25,2026-12-25
+Spring 2027,CTEC,302,Computer Networking,1404,170,Lecture,Tue Thu : 11:00 AM-1:30 PM,3.0,J Vega,4,25,2026-12-25
 Spring 2027,CTEC,302,Computer Networking,1901,180,Lecture,Tue Thu : 4:00 PM-6:30 PM,3.0,M Hopkins,6,25,2026-12-25
 Spring 2027,CTEC,305,Server Administration I,1406,170,Lecture,Tue Thu : 11:00 AM-1:30 PM,3.0,R Agada,8,25,2026-12-25
 Spring 2027,CTEC,305,Server Administration I,1902,180,Lecture,Tue Thu : 11:00 AM-1:30 PM,3.0,P Chery,6,25,2026-12-25
@@ -660,13 +660,13 @@ Spring 2027,ENGL,102,Argument and Research,1733,101,Lecture,Mon Wed : 5:00 PM-6:
 Spring 2027,ENGL,102,Argument and Research,1734,102,Lecture,Tue Thu : 5:00 PM-6:20 PM,3.0,B Ghimire,5,25,2026-12-25
 Spring 2027,ENGL,102,Argument and Research,2489,103,Lecture,Sat : 12:00 PM-2:30 PM,3.0,M Gatling,4,25,2026-12-25
 Spring 2027,ENGL,102,Argument and Research,1742,555,Lecture,To Be Announced,3.0,T McKoy,25,25,2026-12-25
-Spring 2027,ENGL,102,Argument and Research,1743,575,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,I Langmia,18,25,2026-12-25
+Spring 2027,ENGL,102,Argument and Research,1743,575,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,I Langmia,19,25,2026-12-25
 Spring 2027,ENGL,102,Argument and Research,1744,576,Lecture,Mon Wed Fri : 3:00 PM-3:50 PM,3.0,C Murray,16,25,2026-12-25
 Spring 2027,ENGL,102,Argument and Research,1745,577,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,S Uddin,20,25,2026-12-25
 Spring 2027,ENGL,102,Argument and Research,1748,578,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,P Thomas,22,25,2026-12-25
 Spring 2027,ENGL,102,Argument and Research,1749,579,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,K Jones,17,25,2026-12-25
 Spring 2027,ENGL,102,Argument and Research,1750,580,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,K Jones,25,25,2026-12-25
-Spring 2027,ENGL,102,Argument and Research,1755,581,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,M Charles,12,25,2026-12-25
+Spring 2027,ENGL,102,Argument and Research,1755,581,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,M Charles,11,25,2026-12-25
 Spring 2027,ENGL,102,Argument and Research,1756,582,Lecture,Tue Thu : 2:00 PM-3:20 PM,3.0,M Charles,25,25,2026-12-25
 Spring 2027,ENGL,102,Argument and Research Approval Required,2315,590,Lecture,Mon Tue Wed Thu Fri : 7:30 AM-8:20 AM,3.0,J Regis,0,1,2026-12-25
 Spring 2027,ENGL,102,Argument and Research Approval Required,2316,591,Lecture,Mon Tue Wed Thu : 8:30 AM-9:20 AM,3.0,J Regis,0,1,2026-12-25
@@ -769,7 +769,7 @@ Spring 2027,HIST,115,African American History since 1865,2010,1,Lecture,Mon Wed 
 Spring 2027,HIST,115,African American History since 1865 Approval Required,2011,2,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,D Reed,15,25,2026-12-25
 Spring 2027,HIST,115,African American History since 1865,2012,3,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,D Reed,24,25,2026-12-25
 Spring 2027,HIST,115,African American History since 1865,2013,4,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,K Cook-Bell,25,25,2026-12-25
-Spring 2027,HIST,115,African American History since 1865,2484,5,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,T Brown,24,25,2026-12-25
+Spring 2027,HIST,115,African American History since 1865,2484,5,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,T Brown,25,25,2026-12-25
 Spring 2027,HIST,115,African American History since 1865,2015,555,Lecture,To Be Announced,3.0,K Cook-Bell,29,30,2026-12-25
 Spring 2027,HIST,115,African American History since 1865,2571,556,Lecture,To Be Announced,3.0,K Cook-Bell,30,30,2026-12-25
 Spring 2027,HIST,115,African American History since 1865,2016,560,Lecture,Mon : 5:00 PM-7:30 PM,3.0,S Miller,30,30,2026-12-25
@@ -895,7 +895,7 @@ Spring 2027,MATH,142,Precalculus II,1861,2,Lecture,Tue Thu : 11:00 AM-12:20 PM,3
 Spring 2027,MATH,142,Precalculus II,1863,181,Lecture,Mon : 5:00 PM-7:30 PM,3.0,B Harsanje,19,30,2026-12-25
 Spring 2027,MATH,150,Comprehensive Precalculus,1869,1,Lecture,Mon Wed : 3:00 PM-4:40 PM,4.0,E Klimova,2,25,2026-12-25
 Spring 2027,MATH,155,Intro Probability & Statistics,1870,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,K Preston,13,30,2026-12-25
-Spring 2027,MATH,155,Intro Probability & Statistics,1871,2,Lecture,Mon Wed : 11:00 AM-12:20 PM,3.0,J Tolson,26,30,2026-12-25
+Spring 2027,MATH,155,Intro Probability & Statistics,1871,2,Lecture,Mon Wed : 11:00 AM-12:20 PM,3.0,J Tolson,27,30,2026-12-25
 Spring 2027,MATH,155,Intro Probability & Statistics,1922,101,Lecture,Thu : 5:00 PM-7:30 PM,3.0,B Harsanje,14,30,2026-12-25
 Spring 2027,MATH,155,Intro Probability & Statistics,1875,556,Lecture,To Be Announced,3.0,S Constantin,25,25,2026-12-25
 Spring 2027,MATH,215,Elements Of Calculus,1879,2,Lecture,Tue Thu : 11:00 AM-12:40 PM,4.0,C Scott,3,25,2026-12-25
