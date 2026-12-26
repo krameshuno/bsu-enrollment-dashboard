@@ -158,7 +158,7 @@ Whole university (2026-12-26): 742 registrations; AFISE share 15.4%. University 
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
-Spring 2027: 1087 AFISE registrations (latest)
+Spring 2027: 1089 AFISE registrations (latest)
 
 Winter 2027 every section (registrations = enrolled; location is the room; waitlist is students waiting):
 subject,course,title,section,instructor,meetings,location,enrolled,capacity,waitlist,status,units,format
