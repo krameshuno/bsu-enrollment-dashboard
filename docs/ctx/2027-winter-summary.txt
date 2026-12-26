@@ -63,9 +63,9 @@ AFISE registrations by collection day:
 2026-12-24: 114
 2026-12-25: 114
 
-UNIVERSITY ENROLLMENT (Winter 2027, all-subjects collection 2026-12-25; every subject at Bowie State, AFISE included): 742 registrations, 1345 seats (55% filled), 59 sections, 54 courses, 2306 credit hours, 26 subject areas.
+UNIVERSITY ENROLLMENT (Winter 2027, all-subjects collection 2026-12-26; every subject at Bowie State, AFISE included): 742 registrations, 1345 seats (55% filled), 59 sections, 54 courses, 2306 credit hours, 26 subject areas.
 
-UNIVERSITY ENROLLMENT BY SUBJECT (Winter 2027, 2026-12-25; rank = rank by registrations):
+UNIVERSITY ENROLLMENT BY SUBJECT (Winter 2027, 2026-12-26; rank = rank by registrations):
 rank,subject,registrations,seats,fill_pct,sections,courses,credit_hours,reg_share_pct,ch_share_pct
 1,MATH,114,300,38.0,12,12,373,15.36,16.18
 2,HIST,88,115,77.0,5,3,264,11.86,11.45
@@ -95,16 +95,16 @@ rank,subject,registrations,seats,fill_pct,sections,courses,credit_hours,reg_shar
 26,SPSY,1,10,10.0,1,1,3,0.13,0.13
 
 
-University rankings (Winter 2027, 2026-12-25):
+University rankings (Winter 2027, 2026-12-26):
 Most registrations: MATH 114, HIST 88, ECON 83, BIOL 82, COMM 55, PSYC 40, CRJU 38, PHIL 36, EDUC 29, CAAS 19
 Most credit hours: MATH 373, BIOL 288, HIST 264, ECON 249, COMM 165, PSYC 120, CRJU 114, PHIL 108, EDUC 87, CAAS 57
 Most sections: MATH 12, CRJU 6, HIST 5, ECON 5, COMM 4, BIOL 3, EDUC 3, PSYC 2, PHIL 2, CAAS 1
 Fullest (5+ sections, % of seats filled): ECON 98%, HIST 77%, CRJU 42%, MATH 38%
 Emptiest (5+ sections): MATH 38%, CRJU 42%, HIST 77%, ECON 98%
 
-University day-to-day change tracking starts 2026-12-25 (the first full count); no comparison yet.
+University change from 2026-12-25 to 2026-12-26: total +0. Biggest gains: . Biggest drops: .
 
-Whole university (2026-12-25): 742 registrations; AFISE share 15.4%. University credit hours 2306, AFISE 342 (14.8%).
+Whole university (2026-12-26): 742 registrations; AFISE share 15.4%. University credit hours 2306, AFISE 342 (14.8%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)

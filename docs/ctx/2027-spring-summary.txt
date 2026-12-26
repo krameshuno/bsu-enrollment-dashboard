@@ -168,9 +168,9 @@ AFISE registrations by collection day:
 2026-12-24: 1087
 2026-12-25: 1085
 
-UNIVERSITY ENROLLMENT (Spring 2027, all-subjects collection 2026-12-25; every subject at Bowie State, AFISE included): 14951 registrations, 33525 seats (45% filled), 1463 sections, 849 courses, 45503 credit hours, 67 subject areas.
+UNIVERSITY ENROLLMENT (Spring 2027, all-subjects collection 2026-12-26; every subject at Bowie State, AFISE included): 14951 registrations, 33525 seats (45% filled), 1463 sections, 849 courses, 45503 credit hours, 67 subject areas.
 
-UNIVERSITY ENROLLMENT BY SUBJECT (Spring 2027, 2026-12-25; rank = rank by registrations):
+UNIVERSITY ENROLLMENT BY SUBJECT (Spring 2027, 2026-12-26; rank = rank by registrations):
 rank,subject,registrations,seats,fill_pct,sections,courses,credit_hours,reg_share_pct,ch_share_pct
 1,ENGL,1182,2055,58.0,87,23,3546,7.91,7.79
 2,PSYC,1002,1781,56.0,75,42,3048,6.7,6.7
@@ -241,16 +241,16 @@ rank,subject,registrations,seats,fill_pct,sections,courses,credit_hours,reg_shar
 67,ARMI,0,25,0.0,1,1,0,0.0,0.0
 
 
-University rankings (Spring 2027, 2026-12-25):
+University rankings (Spring 2027, 2026-12-26):
 Most registrations: ENGL 1182, PSYC 1002, BIOL 880, COSC 878, COMM 740, MGMT 700, HIST 552, MATH 534, NURS 519, CRJU 466
 Most credit hours: ENGL 3546, BIOL 3228, PSYC 3048, COSC 2723, COMM 2220, MGMT 2100, MATH 1711, HIST 1656, CRJU 1398, NURS 1367
 Most sections: COSC 153, NURS 117, ENGL 87, PSYC 75, MATH 67, CTEC 65, BIOL 57, CRJU 46, MGMT 44, MUSA 44
 Fullest (5+ sections, % of seats filled): HEED 100%, PHIL 81%, COMM 76%, BUIS 74%, HIST 73%, SPM 72%, SOWK 68%, VCDM 66%, COUN 65%, MISC 61%
 Emptiest (5+ sections): CRTL 5%, HURD 6%, INSS 12%, MUSA 14%, ORGC 16%, PUAD 20%, ECED 24%, COSC 24%, HSAM 25%, PHSS 27%
 
-University day-to-day change tracking starts 2026-12-25 (the first full count); no comparison yet.
+University change from 2026-12-25 to 2026-12-26: total +0. Biggest gains: . Biggest drops: .
 
-Whole university (2026-12-25): 14951 registrations; AFISE share 7.3%. University credit hours 45503, AFISE 3255 (7.2%).
+Whole university (2026-12-26): 14951 registrations; AFISE share 7.3%. University credit hours 45503, AFISE 3255 (7.2%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
