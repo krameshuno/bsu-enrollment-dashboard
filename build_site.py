@@ -247,6 +247,8 @@ def build() -> str:
                                                "orange": d3charts.ORANGE})))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(page)
+    # The page checks this small file to see whether a newer build is out (its auto-refresh)
+    (OUT.parent / "version.json").write_text(json.dumps({"generated": data["generated"]}))
     return str(OUT)
 
 
@@ -261,6 +263,9 @@ PAGE = r"""<!doctype html>
   .wrap { max-width: 1200px; margin: 0 auto; padding: 28px 24px 60px; }
   h1 { font-size: 38px; margin: 0 0 4px; } h2 { font-size: 22px; margin: 30px 0 6px; } h3 { font-size: 17px; margin: 18px 0 4px; }
   .sub, .cap { color: var(--muted); font-size: 14px; } .cap { margin: 0 0 6px; }
+  .arow { margin: 4px 0 0; color: var(--muted); font-size: 0.85rem; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .arow select { background: #1e1e1e; color: #f4f4f4; border: 1px solid #525252; border-radius: 6px; padding: 2px 6px; font-size: 0.85rem; }
+  .arow button { background: #0f62fe; color: #fff; border: 0; border-radius: 6px; padding: 3px 10px; cursor: pointer; font-size: 0.85rem; }
   .live { margin: 6px 0 0; color: var(--muted); font-size: 0.85rem; }
   .live.on::before { content: "●"; color: #24a148; margin-right: 6px; }
   .live.off::before { content: "●"; color: #6f6f6f; margin-right: 6px; }
@@ -357,6 +362,10 @@ PAGE = r"""<!doctype html>
   <h1>AFISE dashboard</h1>
   <div class="sub">Accounting, Business Information Systems, Economics, Finance, and Information Systems sections from Bowie State's public class search, checked every hour.</div>
   <p class="live" id="live-status" role="status">Latest enrollment checked …</p>
+  <p class="arow"><label>Auto-refresh <select id="arSel" title="How often this page checks for newer enrollment">
+    <option value="0">Off</option><option value="15">every 15 s</option><option value="30">every 30 s</option>
+    <option value="60">every 1 min</option><option value="300">every 5 min</option><option value="900">every 15 min</option></select></label>
+    <span id="arNote"></span></p>
   <div class="controls">
     <div><label for="term">Semester</label><select id="term"></select></div>
 
@@ -378,6 +387,12 @@ const SUBJ_COLORS = {ACCT: C.blue, BUIS: C.magenta, ECON: C.gold, FINA: C.purple
 const TABS = ["Overview", "Growth", "Courses", "Schedule", "University schedule", "University enrollment", "Subject group", "University changes", "University semesters", "Rooms", "Changes", "All sections",
               "Compare semesters", "PHIS & PHIT", "AFISE Faculty", "Data health"];
 let state = {term: DATA.newest || (DATA.terms[0] || {}).name, subjects: Object.keys(DATA.subjects), tab: "Overview", fac: null, inclWinter: false, inclSummer: false};
+try {   // coming back from an auto-refresh: keep the semester, tab and subjects that were showing
+  const kept = JSON.parse(sessionStorage.getItem("afiseState") || "null"); sessionStorage.removeItem("afiseState");
+  if (kept) { if (DATA.terms.some(t => t.name === kept.term)) state.term = kept.term; if (kept.tab) state.tab = kept.tab;
+    if (Array.isArray(kept.subjects) && kept.subjects.length) state.subjects = kept.subjects.filter(x => x in DATA.subjects);
+    if (!state.subjects.length) state.subjects = Object.keys(DATA.subjects); }
+} catch (e) {}
 
 // ---------- formatting ----------
 const nf = new Intl.NumberFormat("en-US");
@@ -1332,7 +1347,7 @@ function init() {
   DATA.terms.forEach(t => sel.appendChild(h("option", {value: t.name}, esc(t.name + (t.name === DATA.newest ? " (newest)" : "")))));
   sel.value = state.term; sel.onchange = () => { state.term = sel.value; renderAll(); };
   const chips = SUBJROW.querySelector("#subjects");
-  Object.entries(DATA.subjects).forEach(([code, name]) => { const c = h("span", {class: "chip on", title: name}, code);
+  Object.entries(DATA.subjects).forEach(([code, name]) => { const c = h("span", {class: state.subjects.includes(code) ? "chip on" : "chip", title: name}, code);
     c.onclick = () => { const on = state.subjects.includes(code); if (on && state.subjects.length === 1) return;
       state.subjects = on ? state.subjects.filter(s => s !== code) : Object.keys(DATA.subjects).filter(s => s === code || state.subjects.includes(s));
       c.classList.toggle("on", !on); renderAll(); }; chips.appendChild(c); });
@@ -1361,6 +1376,50 @@ init();
     show(run.updated_at, Date.now() - new Date(run.updated_at) < 2 * 3600 * 1000);
   } catch (e) { show(DATA.generated_iso || Date.now(), false); }
   setTimeout(liveStatus, 5 * 60 * 1000);   // refresh the line every five minutes
+})();
+// Auto-refresh: every chosen interval (default 30 s) the page checks version.json for a newer build. When one is
+// out it reloads in place and comes back to the same semester and tab; if a pop-up or the chat is open, or someone
+// is typing, it waits and offers a Reload button instead, so nothing is lost.
+(function autoRefresh() {
+  const sel = document.getElementById("arSel"), note = document.getElementById("arNote");
+  if (!sel) return;
+  let every = 30;
+  try { const v = localStorage.getItem("afiseRefresh"); if (v !== null) every = +v; } catch (e) {}
+  sel.value = String(every); if (sel.value !== String(every)) { every = 30; sel.value = "30"; }
+  try { const back = JSON.parse(sessionStorage.getItem("afiseBack") || "null");
+    if (back) { sessionStorage.removeItem("afiseBack"); window.scrollTo(0, back.y || 0); } } catch (e) {}
+  let last = Date.now(), timer = null, ready = false;
+  const busy = () => document.querySelector(".modal-bg") || document.body.classList.contains("ai-open") ||
+    ["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName);
+  const reload = () => {
+    try { sessionStorage.setItem("afiseBack", JSON.stringify({y: window.scrollY}));
+      sessionStorage.setItem("afiseState", JSON.stringify({term: state.term, tab: state.tab, subjects: state.subjects})); } catch (e) {}
+    location.reload();
+  };
+  const tell = () => {
+    if (ready) { note.innerHTML = 'New enrollment is ready. <button type="button" id="arGo">Reload now</button>'; document.getElementById("arGo").onclick = reload; return; }
+    if (!every) { note.textContent = "Off: reload the page to see newer enrollment."; return; }
+    const t = new Date(last).toLocaleTimeString("en-US", {timeZone: "America/New_York", hour: "numeric", minute: "2-digit", second: "2-digit"});
+    note.textContent = `last checked for newer enrollment ${t}`;
+  };
+  async function check() {
+    if (document.hidden || !every) return;
+    try {
+      const v = await (await fetch("version.json", {cache: "no-store"})).json();
+      last = Date.now();
+      if (v.generated && v.generated !== DATA.generated) {
+        ready = true;
+        // Reload once per new build; if the page still shows the old build after that, just offer the button
+        let tried = null; try { tried = sessionStorage.getItem("afiseTried"); } catch (e) {}
+        if (!busy() && tried !== v.generated) { try { sessionStorage.setItem("afiseTried", v.generated); } catch (e) {} return reload(); }
+      }
+    } catch (e) {}
+    tell();
+  }
+  const start = () => { clearInterval(timer); timer = every ? setInterval(check, every * 1000) : null; tell(); };
+  sel.onchange = () => { every = +sel.value; try { localStorage.setItem("afiseRefresh", String(every)); } catch (e) {} start(); if (every) check(); };
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && every) check(); });
+  start();
 })();
 initChat();
 function initChat() {
