@@ -25,9 +25,9 @@
     "first_class_day": "2027-01-25",
     "last_class_day": "2027-05-10",
     "sections": 101,
-    "enrolled": 1086,
+    "enrolled": 1085,
     "capacity": 2525,
-    "last_snapshot": "2026-12-25 20:51",
+    "last_snapshot": "2026-12-25 21:51",
     "phis_phit_sections": 10,
     "phis_phit_enrolled": 61
   },
@@ -66,7 +66,7 @@
     "sections": 7,
     "enrolled": 114,
     "capacity": 119,
-    "last_snapshot": "2026-12-25 20:51",
+    "last_snapshot": "2026-12-25 21:51",
     "phis_phit_sections": 0,
     "phis_phit_enrolled": 0
   },

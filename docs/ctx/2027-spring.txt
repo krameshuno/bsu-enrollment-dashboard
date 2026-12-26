@@ -1,12 +1,12 @@
 Semester: Spring 2027. Data as of Fri, Dec 25, 2026. Classes run 2027-01-25 to 2027-05-10.
 
-AFISE totals: 1086 registrations, 2525 seats, 101 sections, 54 courses.
+AFISE totals: 1085 registrations, 2525 seats, 101 sections, 54 courses.
 
-Open sections 86, closed (full) sections 15, seats still open 1439, fill 43.0%, average registrations per section 10.8.
+Open sections 86, closed (full) sections 15, seats still open 1440, fill 43.0%, average registrations per section 10.7.
 
 Spring 2027 by subject (precomputed; use these instead of adding up rows):
 subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
-ACCT,273,500,20,4,2,18,0,54.6,227
+ACCT,272,500,20,4,2,18,0,54.4,228
 BUIS,241,325,13,5,3,9,0,74.2,84
 DANL,32,75,3,0,0,2,2,42.7,43
 ECON,338,700,28,6,5,23,10,48.3,362
@@ -19,7 +19,7 @@ Sections by format: In person 65, Online 29, Hybrid 7. Sections with no instruct
 Spring 2027 undergraduate (course numbers below 500) and graduate (500 and above):
 level,registrations,sections
 Graduate,81,24
-Undergraduate,1005,77
+Undergraduate,1004,77
 
 
 Spring 2027 courses ranked by registrations (precomputed):
@@ -51,16 +51,16 @@ ACCT 411,Advanced Accounting I,8,25,1
 ACCT 418,Auditing,8,25,1
 ECON 422,Public Finance and Budgeting,7,25,1
 FINA 424,Commercial Banking,7,25,1
-ACCT 611,Accounting for Decision Making,7,25,1
-ACCT 315,Income Tax Accounting,7,25,1
-ACCT 416,Managerial Accounting,7,25,1
-INSS 788,Information Systems Practicum II,7,50,2
 DANL 340,Visualization and Visual Analytics,7,25,1
+ACCT 315,Income Tax Accounting,7,25,1
+ACCT 611,Accounting for Decision Making,7,25,1
+INSS 788,Information Systems Practicum II,7,50,2
+ACCT 311,Inter Accounting I,6,25,1
 FINA 520,Financial Management,6,25,1
 BUIS 462,Decision Science and Analytics,6,25,1
-ACCT 311,Inter Accounting I,6,25,1
-INSS 725,Issues in Information Sys Management,6,50,2
 ACCT 412,Advanced Accounting II,6,25,1
+INSS 725,Issues in Information Sys Management,6,50,2
+ACCT 416,Managerial Accounting,6,25,1
 ACCT 417,Accounting Systems,5,25,1
 BUIS 305,Fundamentals of Programming and Application Development for Business,5,25,1
 INSS 675,Information Systems Project Management,5,50,2
@@ -88,8 +88,8 @@ H Alabsi,62,3,2,"BUIS 360, INSS 540"
 A Mangle,58,7,5,"BUIS 463, INSS 573, INSS 778"
 L McNeil,57,4,0,"ECON 211, ECON 341, ECON 351, ECON 422"
 T Badibanga,55,4,0,"ECON 211, ECON 321, ECON 351, ECON 483"
-B Mcneal,51,4,0,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
 S Srinivasan,50,5,3,"BUIS 305, BUIS 362, BUIS 400, INSS 785"
+B Mcneal,50,4,0,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
 E Faux,49,4,0,"ECON 212, ECON 321, ECON 351, ECON 483"
 S Manyara,47,4,0,"ACCT 211, ACCT 212, ACCT 411"
 J Mulusa,43,2,0,"ECON 211, ECON 212"
@@ -122,7 +122,7 @@ H Alabsi,67,4,2,2,"BUIS, INSS, PHIS","BUIS 360, INSS 540, PHIS 361"
 S Srinivasan,60,7,4,3,"BUIS, INSS, PHIS, PHIT","BUIS 305, BUIS 362, BUIS 400, INSS 785, PHIS 305, PHIT 485"
 L McNeil,57,4,0,4,ECON,"ECON 211, ECON 341, ECON 351, ECON 422"
 T Badibanga,55,4,0,4,ECON,"ECON 211, ECON 321, ECON 351, ECON 483"
-B Mcneal,51,4,0,4,ACCT,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
+B Mcneal,50,4,0,4,ACCT,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
 E Faux,49,4,0,4,ECON,"ECON 212, ECON 321, ECON 351, ECON 483"
 S Manyara,47,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 411"
 J Mulusa,43,2,0,2,ECON,"ECON 211, ECON 212"
@@ -166,7 +166,7 @@ AFISE registrations by collection day:
 2026-12-22: 1086
 2026-12-23: 1087
 2026-12-24: 1087
-2026-12-25: 1086
+2026-12-25: 1085
 
 AFISE registrations by subject and collection day (last 15 days):
 date,ACCT,BUIS,DANL,ECON,FINA,INSS
@@ -179,7 +179,7 @@ date,ACCT,BUIS,DANL,ECON,FINA,INSS
 2026-12-22,274,242,32,336,134,68
 2026-12-23,274,242,32,337,134,68
 2026-12-24,274,242,32,337,134,68
-2026-12-25,273,241,32,338,134,68
+2026-12-25,272,241,32,338,134,68
 
 
 UNIVERSITY ENROLLMENT (Spring 2027, all-subjects collection 2026-12-25; every subject at Bowie State, AFISE included): 14949 registrations, 33525 seats (45% filled), 1463 sections, 849 courses, 45494 credit hours, 67 subject areas.
@@ -322,7 +322,7 @@ All other subjects,15,74,107,133,149,118,47,40,56,162,167,166,41,35
 
 AFISE share of university sections in session, by hour (percent): 8 AM 13.3%, 9 AM 10.7%, 10 AM 10.1%, 11 AM 7.4%, 12 PM 4.6%, 1 PM 5.5%, 2 PM 4.4%, 3 PM 0.0%, 4 PM 0.0%, 5 PM 6.0%, 6 PM 5.4%, 7 PM 5.8%, 8 PM 1.6%, 9 PM 2.1%.
 
-Whole university (2026-12-25): 14949 registrations; AFISE share 7.3%. University credit hours 45494, AFISE 3258 (7.2%).
+Whole university (2026-12-25): 14949 registrations; AFISE share 7.3%. University credit hours 45494, AFISE 3255 (7.2%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
@@ -346,7 +346,7 @@ ACCT,ACCT 316,Corp & Partnership Acct,001,B Mcneal,Mon Wed Fri : 10:00 AM-10:50 
 ACCT,ACCT 411,Advanced Accounting I,100,S Manyara,Wed : 5:00 PM-7:30 PM,TBA,8,25,,Open,3.0,In person
 ACCT,ACCT 412,Advanced Accounting II,001,B Mcneal,Thu : 10:00 AM-12:30 PM,TBA,6,25,,Open,3.0,In person
 ACCT,ACCT 413,Gvt & Institutional Acct,100,S Williams,Thu : 5:00 PM-7:30 PM,TBA,10,25,,Open,3.0,In person
-ACCT,ACCT 416,Managerial Accounting,001,B Mcneal,Mon Wed Fri : 2:00 PM-2:50 PM,TBA,7,25,,Open,3.0,In person
+ACCT,ACCT 416,Managerial Accounting,001,B Mcneal,Mon Wed Fri : 2:00 PM-2:50 PM,TBA,6,25,,Open,3.0,In person
 ACCT,ACCT 417,Accounting Systems,555,S Akinyele,Mon : 7:30 PM-10:00 PM,TBA,5,25,,Open,3.0,Online
 ACCT,ACCT 418,Auditing,001,S Afolabi,Mon Wed Fri : 9:00 AM-9:50 AM,TBA,8,25,,Open,3.0,In person
 ACCT,ACCT 611,Accounting for Decision Making,555,M Yomi,Mon : 7:30 PM-10:00 PM,TBA,7,25,,Open,3.0,Online
