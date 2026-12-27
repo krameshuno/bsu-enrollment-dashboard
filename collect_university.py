@@ -78,7 +78,10 @@ def collect_shard(shard: int, shards: int, out: Path) -> int:
         c.settle(page, 1500)
         c.dismiss_message(page)
         listed = [name for name, _ in c.list_terms(page)]
-        targets = [t for t in listed if en.tracked(t) and en.should_collect(t, terms, c.TODAY)]
+        # A finished semester whose section-by-section file is missing (instructors, titles) gets read once more,
+        # so Combine programs and the subject pop-ups can list who taught it.
+        missing = lambda t: not (OUT_DIR / "sections" / f"{en.term_slug(t)}.csv").exists()
+        targets = [t for t in listed if en.tracked(t) and (en.should_collect(t, terms, c.TODAY) or missing(t))]
         print("Collecting", ", ".join(targets) or "nothing")
         for term in sorted(targets, key=en.term_key):
             if not c.choose_term(page, term):
@@ -174,7 +177,11 @@ def combine(shard_dir: str) -> int:
                 except Exception as exc:
                     print(f"{term}: could not keep the previous sections: {exc}")
             g[keep].sort_values(["subject", "catalog", "section"]).assign(date=TODAY.isoformat()).to_csv(path, index=False)
+    terms = en.load_terms()
     for term, g in df.groupby("term"):
+        if not en.should_collect(term, terms, TODAY):
+            print(f"{term}: finished semester, read once more for its section details only; daily totals unchanged.")
+            continue
         day = (g.groupby("subject").agg(sections=("class_nbr", "nunique"), enrolled=("enrolled", "sum"),
                                         capacity=("capacity", "sum"),
                                         credit_hours=("credit_hours", "sum")).reset_index())
