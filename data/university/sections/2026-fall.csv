@@ -1,0 +1,1571 @@
+term,subject,catalog,title,class_nbr,section,component,meetings,units,instructor,enrolled,capacity,date
+Fall 2026,ACCT,211,Princ Of Accounting I,1346,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,M Yomi,30,30,2026-12-27
+Fall 2026,ACCT,211,Princ Of Accounting I,1347,2,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,E Osei,27,30,2026-12-27
+Fall 2026,ACCT,211,Princ Of Accounting I,1348,3,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,E Osei,29,30,2026-12-27
+Fall 2026,ACCT,211,Princ Of Accounting I,1349,4,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,E Osei,28,30,2026-12-27
+Fall 2026,ACCT,211,Princ Of Accounting I,1350,5,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,S Manyara,27,30,2026-12-27
+Fall 2026,ACCT,212,Princ Of Accounting II,1351,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,S Manyara,27,30,2026-12-27
+Fall 2026,ACCT,212,Princ Of Accounting II,1352,2,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,S Paylor,33,34,2026-12-27
+Fall 2026,ACCT,212,Princ Of Accounting II,1353,3,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,S Manyara,32,30,2026-12-27
+Fall 2026,ACCT,212,Princ Of Accounting II,1354,100,Lecture,Wed : 5:00 PM-7:30 PM,3.0,S Manyara,30,30,2026-12-27
+Fall 2026,ACCT,311,Inter Accounting I,1355,1,Lecture,Mon Wed Fri : 8:00 AM-8:50 AM,3.0,S Afolabi,15,25,2026-12-27
+Fall 2026,ACCT,312,Inter Accounting II,1356,100,Lecture,Mon : 5:00 PM-7:30 PM,3.0,F Douglas,17,25,2026-12-27
+Fall 2026,ACCT,313,Cost Accounting,1357,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,S Williams,17,25,2026-12-27
+Fall 2026,ACCT,315,Income Tax Accounting,1362,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,E Osei,11,25,2026-12-27
+Fall 2026,ACCT,411,Advanced Accounting I,1359,1,Lecture,Mon Wed Fri : 8:00 AM-8:50 AM,3.0,S Manyara,9,25,2026-12-27
+Fall 2026,ACCT,412,Advanced Accounting II,2211,101,Lecture,Thu : 5:00 PM-7:30 PM,3.0,S Afolabi,9,25,2026-12-27
+Fall 2026,ACCT,413,Gvt & Institutional Acct,2497,1,Lecture,Tue Thu : 8:00 AM-9:15 AM,3.0,M Yomi,8,25,2026-12-27
+Fall 2026,ACCT,415,Forensic Accounting and Fraud Examination,1360,555,Lecture,Wed : 5:00 PM-7:30 PM,3.0,B Dadzie,14,25,2026-12-27
+Fall 2026,ACCT,417,Accounting Systems,2212,555,Lecture,Tue : 5:00 PM-7:30 PM,3.0,S Akinyele,14,25,2026-12-27
+Fall 2026,ACCT,611,Accounting for Decision Making,1361,555,Lecture,Mon : 5:00 PM-7:30 PM,3.0,M Yomi,10,25,2026-12-27
+Fall 2026,ANTH,102,Intro To Anthropology,1281,555,Lecture,To Be Announced,3.0,K Cools,30,30,2026-12-27
+Fall 2026,ARMI,225,Principles of Risk Management and Insurance,2589,1,Lecture,Tue Thu : 9:00 AM-11:30 AM,3.0,W Roberts,9,25,2026-12-27
+Fall 2026,ART,101,2-D Design,1401,1,Studio,Mon Wed : 9:00 AM-10:50 AM,3.0,G Shaw-Clemons,16,19,2026-12-27
+Fall 2026,ART,101,2-D Design,1402,101,Studio,Mon Wed : 2:00 PM-3:50 PM,3.0,G Shaw-Clemons,16,19,2026-12-27
+Fall 2026,ART,101,2-D Design,1403,102,Studio,Tue Thu : 5:00 PM-6:50 PM,3.0,N Brooks,16,19,2026-12-27
+Fall 2026,ART,101,2-D Design,1404,103,Studio,Mon : 5:00 PM-8:50 PM,3.0,K Thomas,17,19,2026-12-27
+Fall 2026,ART,102,3-Design II Approval Required,1405,1,Studio,Fri : 10:00 AM-1:40 PM,3.0,Q Baker,18,20,2026-12-27
+Fall 2026,ART,110,Intro To Drawing,1406,1,Studio,Mon Wed : 12:00 PM-1:50 PM,3.0,G Shaw-Clemons,17,18,2026-12-27
+Fall 2026,ART,110,Intro To Drawing,1407,2,Studio,Tue Thu : 12:00 PM-1:50 PM,3.0,D Vernon,16,19,2026-12-27
+Fall 2026,ART,110,Intro To Drawing,2634,3,Studio,Mon Wed : 2:00 PM-3:50 PM,3.0,M Leghari,15,20,2026-12-27
+Fall 2026,ART,110,Intro To Drawing,1408,101,Studio,Tue Thu : 5:00 PM-6:50 PM,3.0,J Adams,18,19,2026-12-27
+Fall 2026,ART,111,Life Drawing,1409,101,Studio,Wed : 4:00 PM-7:50 PM,3.0,K Holder,18,20,2026-12-27
+Fall 2026,ART,200,African Art: Past and Present,1500,101,Lecture,Tue Thu : 5:00 PM-6:15 PM,3.0,S Queen,20,22,2026-12-27
+Fall 2026,ART,200,African Art: Past and Present Approval Required,1410,555,Lecture,Mon Wed : 9:00 AM-10:15 AM,3.0,G Lewis,22,23,2026-12-27
+Fall 2026,ART,210,Printmaking I,1411,101,Studio,Thu : 5:00 PM-8:50 PM,3.0,O Tella,13,18,2026-12-27
+Fall 2026,ART,250,Film Photography,1412,1,Studio,Tue Thu : 12:00 PM-1:50 PM,3.0,R Green,10,10,2026-12-27
+Fall 2026,ART,251,Digital Photography,1413,1,Studio,Mon Wed : 10:00 AM-11:50 AM,3.0,A Vidrine IV,21,18,2026-12-27
+Fall 2026,ART,251,Digital Photography,1501,2,Studio,Mon Wed : 12:00 PM-1:50 PM,3.0,M Leghari,19,18,2026-12-27
+Fall 2026,ART,299,Art Survey,1414,555,Lecture,To Be Announced,3.0,R May,22,20,2026-12-27
+Fall 2026,ART,301,Art History I (Prehistoric through Gothic) Approval Required,1502,555,Lecture,To Be Announced,3.0,R May,25,25,2026-12-27
+Fall 2026,ART,310,Portrait & Figure Sculpt,1415,101,Studio,Wed : 4:00 PM-7:50 PM,3.0,P Burris,12,18,2026-12-27
+Fall 2026,ART,320,Intro To Painting Approval Required,1499,1,Studio,Tue Thu : 12:00 PM-1:50 PM,3.0,O Tella,16,19,2026-12-27
+Fall 2026,ART,320,Intro To Painting Approval Required,1416,101,Studio,Thu : 5:00 PM-8:50 PM,3.0,K Holder,17,19,2026-12-27
+Fall 2026,ART,320,Intro To Painting Approval Required,2791,181,Studio,To Be Announced,3.0,K Holder,1,1,2026-12-27
+Fall 2026,ART,320,Intro To Painting Approval Required,2836,182,Studio,To Be Announced,3.0,O Tella,1,1,2026-12-27
+Fall 2026,ART,342,New Media: Installation & Public Art,1417,555,Studio,Thu : 9:00 AM-10:50 AM; Tue : 9:00 AM-10:50 AM,3.0,G Lewis,22,19,2026-12-27
+Fall 2026,ART,352,Lighting Techniques,1418,1,Lecture,Mon Wed : 2:00 PM-3:50 PM,3.0,A Vidrine IV,18,18,2026-12-27
+Fall 2026,ART,402,Special Topics (Art History & Theory) Approval Required,1419,555,Lecture,Mon Wed : 11:00 AM-12:15 PM,3.0,G Lewis,19,21,2026-12-27
+Fall 2026,ART,404,History Of Modern Art Approval Required,1420,1,Lecture,Mon Wed : 3:00 PM-4:15 PM,3.0,J Pryor,21,21,2026-12-27
+Fall 2026,ART,405,History Of African-American Art,1421,1,Lecture,Mon Wed : 1:00 PM-2:15 PM,3.0,J Pryor,18,20,2026-12-27
+Fall 2026,ART,405,History Of African-American Art Approval Required,2827,181,Lecture,To Be Announced,3.0,J Pryor,1,1,2026-12-27
+Fall 2026,ART,412,Directed Project II Approval Required,2778,181,Lecture,To Be Announced,3.0,G Lewis,1,1,2026-12-27
+Fall 2026,ART,412,Directed Project II Approval Required,1422,555,Lecture,Thu : 12:00 PM-1:50 PM; Tue : 12:00 PM-1:50 PM,3.0,G Lewis,10,18,2026-12-27
+Fall 2026,BIOL,101,Biological Science,2216,1,Lecture/Lab,Wed : 10:00 AM-11:50 AM; Tue Thu : 9:00 AM-10:15 AM,4.0,S Sheffield,26,25,2026-12-27
+Fall 2026,BIOL,101,Biological Science Approval Required,2646,2,Lecture/Lab,Thu : 4:00 PM-6:30 PM; Tue : 4:00 PM-6:30 PM,4.0,Y Connell-Albert,12,25,2026-12-27
+Fall 2026,BIOL,101,Biological Science,1647,400,Lecture/Lab,To Be Announced,4.0,S Sheffield,29,30,2026-12-27
+Fall 2026,BIOL,101,Biological Science,1645,555,Lecture/Lab,To Be Announced,4.0,K Karnati,48,50,2026-12-27
+Fall 2026,BIOL,101,Biological Science,1646,557,Lecture/Lab,To Be Announced,4.0,L Santacruz Kozarinas,45,50,2026-12-27
+Fall 2026,BIOL,101,Biological Science,1648,558,Lecture/Lab,To Be Announced,4.0,L Santacruz Kozarinas,50,50,2026-12-27
+Fall 2026,BIOL,102,Introductory Biology,1678,1,Lecture/Lab,Tue : 10:30 AM-12:20 PM; Mon Wed : 10:00 AM-11:15 AM,4.0,A Romanowski,24,25,2026-12-27
+Fall 2026,BIOL,102,Introductory Biology,1751,2,Lecture/Lab,Thu : 10:00 AM-11:50 AM; Mon Wed : 10:00 AM-11:15 AM,4.0,A Romanowski,22,25,2026-12-27
+Fall 2026,BIOL,102,Introductory Biology,1752,3,Lecture/Lab,Fri : 1:00 PM-2:50 PM; Tue Thu : 9:30 AM-10:45 AM,4.0,S Battle,23,25,2026-12-27
+Fall 2026,BIOL,102,Introductory Biology Approval Required,1753,4,Lecture/Lab,Wed : 1:00 PM-2:50 PM; Tue Thu : 9:30 AM-10:45 AM,4.0,S Battle,22,25,2026-12-27
+Fall 2026,BIOL,102,Introductory Biology Approval Required,1754,5,Lecture/Lab,Tue : 11:00 AM-12:50 PM; Mon Wed : 11:00 AM-12:15 PM,4.0,D Igwe,26,25,2026-12-27
+Fall 2026,BIOL,102,Introductory Biology,2610,6,Lecture/Lab,Tue Wed : 12:30 PM-1:50 PM; Mon : 12:00 PM-1:50 PM,4.0,J Sesay,24,28,2026-12-27
+Fall 2026,BIOL,102,Introductory Biology,2724,7,Lecture/Lab,Tue Wed : 12:30 PM-1:50 PM; Mon : 2:30 PM-4:20 PM,4.0,J Sesay,26,25,2026-12-27
+Fall 2026,BIOL,102,Introductory Biology,1755,101,Lecture/Lab,Tue : 5:00 PM-6:50 PM; Mon Wed : 5:00 PM-6:15 PM,4.0,J Sesay,22,25,2026-12-27
+Fall 2026,BIOL,102,Introductory Biology Approval Required,2582,400,Lecture/Lab,To Be Announced,4.0,S Damo,18,20,2026-12-27
+Fall 2026,BIOL,103,General Zoology,1703,1,Lecture/Lab,Thu : 8:30 AM-10:20 AM; Mon Wed : 12:00 PM-1:15 PM,4.0,A Wiley,23,25,2026-12-27
+Fall 2026,BIOL,103,General Zoology,1702,2,Lecture/Lab,Thu : 12:00 PM-1:50 PM; Mon Wed : 1:25 PM-2:40 PM,4.0,J Stack,24,25,2026-12-27
+Fall 2026,BIOL,103,General Zoology,1679,101,Lecture/Lab,Thu : 5:00 PM-6:50 PM; Mon Wed : 5:00 PM-6:15 PM,4.0,J Stack,23,25,2026-12-27
+Fall 2026,BIOL,105,General Botany,1657,1,Lecture/Lab,Thu : 10:30 AM-12:20 PM; Tue : 10:30 AM-1:00 PM,4.0,A Osano,20,25,2026-12-27
+Fall 2026,BIOL,105,General Botany,1658,2,Lecture/Lab,Thu : 5:00 PM-6:50 PM; Wed : 11:00 AM-1:30 PM,4.0,A Osano,25,25,2026-12-27
+Fall 2026,BIOL,107,Introduction Of Human Biology Approval Required,2593,200,Lecture/Lab,Sat : 9:00 AM-2:00 PM,4.0,T Burks,0,25,2026-12-27
+Fall 2026,BIOL,203,Oceanus,1661,555,Lecture,To Be Announced,3.0,E Olebara,40,40,2026-12-27
+Fall 2026,BIOL,203,Oceanus,1662,556,Lecture,To Be Announced,3.0,E Olebara,39,40,2026-12-27
+Fall 2026,BIOL,203,Oceanus,1663,557,Lecture,To Be Announced,3.0,E Olebara,38,40,2026-12-27
+Fall 2026,BIOL,203,Oceanus,1668,558,Lecture,To Be Announced,3.0,S Sheffield,39,40,2026-12-27
+Fall 2026,BIOL,209,General Genetics,1674,1,Lecture/Lab,Wed : 2:45 PM-4:35 PM; Tue Thu : 12:30 PM-1:45 PM,4.0,T Burks,25,25,2026-12-27
+Fall 2026,BIOL,209,General Genetics,1675,2,Lecture/Lab,Wed : 12:30 PM-2:20 PM; Tue Thu : 11:00 AM-12:15 PM,4.0,T Burks,19,25,2026-12-27
+Fall 2026,BIOL,209,General Genetics,1676,3,Lecture/Lab,Fri : 3:00 PM-4:50 PM; Mon Wed : 3:15 PM-4:30 PM,4.0,C Ferrer,24,25,2026-12-27
+Fall 2026,BIOL,210,Introduction to Biotechnology,1672,555,Lecture/Lab,To Be Announced,4.0,R Upadhyay,17,25,2026-12-27
+Fall 2026,BIOL,301,Heredity & Human Affairs,1670,555,Lecture,To Be Announced,3.0,T Burks,29,30,2026-12-27
+Fall 2026,BIOL,303,Molecular Biology,1680,1,Lecture/Lab,Thu : 9:00 AM-10:50 AM; Tue : 9:00 AM-11:30 AM,4.0,D Igwe,26,26,2026-12-27
+Fall 2026,BIOL,309,Microbiology I,1724,1,Lecture/Lab,Wed : 12:00 PM-1:50 PM; Tue Wed : 9:00 AM-10:15 AM,4.0,P Chaverri-Echandi,15,25,2026-12-27
+Fall 2026,BIOL,309,Microbiology I,1723,2,Lecture/Lab,Fri : 12:30 PM-2:20 PM; Tue Thu : 11:30 AM-12:45 PM,4.0,C Ferrer,9,25,2026-12-27
+Fall 2026,BIOL,310,Microbiology II,1730,1,Lecture/Lab,Wed : 3:00 PM-4:50 PM; Mon Fri : 1:20 PM-2:35 PM,4.0,S Ejeh,19,25,2026-12-27
+Fall 2026,BIOL,310,Microbiology II,1728,2,Lecture/Lab,Thu : 9:00 AM-10:50 AM; Mon Fri : 9:00 AM-10:15 AM,4.0,C Ferrer,17,25,2026-12-27
+Fall 2026,BIOL,310,Microbiology II,1731,3,Lecture/Lab,Thu : 12:00 PM-1:50 PM; Mon Fri : 1:20 PM-2:35 PM,4.0,S Ejeh,19,25,2026-12-27
+Fall 2026,BIOL,311,Hum Anat & Physlgy I,1733,1,Lecture/Lab,Wed : 10:00 AM-12:30 PM; Mon : 10:00 AM-11:50 AM,4.0,D Rayfield,25,25,2026-12-27
+Fall 2026,BIOL,311,Hum Anat & Physlgy I,1732,2,Lecture/Lab,Fri : 11:00 AM-12:50 PM; Tue Thu : 10:30 AM-11:45 AM,4.0,K Dragon,27,27,2026-12-27
+Fall 2026,BIOL,312,Hum. Anat. & Physiology II,1741,1,Lecture/Lab,Fri : 12:30 PM-3:00 PM; Mon : 12:30 PM-2:20 PM,4.0,D Rayfield,19,25,2026-12-27
+Fall 2026,BIOL,312,Hum. Anat. & Physiology II,1742,2,Lecture/Lab,Wed : 4:00 PM-5:50 PM; Tue Thu : 4:00 PM-5:15 PM,4.0,K Dragon,26,25,2026-12-27
+Fall 2026,BIOL,312,Hum. Anat. & Physiology II,1747,3,Lecture/Lab,Wed : 10:30 AM-12:20 PM; Tue Thu : 4:00 PM-5:15 PM,4.0,"K Dragon, J Sesay",26,26,2026-12-27
+Fall 2026,BIOL,313,Cell Biology,1698,1,Lecture/Lab,Thu : 11:00 AM-12:50 PM; Tue : 11:30 AM-2:00 PM,4.0,S Battle,26,25,2026-12-27
+Fall 2026,BIOL,317,General Ecology,1673,1,Lecture/Lab,Fri : 9:30 AM-12:00 PM; Mon Wed : 1:45 PM-3:00 PM,4.0,A Wiley,8,25,2026-12-27
+Fall 2026,BIOL,402,General Physiology,1677,555,Lecture/Lab,To Be Announced,4.0,D Rayfield,24,35,2026-12-27
+Fall 2026,BIOL,403,Biology Seminar,1681,1,Lecture,Mon Wed : 12:00 PM-12:50 PM,2.0,A Anderson,26,35,2026-12-27
+Fall 2026,BIOL,405,Investigations Approval Required,1682,1,,To Be Announced,,G Ude,13,15,2026-12-27
+Fall 2026,BIOL,405,Investigations Approval Required,2738,180,,To Be Announced,,J Stack,3,15,2026-12-27
+Fall 2026,BIOL,405,Investigations Approval Required,2847,181,,To Be Announced,,G Ude,1,1,2026-12-27
+Fall 2026,BIOL,420,Bioinformatics Programming,2338,1,Lecture/Lab,Wed : 2:00 PM-3:50 PM; Mon : 2:00 PM-4:30 PM,4.0,K Karnati,5,25,2026-12-27
+Fall 2026,BIOL,421,Bioinformatics,2339,1,Lecture/Lab,Fri : 10:00 AM-11:50 AM; Mon Wed : 10:00 AM-11:15 AM,4.0,S Battle,4,25,2026-12-27
+Fall 2026,BIOL,424,Genetic Engineering,1684,1,Lecture/Lab,Wed : 1:00 PM-2:50 PM; Mon : 1:00 PM-3:30 PM,4.0,R Upadhyay,12,25,2026-12-27
+Fall 2026,BIOL,462,Topics In Biology,1717,1,Lecture,Mon Wed : 10:00 AM-11:15 AM,3.0,J Stack,12,25,2026-12-27
+Fall 2026,BIOL,510,Immunology,2668,555,Lecture,Tue : 4:30 PM-7:00 PM,3.0,D Gillette,5,25,2026-12-27
+Fall 2026,BIOL,598,Comprehensive Applied Biotechnology and Molecular Biology I,1815,190,Lecture,Mon Wed : 5:00 PM-6:50 PM,4.0,"D Igwe, R Upadhyay",10,25,2026-12-27
+Fall 2026,BIOL,600,Advanced Laboratory Techniques in Biological Sciences I,1816,1,Laboratory,Tue : 4:00 PM-6:50 PM,3.0,"D Igwe, R Upadhyay",9,25,2026-12-27
+Fall 2026,BIOL,700,Graduate Seminar,1817,190,Seminar,Thu : 5:00 PM-6:15 PM,1.0,S Ray,9,25,2026-12-27
+Fall 2026,BIOL,721,Advanced Topics in Membrane Biology,1818,1,Lecture,Mon : 4:00 PM-6:30 PM,3.0,S Ray,5,25,2026-12-27
+Fall 2026,BIOL,750,Special Techniques in Biotechnology I,1819,1,Laboratory,To Be Announced,1.0,"D Igwe, S Ray, R Upadhyay",9,25,2026-12-27
+Fall 2026,BIOL,798,Master's Thesis Research I,1820,1,Thesis Research,To Be Announced,3.0,S Ray,5,25,2026-12-27
+Fall 2026,BUAD,350,Business Law,1363,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,M Price,25,25,2026-12-27
+Fall 2026,BUAD,350,Business Law,1365,100,Lecture,Tue : 5:00 PM-7:30 PM,3.0,R Rigsby,24,25,2026-12-27
+Fall 2026,BUAD,350,Business Law,1364,555,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,M Price,25,25,2026-12-27
+Fall 2026,BUIS,260,Computer App In Business,1579,1,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,H Haughton,29,30,2026-12-27
+Fall 2026,BUIS,260,Computer App In Business,1582,2,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,H Haughton,26,30,2026-12-27
+Fall 2026,BUIS,260,Computer App In Business,1583,3,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,H Haughton,30,30,2026-12-27
+Fall 2026,BUIS,260,Computer App In Business,2567,4,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,H Haughton,28,30,2026-12-27
+Fall 2026,BUIS,260,Computer App In Business,2680,5,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,A Zenebe,24,30,2026-12-27
+Fall 2026,BUIS,305,Fundamentals of Programming and Application Development for Business,1584,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,S Srinivasan,15,25,2026-12-27
+Fall 2026,BUIS,360,Infor Systems For Mgmt,1585,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,H Alabsi,23,30,2026-12-27
+Fall 2026,BUIS,360,Infor Systems For Mgmt,1586,2,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,H Haughton,28,30,2026-12-27
+Fall 2026,BUIS,360,Infor Systems For Mgmt,1589,3,Lecture,To Be Announced,3.0,D Anyiwo,29,30,2026-12-27
+Fall 2026,BUIS,360,Infor Systems For Mgmt,1588,555,Lecture,To Be Announced,3.0,A Mangle,29,30,2026-12-27
+Fall 2026,BUIS,361,Anal Of Buad Info Systs,1590,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,H Alabsi,21,30,2026-12-27
+Fall 2026,BUIS,362,Database For Business Approval Required,2754,121,Lecture,To Be Announced,3.0,S Srinivasan,1,1,2026-12-27
+Fall 2026,BUIS,367,Prin of Infor Systems Security,1591,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,A Mangle,26,30,2026-12-27
+Fall 2026,BUIS,400,Special Topics in Information Systems,1592,555,Lecture,To Be Announced,3.0,S Srinivasan,30,30,2026-12-27
+Fall 2026,BUIS,461,Networking and Infrastructure for Business and Organization,1593,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,S Srinivasan,18,30,2026-12-27
+Fall 2026,BUIS,462,Decision Science and Analytics,1594,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,R Obeidat,10,30,2026-12-27
+Fall 2026,BUIS,463,Digital Business Innovation & Entrepreneurship,1597,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,A Mangle,21,30,2026-12-27
+Fall 2026,BUIS,475,Information Systems Proj Mgmt,2466,101,Lecture,Thu : 5:00 PM-7:30 PM,3.0,M Sullivan,3,30,2026-12-27
+Fall 2026,CAAS,101,Introduction to Child and Adolescent Development,1927,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,L Davis,25,25,2026-12-27
+Fall 2026,CAAS,101,Introduction to Child and Adolescent Development,1928,555,Lecture,To Be Announced,3.0,L Davis,26,25,2026-12-27
+Fall 2026,CAAS,206,Introduction to Field,1929,555,Lecture,Tue Thu : -,2.0,K Barnett,11,25,2026-12-27
+Fall 2026,CAAS,220,Infancy and Toddlerhood,1930,555,Lecture,To Be Announced,3.0,L Davis,25,25,2026-12-27
+Fall 2026,CAAS,250,Intergenerational Aspects of Family,1931,555,Lecture,To Be Announced,3.0,K Barnett,26,25,2026-12-27
+Fall 2026,CAAS,270,Sociological Issues,1932,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,C McKinzie Bishop,21,25,2026-12-27
+Fall 2026,CAAS,282,Child Abuse & Family Violence,1933,1,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,K Barnett,25,25,2026-12-27
+Fall 2026,CAAS,282,Child Abuse & Family Violence,1934,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,M Gatling,24,25,2026-12-27
+Fall 2026,CAAS,310,Fundamentals of Occupational Therapy,1935,555,Lecture,Thu : 5:00 PM-7:30 PM,3.0,T Betts,20,25,2026-12-27
+Fall 2026,CAAS,314,Child Policy & Program Development,1936,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,A Gilchrist,7,25,2026-12-27
+Fall 2026,CAAS,320,Racial and Ethnic Identity Development,2697,555,Lecture,Mon Wed : -,3.0,C McKinzie Bishop,20,20,2026-12-27
+Fall 2026,CAAS,330,Developmental Research Methods,1938,555,Lecture,To Be Announced,3.0,A Gilchrist,21,25,2026-12-27
+Fall 2026,CAAS,350,Sign Language I,1939,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,G Anderson,25,25,2026-12-27
+Fall 2026,CAAS,351,Sign Language II,1940,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,D Evans,7,25,2026-12-27
+Fall 2026,CAAS,380,Introduction to Child Life,2402,555,Lecture,To Be Announced,3.0,R Jones,26,25,2026-12-27
+Fall 2026,CAAS,424,Field and Seminar I,1955,555,Seminar,To Be Announced,3.0,K Barnett,10,25,2026-12-27
+Fall 2026,CHEM,105,Intro To College Chemistry,1606,555,Lecture/Lab,Thu : 1:00 PM-1:50 PM; Mon Wed : 10:00 AM-11:15 AM,4.0,A Anderson,19,25,2026-12-27
+Fall 2026,CHEM,107,General Chemistry I (Lecture/Lab),1794,2,Lecture,Tue : 10:30 AM-12:20 PM; Mon Wed : 1:30 PM-2:45 PM,4.0,N Sbrockey,26,25,2026-12-27
+Fall 2026,CHEM,107,General Chemistry I (Lecture/Lab),1795,3,Lecture,Wed : 10:30 AM-12:20 PM; Mon Wed : 1:30 PM-2:45 PM,4.0,N Sbrockey,25,25,2026-12-27
+Fall 2026,CHEM,107,General Chemistry I (Lecture/Lab),1808,101,Lecture,Thu : 6:00 PM-7:50 PM; Mon Wed : 6:00 PM-7:15 PM,4.0,E Akpan,22,25,2026-12-27
+Fall 2026,CHEM,107,General Chemistry I (Lecture/Lab),2720,180,Lecture,Fri : 11:00 AM-2:35 PM; Wed Fri : 8:30 AM-10:30 AM,4.0,A Abedi,24,25,2026-12-27
+Fall 2026,CHEM,107,General Chemistry I (Lecture/Lab),1687,555,Lecture,To Be Announced; Tue Thu : 3:30 PM-4:45 PM,4.0,A Abedi,24,25,2026-12-27
+Fall 2026,CHEM,107,General Chemistry I (Lecture/Lab),2586,556,Lecture,To Be Announced; Tue Thu : 5:00 PM-6:15 PM,4.0,A Abedi,24,26,2026-12-27
+Fall 2026,CHEM,108,General Chemistry II (Lecture/Lab),1695,1,Lecture,Tue : 9:00 AM-10:50 AM; Tue Thu : 11:00 AM-12:15 PM,4.0,M Moharerrzadeh,22,25,2026-12-27
+Fall 2026,CHEM,108,General Chemistry II (Lecture/Lab),1696,2,Lecture,Thu : 9:00 AM-10:50 AM; Tue Thu : 11:00 AM-12:15 PM,4.0,M Moharerrzadeh,14,25,2026-12-27
+Fall 2026,CHEM,108,General Chemistry II (Lecture/Lab),1697,101,Lecture,Tue Wed : 5:00 PM-6:45 PM; Mon : 5:00 PM-7:30 PM,4.0,C Harris,21,25,2026-12-27
+Fall 2026,CHEM,201,Organic Chemistry I,1611,1,Lecture,Tue : 8:05 AM-10:55 AM; Mon Wed : 8:05 AM-9:20 AM,4.0,A Anderson,25,25,2026-12-27
+Fall 2026,CHEM,201,Organic Chemistry I,1612,2,Lecture,Thu : 8:05 AM-10:55 AM; Mon Wed : 8:05 AM-9:20 AM,4.0,A Anderson,22,25,2026-12-27
+Fall 2026,CHEM,201,Organic Chemistry I Approval Required,2828,180,Lecture,Thu : 8:05 AM-10:55 AM; Mon Wed : 8:05 AM-9:20 AM,4.0,A Anderson,0,1,2026-12-27
+Fall 2026,CHEM,202,Organic Chemistry II,1622,1,Lecture,Thu Fri : 12:00 PM-1:15 PM; Tue : 4:00 PM-5:50 PM,4.0,"E Bonsu, C Okunji",16,25,2026-12-27
+Fall 2026,CHEM,202,Organic Chemistry II,1628,2,Lecture,Thu Fri : 12:00 PM-1:15 PM; Tue : 11:00 AM-1:00 PM,4.0,"E Bonsu, C Okunji",20,20,2026-12-27
+Fall 2026,CHEM,309,Biochemistry I,1750,1,Lecture/Lab,Wed : 9:00 AM-11:10 AM; Mon : 9:00 AM-11:30 AM,4.0,S Ray,25,25,2026-12-27
+Fall 2026,CHEM,309,Biochemistry I,2491,2,Lecture/Lab,Thu : 12:00 PM-2:00 PM; Mon : 9:00 AM-11:30 AM,4.0,S Ray,17,25,2026-12-27
+Fall 2026,CHEM,401,Physical Chemistry I (Lecture),1812,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,M Moharerrzadeh,2,25,2026-12-27
+Fall 2026,CHEM,406,Research In Chemistry Approval Required,1811,1,,To Be Announced,,E Bonsu,2,25,2026-12-27
+Fall 2026,CHEM,406,Research In Chemistry Approval Required,2776,2,,To Be Announced,,A Abedi,1,1,2026-12-27
+Fall 2026,CHEM,410,Physical Chemistry I (Laboratory),1813,101,Lecture,Tue Thu : 6:00 PM-9:20 PM,2.0,K Baskerville,2,25,2026-12-27
+Fall 2026,COES,610,Clinical Practice & Theoretical Orientation,2157,191,Lecture,Tue : 4:55 PM-7:25 PM,3.0,B Williams-Grant,8,12,2026-12-27
+Fall 2026,COES,610,Clinical Practice & Theoretical Orientation,2558,192,Lecture,Fri : 4:55 PM-7:25 PM,3.0,B Williams-Grant,1,1,2026-12-27
+Fall 2026,COES,625,Counseling Diverse Populations,2160,191,Lecture,Wed : 4:55 PM-7:25 PM,3.0,D Winkler,8,20,2026-12-27
+Fall 2026,COES,640,Counselor Education Pedagogy,2161,191,Lecture,Tue : 7:35 PM-10:05 PM,3.0,D Green,8,20,2026-12-27
+Fall 2026,COES,700,Advanced Research Design and Program Evaluation,2159,191,Lecture,Tue : 4:55 PM-7:25 PM,3.0,M Bolden,7,20,2026-12-27
+Fall 2026,COES,715,Seminar in Systemic Change and Decolonization,2176,191,Lecture,Thu : 4:55 PM-7:25 PM,3.0,M Bolden,7,20,2026-12-27
+Fall 2026,COES,760,Multivariate Research and Statistics in Counseling,2177,191,Lecture,Thu : 4:55 PM-7:25 PM,3.0,D Green,8,20,2026-12-27
+Fall 2026,COES,790,Consultation in Counselor Education,2175,191,Lecture,Thu : 7:35 PM-10:05 PM,3.0,D Burton,16,20,2026-12-27
+Fall 2026,COES,795,"Public Policy, Politics, and Mental Health",2164,191,Lecture,Wed : 4:55 PM-7:25 PM,0.0,D Green,11,20,2026-12-27
+Fall 2026,COES,860,Practicum in Counselor Education & Supevision Approval Required,2162,191,Practicum,Wed : 4:55 PM-7:25 PM,3.0,D Burton,8,20,2026-12-27
+Fall 2026,COES,860,Practicum in Counselor Education & Supevision,2700,192,Practicum,Wed : 7:35 PM-10:05 PM,3.0,O Williams,1,1,2026-12-27
+Fall 2026,COES,870,Internship in Counseling Education and Supervision I Approval Required,2583,191,Lecture,Wed : 7:35 PM-10:05 PM,3.0,B Williams-Grant,10,12,2026-12-27
+Fall 2026,COES,875,Dissertation I,2158,191,Lecture,Tue : 4:55 PM-7:25 PM,3.0,O Williams,9,20,2026-12-27
+Fall 2026,COMM,101,Oral Communications,1945,1,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,K Haynes,27,30,2026-12-27
+Fall 2026,COMM,101,Oral Communications,1946,2,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,K Haynes,27,30,2026-12-27
+Fall 2026,COMM,101,Oral Communications,1947,3,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,K Haynes,28,30,2026-12-27
+Fall 2026,COMM,101,Oral Communications,1948,4,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,S Agogbuo,27,30,2026-12-27
+Fall 2026,COMM,101,Oral Communications,1949,5,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,S Agogbuo,27,30,2026-12-27
+Fall 2026,COMM,101,Oral Communications,1950,6,Lecture,Mon Wed Fri : 3:00 PM-3:50 PM,3.0,S Agogbuo,28,30,2026-12-27
+Fall 2026,COMM,101,Oral Communications,1951,7,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,V Cabralis-King,27,30,2026-12-27
+Fall 2026,COMM,101,Oral Communications,1952,8,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,V Cabralis-King,29,30,2026-12-27
+Fall 2026,COMM,101,Oral Communications,1956,9,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,V Cabralis-King,26,30,2026-12-27
+Fall 2026,COMM,101,Oral Communications,1961,10,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,S Briscoe,30,30,2026-12-27
+Fall 2026,COMM,101,Oral Communications,2002,11,Lecture,Mon Wed : 12:00 PM-1:20 PM,3.0,C Cole,28,30,2026-12-27
+Fall 2026,COMM,101,Oral Communications,2407,12,Lecture,Fri : 12:30 PM-3:00 PM,3.0,L Holder,26,30,2026-12-27
+Fall 2026,COMM,101,Oral Communications,2024,101,Lecture,Mon Tue Thu : 5:00 PM-5:50 PM,3.0,M Ogan,28,30,2026-12-27
+Fall 2026,COMM,101,Oral Communications,2015,171,Lecture,Tue Thu : 5:00 PM-7:50 PM,3.0,L Jones,25,30,2026-12-27
+Fall 2026,COMM,101,Oral Communications,2016,181,Lecture,Tue Thu : 5:00 PM-7:50 PM,3.0,L Jones,26,30,2026-12-27
+Fall 2026,COMM,101,Oral Communications,2087,555,Lecture,To Be Announced,3.0,T Dunn-Square,33,30,2026-12-27
+Fall 2026,COMM,103,Public Speaking,1962,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,S Briscoe,31,30,2026-12-27
+Fall 2026,COMM,103,Public Speaking,1942,2,Lecture,Fri : 11:00 AM-12:20 PM; Wed : 11:00 AM-12:20 PM,3.0,R Daniel,21,25,2026-12-27
+Fall 2026,COMM,103,Public Speaking,1963,3,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,S Briscoe,30,30,2026-12-27
+Fall 2026,COMM,103,Public Speaking,2026,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,S Greenblat,27,30,2026-12-27
+Fall 2026,COMM,103,Public Speaking,2481,102,Lecture,Tue : 5:00 PM-7:30 PM,3.0,A Reynolds,23,30,2026-12-27
+Fall 2026,COMM,103,Public Speaking,2661,555,Lecture,To Be Announced,3.0,A Krishnasamy,35,30,2026-12-27
+Fall 2026,COMM,240,Introduction to Mass Communications,1957,1,Lecture,Mon : 11:00 AM-1:30 PM,3.0,D Ellis,20,25,2026-12-27
+Fall 2026,COMM,240,Introduction to Mass Communications,2086,555,Lecture,To Be Announced,3.0,T Dunn-Square,22,25,2026-12-27
+Fall 2026,COMM,248,Introduction to Broadcast News,1982,1,Studio,Thu : 10:00 AM-12:30 PM,3.0,O Thomas,28,25,2026-12-27
+Fall 2026,COMM,311,Health Communication,1989,555,Lecture,To Be Announced,3.0,U Onuzulike,30,30,2026-12-27
+Fall 2026,COMM,321,The Magazine Article Approval Required,2770,555,Laboratory,To Be Announced,3.0,T Dunn-Square,1,1,2026-12-27
+Fall 2026,COMM,324,Public Relations,2089,555,Lecture,To Be Announced,3.0,T Dunn-Square,27,25,2026-12-27
+Fall 2026,COMM,324,Public Relations Approval Required,2806,556,Lecture,To Be Announced,3.0,T Dunn-Square,1,1,2026-12-27
+Fall 2026,COMM,331,Digital Television Media Production,2004,1,Studio,Mon : 2:00 PM-4:30 PM,3.0,C Cole,27,25,2026-12-27
+Fall 2026,COMM,332,Publication Design and Production Approval Required,2771,555,Laboratory,To Be Announced,3.0,T Dunn-Square,1,1,2026-12-27
+Fall 2026,COMM,334,Digital Publicity Techniques,2088,1,Lecture,Wed : 11:00 AM-1:30 PM,3.0,T Dunn-Square,15,25,2026-12-27
+Fall 2026,COMM,336,Advertising Promotion,2025,555,Laboratory,Tue : 5:00 PM-7:30 PM,3.0,M Owens,22,25,2026-12-27
+Fall 2026,COMM,341,Media Ethics,1958,1,Lecture,Mon : 2:00 PM-4:30 PM,3.0,D Ellis,17,25,2026-12-27
+Fall 2026,COMM,341,Media Ethics,1988,2,Lecture,Wed : 11:00 AM-1:30 PM,3.0,U Onuzulike,10,25,2026-12-27
+Fall 2026,COMM,341,Media Ethics,1964,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,S Briscoe,18,25,2026-12-27
+Fall 2026,COMM,419,Public Engagement and Analysis Approval Required,2595,555,Lecture,To Be Announced,3.0,R Daniel,4,1,2026-12-27
+Fall 2026,COMM,420,Public Relations Writing,1943,1,Laboratory,Wed : 2:00 PM-4:30 PM,3.0,R Daniel,24,25,2026-12-27
+Fall 2026,COMM,420,Public Relations Writing Approval Required,2807,555,Laboratory,To Be Announced,3.0,R Daniel,1,1,2026-12-27
+Fall 2026,COMM,421,Broadcast Prog I,1984,1,Lecture,Mon : 10:00 AM-12:30 PM,3.0,O Thomas,25,25,2026-12-27
+Fall 2026,COMM,423,Broadcst Law Pol & Admin,1959,1,Lecture,Wed : 11:00 AM-1:30 PM,3.0,D Ellis,26,25,2026-12-27
+Fall 2026,COMM,424,Capstone: Strategic Public Relations,1941,1,Laboratory,Tue Thu : 11:00 AM-12:20 PM,3.0,R Daniel,11,25,2026-12-27
+Fall 2026,COMM,424,Capstone: Strategic Public Relations Approval Required,2808,555,Laboratory,Tue Thu : -,3.0,R Daniel,1,1,2026-12-27
+Fall 2026,COMM,425,Digital Radio Production I,1985,1,Studio,Tue : 10:00 AM-12:30 PM,3.0,O Thomas,22,25,2026-12-27
+Fall 2026,COMM,429,Video Editing,2005,1,Lecture,Wed : 2:00 PM-4:30 PM,3.0,C Cole,28,25,2026-12-27
+Fall 2026,COMM,438,Internship in Seminar,1944,555,Lecture,To Be Announced,3.0,R Daniel,31,30,2026-12-27
+Fall 2026,COMM,497,Metro Lab News,1986,1,Studio,Wed : 10:00 AM-12:30 PM,3.0,O Thomas,19,25,2026-12-27
+Fall 2026,COSC,107,Computational Thinking for Problem Solving,2027,1,Lecture,Mon Wed : 12:30 PM-1:45 PM,3.0,S Bengesi,27,30,2026-12-27
+Fall 2026,COSC,107,Computational Thinking for Problem Solving,2029,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,R Olusegun,22,30,2026-12-27
+Fall 2026,COSC,107,Computational Thinking for Problem Solving,2030,3,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,T Ayodele,27,30,2026-12-27
+Fall 2026,COSC,107,Computational Thinking for Problem Solving Approval Required,2028,400,Lecture,To Be Announced,3.0,S Bengesi,8,25,2026-12-27
+Fall 2026,COSC,109,Gaming I,2032,1,Lecture,Mon Wed : 2:30 PM-3:45 PM,3.0,T Akinlaja,26,30,2026-12-27
+Fall 2026,COSC,110,Comp Literacy/Application,2033,1,Lecture/Lab,Tue : 5:15 PM-7:45 PM,3.0,T Oladipo,30,30,2026-12-27
+Fall 2026,COSC,110,Comp Literacy/Application,2034,2,Lecture/Lab,Mon Wed : 8:00 AM-9:15 AM,3.0,J Stigall,23,30,2026-12-27
+Fall 2026,COSC,110,Comp Literacy/Application,2035,3,Lecture/Lab,Tue Thu : 8:00 AM-9:15 AM,3.0,O Abdulazeez,23,30,2026-12-27
+Fall 2026,COSC,110,Comp Literacy/Application,2036,4,Lecture/Lab,Mon Wed : 9:30 AM-10:45 AM,3.0,J Stigall,27,30,2026-12-27
+Fall 2026,COSC,110,Comp Literacy/Application,2037,5,Lecture/Lab,Tue Thu : 11:00 AM-12:15 PM,3.0,V Boateng,29,30,2026-12-27
+Fall 2026,COSC,110,Comp Literacy/Application,2038,6,Lecture/Lab,Mon Wed : 12:30 PM-1:45 PM,3.0,H Audu,28,30,2026-12-27
+Fall 2026,COSC,110,Comp Literacy/Application,2039,7,Lecture/Lab,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,T Akinlaja,26,30,2026-12-27
+Fall 2026,COSC,110,Comp Literacy/Application,2040,8,Lecture/Lab,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,O Abdulazeez,25,30,2026-12-27
+Fall 2026,COSC,110,Comp Literacy/Application,2041,9,Lecture/Lab,Mon Wed : 8:00 AM-9:15 AM,3.0,S Olivers,19,30,2026-12-27
+Fall 2026,COSC,110,Comp Literacy/Application,2042,10,Lecture/Lab,Wed : 5:00 PM-7:30 PM,3.0,O Abdulazeez,23,30,2026-12-27
+Fall 2026,COSC,110,Comp Literacy/Application,2043,11,Lecture/Lab,Tue Thu : 11:00 AM-12:15 PM,3.0,U Ndolo,25,30,2026-12-27
+Fall 2026,COSC,110,Comp Literacy/Application,2044,12,Lecture/Lab,Tue Thu : 3:30 PM-4:45 PM,3.0,U Ndolo,28,30,2026-12-27
+Fall 2026,COSC,110,Comp Literacy/Application,2045,13,Lecture/Lab,Sat : 11:00 AM-1:30 PM,3.0,T Oladipo,30,30,2026-12-27
+Fall 2026,COSC,111,Fundamentals of Computer Science and Data Concepts,2046,1,Lecture,Mon Wed : 12:30 PM-1:45 PM,3.0,S Olivers,27,30,2026-12-27
+Fall 2026,COSC,112,Computer Science I Approval Required,2047,1,Lecture/Lab,Tue Thu : 9:30 AM-11:35 AM,4.0,R Agada,25,25,2026-12-27
+Fall 2026,COSC,112,Computer Science I Approval Required,2048,2,Lecture/Lab,Mon Wed : 12:00 PM-2:05 PM,4.0,J Kang,22,25,2026-12-27
+Fall 2026,COSC,112,Computer Science I Approval Required,2049,3,Lecture/Lab,Tue Thu : 12:00 PM-2:05 PM,4.0,H Audu,26,28,2026-12-27
+Fall 2026,COSC,112,Computer Science I Approval Required,2051,101,Lecture/Lab,Mon Wed : 2:30 PM-4:35 PM,4.0,A EdouKou,23,25,2026-12-27
+Fall 2026,COSC,112,Computer Science I Approval Required,2052,102,Lecture/Lab,Tue Thu : 11:00 AM-1:05 PM,4.0,J Stigall,7,25,2026-12-27
+Fall 2026,COSC,112,Computer Science I Approval Required,2642,103,Lecture/Lab,Tue Thu : 4:00 PM-6:05 PM,4.0,V Boateng,9,25,2026-12-27
+Fall 2026,COSC,112,Computer Science I Approval Required,2050,400,Lecture/Lab,To Be Announced,4.0,H Audu,10,25,2026-12-27
+Fall 2026,COSC,113,Computer Science II Approval Required,2054,1,Lecture/Lab,Tue Thu : 8:40 AM-10:45 AM,4.0,A Chakma,22,30,2026-12-27
+Fall 2026,COSC,113,Computer Science II Approval Required,2056,2,Lecture/Lab,Mon Wed : 12:00 PM-2:05 PM,4.0,L Dali,31,30,2026-12-27
+Fall 2026,COSC,113,Computer Science II Approval Required,2055,400,Lecture/Lab,To Be Announced,4.0,A Chakma,3,25,2026-12-27
+Fall 2026,COSC,208,Discrete Structures,2057,1,Lecture,Tue Thu : 8:00 AM-9:15 AM,3.0,F Salma,30,30,2026-12-27
+Fall 2026,COSC,208,Discrete Structures,2059,2,Lecture,Mon Wed : 11:00 AM-12:15 PM,3.0,F Salma,28,30,2026-12-27
+Fall 2026,COSC,208,Discrete Structures Approval Required,2058,400,Lecture,To Be Announced,3.0,F Salma,5,25,2026-12-27
+Fall 2026,COSC,209,Gaming II,2060,1,Lecture,Mon Wed : 9:30 AM-10:45 AM,3.0,J Yan,23,25,2026-12-27
+Fall 2026,COSC,212,Assembly Language Prog,2061,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,S Choi,5,25,2026-12-27
+Fall 2026,COSC,214,Data Struct & Algorithms,2062,1,Lecture/Lab,Tue Thu : 9:30 AM-11:35 AM,4.0,M Sarker,23,25,2026-12-27
+Fall 2026,COSC,214,Data Struct & Algorithms,2064,2,Lecture/Lab,Mon Wed : 9:30 AM-11:35 AM,4.0,A Chakma,24,25,2026-12-27
+Fall 2026,COSC,214,Data Struct & Algorithms Approval Required,2063,400,Lecture/Lab,To Be Announced,4.0,M Sarker,5,25,2026-12-27
+Fall 2026,COSC,245,Cybersecurity Fundamentals,2065,1,Lecture,Mon Wed : 9:30 AM-10:45 AM,3.0,L Dali,29,30,2026-12-27
+Fall 2026,COSC,245,Cybersecurity Fundamentals,2067,100,Lecture,Tue : 5:00 PM-7:30 PM,3.0,M Thiam,30,30,2026-12-27
+Fall 2026,COSC,245,Cybersecurity Fundamentals Approval Required,2068,400,Lecture,To Be Announced,3.0,M Thiam,4,25,2026-12-27
+Fall 2026,COSC,284,Computer Architecture and Organization,2066,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,H El-Sayed,30,30,2026-12-27
+Fall 2026,COSC,284,Computer Architecture and Organization,2070,100,Lecture,Tue : 5:00 PM-7:30 PM,3.0,M Conn,29,30,2026-12-27
+Fall 2026,COSC,284,Computer Architecture and Organization Approval Required,2071,400,Lecture,To Be Announced,3.0,M Conn,8,25,2026-12-27
+Fall 2026,COSC,311,Data Science,2072,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,S Choi,15,25,2026-12-27
+Fall 2026,COSC,330,Systems Programming I,2073,1,Lecture,Mon Wed : 9:30 AM-10:45 AM,3.0,A Tankeh,16,25,2026-12-27
+Fall 2026,COSC,330,Systems Programming I,2074,100,Lecture,Thu : 5:00 PM-7:30 PM,3.0,M Shellem,25,25,2026-12-27
+Fall 2026,COSC,330,Systems Programming I Approval Required,2075,400,Lecture,To Be Announced,3.0,M Shellem,2,25,2026-12-27
+Fall 2026,COSC,332,Software Reverse Engineering,2405,100,Lecture/Lab,Thu : 5:00 PM-7:30 PM,3.0,D Trivedi,4,25,2026-12-27
+Fall 2026,COSC,350,Programming Languages,2076,1,Lecture,Mon Wed : 12:30 PM-1:45 PM,3.0,J Gil De Lamadrid,25,25,2026-12-27
+Fall 2026,COSC,350,Programming Languages,2077,2,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,V Shandilya,18,25,2026-12-27
+Fall 2026,COSC,350,Programming Languages Approval Required,2078,400,Lecture,To Be Announced,3.0,V Shandilya,8,25,2026-12-27
+Fall 2026,COSC,369,Software Engineering,2079,100,Lecture,Mon : 7:30 PM-10:00 PM,3.0,H Kyeremateng-Boateng,26,26,2026-12-27
+Fall 2026,COSC,369,Software Engineering,2649,101,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,A Tankeh,15,25,2026-12-27
+Fall 2026,COSC,369,Software Engineering Approval Required,2080,400,Lecture,To Be Announced,3.0,"R Shumba, A Tankeh",4,25,2026-12-27
+Fall 2026,COSC,370,"Computer Ethics, Social & Legal Issues",2081,1,Lecture/Lab,Tue Thu : 12:00 PM-1:15 PM,3.0,W Oblitey,25,25,2026-12-27
+Fall 2026,COSC,370,"Computer Ethics, Social & Legal Issues Approval Required",2082,400,Lecture/Lab,To Be Announced,3.0,W Oblitey,3,25,2026-12-27
+Fall 2026,COSC,381,Cloud Essentials for Developers,2083,1,Lecture,Mon Wed : 2:00 PM-3:15 PM,3.0,R Olusegun,25,26,2026-12-27
+Fall 2026,COSC,410,Data Communications and Networks,2084,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,S Choi,32,32,2026-12-27
+Fall 2026,COSC,410,Data Communications and Networks Approval Required,2085,400,Lecture,To Be Announced,3.0,S Choi,0,25,2026-12-27
+Fall 2026,COSC,414,Operating Systems,2123,1,Lecture,Mon Wed : 2:00 PM-3:15 PM,3.0,B Yang,18,25,2026-12-27
+Fall 2026,COSC,414,Operating Systems,2126,100,Lecture,Thu : 7:30 PM-10:00 PM,3.0,V Shandilya,21,25,2026-12-27
+Fall 2026,COSC,414,Operating Systems Approval Required,2133,400,Lecture,To Be Announced,3.0,B Yang,4,25,2026-12-27
+Fall 2026,COSC,415,Embedded and SCADA systems,2404,1,Lecture/Lab,Mon : 5:00 PM-7:30 PM,3.0,J Diabor,3,25,2026-12-27
+Fall 2026,COSC,428,Design And Analysis of Algorithms,2172,1,Lecture,Mon Wed : 11:00 AM-12:15 PM,3.0,S Ramasamy Ramamurthy,24,25,2026-12-27
+Fall 2026,COSC,428,Design And Analysis of Algorithms,2173,100,Lecture,Tue : 5:00 PM-7:30 PM,3.0,J Gil De Lamadrid,26,27,2026-12-27
+Fall 2026,COSC,428,Design And Analysis of Algorithms Approval Required,2476,400,Lecture,To Be Announced,3.0,S Ramasamy Ramamurthy,6,25,2026-12-27
+Fall 2026,COSC,430,System Programming II,2190,100,Lecture,Tue Thu : 3:30 PM-4:45 PM,3.0,R Agada,26,25,2026-12-27
+Fall 2026,COSC,430,System Programming II,2590,101,Lecture,Mon Wed : 3:00 PM-4:15 PM,3.0,V Shandilya,13,25,2026-12-27
+Fall 2026,COSC,430,System Programming II Approval Required,2196,400,Lecture,To Be Announced,3.0,R Agada,8,25,2026-12-27
+Fall 2026,COSC,431,Data Base Management,2197,100,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,M Sarker,28,28,2026-12-27
+Fall 2026,COSC,431,Data Base Management Approval Required,2198,400,Lecture,To Be Announced,3.0,M Sarker,6,25,2026-12-27
+Fall 2026,COSC,435,Computer and Network Security,2199,1,Lecture,Tue : 5:00 PM-7:30 PM,3.0,J Kang,10,25,2026-12-27
+Fall 2026,COSC,473,Artificial Intelligence,2202,100,Lecture,Thu : 5:00 PM-7:30 PM,3.0,D Josyula,27,26,2026-12-27
+Fall 2026,COSC,473,Artificial Intelligence Approval Required,2482,400,Lecture,To Be Announced,3.0,D Josyula,7,25,2026-12-27
+Fall 2026,COSC,480,Senior Capstone,2203,1,Lecture,Mon Wed : 11:00 AM-12:15 PM,3.0,R Olusegun,20,25,2026-12-27
+Fall 2026,COSC,480,Senior Capstone Approval Required,2478,400,Lecture,To Be Announced,3.0,R Olusegun,3,25,2026-12-27
+Fall 2026,COSC,482,Data Science in Context,2490,1,Lecture,Mon Wed : 11:00 AM-12:15 PM,3.0,R Olusegun,3,25,2026-12-27
+Fall 2026,COSC,484,Cellular and Mobile Networks,2406,100,Lecture/Lab,Tue : 7:30 PM-10:00 PM,3.0,W Butler,5,25,2026-12-27
+Fall 2026,COSC,491,Selected Topics In Cosc,2327,100,Lecture,Wed : 6:00 PM-8:30 PM,3.0,T Ayodele,12,25,2026-12-27
+Fall 2026,COSC,491,Selected Topics In Cosc Approval Required,2837,101,Lecture,Thu : -,3.0,T Oshuntoye,2,2,2026-12-27
+Fall 2026,COSC,495,Senior Seminar In Cosc,2204,100,Lecture,Mon : 5:00 PM-7:30 PM,3.0,A EdouKou,21,25,2026-12-27
+Fall 2026,COSC,495,Senior Seminar In Cosc Approval Required,2205,400,Lecture,To Be Announced,3.0,A EdouKou,1,25,2026-12-27
+Fall 2026,COSC,502,Computer Organization,2207,100,Lecture,Thu : 5:00 PM-7:30 PM,3.0,J Gil De Lamadrid,14,25,2026-12-27
+Fall 2026,COSC,502,Computer Organization Approval Required,2208,400,Lecture,To Be Announced,3.0,J Gil De Lamadrid,5,25,2026-12-27
+Fall 2026,COSC,503,Software Design & Dev I,2209,100,Lecture,Mon Wed : 7:35 PM-9:40 PM,4.0,A EdouKou,9,25,2026-12-27
+Fall 2026,COSC,503,Software Design & Dev I Approval Required,2210,400,Lecture,To Be Announced,4.0,A EdouKou,1,25,2026-12-27
+Fall 2026,COSC,504,Software Design & Dev II,2251,100,Lecture,Wed : 5:00 PM-7:30 PM,3.0,H Kyeremateng-Boateng,8,25,2026-12-27
+Fall 2026,COSC,504,Software Design & Dev II Approval Required,2252,400,Lecture,To Be Announced,3.0,H Kyeremateng-Boateng,2,25,2026-12-27
+Fall 2026,COSC,514,Operating Systems I,2253,100,Lecture,Thu : 7:30 PM-10:00 PM,3.0,V Shandilya,5,25,2026-12-27
+Fall 2026,COSC,514,Operating Systems I Approval Required,2254,400,Lecture,To Be Announced,3.0,V Shandilya,2,25,2026-12-27
+Fall 2026,COSC,522,Discrete Structures,2255,100,Lecture,Tue : 5:00 PM-7:30 PM,3.0,A Chakma,9,25,2026-12-27
+Fall 2026,COSC,522,Discrete Structures Approval Required,2256,400,Lecture,To Be Announced,3.0,A Chakma,1,25,2026-12-27
+Fall 2026,COSC,528,Design & Anal Of Algorit,2257,100,Lecture,Tue : 5:00 PM-7:30 PM,3.0,J Gil De Lamadrid,9,25,2026-12-27
+Fall 2026,COSC,528,Design & Anal Of Algorit Approval Required,2258,400,Lecture,To Be Announced,3.0,J Gil De Lamadrid,0,25,2026-12-27
+Fall 2026,COSC,565,Software Engineering I,2261,100,Lecture,Mon : 7:30 PM-10:00 PM,3.0,H Kyeremateng-Boateng,11,25,2026-12-27
+Fall 2026,COSC,565,Software Engineering I Approval Required,2669,400,Lecture,To Be Announced,3.0,"R Shumba, A Tankeh",1,25,2026-12-27
+Fall 2026,COSC,573,Artificial Itell I,2262,100,Lecture,Thu : 5:00 PM-7:30 PM,3.0,D Josyula,16,25,2026-12-27
+Fall 2026,COSC,585,Comp Comm Networks I,2683,100,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,S Choi,1,25,2026-12-27
+Fall 2026,COSC,599,Qualifying Examination for Doctoral Students Approval Required,2488,1,Lecture,To Be Announced,0.0,H El-Sayed,3,25,2026-12-27
+Fall 2026,COSC,631,Db Information Syst II,2259,100,Lecture,Wed : 5:00 PM-7:30 PM,3.0,A Tankeh,8,25,2026-12-27
+Fall 2026,COSC,631,Db Information Syst II Approval Required,2260,400,Lecture,To Be Announced,3.0,A Tankeh,1,25,2026-12-27
+Fall 2026,COSC,697,Masters Thesis II in COSC,2748,1,Lecture,To Be Announced,3.0,D Josyula,1,1,2026-12-27
+Fall 2026,COSC,698,Applied Research In COSC,2206,100,Lecture,Mon : 5:00 PM-7:30 PM,3.0,A EdouKou,7,25,2026-12-27
+Fall 2026,COSC,735,Advacned Wireless Security,2263,100,Lecture,Mon : 7:30 PM-10:00 PM,3.0,W Butler,4,25,2026-12-27
+Fall 2026,COSC,750,Pattern Recognition I,2264,100,Lecture,Wed : 7:30 PM-10:00 PM,3.0,S Ramasamy Ramamurthy,15,25,2026-12-27
+Fall 2026,COSC,799,Comp Exam-Cosc Approval Required,2489,100,Lecture,To Be Announced,0.0,H El-Sayed,8,25,2026-12-27
+Fall 2026,COSC,874,Deep Learning II,2265,100,Lecture,Tue : 5:00 PM-7:30 PM,3.0,M Sarker,7,25,2026-12-27
+Fall 2026,COSC,887,High Performance Computing,2266,100,Lecture,Wed : 5:00 PM-7:30 PM,3.0,H El-Sayed,5,25,2026-12-27
+Fall 2026,COSC,900,Dissertation Approval Required,2643,100,,To Be Announced,,H El-Sayed,1,1,2026-12-27
+Fall 2026,COSC,900,Dissertation,2699,101,,To Be Announced,,S Ji,1,1,2026-12-27
+Fall 2026,COSC,900,Dissertation,2703,102,,To Be Announced,,J Yan,1,1,2026-12-27
+Fall 2026,COSC,900,Dissertation,2723,103,,To Be Announced,,M Sarker,1,1,2026-12-27
+Fall 2026,COSC,900,Dissertation,2728,104,,To Be Announced,,S Ramasamy Ramamurthy,1,1,2026-12-27
+Fall 2026,COSC,900,Dissertation,2733,105,,To Be Announced,,H El-Sayed,1,1,2026-12-27
+Fall 2026,COSC,900,Dissertation,2745,107,,To Be Announced,,H El-Sayed,1,1,2026-12-27
+Fall 2026,COSC,900,Dissertation,2767,108,,To Be Announced,,D Josyula,1,1,2026-12-27
+Fall 2026,COSC,901,Dissertation,2686,100,,To Be Announced,,J Yan,1,1,2026-12-27
+Fall 2026,COSC,901,Dissertation,2768,101,,To Be Announced,,S Ji,1,1,2026-12-27
+Fall 2026,COSC,902,Dissertation,2676,100,,To Be Announced,,A Tankeh,1,1,2026-12-27
+Fall 2026,COSC,903,Dissertation Approval Required,2631,100,,To Be Announced,,B Yang,1,1,2026-12-27
+Fall 2026,COSC,903,Dissertation,2670,101,,To Be Announced,,J Yan,1,1,2026-12-27
+Fall 2026,COSC,904,Dissertation,2580,100,,To Be Announced,,D Josyula,1,1,2026-12-27
+Fall 2026,COSC,904,Dissertation,2581,101,,To Be Announced,,D Josyula,1,1,2026-12-27
+Fall 2026,COSC,904,Dissertation,2734,102,,To Be Announced,,H El-Sayed,1,1,2026-12-27
+Fall 2026,COSC,904,Dissertation,2764,103,,To Be Announced,,D Josyula,1,1,2026-12-27
+Fall 2026,COSC,906,Dissertation Approval Required,2614,100,,To Be Announced,,V Shandilya,1,1,2026-12-27
+Fall 2026,COSC,906,Dissertation Approval Required,2615,101,,To Be Announced,,V Shandilya,1,1,2026-12-27
+Fall 2026,COSC,906,Dissertation,2672,102,,To Be Announced,,J Yan,1,1,2026-12-27
+Fall 2026,COSC,907,Dissertation,2706,100,,To Be Announced,,B Yang,1,1,2026-12-27
+Fall 2026,COSC,908,Dissertation,2735,100,,To Be Announced,,B Yang,1,1,2026-12-27
+Fall 2026,COUN,502,Principles and Philosophy of Counseling,2106,191,Lecture,Mon : 4:55 PM-7:25 PM,3.0,C Taylor,7,20,2026-12-27
+Fall 2026,COUN,603,Mental Health Counseling for Young Children and Adolescents,2116,191,Lecture,Tue : 4:55 PM-7:25 PM,3.0,N Ham,6,20,2026-12-27
+Fall 2026,COUN,608,Career Counseling & Dev,2834,181,Lecture,Thu : 7:35 PM-10:05 PM,3.0,M Humphrey,1,1,2026-12-27
+Fall 2026,COUN,608,Career Counseling & Dev,2130,191,Lecture,Thu : 7:35 PM-10:05 PM,3.0,M Humphrey,18,20,2026-12-27
+Fall 2026,COUN,608,Career Counseling & Dev,2648,192,Lecture,Thu : 4:55 PM-7:25 PM,3.0,E Humphrey,11,20,2026-12-27
+Fall 2026,COUN,610,"Appraisal, Assessment and Evaluation",2117,191,Lecture,Tue : 7:35 PM-10:05 PM,3.0,S Aljami,20,20,2026-12-27
+Fall 2026,COUN,633,Multicultural Counseling,2118,191,Lecture,Tue : 4:55 PM-7:25 PM,3.0,J Dees,14,20,2026-12-27
+Fall 2026,COUN,633,Multicultural Counseling,2652,192,Lecture,Thu : 4:55 PM-7:25 PM,3.0,M Mason,17,20,2026-12-27
+Fall 2026,COUN,702,Introduction to School Counseling,2108,191,Lecture,Mon : 7:35 PM-10:05 PM,3.0,C Taylor,8,20,2026-12-27
+Fall 2026,COUN,706,Introduction to Research for Counselors,2114,191,Laboratory,Tue : 7:35 PM-10:05 PM,3.0,M Bolden,17,16,2026-12-27
+Fall 2026,COUN,731,Group Counseling Approval Required,2120,191,Lecture,Wed : 7:35 PM-10:05 PM,3.0,J Johnson,12,9,2026-12-27
+Fall 2026,COUN,731,Group Counseling Approval Required,2119,192,Lecture,Tue : 4:55 PM-7:25 PM,3.0,P Belton,13,9,2026-12-27
+Fall 2026,COUN,732,Family Counseling,2122,191,Lecture,Wed : 4:55 PM-7:25 PM,3.0,J Johnson,16,20,2026-12-27
+Fall 2026,COUN,734,Counseling Theory and Practice,2844,181,Lecture,Thu : 4:55 PM-7:25 PM,3.0,R Scott,1,25,2026-12-27
+Fall 2026,COUN,734,Counseling Theory and Practice,2134,191,Lecture,Thu : 4:55 PM-7:25 PM,3.0,R Scott,17,20,2026-12-27
+Fall 2026,COUN,762,Drug and Alcohol Counseling,2110,191,Lecture,Mon : 4:55 PM-7:25 PM,3.0,W Leggett,9,20,2026-12-27
+Fall 2026,COUN,762,Drug and Alcohol Counseling,2111,192,Lecture,Thu : 4:55 PM-7:25 PM,3.0,W Leggett,10,20,2026-12-27
+Fall 2026,COUN,762,Drug and Alcohol Counseling,2520,243,Lecture,Fri : 4:55 PM-9:55 PM,3.0,R Porter,18,25,2026-12-27
+Fall 2026,COUN,780,Legal and Ethical Issues in Counseling,2831,181,Lecture,Wed : 4:55 AM-7:25 AM,3.0,K Mills,0,1,2026-12-27
+Fall 2026,COUN,780,Legal and Ethical Issues in Counseling,2125,191,Lecture,Wed : 4:55 PM-7:25 PM,3.0,K Mills,17,20,2026-12-27
+Fall 2026,COUN,799,Comp Exam,2401,555,Examination,Sat : 10:00 AM-2:00 PM,0.0,To Be Announced,10,25,2026-12-27
+Fall 2026,COUN,836,Practicum In School Counseling Approval Required,2136,191,Practicum,Thu : 4:55 PM-7:25 PM,3.0,M Humphrey,12,12,2026-12-27
+Fall 2026,COUN,836,Practicum In School Counseling Approval Required,2730,192,Practicum,Thu : 4:55 PM-7:25 PM,3.0,M Humphrey,3,3,2026-12-27
+Fall 2026,COUN,837,Internship in Sch Counseling Approval Required,2128,191,Lecture,Wed : 4:55 PM-7:25 PM,3.0,C Taylor,4,20,2026-12-27
+Fall 2026,COUN,840,Counsel Chld & Adol,2113,191,Lecture,Mon : 4:55 PM-7:25 PM,3.0,B O'Bryant,10,20,2026-12-27
+Fall 2026,COUN,843,Marital Counseling,2137,191,Lecture,Thu : 7:35 PM-10:05 PM,3.0,K Hall,14,20,2026-12-27
+Fall 2026,COUN,861,Seminar In School Counseling Approval Required,2121,191,Laboratory,Tue : 7:35 PM-10:05 PM,3.0,N Ham,13,12,2026-12-27
+Fall 2026,COUN,861,Seminar In School Counseling Approval Required,2731,192,Laboratory,Tue : 7:35 PM-10:05 PM,3.0,N Ham,2,3,2026-12-27
+Fall 2026,CRJU,201,Introduction to Criminal Justice,1885,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,A Adkins,20,30,2026-12-27
+Fall 2026,CRJU,201,Introduction to Criminal Justice,1886,2,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,K Peters,24,30,2026-12-27
+Fall 2026,CRJU,201,Introduction to Criminal Justice Approval Required,2416,401,Lecture,To Be Announced,3.0,N Branch-Ellis,4,15,2026-12-27
+Fall 2026,CRJU,201,Introduction to Criminal Justice,2417,555,Lecture,To Be Announced,3.0,N Branch-Ellis,16,15,2026-12-27
+Fall 2026,CRJU,202,American Judicial System,1889,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,S Theodore-Lewis,35,35,2026-12-27
+Fall 2026,CRJU,202,American Judicial System Approval Required,2418,402,Lecture,To Be Announced,3.0,S Theodore-Lewis,12,12,2026-12-27
+Fall 2026,CRJU,202,American Judicial System,2419,555,Lecture,To Be Announced,3.0,S Theodore-Lewis,23,23,2026-12-27
+Fall 2026,CRJU,203,American Corrections Approval Required,1892,400,Lecture,To Be Announced,3.0,C Peay,7,6,2026-12-27
+Fall 2026,CRJU,203,American Corrections,1893,555,Lecture,To Be Announced,3.0,C Peay,26,27,2026-12-27
+Fall 2026,CRJU,204,Introduction to Law Enforcement Approval Required,1895,402,Lecture,To Be Announced; Tue : 5:00 PM-7:30 PM,3.0,A Chinn,4,6,2026-12-27
+Fall 2026,CRJU,204,Introduction to Law Enforcement,1896,552,Lecture,To Be Announced; Tue : 5:00 PM-7:30 PM,3.0,A Chinn,24,24,2026-12-27
+Fall 2026,CRJU,229,"Introduction to Restorative Justice: Concepts, Theory and Philosophy Approval Required",1910,401,Lecture,To Be Announced; Mon : 5:00 PM-7:30 PM,3.0,A Perez,6,6,2026-12-27
+Fall 2026,CRJU,229,"Introduction to Restorative Justice: Concepts, Theory and Philosophy",1911,551,Lecture,To Be Announced; Mon : 5:00 PM-7:30 PM,3.0,A Perez,22,24,2026-12-27
+Fall 2026,CRJU,303,Society and the Law,1901,102,Lecture,To Be Announced; Tue Thu : 11:00 AM-12:20 PM,3.0,S Theodore-Lewis,24,25,2026-12-27
+Fall 2026,CRJU,312,Women and the Law,2485,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,S Theodore-Lewis,13,25,2026-12-27
+Fall 2026,CRJU,314,Stress Management in Criminal Justice Approval Required,2467,401,Lecture,To Be Announced; Thu : 5:00 PM-7:30 PM,3.0,A Gaskill,5,10,2026-12-27
+Fall 2026,CRJU,314,Stress Management in Criminal Justice,2468,555,Lecture,To Be Announced; Thu : 5:00 PM-7:30 PM,3.0,A Gaskill,18,20,2026-12-27
+Fall 2026,CRJU,315,Victim and Criminal Justice Approval Required,2469,402,Lecture,To Be Announced,3.0,C Peay,4,7,2026-12-27
+Fall 2026,CRJU,315,Victim and Criminal Justice,2470,555,Lecture,To Be Announced,3.0,C Peay,30,28,2026-12-27
+Fall 2026,CRJU,316,Advanced Criminal Procedure and Evidence,1897,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,A Adkins,26,30,2026-12-27
+Fall 2026,CRJU,321,Juvenile Justice System Approval Required,1908,401,Lecture,To Be Announced,3.0,N Branch-Ellis,1,6,2026-12-27
+Fall 2026,CRJU,321,Juvenile Justice System,1909,551,Lecture,To Be Announced,3.0,N Branch-Ellis,21,24,2026-12-27
+Fall 2026,CRJU,322,Drugs and Crime,2421,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,A Adkins,19,25,2026-12-27
+Fall 2026,CRJU,322,Drugs and Crime Approval Required,1906,401,Lecture,To Be Announced,3.0,A Adkins,4,6,2026-12-27
+Fall 2026,CRJU,322,Drugs and Crime,1907,555,Lecture,To Be Announced,3.0,A Adkins,22,24,2026-12-27
+Fall 2026,CRJU,324,Criminal Investigation,1902,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,P Newsome,9,17,2026-12-27
+Fall 2026,CRJU,326,Forensic Anthropology,2420,1,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,A Raza,14,17,2026-12-27
+Fall 2026,CRJU,327,Theories,1899,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,S Thomas,41,45,2026-12-27
+Fall 2026,CRJU,327,Theories Approval Required,2337,402,Lecture,To Be Announced,3.0,S Theodore-Lewis,5,15,2026-12-27
+Fall 2026,CRJU,328,"Class, Gender and Criminal Justice Approval Required",1913,401,Lecture,To Be Announced,3.0,N Branch-Ellis,10,6,2026-12-27
+Fall 2026,CRJU,328,"Class, Gender and Criminal Justice",1914,551,Lecture,To Be Announced,3.0,N Branch-Ellis,24,25,2026-12-27
+Fall 2026,CRJU,340,Police and Minority Relations,2471,556,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,M Blow,16,25,2026-12-27
+Fall 2026,CRJU,403,Criminalistics I,1903,1,Lecture/Lab,Tue Thu : 12:30 PM-1:50 PM,3.0,A Raza,24,24,2026-12-27
+Fall 2026,CRJU,403,Criminalistics I,1904,101,Lecture/Lab,Tue : 5:00 PM-7:30 PM,3.0,A Raza,19,22,2026-12-27
+Fall 2026,CRJU,405,Criminalistics II,1905,101,Lecture/Lab,Thu : 5:00 PM-7:30 PM,3.0,A Raza,13,17,2026-12-27
+Fall 2026,CRJU,413,Independent Research in Criminal Justice Approval Required,2694,555,Lecture,To Be Announced,3.0,M Harris,1,5,2026-12-27
+Fall 2026,CRJU,413,Independent Research in Criminal Justice Approval Required,1919,800,Lecture,To Be Announced,3.0,M Harris,1,4,2026-12-27
+Fall 2026,CRJU,416,Homeland Security,2472,556,Lecture,Sat : 10:00 AM-12:30 PM,3.0,S Thomas,15,25,2026-12-27
+Fall 2026,CRJU,418,Seminar in Criminal Justice,1900,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,S Thomas,30,50,2026-12-27
+Fall 2026,CRJU,418,Seminar in Criminal Justice Approval Required,1912,402,Lecture,To Be Announced,3.0,N Branch-Ellis,6,10,2026-12-27
+Fall 2026,CRTL,510,"Culturally Responsive Knowledge, Pedagogy, Discourse and Practices",2428,400,Lecture,Tue Thu : 5:00 PM-7:30 PM,3.0,E Staff,8,25,2026-12-27
+Fall 2026,CRTL,520,"Issues Related to Diversity, Equity and Access in Education",2431,404,Lecture,Tue Thu : 5:00 PM-7:50 PM,3.0,S Afrika,6,25,2026-12-27
+Fall 2026,CRTL,540,Introduction to Research,2429,401,Lecture,Mon Wed : 5:00 PM-7:30 PM,3.0,Y Crawford,10,25,2026-12-27
+Fall 2026,CRTL,550,"Culturally Responsive Curriculum, Instruction, and Assessment Practices",2432,406,Lecture,Mon Wed : 5:00 PM-7:30 PM,3.0,Y Crawford,4,25,2026-12-27
+Fall 2026,CRTL,650,Using Data and Research to Improve Practice Approval Required,2744,400,Lecture,To Be Announced,3.0,Y Crawford,2,10,2026-12-27
+Fall 2026,CRTL,690,Seminar in School Administration (Capstone Project),2766,400,Lecture,To Be Announced,3.0,Y Crawford,2,2,2026-12-27
+Fall 2026,CTEC,111,Cybersecurity for All,1199,170,Lecture,Tue Thu : 9:00 AM-11:50 AM,3.0,L Dali,21,25,2026-12-27
+Fall 2026,CTEC,111,Cybersecurity for All,1203,171,Lecture,Mon Wed : 8:00 AM-10:50 AM,3.0,R Olusegun,16,25,2026-12-27
+Fall 2026,CTEC,111,Cybersecurity for All,1205,172,Lecture,Tue Thu : 8:00 AM-10:50 AM,3.0,E Harris,23,25,2026-12-27
+Fall 2026,CTEC,111,Cybersecurity for All,1445,173,Lecture,Mon Wed : 4:00 PM-6:50 PM,3.0,U Ndolo,24,25,2026-12-27
+Fall 2026,CTEC,114,Comp Tools & Environ,1446,170,Lecture,Mon Wed : 4:00 PM-6:50 PM,3.0,V Lee,22,25,2026-12-27
+Fall 2026,CTEC,114,Comp Tools & Environ,1447,172,Lecture,Tue Thu : 4:00 PM-6:50 PM,3.0,E Harris,20,25,2026-12-27
+Fall 2026,CTEC,120,Principles of Secure Coding Using Java Programming Approval Required,1226,170,Lecture/Lab,Mon Wed : 11:00 AM-2:00 PM; Mon Wed : 7:00 PM-8:45 PM,4.0,D Stone,7,17,2026-12-27
+Fall 2026,CTEC,120,Principles of Secure Coding Using Java Programming,1231,171,Lecture/Lab,Fri : 5:00 PM-8:15 PM; Thu : 5:00 PM-7:15 PM; Mon Wed : 5:00 PM-7:00 PM,4.0,P Agboli,14,25,2026-12-27
+Fall 2026,CTEC,125,Intro to Python programming,1450,170,Lecture,Mon Wed : 2:00 PM-4:50 PM,3.0,D Stone,13,25,2026-12-27
+Fall 2026,CTEC,125,Intro to Python programming,1451,180,Lecture,Mon Wed : 11:00 AM-1:50 PM,3.0,D Stone,28,28,2026-12-27
+Fall 2026,CTEC,125,Intro to Python programming Approval Required,2781,200,Lecture,Fri : 2:00 PM-4:50 PM; Mon : 5:00 PM-7:20 PM,3.0,C Staff,8,25,2026-12-27
+Fall 2026,CTEC,128,Discrete Structures using Big Data,1452,170,Lecture,Tue Thu : 12:00 PM-2:50 PM,3.0,J Bemley,17,25,2026-12-27
+Fall 2026,CTEC,128,Discrete Structures using Big Data,1453,180,Lecture,Tue Thu : 4:00 PM-6:41 PM,3.0,M Hopkins,15,25,2026-12-27
+Fall 2026,CTEC,214,Client Operating Systs,1241,180,Lecture/Lab,Thu : 7:00 PM-8:36 PM; Tue Thu : 12:00 PM-3:40 PM,4.0,R Baptiste,16,25,2026-12-27
+Fall 2026,CTEC,220,Advanced Secure Coding Using Java Programming,1457,170,Lecture/Lab,Fri : 11:00 AM-2:30 PM; Mon Wed : 11:00 AM-2:00 PM,4.0,J Vega,19,25,2026-12-27
+Fall 2026,CTEC,220,Advanced Secure Coding Using Java Programming,1458,180,Lecture/Lab,Fri : 11:00 AM-1:56 PM; Mon Wed : 11:00 AM-2:00 PM,4.0,J Vega,11,25,2026-12-27
+Fall 2026,CTEC,220,Advanced Secure Coding Using Java Programming Approval Required,2839,181,Lecture/Lab,Tue Thu : -,4.0,T Oshuntoye,1,25,2026-12-27
+Fall 2026,CTEC,222,Linux Operating System,1459,170,Lecture,Tue Thu : 7:00 PM-9:50 PM,3.0,C Roberts,17,25,2026-12-27
+Fall 2026,CTEC,226,Intro To DataBase Development,1463,170,Lecture,To Be Announced,3.0,To Be Announced,0,25,2026-12-27
+Fall 2026,CTEC,230,Application of Data Structures,1465,170,Lecture/Lab,Fri : 11:00 AM-2:30 PM; Tue Thu : 11:00 AM-2:00 PM,4.0,M Hopkins,16,25,2026-12-27
+Fall 2026,CTEC,230,Application of Data Structures,1466,180,Lecture/Lab,Fri : 5:00 PM-8:16 PM; Mon Wed : 4:00 PM-6:50 PM,4.0,J Bemley,18,25,2026-12-27
+Fall 2026,CTEC,293,Edge Technology,1467,170,Lecture,Mon Wed : 4:00 PM-6:50 PM,3.0,M Hopkins,2,25,2026-12-27
+Fall 2026,CTEC,294,PC Architecture,1468,170,Lecture,Mon Wed : 4:00 PM-6:50 PM,3.0,C Dixon,19,25,2026-12-27
+Fall 2026,CTEC,294,PC Architecture,1469,180,Lecture,Mon Wed : 4:00 PM-6:41 PM,3.0,C Dixon,14,25,2026-12-27
+Fall 2026,CTEC,300,Database Architecture,1237,170,Lecture,Mon Wed : 7:00 PM-9:50 PM,3.0,P Agboli,11,25,2026-12-27
+Fall 2026,CTEC,302,Computer Networking,1461,170,Lecture,Tue Thu : 4:00 PM-6:50 PM,3.0,R Baptiste,26,27,2026-12-27
+Fall 2026,CTEC,302,Computer Networking,1462,180,Lecture,Tue Thu : 4:00 PM-6:41 PM,3.0,J Vega,25,25,2026-12-27
+Fall 2026,CTEC,305,Server Administration I,1471,170,Lecture,Tue Thu : 4:00 PM-6:50 PM,3.0,P Chery,17,25,2026-12-27
+Fall 2026,CTEC,305,Server Administration I,1472,180,Lecture,Tue Thu : 4:00 PM-6:41 PM,3.0,P Chery,18,25,2026-12-27
+Fall 2026,CTEC,335,Network Protocols (TCP/IP),1474,170,Lecture,Tue Thu : 4:00 PM-6:50 PM,3.0,C Roberts,15,25,2026-12-27
+Fall 2026,CTEC,335,Network Protocols (TCP/IP),1475,180,Lecture,Tue Thu : 4:00 PM-6:41 PM,3.0,C Roberts,23,25,2026-12-27
+Fall 2026,CTEC,345,Foundations of Computer and Network Security,1476,170,Lecture,Mon Wed : 5:00 PM-7:50 PM,3.0,B Tolbert,14,25,2026-12-27
+Fall 2026,CTEC,345,Foundations of Computer and Network Security,1477,180,Lecture,Mon Wed : 5:00 PM-7:41 PM,3.0,B Tolbert,17,25,2026-12-27
+Fall 2026,CTEC,350,Principles and Methods of Intrusion Detection and Prevention,1478,170,Lecture,Mon Wed : 4:00 PM-6:50 PM,3.0,A Adedoyin,24,25,2026-12-27
+Fall 2026,CTEC,350,Principles and Methods of Intrusion Detection and Prevention,1479,180,Lecture,Mon Wed : 4:00 PM-6:41 PM,3.0,A Adedoyin,19,25,2026-12-27
+Fall 2026,CTEC,393,Internet Prog II,1480,555,Lecture,Mon Wed : 4:00 PM-6:50 PM,3.0,C Lamar,2,22,2026-12-27
+Fall 2026,CTEC,402,Software and Operating System Security,1481,170,Lecture,Mon Wed : 7:00 PM-9:50 PM,3.0,S Bengesi,16,25,2026-12-27
+Fall 2026,CTEC,402,Software and Operating System Security,1482,180,Lecture,Mon Wed : 7:00 PM-9:41 PM,3.0,R Agada,20,22,2026-12-27
+Fall 2026,CTEC,405,Server Administration II,1483,170,Lecture,Tue Thu : 7:00 PM-9:50 PM,3.0,P Chery,18,22,2026-12-27
+Fall 2026,CTEC,410,Internet Technology,1484,170,Lecture,Tue Thu : 4:00 PM-6:50 PM,3.0,H Okonofua,20,25,2026-12-27
+Fall 2026,CTEC,410,Internet Technology,1485,180,Lecture,Tue Thu : 4:00 PM-6:41 PM,3.0,H Okonofua,23,25,2026-12-27
+Fall 2026,CTEC,415,Edge Computing,1486,180,Lecture,Tue Thu : 10:00 AM-12:41 PM,3.0,M Hopkins,16,25,2026-12-27
+Fall 2026,CTEC,424,Database Administration,1487,555,Lecture,Tue Thu : 7:00 PM-9:41 PM,3.0,M Hopkins,6,22,2026-12-27
+Fall 2026,CTEC,426,Expert Systems Using Big Data,1488,170,Lecture/Lab,Mon Wed : 7:00 PM-9:50 PM,3.0,S Miller,0,22,2026-12-27
+Fall 2026,CTEC,435,UNIX System Administration,1489,170,Lecture,Mon Wed : 7:00 PM-9:50 PM,3.0,A Adedoyin,14,25,2026-12-27
+Fall 2026,CTEC,435,UNIX System Administration,1490,180,Lecture,Mon Wed : 4:00 PM-6:41 PM,3.0,R Agada,10,25,2026-12-27
+Fall 2026,CTEC,445,Fundamentals of Cryptography and Applications,1491,170,Lecture,Mon Wed : 4:00 PM-6:50 PM,3.0,A Carter,19,25,2026-12-27
+Fall 2026,CTEC,445,Fundamentals of Cryptography and Applications,1492,180,Lecture,Mon Wed : 4:00 PM-6:41 PM,3.0,S Bengesi,16,25,2026-12-27
+Fall 2026,CTEC,450,Case Studies in Computer Security,1493,170,Lecture,Mon Wed : 7:00 PM-9:50 PM,3.0,A Carter,14,25,2026-12-27
+Fall 2026,CTEC,450,Case Studies in Computer Security,1494,180,Lecture,Mon Wed : 7:00 PM-9:41 PM,3.0,L Dali,14,22,2026-12-27
+Fall 2026,CTEC,450,Case Studies in Computer Security Approval Required,2838,181,Lecture,Tue Thu : 7:00 PM-9:50 PM,3.0,"L Dali, D Stone",1,1,2026-12-27
+Fall 2026,CTEC,475,Cloud Computing,1495,180,Lecture,Mon Wed : 7:00 PM-9:41 PM,3.0,H Okonofua,15,25,2026-12-27
+Fall 2026,CTEC,651,Internet of Things Digital Repository,2637,555,Lecture,Mon Wed : 4:00 PM-6:50 PM,3.0,F Njeh,3,25,2026-12-27
+Fall 2026,CTEC,671,Smart Integrated Systems,2638,555,Lecture,Tue Thu : 4:00 PM-6:50 PM,3.0,J Bemley,2,25,2026-12-27
+Fall 2026,CTEC,711,IoT Capstone I,2639,555,Lecture,Tue Thu : 5:00 PM-7:50 PM,3.0,A EdouKou,6,25,2026-12-27
+Fall 2026,CTEC,720,Master's Thesis Research I Approval Required,2640,555,Lecture,To Be Announced,3.0,J Kang,1,1,2026-12-27
+Fall 2026,CTEC,720,Master's Thesis Research I Approval Required,2840,556,Lecture,To Be Announced,3.0,M Sarker,1,1,2026-12-27
+Fall 2026,CTEC,721,Master's Thesis Research II Approval Required,2841,556,Lecture,To Be Announced,3.0,A Chakma,1,1,2026-12-27
+Fall 2026,CTEC,721,Master's Thesis Research II Approval Required,2842,557,Lecture,To Be Announced,3.0,V Boateng,1,1,2026-12-27
+Fall 2026,CTEC,721,Master's Thesis Research II Approval Required,2843,558,Lecture,To Be Announced,3.0,B Yang,1,1,2026-12-27
+Fall 2026,DANL,280,Fundamentals of Data Science and Analytics,1617,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,R Obeidat,20,25,2026-12-27
+Fall 2026,DANL,340,Visualization and Visual Analytics,1620,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,R Obeidat,6,25,2026-12-27
+Fall 2026,DANL,480,Big Data Analytics,2564,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,A Zenebe,3,25,2026-12-27
+Fall 2026,DANL,490,Capstone in Data Analytics,2502,1,Lecture,To Be Announced,3.0,R Obeidat,2,25,2026-12-27
+Fall 2026,ECED,305,Methods of Teaching Reading in Early Childhood Education Approval Required,2295,191,Lecture,Mon : 7:00 PM-9:30 PM,3.0,C Farmer,12,25,2026-12-27
+Fall 2026,ECED,305,Methods of Teaching Reading in Early Childhood Education Approval Required,2850,192,Lecture,To Be Announced,3.0,N Wall,0,5,2026-12-27
+Fall 2026,ECED,305,Methods of Teaching Reading in Early Childhood Education Approval Required,2312,405,Lecture,Tue : 5:00 PM-7:30 PM,3.0,N Wall,27,26,2026-12-27
+Fall 2026,ECED,306,Methods of Teaching Science in Early Childhood Education Approval Required,2298,191,Lecture,Mon : 4:00 PM-6:30 PM,2.0,N Penn,11,25,2026-12-27
+Fall 2026,ECED,310,Methods of Teaching Social Studies in Early Childhood Education Approval Required,2300,191,Lecture,Thu : 4:00 PM-6:30 PM,2.0,A Charles-Strowbridge,11,25,2026-12-27
+Fall 2026,ECED,314,Methods of Teaching Mathematics in Early Childhood Education Approval Required,2301,191,Lecture,Tue : 4:00 PM-6:30 PM,3.0,D Wine,12,25,2026-12-27
+Fall 2026,ECED,314,Methods of Teaching Mathematics in Early Childhood Education,2309,400,Lecture,Thu : 5:00 PM-7:30 PM,3.0,C Taylor,26,36,2026-12-27
+Fall 2026,ECED,314,Methods of Teaching Mathematics in Early Childhood Education Approval Required,2853,401,Lecture,To Be Announced,3.0,N Wall,0,5,2026-12-27
+Fall 2026,ECED,316,Practicum III - Year Long Internship Phase I,2289,192,Practicum,Mon : 1:30 PM-3:30 PM,1.0,L Long,12,25,2026-12-27
+Fall 2026,ECED,316,Practicum III - Year Long Internship Phase I Approval Required,2395,400,Practicum,Mon : 5:00 PM-6:15 PM,1.0,N Wall,26,30,2026-12-27
+Fall 2026,ECED,316,Practicum III - Year Long Internship Phase I Approval Required,2855,401,Practicum,To Be Announced,1.0,To Be Announced,0,5,2026-12-27
+Fall 2026,ECED,320,Creative Lrng Exps Eced,2427,401,Lecture,Wed : 5:00 PM-7:30 PM,3.0,B Smith,15,25,2026-12-27
+Fall 2026,ECED,327,"Parent, Family and Community Involvement in Early Childhood and Special Education",2279,192,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,A Charles-Strowbridge,7,25,2026-12-27
+Fall 2026,ECON,211,Principles of Macroeconomics,1260,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,A Motameni,34,35,2026-12-27
+Fall 2026,ECON,211,Principles of Macroeconomics,1261,2,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,L McNeil,31,33,2026-12-27
+Fall 2026,ECON,211,Principles of Macroeconomics,1264,3,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,L McNeil,32,33,2026-12-27
+Fall 2026,ECON,211,Principles of Macroeconomics,1265,4,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,T Badibanga,32,33,2026-12-27
+Fall 2026,ECON,211,Principles of Macroeconomics,1267,555,Lecture,Mon Wed Fri : 8:00 AM-8:50 AM,3.0,J Mulusa,34,33,2026-12-27
+Fall 2026,ECON,212,Prin of Microeconomics,1307,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,K Lare-Lantone,32,33,2026-12-27
+Fall 2026,ECON,212,Prin of Microeconomics,1308,2,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,J Mulusa,33,33,2026-12-27
+Fall 2026,ECON,212,Prin of Microeconomics,1309,100,Lecture,Wed : 5:00 PM-7:30 PM,3.0,E Faux,30,33,2026-12-27
+Fall 2026,ECON,311,Intermediate Macroeconomics,1310,555,Lecture,To Be Announced,3.0,L McNeil,4,25,2026-12-27
+Fall 2026,ECON,321,"Money, Banking and Financial Markets",1311,1,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,E Faux,24,25,2026-12-27
+Fall 2026,ECON,321,"Money, Banking and Financial Markets",1312,2,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,T Badibanga,24,25,2026-12-27
+Fall 2026,ECON,321,"Money, Banking and Financial Markets",2626,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,J Mulusa,4,25,2026-12-27
+Fall 2026,ECON,321,"Money, Banking and Financial Markets",1314,555,Lecture,To Be Announced; To Be Announced,3.0,"K Lare-Lantone, A Staff",37,25,2026-12-27
+Fall 2026,ECON,351,Bus/Econ Stat I,1316,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,E Faux,23,25,2026-12-27
+Fall 2026,ECON,351,Bus/Econ Stat I,1317,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,T Badibanga,24,25,2026-12-27
+Fall 2026,ECON,351,Bus/Econ Stat I,1318,100,Lecture,Wed : 5:00 PM-7:30 PM,3.0,L McNeil,21,25,2026-12-27
+Fall 2026,ECON,363,Economics of Developing Countries,2587,1,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,L McNeil,5,25,2026-12-27
+Fall 2026,ECON,422,Public Finance and Budgeting,1319,1,Lecture,Tue Thu : 2:00 PM-3:15 PM,3.0,E Faux,8,25,2026-12-27
+Fall 2026,ECON,423,Monetary And Fiscal Policy,1320,100,Lecture,Wed : 5:00 PM-7:30 PM,3.0,K Lare-Lantone,6,25,2026-12-27
+Fall 2026,ECON,483,Quantitative Methods Dm,1321,1,Lecture,Tue Thu : 8:00 AM-9:15 AM,3.0,A Ntembe,25,25,2026-12-27
+Fall 2026,ECON,483,Quantitative Methods Dm,1322,2,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,E Faux,20,25,2026-12-27
+Fall 2026,ECON,483,Quantitative Methods Dm,1323,100,Lecture,Wed : 5:00 PM-7:30 PM,3.0,T Badibanga,21,25,2026-12-27
+Fall 2026,ECON,522,Public Finance,1324,555,Lecture,Wed : 5:00 PM-7:30 PM,3.0,A Ntembe,7,25,2026-12-27
+Fall 2026,EDAD,801,Phil/Hist Found Urban Ed,2529,401,Lecture,Sat : 9:00 AM-2:00 PM,3.0,W Parker,21,25,2026-12-27
+Fall 2026,EDAD,810,Descriptive & Infr Stats,2358,400,Lecture/Lab,Tue : 5:00 PM-7:30 PM,3.0,S Lee,17,20,2026-12-27
+Fall 2026,EDAD,810,Descriptive & Infr Stats,2804,400,Lecture/Lab,Wed : 5:00 PM-10:00 PM,3.0,M Self,1,1,2026-12-27
+Fall 2026,EDAD,810,Descriptive & Infr Stats,2364,401,Lecture/Lab,Thu : 5:00 PM-7:30 PM,3.0,S Lee,7,20,2026-12-27
+Fall 2026,EDAD,810,Descriptive & Infr Stats,2557,405,Lecture/Lab,Wed : 5:00 PM-10:00 PM,3.0,M Self,20,21,2026-12-27
+Fall 2026,EDAD,810,Descriptive & Infr Stats Approval Required,2849,500,Lecture/Lab,To Be Announced,3.0,S Coleman,0,1,2026-12-27
+Fall 2026,EDAD,815,Ed Plan & Eval Approval Required,2591,171,Lecture,Mon : 5:00 PM-10:00 PM,3.0,M Kuhaneck,5,25,2026-12-27
+Fall 2026,EDAD,815,Ed Plan & Eval,2805,171,Lecture,Mon : 5:00 PM-10:00 PM,3.0,M Kuhaneck,1,1,2026-12-27
+Fall 2026,EDAD,815,Ed Plan & Eval,2369,400,Lecture,To Be Announced; Thu : 5:00 PM-10:00 PM,3.0,E Dawson,17,20,2026-12-27
+Fall 2026,EDAD,820,Human Resources,2360,400,Lecture,Wed : 5:00 PM-10:00 PM,3.0,E Newsome,13,25,2026-12-27
+Fall 2026,EDAD,825,Adv School Law,2362,400,Lecture,Wed : 5:00 PM-10:00 PM,3.0,E Newsome,9,25,2026-12-27
+Fall 2026,EDAD,830,Edu Govt & Policy Studie,2368,400,Lecture,Thu : 5:00 PM-10:00 PM,3.0,E Davis,18,20,2026-12-27
+Fall 2026,EDAD,830,Edu Govt & Policy Studie Approval Required,2848,405,Lecture,To Be Announced,3.0,S Coleman,0,1,2026-12-27
+Fall 2026,EDAD,835,Research Designs & Meth,2366,400,Lecture/Lab,Thu : 5:00 PM-7:30 PM,3.0,M Self,20,20,2026-12-27
+Fall 2026,EDAD,835,Research Designs & Meth,2367,401,Lecture/Lab,Thu : 7:30 PM-10:00 PM,3.0,S Lee,8,20,2026-12-27
+Fall 2026,EDAD,845,Managing Financial Res,2357,275,Lecture,Tue : 5:00 PM-10:00 PM,3.0,E Newsome,11,25,2026-12-27
+Fall 2026,EDAD,899,Comp Exam-Edad,2376,400,Lecture,Sat : 12:00 PM-2:00 PM,0.0,A Hilliard,27,27,2026-12-27
+Fall 2026,EDAD,899,Comp Exam-Edad,2377,401,Lecture,Sat : 12:00 PM-2:00 PM,0.0,A Hilliard,27,25,2026-12-27
+Fall 2026,EDAD,900,Applied Research Seminar,2353,400,Lecture/Lab,Tue : 5:00 PM-7:30 PM,3.0,H Anucha,26,26,2026-12-27
+Fall 2026,EDAD,900,Applied Research Seminar,2659,401,Lecture/Lab,Tue : 7:30 PM-9:00 PM,3.0,M Self,15,20,2026-12-27
+Fall 2026,EDAD,910,Dissertation I - Dissertation I,2351,400,Lecture,Wed : 5:00 PM-7:30 PM,3.0,R Foose,19,20,2026-12-27
+Fall 2026,EDAD,910,Dissertation I - Dissertation I,2352,401,Lecture,Tue : 7:30 PM-9:00 PM,3.0,H Anucha,20,20,2026-12-27
+Fall 2026,EDAD,910,Dissertation I - Dissertation I,2622,402,Lecture,Mon : 5:30 PM-8:00 PM,3.0,M Self,12,15,2026-12-27
+Fall 2026,EDAD,920,Externship,2374,400,Lecture,Sat : 9:00 AM-11:30 AM,3.0,J Webster,22,25,2026-12-27
+Fall 2026,EDAD,920,Externship,2370,401,Lecture,Fri : 5:00 PM-7:30 PM,3.0,W Parker,20,25,2026-12-27
+Fall 2026,EDAD,920,Externship,2756,403,Lecture,Fri : 5:00 PM-7:30 PM,3.0,J Webster,8,12,2026-12-27
+Fall 2026,EDAD,925,Externship II,2373,400,Lecture,Sat : 11:30 AM-2:00 PM,3.0,J Webster,26,25,2026-12-27
+Fall 2026,EDAD,925,Externship II,2371,401,Lecture,Fri : 7:30 PM-9:00 PM,3.0,W Parker,17,25,2026-12-27
+Fall 2026,EDAD,950,Dissertation II - Dissertation Ii,2341,401,Thesis Research,Mon : 5:00 PM-7:30 PM,3.0,A Hilliard,18,18,2026-12-27
+Fall 2026,EDAD,950,Dissertation II - Dissertation Ii,2342,402,Thesis Research,Mon : 5:00 PM-7:30 PM,3.0,S Sirgo,14,14,2026-12-27
+Fall 2026,EDAD,950,Dissertation II - Dissertation Ii,2343,403,Thesis Research,Mon : 7:30 PM-9:00 PM,3.0,S Sirgo,13,14,2026-12-27
+Fall 2026,EDAD,950,Dissertation II - Dissertation Ii,2344,404,Thesis Research,Mon : 6:30 PM-9:00 PM,3.0,R Foose,15,16,2026-12-27
+Fall 2026,EDAD,951,Dissertation Advisement - Dissertation Ii,2345,400,Continuance,Mon : 4:30 PM-6:00 PM,1.0,R Foose,9,12,2026-12-27
+Fall 2026,EDAD,951,Dissertation Advisement - Dissertation Ii,2346,401,Continuance,Mon : 7:30 PM-9:00 PM,1.0,A Hilliard,8,12,2026-12-27
+Fall 2026,EDUC,101,Introduction to Education,2274,192,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,B Smith,22,25,2026-12-27
+Fall 2026,EDUC,201,Human Growth and Development,2424,193,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,D Mercadel,18,25,2026-12-27
+Fall 2026,EDUC,242,Literature For Children,2281,192,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,D Mercadel,24,25,2026-12-27
+Fall 2026,EDUC,311,Managing the Diverse Classroom,2285,192,Lecture,Tue Thu : 10:20 AM-11:35 AM,3.0,B Smith,20,25,2026-12-27
+Fall 2026,EDUC,314,Assessment for Reading Instruction,2751,191,Lecture,Wed : 3:15 PM-5:45 PM,3.0,C Nicholson,0,25,2026-12-27
+Fall 2026,EDUC,314,Assessment for Reading Instruction,2399,192,Lecture,Wed : 2:00 PM-4:30 PM,3.0,J Howard,26,25,2026-12-27
+Fall 2026,EDUC,314,Assessment for Reading Instruction Approval Required,2786,400,Lecture,To Be Announced,3.0,N Wall,1,2,2026-12-27
+Fall 2026,EDUC,314,Assessment for Reading Instruction Approval Required,2398,401,Lecture,Wed : 5:00 PM-7:30 PM,3.0,C Dembroski,32,28,2026-12-27
+Fall 2026,EDUC,315,Processes and Acquisition of Reading,2278,192,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,D Mercadel,24,25,2026-12-27
+Fall 2026,EDUC,316,Foundations Of Education,2282,192,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,B Smith,11,25,2026-12-27
+Fall 2026,EDUC,320,Instructional Technology for the Classroom Approval Required,2802,555,Lecture,To Be Announced,1.0,D Mercadel,33,40,2026-12-27
+Fall 2026,EDUC,403,Fundamentals of Sign Language Communication,2426,400,Lecture,Mon : 5:00 PM-7:30 PM,3.0,G Anderson,15,25,2026-12-27
+Fall 2026,EDUC,501,Learning And Teaching,2267,400,Lecture,Tue : 5:30 PM-8:00 PM,3.0,L Tucker,14,25,2026-12-27
+Fall 2026,EDUC,507,Advanced Human Growth and Development,2143,172,Lecture,Tue : 5:00 PM-10:00 PM,3.0,D Scott,16,20,2026-12-27
+Fall 2026,EDUC,507,Advanced Human Growth and Development,2142,191,Lecture,Mon : 4:55 PM-7:25 PM,3.0,K Holder,18,20,2026-12-27
+Fall 2026,EDUC,507,Advanced Human Growth and Development,2704,192,Lecture,Thu : 7:35 PM-10:05 PM,3.0,F Williams,20,20,2026-12-27
+Fall 2026,EDUC,510,Educational Assessment and Evaluation,2269,403,Lecture,Mon : 5:00 PM-7:30 PM,3.0,S Afrika,12,25,2026-12-27
+Fall 2026,EDUC,532,Classroom Practices and Procedures,2270,404,Lecture,Wed : 5:00 PM-7:30 PM,3.0,S Afrika,6,25,2026-12-27
+Fall 2026,EDUC,601,Research Methods and Skills,2271,405,Lecture,Tue : 5:00 PM-7:30 PM,3.0,S Afrika,0,25,2026-12-27
+Fall 2026,EDUC,648,Tchng Rdg In Sec Sch Approval Required,2856,192,Lecture,Sat : 9:00 AM-2:00 PM,3.0,S Coleman,3,3,2026-12-27
+Fall 2026,EDUC,705,Perspectives and Methods 1 in Elementary Education,2604,406,,Thu : 8:05 PM-10:35 PM,,L Tucker,3,25,2026-12-27
+Fall 2026,EDUC,706,Introduction To Research,2144,191,Laboratory,Mon : 4:55 PM-7:25 PM,3.0,D Scott,12,20,2026-12-27
+Fall 2026,EDUC,706,Introduction To Research,2518,243,Laboratory,Tue : 4:55 PM-9:55 PM,3.0,F Williams,12,25,2026-12-27
+Fall 2026,EDUC,707,Perspectives and Methods 1 in Secondary Education,2785,400,Lecture/Lab,To Be Announced,3.0,L Tucker,2,2,2026-12-27
+Fall 2026,EDUC,707,Perspectives and Methods 1 in Secondary Education Approval Required,2273,408,Lecture/Lab,Thu : 5:30 PM-8:00 PM,3.0,L Tucker,2,25,2026-12-27
+Fall 2026,ELEC,125,Study Abroad - China,2544,200,Lecture,To Be Announced,12.0,To Be Announced,0,0,2026-12-27
+Fall 2026,ELEC,128,Inter-Institutional Regi,2541,200,,To Be Announced,,To Be Announced,4,0,2026-12-27
+Fall 2026,ELEC,129,Inter-Institutional Regi,2542,201,,To Be Announced,,To Be Announced,4,0,2026-12-27
+Fall 2026,ELEC,130,Inter-Institutional Regi,2543,202,,To Be Announced,,To Be Announced,1,0,2026-12-27
+Fall 2026,ELED,304,Methods of Teaching Reading in Elementary School Approval Required,2296,191,Lecture,Wed : 5:00 PM-7:30 PM,3.0,S Jones,15,25,2026-12-27
+Fall 2026,ELED,304,Methods of Teaching Reading in Elementary School Approval Required,2313,408,Lecture,Tue : 5:00 PM-7:30 PM,3.0,N Wall,8,25,2026-12-27
+Fall 2026,ELED,306,Methods of Teaching Science in Elementary School Approval Required,2297,191,Lecture,Mon : 4:00 PM-6:30 PM,3.0,A Anderson,15,25,2026-12-27
+Fall 2026,ELED,310,Methods of Teaching Social Studies in Elementary School Approval Required,2299,191,Lecture,Thu : 4:00 PM-6:30 PM,3.0,B Cuvo,16,25,2026-12-27
+Fall 2026,ELED,314,Methods of Teaching Mathematics in Elementary School Approval Required,2302,191,Lecture,Tue : 4:00 PM-6:30 PM,3.0,D Pegg,15,25,2026-12-27
+Fall 2026,ELED,314,Methods of Teaching Mathematics in Elementary School Approval Required,2310,401,Lecture,Thu : 5:00 PM-7:30 PM,3.0,C Taylor,7,25,2026-12-27
+Fall 2026,ELED,314,Methods of Teaching Mathematics in Elementary School Approval Required,2854,405,Lecture,To Be Announced,3.0,To Be Announced,0,5,2026-12-27
+Fall 2026,ELED,316,Year Long Internship Phrase I Approval Required,2291,192,Practicum,Mon : 1:30 PM-3:30 PM,1.0,L Long,16,25,2026-12-27
+Fall 2026,ELED,316,Year Long Internship Phrase I Approval Required,2396,400,Practicum,Mon : 5:00 PM-6:15 PM,1.0,N Wall,7,25,2026-12-27
+Fall 2026,ELED,316,Year Long Internship Phrase I,2852,401,Practicum,Tue Thu : 5:00 PM-7:30 PM,1.0,N Wall,0,25,2026-12-27
+Fall 2026,ELED,316,Year Long Internship Phrase I Approval Required,2851,405,Practicum,To Be Announced,1.0,N Wall,0,5,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1665,1,Lecture,Mon Wed Fri : 8:00 AM-8:50 AM,3.0,H Glover,19,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1666,2,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,S Shariff,23,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1667,3,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,S Shariff,21,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1669,4,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,C Hollingsworth,22,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1671,5,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,S Johnson,23,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1821,6,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,S Shariff,25,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1822,7,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,K Ngagbe,22,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1823,8,Lecture,Mon Wed Fri : 3:00 PM-3:50 PM,3.0,K Ngagbe,24,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1824,9,Lecture,Mon Wed Fri : 5:00 PM-5:50 PM,3.0,K Ngagbe,15,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1825,10,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,J Chase,23,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1826,11,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,C Hollingsworth,22,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1827,12,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,A Burrus,18,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1828,13,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,A Burrus,19,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1829,14,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,I Langmia,19,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1830,15,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,I Langmia,17,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1831,16,Lecture,Mon Wed Fri : 3:00 PM-3:50 PM,3.0,A Batts,18,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1832,17,Lecture,Mon Wed Fri : 4:00 PM-4:50 PM,3.0,I Langmia,15,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1833,18,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,S Shariff,13,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1834,19,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,C Hollingsworth,18,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1835,20,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,S Briscoe,17,18,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1836,21,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,A Batts,18,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1837,22,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,T McInnis,20,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1838,23,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM; Mon Wed Fri : 11:00 AM-11:50 AM,3.0,T McInnis,14,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1839,24,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,T McInnis,16,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1840,25,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,S Johnson,25,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1841,26,Lecture,Tue Thu : 8:00 AM-9:20 AM,3.0,P Thomas,24,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1842,27,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,K Drummond,22,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1843,28,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,S Johnson,19,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1844,30,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,A Batts,23,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1845,31,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,K Drummond,24,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1846,32,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,S Johnson,22,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1847,33,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,C Murray,24,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1848,34,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,S Uddin,23,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1849,35,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,A Batts,25,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1850,36,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,C Murray,21,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1851,37,Lecture,To Be Announced,3.0,M Collins-Robinson,19,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1852,38,Lecture,To Be Announced,3.0,M Collins-Robinson,21,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1853,39,Lecture,To Be Announced,3.0,N Jacks,23,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1854,40,Lecture,To Be Announced,3.0,T Dunn-Square,22,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1855,101,Lecture,Mon Wed : 5:00 PM-6:20 PM,3.0,"M Buck, M West",14,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1856,102,Lecture,Tue Thu : 5:00 PM-6:20 PM,3.0,B Ghimire,12,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1857,103,Lecture,Mon Wed : 5:00 PM-6:20 PM,3.0,B Ghimire,8,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,1858,555,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,T McKoy,18,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,2568,556,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,T McKoy,19,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,2569,557,Lecture,Tue Thu : 1:30 PM-2:50 PM,3.0,T McKoy,20,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,2570,558,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,K Jones,20,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,2571,559,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,K Jones,22,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,2572,560,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,C Murray,18,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,2573,561,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,N Wilson,17,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,2574,562,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,"M Buck, M Charles",19,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,2575,563,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,M Charles,22,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing,2576,576,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,M Charles,20,25,2026-12-27
+Fall 2026,ENGL,101,Expository Writing Approval Required,2647,590,Lecture,Mon Tue Wed Thu Fri : 7:30 AM-8:30 AM,3.0,J Regis,32,18,2026-12-27
+Fall 2026,ENGL,101,Expository Writing Approval Required,2662,591,Lecture,Mon Tue Wed Thu Fri : 8:30 AM-9:30 AM,3.0,J Regis,31,18,2026-12-27
+Fall 2026,ENGL,102,Argument and Research,1859,1,Lecture,Tue Thu : 9:00 AM-10:20 AM,3.0,S Uddin,26,25,2026-12-27
+Fall 2026,ENGL,102,Argument and Research,1860,2,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,H Glover,25,25,2026-12-27
+Fall 2026,ENGL,102,Argument and Research,1861,3,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,K Drummond,30,25,2026-12-27
+Fall 2026,ENGL,102,Argument and Research,1862,4,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,S Uddin,26,25,2026-12-27
+Fall 2026,ENGL,102,Argument and Research,1863,5,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,H Glover,24,25,2026-12-27
+Fall 2026,ENGL,102,Argument and Research,1865,7,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,H Glover,23,25,2026-12-27
+Fall 2026,ENGL,102,Argument and Research,2630,102,Lecture,Tue Thu : 5:00 PM-6:20 PM,3.0,J Chase,22,25,2026-12-27
+Fall 2026,ENGL,102,Argument and Research,1867,555,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,P Thomas,24,25,2026-12-27
+Fall 2026,ENGL,102,Argument and Research,1868,556,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,P Thomas,23,25,2026-12-27
+Fall 2026,ENGL,102,Argument and Research,1869,557,Lecture,Mon Wed Fri : 3:00 PM-3:50 PM,3.0,H Glover,28,25,2026-12-27
+Fall 2026,ENGL,102,Argument and Research,1870,558,Lecture,Tue : 5:00 PM-7:30 PM,3.0,L Zoulagh,28,25,2026-12-27
+Fall 2026,ENGL,102,Argument and Research,1864,559,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,C Murray,25,25,2026-12-27
+Fall 2026,ENGL,210,Introduction to English Grammar,2243,2,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,L Zoulagh,24,25,2026-12-27
+Fall 2026,ENGL,211,Literatures of the World,1924,1,Lecture,To Be Announced,3.0,H Sierra,25,25,2026-12-27
+Fall 2026,ENGL,211,Literatures of the World,1925,556,Lecture,To Be Announced,3.0,H Sierra,26,25,2026-12-27
+Fall 2026,ENGL,213,Cinema of Africa and the African Diaspora,1875,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,M Love,26,25,2026-12-27
+Fall 2026,ENGL,236,Introduction To Literature,1872,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,D Kaloustian,10,25,2026-12-27
+Fall 2026,ENGL,250,Introduction to Film,1874,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,D Kaloustian,25,25,2026-12-27
+Fall 2026,ENGL,254,Queer Cultural Studies,2242,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,H Sierra,12,25,2026-12-27
+Fall 2026,ENGL,256,Introduction to Creative Writing,2408,1,Lecture,Mon Wed Fri : 3:00 PM-3:50 PM,3.0,M Love,9,25,2026-12-27
+Fall 2026,ENGL,301,British Literature I,1926,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,H Sierra,10,25,2026-12-27
+Fall 2026,ENGL,316,American Literature I,1871,1,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,S Johnson,6,25,2026-12-27
+Fall 2026,ENGL,317,American Literature II Approval Required,2526,1,Lecture,To Be Announced,3.0,D Kaloustian,2,25,2026-12-27
+Fall 2026,ENGL,324,African American Literature I to 1926,1873,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,M Love,14,25,2026-12-27
+Fall 2026,ENGL,340,Modern Drama Approval Required,2477,1,Lecture,To Be Announced,3.0,D Kaloustian,5,25,2026-12-27
+Fall 2026,ENGL,361,Technical and Professional Writing,1644,2,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,A Burrus,24,25,2026-12-27
+Fall 2026,ENGL,361,Technical and Professional Writing,1652,3,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,A Burrus,25,25,2026-12-27
+Fall 2026,ENGL,361,Technical and Professional Writing,1650,555,Lecture,To Be Announced,3.0,T McInnis,24,25,2026-12-27
+Fall 2026,ENGL,361,Technical and Professional Writing,1651,556,Lecture,Tue : 5:00 PM-7:30 PM,3.0,T McKoy,23,25,2026-12-27
+Fall 2026,ENGL,361,Technical and Professional Writing,1643,558,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,T McInnis,23,25,2026-12-27
+Fall 2026,ENGL,362,Technical Writing for Computer Science and Technology and Security,1626,555,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,N Wilson,25,25,2026-12-27
+Fall 2026,ENGL,362,Technical Writing for Computer Science and Technology and Security,1630,556,Lecture,To Be Announced; Sun Mon Tue Wed Thu Fri Sat : -,3.0,N Wilson,25,25,2026-12-27
+Fall 2026,ENGL,362,Technical Writing for Computer Science and Technology and Security,1633,557,Lecture,To Be Announced,3.0,N Wilson,27,25,2026-12-27
+Fall 2026,ENGL,456,Advanced Creative Writing II Approval Required,2521,555,Lecture,To Be Announced,3.0,H Glover,2,25,2026-12-27
+Fall 2026,ENGL,466,Technical Editing Approval Required,2531,555,Lecture,To Be Announced,3.0,H Sierra,1,1,2026-12-27
+Fall 2026,ENGL,470,Methods Of Teaching English,1877,1,Lecture,Mon : 5:00 PM-7:30 PM,3.0,M Gross,1,25,2026-12-27
+Fall 2026,ENGL,601,Rhetorical Theories and Practices I,1878,1,Lecture,Wed : 5:30 PM-8:00 PM,3.0,M Love,3,25,2026-12-27
+Fall 2026,ENGL,610,Special Topics In Fiction,2246,1,Lecture,Thu : 5:30 PM-8:00 PM,3.0,S Walker,3,25,2026-12-27
+Fall 2026,ENGL,612,Special Topics In Drama,1876,1,Lecture,Mon : 5:30 PM-8:00 PM,3.0,D Kaloustian,4,25,2026-12-27
+Fall 2026,ESAS,724,Public School Finance,2378,275,Lecture,To Be Announced,3.0,To Be Announced,2,25,2026-12-27
+Fall 2026,ESAS,731,School Curriculum Development,2380,400,Lecture,Wed : 5:00 PM-10:00 PM,3.0,D Collins,3,25,2026-12-27
+Fall 2026,ESAS,757,School Supervision,2382,400,Lecture,Thu : 5:00 PM-7:30 PM,3.0,D Collins,4,25,2026-12-27
+Fall 2026,ESAS,799,Comp Exam-ESAS,2746,400,Examination,Sat : 12:00 PM-2:00 PM,0.0,A Hilliard,1,26,2026-12-27
+Fall 2026,ESAS,825,Seminar in School Administration and Supervision,2674,400,Seminar,Wed : 7:30 PM-9:00 PM,2.0,W Johnson,4,10,2026-12-27
+Fall 2026,ESAS,855,Practicum for School Administration and Supervision I,2381,400,Practicum,Wed : 5:00 PM-7:30 PM,2.0,W Johnson,5,25,2026-12-27
+Fall 2026,ESOL,504,Linguistics for Teachers,2239,400,Lecture,Thu : 5:00 PM-7:30 PM,3.0,P Parker,15,25,2026-12-27
+Fall 2026,ESOL,512,Theoretical Foundations of Second Language Acquisition,2240,402,Lecture,Thu : -,3.0,P Parker,11,25,2026-12-27
+Fall 2026,FINA,222,Personal Finance,1325,1,Lecture,Mon Wed Fri : 8:00 AM-8:50 AM,3.0,R Duyile,22,25,2026-12-27
+Fall 2026,FINA,222,Personal Finance,1326,2,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,T Assefa,24,25,2026-12-27
+Fall 2026,FINA,222,Personal Finance,1327,3,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,T Haque Simu,23,25,2026-12-27
+Fall 2026,FINA,222,Personal Finance,1329,4,Lecture,Tue Thu : 8:00 AM-9:15 AM,3.0,T Haque Simu,21,25,2026-12-27
+Fall 2026,FINA,222,Personal Finance,1333,555,Lecture,Wed : 5:00 PM-7:30 PM,3.0,T Haque Simu,22,25,2026-12-27
+Fall 2026,FINA,222,Personal Finance,1332,556,Lecture,Tue : 5:00 PM-7:30 PM,3.0,B Toure,23,25,2026-12-27
+Fall 2026,FINA,320,Principles Of Finance,1336,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,S Sengupta,16,25,2026-12-27
+Fall 2026,FINA,320,Principles Of Finance,1337,2,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,T Assefa,18,25,2026-12-27
+Fall 2026,FINA,320,Principles Of Finance,1338,3,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,S Sengupta,24,25,2026-12-27
+Fall 2026,FINA,323,Small Business Finance and Accounting,1340,555,Lecture,To Be Announced,3.0,T Assefa,25,25,2026-12-27
+Fall 2026,FINA,421,Corp Finance,1341,100,Lecture,Mon : 5:00 PM-7:30 PM,3.0,T Haque Simu,12,25,2026-12-27
+Fall 2026,FINA,422,Investments,1342,101,Lecture,Thu : 5:00 PM-7:30 PM,3.0,S Sengupta,17,25,2026-12-27
+Fall 2026,FINA,424,Commercial Banking,1343,1,Lecture,Tue : 5:00 PM-7:30 PM,3.0,T Assefa,14,25,2026-12-27
+Fall 2026,FINA,520,Financial Management,1344,555,Lecture,Wed : 7:30 PM-9:30 PM,3.0,S Sengupta,14,25,2026-12-27
+Fall 2026,FREN,101,First Year French I,2247,555,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,L Zoulagh,23,25,2026-12-27
+Fall 2026,FREN,102,First Year French II,2248,555,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,L Zoulagh,6,25,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,1119,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,J Adams,20,25,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,1120,2,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,J Adams,39,50,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,1121,3,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,C Dubose,28,35,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,1122,4,Lecture,Mon Wed : 9:00 AM-11:50 AM,3.0,O Oyeleye,33,40,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,1123,5,Lecture,Mon Wed : 9:00 AM-11:50 AM,3.0,G Alexander,35,43,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,1124,6,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,K Fernandez,33,40,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,1126,8,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,L Gichaga,30,40,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,1127,9,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,F Williams,35,40,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar,1128,10,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,F Williams,27,30,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,1130,11,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,A Anderson,27,30,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,1129,12,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,M Gatling,28,40,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,1131,14,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,K Dovale,31,40,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,1132,15,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,C Vaughn,32,40,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,1133,16,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,C Vaughn,31,40,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,1134,18,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,S Price,29,35,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,1135,19,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,S Shomade,27,35,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,1136,20,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,M Green,18,25,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,1137,21,Lecture,Tue Thu : 9:00 AM-11:50 AM,3.0,M Gross,15,20,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,1138,22,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,"S Miller, D Reed",51,60,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,1139,23,Lecture,Mon Wed : 9:00 AM-11:50 AM,3.0,H Audu,22,30,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,1140,24,Lecture,Mon Wed : 9:00 AM-11:50 AM,3.0,H Audu,25,30,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,1141,25,Lecture,Mon Wed : 9:00 AM-11:50 AM,3.0,S Bengesi,22,30,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,1142,26,Lecture,Mon Wed : 9:00 AM-11:50 AM,3.0,S Bengesi,16,30,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,1242,28,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,L Davis,16,30,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,2716,31,Lecture,Mon : 4:00 PM-6:30 PM,3.0,W Howard,13,25,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,2409,100,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,A Woody,25,40,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,2410,101,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,"C Dubose, D Goodman",21,40,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,2411,102,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,"H Cooper, A Nickens",32,40,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,2412,103,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,"M Hughes, A Nickens",36,45,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,2415,105,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,"H Cooper, A Nickens",33,40,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar,2561,106,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,"H Cooper, A Nickens",34,40,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,2562,107,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,E Toussaint,38,45,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,2712,110,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,T Akinlaja,20,25,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,2713,111,Lecture,Mon Wed : 11:00 AM-12:20 PM,3.0,S Shah,18,35,2026-12-27
+Fall 2026,FRSE,101,Freshman Seminar Approval Required,1147,400,Lecture,To Be Announced,3.0,S Bengesi,10,25,2026-12-27
+Fall 2026,GEOG,101,Elements Of Geography I,1635,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,S Reddy,23,25,2026-12-27
+Fall 2026,GEOG,101,Elements Of Geography I Approval Required,1636,2,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,S Reddy,10,0,2026-12-27
+Fall 2026,GEOG,101,Elements Of Geography I,1637,3,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,P Muraya,21,25,2026-12-27
+Fall 2026,GEOG,101,Elements Of Geography I,1638,555,Lecture,To Be Announced,3.0,S Reddy,31,30,2026-12-27
+Fall 2026,GEOG,101,Elements Of Geography I,1639,556,Lecture,To Be Announced,3.0,S Reddy,30,30,2026-12-27
+Fall 2026,GEOG,215,Political Geography,1642,555,Lecture,To Be Announced,3.0,P Muraya,28,30,2026-12-27
+Fall 2026,GOVT,130,Intro To Political Sci,1738,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,W Jackson,22,25,2026-12-27
+Fall 2026,GOVT,130,Intro To Political Sci,1739,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,W Jackson,21,25,2026-12-27
+Fall 2026,GOVT,130,Intro To Political Sci,1740,555,Lecture,To Be Announced,3.0,D Robertson,23,20,2026-12-27
+Fall 2026,GOVT,145,Scope And Methods,1756,560,Lecture,Wed : 5:00 PM-7:30 PM; Mon : -,3.0,C Walker,18,18,2026-12-27
+Fall 2026,GOVT,150,Intro To Public Policy,1758,560,Lecture,Thu : 5:00 PM-7:30 PM,3.0,C Walker,16,18,2026-12-27
+Fall 2026,GOVT,231,Us National Government,1761,560,Lecture,Wed : 11:00 AM-1:30 PM,3.0,D Robertson,20,25,2026-12-27
+Fall 2026,GOVT,232,Us State & Local Govt,1762,555,Lecture,To Be Announced,3.0,D Robertson,25,25,2026-12-27
+Fall 2026,GOVT,315,Early Political Phil,1763,575,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,D Robertson,14,30,2026-12-27
+Fall 2026,GOVT,317,US Constitutional Law & History I,1764,1,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,W Jackson,11,25,2026-12-27
+Fall 2026,GOVT,342,International Relations,1765,555,Lecture,To Be Announced,3.0,C Walker,16,30,2026-12-27
+Fall 2026,GOVT,462,Capstone Seminar In Political Science Approval Required,1766,555,Lecture,To Be Announced,3.0,C Walker,10,25,2026-12-27
+Fall 2026,GOVT,483,Independent Study in Political Science Approval Required,1767,555,Lecture,To Be Announced,3.0,W Jackson,3,25,2026-12-27
+Fall 2026,HEED,102,Life And Health,1992,1,Lecture,Mon Wed Fri : 8:00 AM-8:50 AM,3.0,M Harriston,23,27,2026-12-27
+Fall 2026,HEED,102,Life And Health,1993,2,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,M Harriston,26,27,2026-12-27
+Fall 2026,HEED,102,Life And Health,1994,3,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,M Harriston,26,27,2026-12-27
+Fall 2026,HEED,102,Life And Health,1995,4,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,A Anderson,24,27,2026-12-27
+Fall 2026,HEED,102,Life And Health,1996,5,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,A Anderson,27,27,2026-12-27
+Fall 2026,HEED,102,Life And Health,1997,6,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,A Anderson,28,27,2026-12-27
+Fall 2026,HEED,102,Life And Health,1998,7,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,A Anderson,24,27,2026-12-27
+Fall 2026,HEED,102,Life And Health,2217,8,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,A Anderson,29,27,2026-12-27
+Fall 2026,HEED,102,Life And Health,2218,9,Lecture,Tue : 12:30 PM-3:00 PM,3.0,R Ballard,26,27,2026-12-27
+Fall 2026,HEED,102,Life And Health,2219,10,Lecture,Thu : 12:30 PM-3:00 PM,3.0,R Ballard,24,27,2026-12-27
+Fall 2026,HEED,102,Life And Health,2220,11,Lecture,Tue Thu : 8:00 AM-9:15 AM,3.0,G Dalce,27,27,2026-12-27
+Fall 2026,HEED,102,Life And Health,2221,12,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,G Dalce,25,27,2026-12-27
+Fall 2026,HEED,102,Life And Health,2222,13,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,N Reid,25,27,2026-12-27
+Fall 2026,HEED,102,Life And Health,2223,14,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,N Reid,25,27,2026-12-27
+Fall 2026,HEED,102,Life And Health,2577,15,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,N Grigsby,25,27,2026-12-27
+Fall 2026,HEED,102,Life And Health,2578,16,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,N Grigsby,25,27,2026-12-27
+Fall 2026,HEED,102,Life And Health,2224,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,F Williams,25,28,2026-12-27
+Fall 2026,HEED,102,Life And Health,2225,102,Lecture,Tue : 5:00 PM-7:30 PM,3.0,N Brown,23,28,2026-12-27
+Fall 2026,HEED,102,Life And Health,2226,103,Lecture,Wed : 5:00 PM-7:30 PM,3.0,M Riggio,27,28,2026-12-27
+Fall 2026,HEED,102,Life And Health,2227,104,Lecture,Thu : 5:00 PM-7:30 PM,3.0,J Akwarandu,27,28,2026-12-27
+Fall 2026,HEED,102,Life And Health,2228,105,Lecture,Thu : 6:00 PM-8:30 PM,3.0,J Beale,25,28,2026-12-27
+Fall 2026,HEED,200,Fund Of Sex Education,2229,1,Lecture,Mon : 9:00 AM-11:30 AM,3.0,J Beale,18,20,2026-12-27
+Fall 2026,HEED,200,Fund Of Sex Education,2230,2,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,A Watson,20,20,2026-12-27
+Fall 2026,HEED,200,Fund Of Sex Education,2231,3,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,A Watson,20,20,2026-12-27
+Fall 2026,HIST,110,World Civilization To 1500,1769,555,Lecture,To Be Announced,3.0,D Graham,19,20,2026-12-27
+Fall 2026,HIST,111,World Civil Since 1500,1770,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,D Graham,12,25,2026-12-27
+Fall 2026,HIST,114,African American History to 1865,1784,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,G Reid,31,30,2026-12-27
+Fall 2026,HIST,114,African American History to 1865,1786,2,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,G Reid,28,30,2026-12-27
+Fall 2026,HIST,114,African American History to 1865,1788,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,D Reed,27,30,2026-12-27
+Fall 2026,HIST,114,African American History to 1865,1789,555,Lecture,To Be Announced,3.0,K Cook-Bell,32,30,2026-12-27
+Fall 2026,HIST,114,African American History to 1865,1791,556,Lecture,To Be Announced,3.0,R Davidson,37,30,2026-12-27
+Fall 2026,HIST,114,African American History to 1865,1790,575,Lecture,Mon : 5:00 PM-7:30 PM,3.0,S Miller,28,30,2026-12-27
+Fall 2026,HIST,114,African American History to 1865,1792,577,Lecture,Tue : 5:00 PM-7:30 PM,3.0,S Miller,30,30,2026-12-27
+Fall 2026,HIST,114,African American History to 1865,1793,578,Lecture,Mon Wed : 7:30 PM-9:50 PM,3.0,S Miller,29,30,2026-12-27
+Fall 2026,HIST,115,African American History since 1865,1781,1,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,T Brown,23,25,2026-12-27
+Fall 2026,HIST,115,African American History since 1865,1796,2,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,F Cole,23,25,2026-12-27
+Fall 2026,HIST,115,African American History since 1865,1797,3,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,F Cole,24,25,2026-12-27
+Fall 2026,HIST,115,African American History since 1865,1798,4,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,S Miller,25,25,2026-12-27
+Fall 2026,HIST,115,African American History since 1865,1799,5,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,D Reed,23,25,2026-12-27
+Fall 2026,HIST,115,African American History since 1865,1800,6,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,D Reed,23,25,2026-12-27
+Fall 2026,HIST,115,African American History since 1865,1801,7,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,D Reed,24,25,2026-12-27
+Fall 2026,HIST,115,African American History since 1865,1803,8,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,F Cole,25,25,2026-12-27
+Fall 2026,HIST,115,African American History since 1865,1802,575,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,R Davidson,25,25,2026-12-27
+Fall 2026,HIST,115,African American History since 1865,1806,577,Lecture,Thu : 7:30 PM-10:20 PM,3.0,S Miller,29,30,2026-12-27
+Fall 2026,HIST,201,U S History To 1865,1771,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,D Graham,21,25,2026-12-27
+Fall 2026,HIST,202,US History Since 1865 Approval Required,2525,200,Lecture,Wed : 2:00 PM-4:30 PM,3.0,D Reed,0,0,2026-12-27
+Fall 2026,HIST,202,US History Since 1865,1772,555,Lecture,To Be Announced,3.0,T Brown,20,20,2026-12-27
+Fall 2026,HIST,305,Civil War And Reconstruction,1773,555,Lecture,To Be Announced,3.0,K Cook-Bell,7,25,2026-12-27
+Fall 2026,HIST,317,Renaissance & Reformation Approval Required,2780,555,Lecture,To Be Announced,3.0,D Graham,2,1,2026-12-27
+Fall 2026,HIST,317,Renaissance & Reformation,1775,575,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,D Graham,7,25,2026-12-27
+Fall 2026,HIST,350,Women in American Society,1776,575,Lecture,Wed : 5:00 PM-7:30 PM,3.0,T Brown,13,25,2026-12-27
+Fall 2026,HIST,361,Survey Of African Civilizations Since 1500,1777,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,F Cole,5,25,2026-12-27
+Fall 2026,HIST,496,Independent Study in History Approval Required,1779,555,Independent Study,Wed : 7:30 PM-9:50 PM,3.0,T Brown,2,25,2026-12-27
+Fall 2026,HIST,496,Independent Study in History Approval Required,2803,556,Independent Study,Thu : -,3.0,T Brown,1,1,2026-12-27
+Fall 2026,HSAM,200,U.S Health Systems,1879,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,N Igboeli,23,25,2026-12-27
+Fall 2026,HSAM,202,Health Care Management I,2677,555,Lecture,To Be Announced,3.0,N Igboeli,19,25,2026-12-27
+Fall 2026,HSAM,204,Health Care Policy,1880,1,Lecture,Fri : 5:00 PM-7:30 PM,3.0,G Jaeger,11,25,2026-12-27
+Fall 2026,HSAM,300,Quality Assessment for Health Care,1881,1,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,N Igboeli,11,25,2026-12-27
+Fall 2026,HSAM,302,Health Care Management II,1882,1,Lecture,Mon Wed : 9:30 AM-10:30 AM,3.0,N Igboeli,13,25,2026-12-27
+Fall 2026,HSAM,304,Population Community Health,1883,555,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,M Azadi,6,25,2026-12-27
+Fall 2026,HSAM,308,Ethics in Healthcare,1884,1,Lecture,Tue : 5:00 PM-7:30 PM,3.0,M Hardy,13,25,2026-12-27
+Fall 2026,HSAM,310,Professional Development,1887,1,Lecture,Thu : 5:00 PM-7:30 PM,3.0,L Blackmon,10,25,2026-12-27
+Fall 2026,HSAM,312,Health Services Research Approval Required,2777,555,Lecture,To Be Announced,3.0,M Uzukwu,3,2,2026-12-27
+Fall 2026,HSAM,314,Healthcare Financial Management Approval Required,1888,555,Lecture,To Be Announced,3.0,M Uzukwu,1,1,2026-12-27
+Fall 2026,HSAM,400,Healthcare Operations Management,1890,1,Lecture,Mon Wed : 1:00 PM-2:20 PM,3.0,M Uzukwu,6,25,2026-12-27
+Fall 2026,HSAM,402,Long Term Care Administration,1891,555,Lecture,Mon Wed : 3:00 PM-4:20 PM,3.0,M Azadi,10,25,2026-12-27
+Fall 2026,HSAM,490,Health Services Administration Internship,1894,1,Field Studies,Fri : 2:00 PM-4:30 PM,7.0,M Uzukwu,10,25,2026-12-27
+Fall 2026,HURD,601,Human Resource Dev,1293,191,Discussion,Tue : 5:00 PM-10:00 PM,3.0,M Jackson,5,25,2026-12-27
+Fall 2026,HURD,690,Fund Of Adult Learning,1294,191,Lecture,Mon : 5:00 PM-10:00 PM,3.0,A Ayodeji-Ogundiran,3,25,2026-12-27
+Fall 2026,HURD,732,Org Beh Mod & Sm Grp Dyn,1300,192,Lecture,Thu : 5:00 PM-10:00 PM,3.0,M Jackson,3,25,2026-12-27
+Fall 2026,HURD,736,HRD Practicum I,1295,191,Lecture,Wed : 5:00 PM-10:00 PM,3.0,M Jackson,2,25,2026-12-27
+Fall 2026,HURD,748,Leadership Development,1302,192,Lecture,Wed : 5:00 PM-10:00 PM,3.0,A Ayodeji-Ogundiran,6,25,2026-12-27
+Fall 2026,HURD,764,Train Process & Practice,1296,191,Lecture,Wed : 5:00 PM-10:00 PM,3.0,A Ayodeji-Ogundiran,6,25,2026-12-27
+Fall 2026,HURD,765,Training II,1303,192,Lecture,Thu : 5:00 PM-10:00 PM,3.0,A Ayodeji-Ogundiran,5,25,2026-12-27
+Fall 2026,HURD,774,Strategic Planning,1297,191,Lecture,To Be Announced,3.0,J Treadwell,5,25,2026-12-27
+Fall 2026,HURD,783,Fundamentals of Project Management,1298,191,Lecture,Mon : 5:00 PM-10:00 PM,3.0,N Zebere,5,25,2026-12-27
+Fall 2026,HURD,785,Leading Projects: The Human Resource Development Side of Project,1304,192,Lecture,Mon : 5:00 PM-10:00 PM,3.0,C Session,4,25,2026-12-27
+Fall 2026,HURD,787,Strategic Viewpoints on Project Management,1305,192,Lecture,Wed : 5:00 PM-10:00 PM,3.0,C Session,7,25,2026-12-27
+Fall 2026,HURD,789,Advanced Project Management in HRD,1306,191,Lecture,Wed : 5:00 PM-10:00 PM,3.0,N Zebere,5,25,2026-12-27
+Fall 2026,HURD,791,Project Planning & Control Concepts,2612,191,Lecture,Fri : 5:00 PM-10:00 PM,3.0,N Zebere,5,25,2026-12-27
+Fall 2026,HURD,799,Comp Exam-Hurd,2681,191,Examination,Sat : 8:30 AM-1:00 PM,0.0,A Ayodeji-Ogundiran,2,25,2026-12-27
+Fall 2026,HURD,806,Research And Rept Writ,1299,191,Lecture/Lab,Tue : 5:00 PM-10:00 PM,3.0,W Edmonds,2,25,2026-12-27
+Fall 2026,HURD,880,Integ Sem Adv Iss In HRD,2613,192,Lecture,Tue : 5:00 PM-10:00 PM,3.0,M Jackson,2,25,2026-12-27
+Fall 2026,IDIS,215,Nutrition In Health & Disease,1066,555,Lecture,To Be Announced,3.0,B Archie,25,25,2026-12-27
+Fall 2026,IDIS,215,Nutrition In Health & Disease,1067,556,Lecture,To Be Announced,3.0,B Archie,25,25,2026-12-27
+Fall 2026,IDIS,215,Nutrition In Health & Disease,1068,557,Lecture,To Be Announced,3.0,R Collington,25,25,2026-12-27
+Fall 2026,IDIS,215,Nutrition In Health & Disease,1069,558,Lecture,To Be Announced,3.0,R Collington,22,25,2026-12-27
+Fall 2026,IDIS,240,Medical Terminology,1070,555,Lecture,To Be Announced,3.0,G Natal,23,25,2026-12-27
+Fall 2026,IDIS,240,Medical Terminology,1071,556,Lecture,To Be Announced,3.0,R Collington,24,25,2026-12-27
+Fall 2026,IDIS,240,Medical Terminology,1072,557,Lecture,To Be Announced,3.0,G Natal,23,25,2026-12-27
+Fall 2026,IDIS,240,Medical Terminology,1076,558,Lecture,To Be Announced,3.0,C Obizoba,24,25,2026-12-27
+Fall 2026,IDIS,460,Transcult Hlth+Wellness,1074,555,Lecture,To Be Announced,3.0,G Natal,15,25,2026-12-27
+Fall 2026,IDIS,460,Transcult Hlth+Wellness,1075,556,Lecture,To Be Announced,3.0,B Archie,13,20,2026-12-27
+Fall 2026,INSS,400,Introduction to Information Systems,1632,400,Lecture,To Be Announced,3.0,A Mangle,4,25,2026-12-27
+Fall 2026,INSS,400,Introduction to Information Systems,1631,555,Lecture,To Be Announced,3.0,A Mangle,1,25,2026-12-27
+Fall 2026,INSS,405,Intro To Object-Oriented Programming,1634,191,Lecture,Mon : 5:00 PM-7:30 PM,3.0,S Srinivasan,1,25,2026-12-27
+Fall 2026,INSS,515,Principles and Practices of Information Systems Development,1640,191,Lecture,Wed : 5:00 PM-7:30 PM,3.0,D Anyiwo,10,25,2026-12-27
+Fall 2026,INSS,515,Principles and Practices of Information Systems Development,2605,400,Lecture,To Be Announced,3.0,D Anyiwo,16,25,2026-12-27
+Fall 2026,INSS,530,Information Systems In Organizations,1641,555,Lecture,To Be Announced,3.0,A Zenebe,20,30,2026-12-27
+Fall 2026,INSS,538,Data Communication Systems Network,2629,400,Lecture,To Be Announced,3.0,S Srinivasan,11,25,2026-12-27
+Fall 2026,INSS,538,Data Communication Systems Network,2628,555,Lecture,To Be Announced,3.0,S Srinivasan,4,25,2026-12-27
+Fall 2026,INSS,550,Data Management,1649,191,Lecture,Tue : 5:00 PM-7:30 PM,3.0,H Alabsi,14,25,2026-12-27
+Fall 2026,INSS,550,Data Management,2606,400,Lecture,To Be Announced,3.0,H Alabsi,14,25,2026-12-27
+Fall 2026,INSS,558,Health Informatics,2750,400,Lecture,To Be Announced,3.0,V Boateng,3,25,2026-12-27
+Fall 2026,INSS,558,Health Informatics,2749,555,Lecture,To Be Announced,3.0,V Boateng,2,25,2026-12-27
+Fall 2026,INSS,635,Information Systems Security,2621,400,Lecture,To Be Announced,3.0,A Mangle,9,25,2026-12-27
+Fall 2026,INSS,635,Information Systems Security,2620,557,Lecture,Mon : 5:00 PM-7:30 PM,3.0,A Mangle,3,25,2026-12-27
+Fall 2026,INSS,662,Decision Support & Intel Systs,2619,400,Lecture,To Be Announced,3.0,R Obeidat,7,25,2026-12-27
+Fall 2026,INSS,662,Decision Support & Intel Systs,1655,557,Lecture,Wed : 5:00 PM-7:30 PM,3.0,R Obeidat,3,25,2026-12-27
+Fall 2026,INSS,675,Information Systems Project Management,2607,400,Lecture,To Be Announced,3.0,M Sullivan,16,25,2026-12-27
+Fall 2026,INSS,675,Information Systems Project Management,1653,557,Lecture,Thu : 5:00 PM-7:30 PM,3.0,M Sullivan,13,25,2026-12-27
+Fall 2026,INSS,780,Information Systems Practicum,1664,400,Lecture,To Be Announced,3.0,A Zenebe,6,25,2026-12-27
+Fall 2026,INSS,780,Information Systems Practicum,1656,557,Lecture,Tue : 5:00 PM-7:30 PM,3.0,A Zenebe,4,25,2026-12-27
+Fall 2026,INSS,788,Information Systems Practicum II,1660,400,Lecture,To Be Announced,3.0,D Anyiwo,3,25,2026-12-27
+Fall 2026,INSS,788,Information Systems Practicum II,1659,557,Lecture,Mon : 5:00 PM-7:30 PM,3.0,D Anyiwo,5,25,2026-12-27
+Fall 2026,JAPN,101,Introduction to Japanese Language & Culture I,2286,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,E Stronach,15,25,2026-12-27
+Fall 2026,JAPN,102,Introduction to Japanese Language & Culture II,2287,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,E Stronach,9,25,2026-12-27
+Fall 2026,MATH,90,Preparation for College Mathematics Approval Required,1503,171,Lecture/Lab,Tue Thu : -; Mon Wed : 8:00 AM-9:20 AM,3.0,C Blessy,23,30,2026-12-27
+Fall 2026,MATH,90,Preparation for College Mathematics Approval Required,1504,174,Lecture/Lab,Tue Thu : -; Mon Wed : 9:30 AM-10:50 AM,3.0,J Tolson,25,30,2026-12-27
+Fall 2026,MATH,90,Preparation for College Mathematics,2475,555,Lecture/Lab,Mon Tue Wed Thu Fri : -,3.0,V Mosley,20,25,2026-12-27
+Fall 2026,MATH,90,Preparation for College Mathematics,2753,556,Lecture/Lab,To Be Announced,3.0,S Constantin,18,25,2026-12-27
+Fall 2026,MATH,90,Preparation for College Mathematics,2832,557,Lecture/Lab,Mon Tue Wed Thu : -,3.0,C Blessy,30,27,2026-12-27
+Fall 2026,MATH,90,Preparation for College Mathematics Approval Required,1506,1710,Lecture/Lab,Tue Thu : -; Mon Wed : 12:30 PM-1:50 PM,3.0,C Cooper Langley,30,30,2026-12-27
+Fall 2026,MATH,90,Preparation for College Mathematics Approval Required,1512,1712,Lecture/Lab,Tue Thu : -; Mon Wed : 12:30 PM-1:50 PM,3.0,C Blessy,30,30,2026-12-27
+Fall 2026,MATH,90,Preparation for College Mathematics Approval Required,1507,1713,Lecture/Lab,Tue Thu : -; Mon Wed : 2:00 PM-3:20 PM,3.0,C Cooper Langley,32,30,2026-12-27
+Fall 2026,MATH,90,Preparation for College Mathematics Approval Required,1519,1714,Lecture/Lab,Tue Thu : -; Mon Wed : 2:00 PM-3:20 PM,3.0,C Burge,28,30,2026-12-27
+Fall 2026,MATH,90,Preparation for College Mathematics Approval Required,1513,1715,Lecture/Lab,Tue Thu : -; Mon Wed : 1:50 PM-3:10 PM,3.0,E Klimova,31,30,2026-12-27
+Fall 2026,MATH,90,Preparation for College Mathematics Approval Required,1508,1716,Lecture/Lab,Tue Thu : -; Mon Wed : 3:30 PM-4:50 PM,3.0,C Blessy,28,30,2026-12-27
+Fall 2026,MATH,90,Preparation for College Mathematics Approval Required,1520,1717,Lecture/Lab,Tue Thu : -; Mon Wed : 3:30 PM-4:50 PM,3.0,O Udeme,25,30,2026-12-27
+Fall 2026,MATH,90,Preparation for College Mathematics Approval Required,1521,1719,Lecture/Lab,Tue Thu : 8:00 AM-9:20 AM; Mon Wed : -,3.0,C Scott,31,30,2026-12-27
+Fall 2026,MATH,90,Preparation for College Mathematics Approval Required,1522,1722,Lecture/Lab,Tue Thu : 9:30 AM-10:50 AM; Mon Wed : -,3.0,C Scott,28,30,2026-12-27
+Fall 2026,MATH,90,Preparation for College Mathematics Approval Required,1535,1723,Lecture/Lab,Tue Thu : 9:30 AM-10:50 AM; Mon Wed : -,3.0,V Mosley,25,30,2026-12-27
+Fall 2026,MATH,90,Preparation for College Mathematics Approval Required,1528,1724,Lecture/Lab,Tue Thu : 9:30 AM-10:50 AM; Mon Wed : -,3.0,J Tolson,28,30,2026-12-27
+Fall 2026,MATH,90,Preparation for College Mathematics Approval Required,1523,1725,Lecture/Lab,Tue Thu : 11:00 AM-12:20 PM; Mon Wed : -,3.0,S Jackson,30,30,2026-12-27
+Fall 2026,MATH,90,Preparation for College Mathematics Approval Required,1524,1728,Lecture/Lab,Tue Thu : 12:30 PM-1:50 PM; Mon Wed : -,3.0,S Jackson,32,35,2026-12-27
+Fall 2026,MATH,90,Preparation for College Mathematics Approval Required,1526,1734,Lecture/Lab,Tue Thu : 3:30 PM-4:50 PM; Mon Wed : -,3.0,O Udeme,26,30,2026-12-27
+Fall 2026,MATH,90,Preparation for College Mathematics Approval Required,1539,1735,Lecture/Lab,Tue Thu : 3:30 PM-4:50 PM; Mon Wed : -,3.0,V Mosley,30,30,2026-12-27
+Fall 2026,MATH,90,Preparation for College Mathematics Approval Required,1532,1736,Lecture/Lab,Tue Thu : 3:30 PM-4:50 PM; Mon Wed : -,3.0,J Tolson,27,30,2026-12-27
+Fall 2026,MATH,90,Preparation for College Mathematics,1533,1737,Lecture/Lab,Tue Thu : 5:00 PM-7:40 PM,3.0,O Udeme,33,35,2026-12-27
+Fall 2026,MATH,90,Preparation for College Mathematics,2618,1738,Lecture/Lab,Mon Wed : 5:00 PM-7:40 PM,3.0,M Pagharion,29,35,2026-12-27
+Fall 2026,MATH,90,Preparation for College Mathematics,2707,1739,Lecture/Lab,Tue Thu : 3:30 PM-4:50 PM; Mon Wed : -,3.0,A Cann,25,30,2026-12-27
+Fall 2026,MATH,90,Preparation for College Mathematics,2708,1740,Lecture/Lab,Mon Wed : 5:00 PM-7:40 PM,3.0,R Wright,21,30,2026-12-27
+Fall 2026,MATH,90,Preparation for College Mathematics,2718,1741,Lecture/Lab,Tue Thu : -; Mon Wed : 11:00 AM-12:20 PM,3.0,A Cann,33,25,2026-12-27
+Fall 2026,MATH,90,Preparation for College Mathematics,2721,1742,Lecture/Lab,Tue Thu : 5:00 PM-7:40 PM,3.0,B Harsanje,22,35,2026-12-27
+Fall 2026,MATH,125,College Algebra,2387,1,Lecture/Lab,Mon Wed : 8:00 AM-9:20 AM,3.0,C Burge,24,27,2026-12-27
+Fall 2026,MATH,125,College Algebra,2388,2,Lecture/Lab,Tue Thu : 9:30 AM-10:50 AM,3.0,C Burge,26,29,2026-12-27
+Fall 2026,MATH,125,College Algebra,2390,3,Lecture/Lab,Mon Wed : 11:00 AM-12:20 PM,3.0,C Burge,23,28,2026-12-27
+Fall 2026,MATH,125,College Algebra,2608,101,Lecture/Lab,Tue Thu : 5:00 PM-6:20 PM,3.0,M Etefa,11,25,2026-12-27
+Fall 2026,MATH,125,College Algebra,2389,102,Lecture/Lab,Wed : 5:00 PM-7:40 PM,3.0,M Mbodj,17,19,2026-12-27
+Fall 2026,MATH,125,College Algebra,1568,188,Lecture/Lab,Tue Thu : -; Mon Wed : 11:00 AM-12:20 PM,3.0,G Ukwuani,19,25,2026-12-27
+Fall 2026,MATH,125,College Algebra Approval Required,2592,200,Lecture/Lab,To Be Announced,3.0,B Harsanje,11,11,2026-12-27
+Fall 2026,MATH,125,College Algebra,2425,555,Lecture/Lab,To Be Announced,3.0,A Djaouga,19,25,2026-12-27
+Fall 2026,MATH,125,College Algebra,2536,556,Lecture/Lab,To Be Announced,3.0,A Djaouga,20,25,2026-12-27
+Fall 2026,MATH,125,College Algebra Approval Required,2655,557,Lecture/Lab,Mon Tue Wed Thu Fri : 7:30 AM-8:30 AM,3.0,K Mazhindu,16,16,2026-12-27
+Fall 2026,MATH,125,College Algebra Approval Required,2644,558,Lecture/Lab,Mon Tue Wed Thu Fri : 8:30 AM-9:30 AM,3.0,K Mazhindu,17,17,2026-12-27
+Fall 2026,MATH,125,College Algebra Approval Required,2654,559,Lecture/Lab,Mon Tue Wed Thu Fri : 9:30 AM-10:30 AM,3.0,K Mazhindu,0,0,2026-12-27
+Fall 2026,MATH,125,College Algebra,1570,1814,Lecture/Lab,Tue Thu : -; Mon Wed : 2:00 PM-3:20 PM,3.0,C Burge,22,25,2026-12-27
+Fall 2026,MATH,125,College Algebra,1571,1817,Lecture/Lab,Tue Thu : -; Mon Wed : 3:30 PM-4:50 PM,3.0,R Wright,18,25,2026-12-27
+Fall 2026,MATH,125,College Algebra,1573,1823,Lecture/Lab,Tue Thu : 9:30 AM-10:50 AM; Mon Wed : -,3.0,J Tolson,18,27,2026-12-27
+Fall 2026,MATH,125,College Algebra,1578,1837,Lecture/Lab,Tue Thu : 5:00 PM-7:40 PM,3.0,M Pagharion,13,25,2026-12-27
+Fall 2026,MATH,125,College Algebra,2624,1838,Lecture/Lab,Mon Wed : 5:00 PM-7:40 PM,3.0,R Wright,15,25,2026-12-27
+Fall 2026,MATH,125,College Algebra,2797,1840,Lecture/Lab,Tue Thu : 9:30 AM-10:50 AM; Tue Thu : 9:30 AM-10:50 AM; Mon Wed : -,3.0,V Mosley,22,27,2026-12-27
+Fall 2026,MATH,127,Introduction to Mathematical Ideas,2391,1,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,J Tolson,18,30,2026-12-27
+Fall 2026,MATH,127,Introduction to Mathematical Ideas,2480,2,Lecture,Mon Wed : 2:00 PM-3:20 PM,3.0,D Perkins,29,30,2026-12-27
+Fall 2026,MATH,127,Introduction to Mathematical Ideas Approval Required,1554,186,Lecture,Tue Thu : -; Mon Wed : 9:30 AM-10:50 AM,3.0,G Ukwuani,17,25,2026-12-27
+Fall 2026,MATH,127,Introduction to Mathematical Ideas,2437,555,Lecture,To Be Announced,3.0,K Cofield,23,25,2026-12-27
+Fall 2026,MATH,127,Introduction to Mathematical Ideas,2532,556,Lecture,To Be Announced,3.0,K Cofield,14,25,2026-12-27
+Fall 2026,MATH,127,Introduction to Mathematical Ideas,1557,1815,Lecture,Tue Thu : -; Mon Wed : 1:50 PM-3:10 PM,3.0,E Klimova,19,25,2026-12-27
+Fall 2026,MATH,127,Introduction to Mathematical Ideas,1564,1836,Lecture,Tue Thu : 3:30 PM-4:50 PM; Mon Wed : -,3.0,D Perkins,35,35,2026-12-27
+Fall 2026,MATH,128,Elementary Geometry,2090,1,Lecture,Mon Wed : 2:00 PM-3:20 PM,3.0,O Udeme,17,25,2026-12-27
+Fall 2026,MATH,129,Math For Elem Sch Teach,2091,101,Lecture,Mon Wed : 5:00 PM-6:40 PM,4.0,O Udeme,8,25,2026-12-27
+Fall 2026,MATH,141,Precalculus I,2092,1,Lecture,Mon Wed : 11:00 AM-12:20 PM,3.0,K Preston,19,25,2026-12-27
+Fall 2026,MATH,141,Precalculus I,2093,2,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,M Etefa,23,28,2026-12-27
+Fall 2026,MATH,141,Precalculus I,2094,3,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,M Etefa,20,25,2026-12-27
+Fall 2026,MATH,141,Precalculus I,2609,4,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,C Liu,20,25,2026-12-27
+Fall 2026,MATH,141,Precalculus I,2711,5,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,K Preston,22,25,2026-12-27
+Fall 2026,MATH,141,Precalculus I,2392,171,Lecture,To Be Announced,3.0,B Harsanje,18,25,2026-12-27
+Fall 2026,MATH,141,Precalculus I,1540,181,Lecture,Tue Thu : -; Mon Wed : 8:00 AM-9:20 AM,3.0,G Ukwuani,17,25,2026-12-27
+Fall 2026,MATH,141,Precalculus I,1542,187,Lecture,Tue Thu : -; Mon Wed : 11:00 AM-12:20 PM,3.0,A Cann,18,25,2026-12-27
+Fall 2026,MATH,141,Precalculus I,2473,555,Lecture,To Be Announced,3.0,E Klimova,28,28,2026-12-27
+Fall 2026,MATH,141,Precalculus I,2537,556,Lecture,To Be Announced,3.0,E Klimova,27,25,2026-12-27
+Fall 2026,MATH,141,Precalculus I Approval Required,2656,557,Lecture,Mon Tue Wed Thu Fri : 7:30 AM-8:30 AM,3.0,N Boumghar,2,2,2026-12-27
+Fall 2026,MATH,141,Precalculus I Approval Required,2645,558,Lecture,Mon Tue Wed Thu Fri : 8:30 AM-9:30 AM,3.0,N Boumghar,20,19,2026-12-27
+Fall 2026,MATH,141,Precalculus I Approval Required,2657,559,Lecture,Mon Tue Wed Thu Fri : 9:30 AM-10:30 AM,3.0,N Boumghar,11,11,2026-12-27
+Fall 2026,MATH,141,Precalculus I,1543,1810,Lecture,Tue Thu : -; Mon Wed : 12:30 PM-1:50 PM,3.0,C Cooper Langley,25,27,2026-12-27
+Fall 2026,MATH,141,Precalculus I,1544,1813,Lecture,Tue Thu : -; Mon Wed : 2:00 PM-3:20 PM,3.0,C Cooper Langley,23,29,2026-12-27
+Fall 2026,MATH,141,Precalculus I,1545,1816,Lecture,Tue Thu : -; Mon Wed : 3:30 PM-4:50 PM,3.0,O Udeme,28,29,2026-12-27
+Fall 2026,MATH,141,Precalculus I,1546,1819,Lecture,Tue Thu : 8:00 AM-9:20 AM; Mon Wed : -,3.0,C Scott,26,30,2026-12-27
+Fall 2026,MATH,141,Precalculus I,1547,1822,Lecture,Tue Thu : 9:30 AM-10:50 AM; Mon Wed : -,3.0,C Scott,25,30,2026-12-27
+Fall 2026,MATH,141,Precalculus I,1548,1825,Lecture,Tue Thu : 11:00 AM-12:20 PM; Mon Wed : -,3.0,S Jackson,29,30,2026-12-27
+Fall 2026,MATH,141,Precalculus I,1549,1828,Lecture,Tue Thu : 12:30 PM-1:50 PM; Mon Wed : -,3.0,S Jackson,25,27,2026-12-27
+Fall 2026,MATH,141,Precalculus I,1551,1834,Lecture,Tue Thu : 3:30 PM-4:50 PM; Mon Wed : -,3.0,O Udeme,30,27,2026-12-27
+Fall 2026,MATH,141,Precalculus I,1552,1837,Lecture,Tue Thu : 5:00 PM-7:40 PM,3.0,O Udeme,30,30,2026-12-27
+Fall 2026,MATH,141,Precalculus I,2623,1838,Lecture,Mon Wed : 5:00 PM-7:40 PM,3.0,M Pagharion,22,27,2026-12-27
+Fall 2026,MATH,141,Precalculus I,2790,1839,Lecture,Tue Thu : -; Mon Wed : 12:30 PM-1:50 PM,3.0,D Perkins,28,27,2026-12-27
+Fall 2026,MATH,141,Precalculus I,2794,1840,Lecture,Tue Thu : -; Mon Wed : 2:00 PM-3:20 PM,3.0,K Preston,26,27,2026-12-27
+Fall 2026,MATH,141,Precalculus I,2798,1841,Lecture,Tue Thu : 3:30 PM-4:50 PM; Mon Wed : -,3.0,V Mosley,28,25,2026-12-27
+Fall 2026,MATH,142,Precalculus II,2095,1,Lecture,Mon Wed : 9:30 AM-10:50 AM,3.0,D Perkins,19,22,2026-12-27
+Fall 2026,MATH,142,Precalculus II,2393,181,Lecture,To Be Announced,3.0,B Harsanje,24,25,2026-12-27
+Fall 2026,MATH,142,Precalculus II,2679,555,Lecture,To Be Announced,3.0,C Liu,18,25,2026-12-27
+Fall 2026,MATH,155,Intro Probability & Statistics,2100,1,Lecture,Mon Wed : 12:30 PM-1:50 PM,3.0,K Preston,27,30,2026-12-27
+Fall 2026,MATH,155,Intro Probability & Statistics,2099,2,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,K Preston,25,30,2026-12-27
+Fall 2026,MATH,155,Intro Probability & Statistics,2098,101,Lecture,Wed : 4:50 PM-7:30 PM,3.0,A EdouKou,27,30,2026-12-27
+Fall 2026,MATH,155,Intro Probability & Statistics Approval Required,2765,200,Lecture,Mon Tue Wed Thu Fri : 7:30 AM-8:55 AM,3.0,T Padgett,15,25,2026-12-27
+Fall 2026,MATH,155,Intro Probability & Statistics,2436,555,Lecture,To Be Announced,3.0,S Constantin,29,30,2026-12-27
+Fall 2026,MATH,155,Intro Probability & Statistics,2538,556,Lecture,To Be Announced,3.0,S Constantin,32,32,2026-12-27
+Fall 2026,MATH,215,Elements Of Calculus,2102,1,Lecture,Mon Wed : 9:00 AM-10:40 AM,4.0,K Preston,16,25,2026-12-27
+Fall 2026,MATH,215,Elements Of Calculus,2103,2,Lecture,Tue Thu : 11:00 AM-12:40 PM,4.0,C Scott,19,25,2026-12-27
+Fall 2026,MATH,215,Elements Of Calculus,2539,556,Lecture,To Be Announced,4.0,C Scott,15,25,2026-12-27
+Fall 2026,MATH,225,Calculus I,2104,1,Lecture,Tue Thu : 9:00 AM-10:40 AM,4.0,D Perkins,20,24,2026-12-27
+Fall 2026,MATH,225,Calculus I,2105,2,Lecture,Mon Wed : 1:00 PM-2:40 PM,4.0,J Tolson,24,26,2026-12-27
+Fall 2026,MATH,225,Calculus I,2403,3,Lecture,Mon Wed : 3:10 PM-4:50 PM,4.0,E Klimova,22,24,2026-12-27
+Fall 2026,MATH,225,Calculus I,2540,555,Lecture,To Be Announced,4.0,E Klimova,26,25,2026-12-27
+Fall 2026,MATH,226,Calculus II,2107,1,Lecture,Mon Wed : 9:00 AM-10:40 AM,4.0,C Liu,21,25,2026-12-27
+Fall 2026,MATH,226,Calculus II,2600,555,Lecture,To Be Announced,4.0,M Mahdavi,20,25,2026-12-27
+Fall 2026,MATH,228,Linear Algebra,2658,1,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,S LaLonde,17,25,2026-12-27
+Fall 2026,MATH,228,Linear Algebra,2109,2,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,C Liu,18,20,2026-12-27
+Fall 2026,MATH,228,Linear Algebra,2601,555,Lecture,To Be Announced,3.0,C Liu,20,25,2026-12-27
+Fall 2026,MATH,232,Multivariable Calculus,2112,1,Lecture,Tue Thu : 11:40 AM-1:20 PM,4.0,M Mahdavi,3,25,2026-12-27
+Fall 2026,MATH,305,Prelude To Advanced Mathematics,2479,1,Lecture,Mon Wed : 12:30 PM-1:50 PM,3.0,M Etefa,2,25,2026-12-27
+Fall 2026,MATH,400,Partial Differential Eqs,2124,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,M Etefa,3,25,2026-12-27
+Fall 2026,MATH,414,Methods for Teaching Secondary School Math,2545,555,Lecture,To Be Announced,3.0,B Harsanje,4,25,2026-12-27
+Fall 2026,MATH,420,Abstract Algebra I,2129,1,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,S LaLonde,2,25,2026-12-27
+Fall 2026,MATH,430,Advanced Calculus I,2131,1,Lecture,Tue Thu : 3:30 PM-4:50 PM,3.0,S LaLonde,2,25,2026-12-27
+Fall 2026,MATH,460,Numerical Analysis I,2135,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,S LaLonde,2,25,2026-12-27
+Fall 2026,MATH,500,Intro To Applied Anal,2141,101,Lecture,Thu : 5:00 PM-7:30 PM,3.0,S LaLonde,0,25,2026-12-27
+Fall 2026,MATH,525,Ord Differential Equat,2147,101,Lecture,Thu : 5:00 PM-7:30 PM,3.0,M Mahdavi,1,25,2026-12-27
+Fall 2026,MATH,541,Numerical Analysis I,2328,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,S LaLonde,0,25,2026-12-27
+Fall 2026,MATH,630,Intro To Partial Diff Eq,2329,101,Lecture,Mon : 5:00 PM-7:40 PM,3.0,M Etefa,1,25,2026-12-27
+Fall 2026,MATH,799,Comp Exam,2752,1,Examination,To Be Announced,0.0,E Klimova,0,1,2026-12-27
+Fall 2026,MGMT,101,Introduction to Business,1114,2,Lecture,Mon Wed Fri : 8:00 AM-8:50 AM,3.0,O Oyeleye,29,30,2026-12-27
+Fall 2026,MGMT,101,Introduction to Business,1115,3,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,J Treadwell,30,35,2026-12-27
+Fall 2026,MGMT,101,Introduction to Business,1171,5,Lecture,To Be Announced; Tue Thu : 11:00 AM-12:20 PM; Tue Thu : 11:00 AM-12:20 PM,3.0,A Dicks,27,33,2026-12-27
+Fall 2026,MGMT,101,Introduction to Business,1190,7,Lecture,Mon Wed : 12:00 PM-2:50 PM,3.0,O Oyeleye,29,30,2026-12-27
+Fall 2026,MGMT,101,Introduction to Business Approval Required,1229,8,Lecture,To Be Announced,3.0,W Edmonds,1,1,2026-12-27
+Fall 2026,MGMT,101,Introduction to Business Approval Required,2687,555,Lecture,To Be Announced,3.0,D Ealy,34,38,2026-12-27
+Fall 2026,MGMT,241,Principles of Management,1191,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,J Treadwell,31,31,2026-12-27
+Fall 2026,MGMT,241,Principles of Management,1194,101,Lecture,Mon Wed Fri : 5:00 PM-5:50 PM,3.0,C Thomas,25,30,2026-12-27
+Fall 2026,MGMT,241,Principles of Management,1195,102,Lecture,Mon Wed : 8:00 AM-10:50 AM,3.0,O Oyeleye,33,32,2026-12-27
+Fall 2026,MGMT,241,Principles of Management,2546,200,Lecture,Mon Wed : 11:00 AM-11:50 AM,3.0,T Thomas,21,26,2026-12-27
+Fall 2026,MGMT,241,Principles of Management,1196,555,Lecture,To Be Announced,3.0,O Oyeleye,30,30,2026-12-27
+Fall 2026,MGMT,256,Professional Development & Ethics,1220,1,Lecture,Tue Thu : 5:00 PM-7:50 PM,3.0,A Dicks,30,30,2026-12-27
+Fall 2026,MGMT,256,Professional Development & Ethics Approval Required,1224,2,Lecture,Mon Wed : 12:00 PM-1:15 PM,3.0,D Brown,31,33,2026-12-27
+Fall 2026,MGMT,256,Professional Development & Ethics Approval Required,1225,555,Lecture,To Be Announced,3.0,D Craig,37,38,2026-12-27
+Fall 2026,MGMT,344,Organizational Behavior,1198,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,I Brown,28,30,2026-12-27
+Fall 2026,MGMT,344,Organizational Behavior,1211,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,M Bumpus,29,30,2026-12-27
+Fall 2026,MGMT,344,Organizational Behavior,1212,102,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,I Brown,24,30,2026-12-27
+Fall 2026,MGMT,344,Organizational Behavior,2688,555,Lecture,To Be Announced,3.0,R Knight,21,25,2026-12-27
+Fall 2026,MGMT,345,Prin Of Super & Leadshp,1213,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,R Lowery,22,25,2026-12-27
+Fall 2026,MGMT,347,Management Problems,1214,1,Lecture,Mon Wed Fri : 5:00 PM-5:50 PM,3.0,R Lowery,11,25,2026-12-27
+Fall 2026,MGMT,347,Management Problems,1215,2,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,R Lowery,25,25,2026-12-27
+Fall 2026,MGMT,352,International Business,1216,1,Lecture,Mon Wed Fri : 12:00 PM-1:00 PM,3.0,K Kapur,12,25,2026-12-27
+Fall 2026,MGMT,371,Labor Relations & Law,1273,555,Lecture,To Be Announced,3.0,C Oyegoke,24,25,2026-12-27
+Fall 2026,MGMT,440,Business Strategy & Policy Approval Required,1218,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,R Knight,24,31,2026-12-27
+Fall 2026,MGMT,440,Business Strategy & Policy Approval Required,1219,555,Lecture,To Be Announced,3.0,R Knight,34,35,2026-12-27
+Fall 2026,MGMT,441,Entrepreneurship & New Enterprises,1217,1,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,J Treadwell,7,25,2026-12-27
+Fall 2026,MGMT,442,Small Business Operations and Management,1230,101,Lecture,To Be Announced,3.0,M Bumpus,23,25,2026-12-27
+Fall 2026,MGMT,465,Managing the Venture Financing Process,1233,1,Lecture,Mon Wed Fri : 4:00 PM-4:50 PM,3.0,R Lowery,4,25,2026-12-27
+Fall 2026,MGMT,472,Conflict Mangement,1235,1,Lecture,To Be Announced,3.0,M Bumpus,28,30,2026-12-27
+Fall 2026,MGMT,480,Production And Oper Mgmt,1271,1,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,I Brown,21,25,2026-12-27
+Fall 2026,MGMT,480,Production And Oper Mgmt,2594,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,I Brown,13,25,2026-12-27
+Fall 2026,MGMT,480,Production And Oper Mgmt,1272,555,Lecture,To Be Announced,3.0,M Uzukwu,31,32,2026-12-27
+Fall 2026,MGMT,501,Managing Pub & Priv Org,2492,101,Lecture,Thu : 5:00 PM-7:30 PM,3.0,J Hyman,4,25,2026-12-27
+Fall 2026,MGMT,511,Organ Behavior,1276,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,J Hyman,15,25,2026-12-27
+Fall 2026,MGMT,541,Entrepreneurship,1287,191,Lecture,Wed : 5:00 PM-10:00 PM,3.0,A Reynolds,17,25,2026-12-27
+Fall 2026,MGMT,544,Org Theory And Behavior,1288,191,Lecture,Tue : 5:00 PM-10:00 PM,3.0,T Thomas,18,25,2026-12-27
+Fall 2026,MGMT,571,Human Resource Mgmt,1289,191,Lecture,To Be Announced,3.0,M Bumpus,14,25,2026-12-27
+Fall 2026,MGMT,584,Management Statistics,1290,191,Lecture,Wed : 7:30 PM-10:00 PM,3.0,Q Sun,8,25,2026-12-27
+Fall 2026,MGMT,585,Quant Meth/Decsis Making,1291,192,Lecture,Thu : 5:00 PM-10:00 PM,3.0,Q Sun,12,25,2026-12-27
+Fall 2026,MGMT,640,Bus Strategy Policy,1292,192,Lecture,Fri : 5:00 PM-10:00 PM,3.0,T Thomas,7,25,2026-12-27
+Fall 2026,MGMT,649,Seminar In Management,2414,1,Seminar,Fri : 5:00 PM-10:00 PM,3.0,A Dicks,10,25,2026-12-27
+Fall 2026,MGMT,677,Labor Mgmt Relations,2493,101,Lecture,Fri : 5:00 PM-7:30 PM,3.0,T Thomas,3,25,2026-12-27
+Fall 2026,MGMT,691,Spec Individualz Study,2811,192,Lecture,To Be Announced,3.0,I Brown,1,25,2026-12-27
+Fall 2026,MGMT,772,Human Resource Mgmt Sem,2494,101,Seminar,Tue Thu : 5:00 PM-7:30 PM,3.0,K Kapur,2,25,2026-12-27
+Fall 2026,MHCO,650,Theories and Applications in African-Centered Counseling,2178,191,Lecture,Thu : 4:55 PM-7:25 PM,3.0,O Williams,15,20,2026-12-27
+Fall 2026,MHCO,671,Foundations in Mental Health Counseling,2165,191,Lecture,Mon : 7:35 PM-10:05 PM,3.0,S Wiggins-Rose,16,20,2026-12-27
+Fall 2026,MHCO,671,Foundations in Mental Health Counseling,2651,192,Lecture,Mon : 4:55 PM-7:25 PM,3.0,L Stephens,12,20,2026-12-27
+Fall 2026,MHCO,700,Mental Health Prevention and Intervention,2170,191,Lecture,Wed : 7:35 PM-10:05 PM,3.0,M Mason,10,20,2026-12-27
+Fall 2026,MHCO,701,Trauma and Crisis Counseling,2168,191,Lecture,Tue : 4:55 PM-7:25 PM,3.0,K Mills,13,20,2026-12-27
+Fall 2026,MHCO,744,Psychodynamics of Psychopathology,2166,191,Lecture,Mon : 7:35 PM-10:05 PM,3.0,L Stephens,14,20,2026-12-27
+Fall 2026,MHCO,799,Comprehensive Exam in Mental Health Counseling,2434,555,Examination,Sat : 10:00 AM-2:00 PM,0.0,To Be Announced,3,25,2026-12-27
+Fall 2026,MHCO,801,Research,2722,191,,Wed : 7:35 PM-10:05 PM,,D Winkler,1,1,2026-12-27
+Fall 2026,MHCO,801,Research,2737,192,,Tue : 7:35 PM-10:05 PM,,B Williams-Grant,1,1,2026-12-27
+Fall 2026,MHCO,806,Internship II in Mental Health Counseling Approval Required,2169,191,Lecture,Tue : 4:55 PM-7:25 PM,3.0,J Johnson,8,12,2026-12-27
+Fall 2026,MHCO,833,Advance Techniques in Psychotherapy,2167,191,Lecture,Mon : 4:55 PM-7:25 PM,3.0,S Wiggins-Rose,19,20,2026-12-27
+Fall 2026,MHCO,836,Practicum in Mental Health Counseling Approval Required,2179,191,Lecture,Thu : 4:55 PM-7:25 PM,3.0,K Hall,8,12,2026-12-27
+Fall 2026,MHCO,858,Internship in Mental Health Counseling Approval Required,2174,191,Lecture,Wed : 7:35 PM-10:05 PM,3.0,D Winkler,6,12,2026-12-27
+Fall 2026,MISC,101,Leadership & Develop I,2440,1,Lecture,Tue : 8:00 AM-9:00 AM,1.0,C Furlough,34,37,2026-12-27
+Fall 2026,MISC,102,Leadership & Develop II,2441,1,Lecture,To Be Announced,1.0,C Furlough,3,36,2026-12-27
+Fall 2026,MISC,105,Leadership Lab I,2447,1,Lecture,Fri : 6:00 AM-8:30 AM,1.0,C Furlough,14,25,2026-12-27
+Fall 2026,MISC,201,Leadership & Develop III,2446,1,Lecture,Tue Thu : 9:00 AM-10:20 AM,2.0,A Michel,24,36,2026-12-27
+Fall 2026,MISC,201,Leadership & Develop III,2556,555,Lecture,To Be Announced,2.0,A Michel,3,3,2026-12-27
+Fall 2026,MISC,205,Leadership Lab II,2448,1,Laboratory,Fri : 6:00 AM-12:00 PM,1.0,A Michel,18,25,2026-12-27
+Fall 2026,MISC,301,Leadership & Mgmt I,2449,1,Lecture,Tue Thu : 9:00 AM-10:20 AM,3.0,C Furlough,27,28,2026-12-27
+Fall 2026,MISC,305,Leadership Lab III,2450,1,Laboratory,Fri : 6:00 AM-12:00 PM,1.0,C Furlough,17,28,2026-12-27
+Fall 2026,MISC,401,Leadership & Mgmt III,2451,1,Lecture,Tue Thu : 9:20 AM-11:00 AM,3.0,R Dominique,17,28,2026-12-27
+Fall 2026,MISC,401,Leadership & Mgmt III,2503,555,Lecture,To Be Announced,3.0,R Dominique,3,3,2026-12-27
+Fall 2026,MISC,405,Leadership Lab IV,2452,1,Laboratory,Fri : 6:00 AM-12:00 PM,1.0,R Dominique,11,25,2026-12-27
+Fall 2026,MKTG,231,Principles Of Marketing,2554,1,Lecture,Tue Thu : 9:30 AM-11:00 AM,3.0,G Acikdilli,26,30,2026-12-27
+Fall 2026,MKTG,231,Principles Of Marketing,1221,101,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,G Acikdilli,28,30,2026-12-27
+Fall 2026,MKTG,231,Principles Of Marketing Approval Required,1228,103,Lecture,To Be Announced,3.0,W Edmonds,1,1,2026-12-27
+Fall 2026,MKTG,231,Principles Of Marketing,1223,104,Lecture,Mon Wed : 12:00 PM-2:50 PM,3.0,E Carter,29,30,2026-12-27
+Fall 2026,MKTG,231,Principles Of Marketing,2560,105,Lecture,Mon Wed Fri : 11:00 AM-12:30 PM,3.0,A Mishra,30,30,2026-12-27
+Fall 2026,MKTG,231,Principles Of Marketing Approval Required,1227,200,Lecture,To Be Announced,3.0,D Craig,12,25,2026-12-27
+Fall 2026,MKTG,330,Consumer Behavior,1232,1,Lecture,To Be Announced,3.0,G Acikdilli,24,25,2026-12-27
+Fall 2026,MKTG,335,Retailing,2553,555,Lecture,To Be Announced,3.0,A Mishra,24,25,2026-12-27
+Fall 2026,MKTG,337,Advertising,1238,101,Lecture,Tue Thu : 5:00 PM-6:15 PM,3.0,Y Caldwell,20,25,2026-12-27
+Fall 2026,MKTG,375,Marketing Analytics,2555,101,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,A Mishra,6,25,2026-12-27
+Fall 2026,MKTG,420,Social Media Marketing,1239,101,Lecture,To Be Announced,3.0,D Craig,28,30,2026-12-27
+Fall 2026,MKTG,430,Marketing Research,2775,201,Lecture,To Be Announced,3.0,E Carter,8,25,2026-12-27
+Fall 2026,MKTG,430,Marketing Research,1240,555,Lecture,To Be Announced,3.0,E Carter,27,31,2026-12-27
+Fall 2026,MKTG,438,Marketing Strategy,1922,555,Lecture,To Be Announced,3.0,E Carter,10,25,2026-12-27
+Fall 2026,MKTG,538,Marketing Management,2383,101,Lecture,Thu : 5:00 PM-10:00 PM,3.0,G Acikdilli,18,25,2026-12-27
+Fall 2026,MUSA,103,Jazz Ensemble,1328,101,Laboratory,Mon : 7:00 PM-9:30 PM,1.0,A Parker,6,25,2026-12-27
+Fall 2026,MUSA,105,University Choir,1330,101,Laboratory,Mon Wed : 5:00 PM-6:20 PM,1.0,B Felder,7,60,2026-12-27
+Fall 2026,MUSA,105,University Choir,2822,181,Laboratory,To Be Announced,1.0,B Felder,1,1,2026-12-27
+Fall 2026,MUSA,107,Concert Band,1331,101,Laboratory,To Be Announced,1.0,"B Bennett, M Simmons",13,80,2026-12-27
+Fall 2026,MUSA,109,Seminar,1334,1,Laboratory,Fri : 12:00 PM-1:00 PM,0.0,W Smith,22,25,2026-12-27
+Fall 2026,MUSA,109,Seminar,1743,2,Laboratory,Fri : 12:00 PM-1:00 PM,0.0,"M Holmes, W Smith",2,25,2026-12-27
+Fall 2026,MUSA,110,Seminar,1737,1,Laboratory,Fri : 12:00 PM-1:00 PM,0.0,B Felder,2,25,2026-12-27
+Fall 2026,MUSA,115,Applied Percussion,1600,101,Studio,To Be Announced,1.0,D Johns,5,25,2026-12-27
+Fall 2026,MUSA,119,Marching Band,1335,101,Laboratory,To Be Announced,1.0,B Bennett,33,50,2026-12-27
+Fall 2026,MUSA,125,Applied Voice,1744,555,Studio,To Be Announced,1.0,R Long,7,10,2026-12-27
+Fall 2026,MUSA,135,Percussion Ensemble,1603,555,Laboratory,To Be Announced,1.0,D Johns,2,25,2026-12-27
+Fall 2026,MUSA,145,Gospel Choir,1604,101,Studio,Wed : 5:00 PM-6:20 PM; Mon : 7:00 PM-8:20 PM,1.0,B Felder,2,50,2026-12-27
+Fall 2026,MUSA,153,Applied Trumpet,2709,1,Studio,To Be Announced,1.0,M Simmons,2,5,2026-12-27
+Fall 2026,MUSA,155,Applied Saxophone,1605,555,Studio,To Be Announced,1.0,J Ghent-Jackson,3,25,2026-12-27
+Fall 2026,MUSA,163,Applied Trombone,1607,555,Studio,To Be Announced,1.0,B Bennett,4,25,2026-12-27
+Fall 2026,MUSA,171,Applied Flute,1608,555,Studio,To Be Announced,1.0,"C Mitchell, II",1,25,2026-12-27
+Fall 2026,MUSA,173,Applied Tuba,1923,555,Studio,To Be Announced,1.0,B Bennett,2,25,2026-12-27
+Fall 2026,MUSA,177,Applied French-Horn,2732,101,Studio,To Be Announced,1.0,M Simmons,1,5,2026-12-27
+Fall 2026,MUSA,196,Voice Class,1745,101,Laboratory,Mon : 1:00 PM-1:50 PM,2.0,R Long,3,10,2026-12-27
+Fall 2026,MUSA,203,Jazz Ensemble,1610,555,Laboratory,To Be Announced,1.0,A Parker,5,25,2026-12-27
+Fall 2026,MUSA,205,University Choir,1613,101,Laboratory,Mon Wed : 5:00 PM-6:20 PM,1.0,B Felder,1,25,2026-12-27
+Fall 2026,MUSA,207,Concert Band,1614,101,Laboratory,To Be Announced,1.0,"B Bennett, M Simmons",3,25,2026-12-27
+Fall 2026,MUSA,209,Seminar,1615,1,Laboratory,Fri : 12:00 PM-1:00 PM,0.0,W Smith,3,25,2026-12-27
+Fall 2026,MUSA,209,Seminar,1746,2,Laboratory,Fri : 12:00 PM-1:00 PM,0.0,B Felder,2,10,2026-12-27
+Fall 2026,MUSA,210,Seminar,1616,1,Laboratory,Fri : 12:00 PM-1:00 PM,0.0,W Smith,2,25,2026-12-27
+Fall 2026,MUSA,216,Applied Percussion,1618,555,Studio,To Be Announced,1.0,D Johns,1,25,2026-12-27
+Fall 2026,MUSA,219,Marching Band,1619,101,Laboratory,To Be Announced,1.0,"B Bennett, M Simmons",21,80,2026-12-27
+Fall 2026,MUSA,235,Percussion Ensemble,1621,555,Laboratory,To Be Announced,1.0,D Johns,2,25,2026-12-27
+Fall 2026,MUSA,245,Gospel Choir,1624,101,Laboratory,Wed : 5:00 PM-6:20 PM; Mon : 7:00 PM-8:20 PM,1.0,B Felder,0,50,2026-12-27
+Fall 2026,MUSA,253,Applied Trumpet,2710,1,Studio,To Be Announced,0.0,M Simmons,1,5,2026-12-27
+Fall 2026,MUSA,273,Applied Tuba,2755,555,Studio,To Be Announced,1.0,B Bennett,1,25,2026-12-27
+Fall 2026,MUSA,292,Class Piano 1,2000,555,Lecture/Lab,Tue : 6:00 PM-7:20 PM,2.0,X Xia,9,11,2026-12-27
+Fall 2026,MUSA,293,Class Piano 1,2001,555,Lecture/Lab,Wed Fri : 6:00 PM-7:20 PM,2.0,X Xia,4,11,2026-12-27
+Fall 2026,MUSA,301,Applied Piano,2740,555,Studio,To Be Announced,1.0,X Xia,2,11,2026-12-27
+Fall 2026,MUSA,303,Jazz Ensemble,2006,555,Laboratory,Mon : 7:00 PM-9:30 PM,1.0,A Parker,1,25,2026-12-27
+Fall 2026,MUSA,305,University Choir,2009,101,Laboratory,Mon Wed : 5:00 PM-6:20 PM,1.0,B Felder,1,25,2026-12-27
+Fall 2026,MUSA,307,Concert Band,2012,101,Laboratory,To Be Announced,1.0,"B Bennett, M Simmons",4,25,2026-12-27
+Fall 2026,MUSA,309,Seminar,2013,1,Laboratory,Fri : 12:00 PM-1:00 PM,0.0,B Felder,9,25,2026-12-27
+Fall 2026,MUSA,319,Marching Band,2017,101,Laboratory,To Be Announced,1.0,"B Bennett, M Simmons",9,25,2026-12-27
+Fall 2026,MUSA,325,Applied Voice,2018,1,Studio,To Be Announced,1.0,R Long,2,25,2026-12-27
+Fall 2026,MUSA,363,Applied Trombone,2022,555,Studio,To Be Announced,1.0,B Bennett,1,25,2026-12-27
+Fall 2026,MUSA,371,Applied Flute,2214,555,Studio,To Be Announced,1.0,"C Mitchell, II",2,25,2026-12-27
+Fall 2026,MUSA,401,Applied Piano Approval Required,2846,181,Studio,To Be Announced,1.0,B Felder,1,1,2026-12-27
+Fall 2026,MUSA,403,Jazz Ensemble,2305,555,Laboratory,To Be Announced,1.0,A Parker,5,25,2026-12-27
+Fall 2026,MUSA,405,University Choir,2306,101,Laboratory,Mon Wed : 5:00 PM-6:20 PM,1.0,B Felder,2,25,2026-12-27
+Fall 2026,MUSA,409,Seminar,2308,1,Seminar,Fri : 12:00 PM-1:00 PM,0.0,B Felder,5,25,2026-12-27
+Fall 2026,MUSA,409,Seminar Approval Required,2845,181,Seminar,To Be Announced,0.0,B Felder,1,1,2026-12-27
+Fall 2026,MUSA,411,Recital,2314,555,Laboratory,To Be Announced,0.0,W Smith,6,10,2026-12-27
+Fall 2026,MUSA,419,Marchng Band,2318,101,Laboratory,To Be Announced,1.0,"B Bennett, M Simmons",10,25,2026-12-27
+Fall 2026,MUSA,425,Applied Voice,2319,555,Studio,To Be Announced,1.0,B Johnson,4,25,2026-12-27
+Fall 2026,MUSA,445,Gospel Choir,2322,101,Studio,Wed : 5:00 PM-6:20 PM; Mon : 7:00 PM-8:20 PM,1.0,B Felder,2,50,2026-12-27
+Fall 2026,MUSA,453,Appliet Trumpet,2719,1,Studio,To Be Announced,1.0,M Simmons,1,5,2026-12-27
+Fall 2026,MUSA,455,Applied Saxophone,2321,555,Studio,To Be Announced,1.0,J Ghent-Jackson,1,25,2026-12-27
+Fall 2026,MUSA,463,Applied Trombone,2323,555,Studio,To Be Announced,1.0,B Bennett,1,25,2026-12-27
+Fall 2026,MUSC,101,Fundamentals of Music,1712,555,Lecture/Lab,Fri : 9:00 AM-9:50 AM; Mon Wed : 9:00 AM-9:50 AM,3.0,"M Holmes, B Johnson",18,18,2026-12-27
+Fall 2026,MUSC,110,Introduction to Electronic Music,1768,1,Lecture/Lab,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,W Cannon,18,18,2026-12-27
+Fall 2026,MUSC,110,Introduction to Electronic Music Approval Required,1774,2,Lecture/Lab,Tue Thu : 9:30 AM-11:20 AM,3.0,S Prather,16,19,2026-12-27
+Fall 2026,MUSC,110,Introduction to Electronic Music Approval Required,2823,181,Lecture/Lab,To Be Announced,3.0,S Prather,1,1,2026-12-27
+Fall 2026,MUSC,111,Keyboard Technology I (Lab/Lecture),2023,1,Lecture/Lab,Tue Thu : 12:00 PM-1:50 PM,2.0,S Prather,14,12,2026-12-27
+Fall 2026,MUSC,145,Music History to 1810,1714,555,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,B Johnson,17,18,2026-12-27
+Fall 2026,MUSC,155,Basic Music Theory,2565,1,Laboratory,Tue Thu : 9:00 AM-10:50 AM,3.0,M Simmons,15,17,2026-12-27
+Fall 2026,MUSC,212,Computer Notations (Lab/Lecture),1716,1,Laboratory,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,W Cannon,4,17,2026-12-27
+Fall 2026,MUSC,255,Advanced Music Theory,2566,101,Laboratory,Tue Thu : 1:00 PM-2:50 PM,3.0,M Simmons,4,25,2026-12-27
+Fall 2026,MUSC,302,Introduction To Music,1719,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,B Bennett,15,18,2026-12-27
+Fall 2026,MUSC,302,Introduction To Music,2821,181,Lecture,To Be Announced,3.0,B Felder,2,2,2026-12-27
+Fall 2026,MUSC,302,Introduction To Music,1720,555,Lecture,Mon Wed : 2:00 PM-3:20 PM,3.0,B Felder,26,31,2026-12-27
+Fall 2026,MUSC,311,Electronic Composition and Arranging I (Lab/Lecture),1721,101,Lecture/Lab,Mon Wed : 5:00 PM-6:50 PM,3.0,W Smith,12,18,2026-12-27
+Fall 2026,MUSC,312,Electronic Composition and Arranging II Approval Required,2758,181,Lecture/Lab,To Be Announced,3.0,W Smith,1,1,2026-12-27
+Fall 2026,MUSC,345,Black American Music Approval Required,2793,181,Lecture,To Be Announced,3.0,B Felder,1,1,2026-12-27
+Fall 2026,MUSC,345,Black American Music,2442,555,Lecture,Mon Wed : 4:00 PM-5:15 PM,3.0,B Felder,30,35,2026-12-27
+Fall 2026,MUSC,408,Business of Music,1722,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,W Smith,10,18,2026-12-27
+Fall 2026,MUSC,409,Black Contemporary Music,1725,101,Studio,Mon Wed : 3:00 PM-4:15 PM,3.0,W Smith,19,19,2026-12-27
+Fall 2026,MUSC,410,Multimedia Recording and Production I (Lab/Lecture),1726,101,Lecture/Lab,Mon Wed : 1:00 PM-2:50 PM,2.0,W Cannon,14,18,2026-12-27
+Fall 2026,MUSC,499,Independent Study,1729,101,Lecture,To Be Announced,3.0,B Felder,1,10,2026-12-27
+Fall 2026,MUSC,499,Independent Study,1727,555,Lecture,To Be Announced,3.0,W Smith,9,25,2026-12-27
+Fall 2026,NURS,202,Professional Nursing Perspectives,1077,1,Lecture,Mon : 9:00 AM-10:30 AM,2.0,"J Payne-Borden, S Wilks",19,36,2026-12-27
+Fall 2026,NURS,202,Professional Nursing Perspectives,1078,2,Lecture,Mon : 11:30 AM-1:00 PM,2.0,S Wilks,18,36,2026-12-27
+Fall 2026,NURS,202,Professional Nursing Perspectives,1079,3,Lecture,Mon : 2:00 PM-4:30 PM,2.0,"J Payne-Borden, S Wilks",19,36,2026-12-27
+Fall 2026,NURS,205,Health Assessment,1080,1,Lecture,Tue : 8:00 AM-9:30 AM; Tue : 9:30 AM-11:00 AM,3.0,"D Barkley, S Farrell, P Sutton",19,24,2026-12-27
+Fall 2026,NURS,205,Health Assessment,1081,2,Lecture,Tue : 8:00 AM-9:30 AM; Tue : 9:30 AM-11:00 AM,3.0,"D Barkley, P Sutton",18,24,2026-12-27
+Fall 2026,NURS,205,Health Assessment,1082,3,Lecture,Tue : 11:00 AM-12:30 PM; Tue : 12:30 PM-2:00 PM,3.0,"D Barkley, S Farrell, P Sutton",19,24,2026-12-27
+Fall 2026,NURS,206,Foundations of Nursing Practice (Lecture),1085,1,Lecture,Mon : 12:30 PM-3:00 PM,3.0,C Obizoba,22,36,2026-12-27
+Fall 2026,NURS,206,Foundations of Nursing Practice (Lecture),1086,2,Lecture,Mon : 3:00 PM-5:30 PM; Mon : 3:00 PM-5:30 PM,3.0,P Sutton,21,36,2026-12-27
+Fall 2026,NURS,206,Foundations of Nursing Practice (Lecture),1087,3,Lecture,Mon : 9:00 AM-11:30 AM,3.0,C Obizoba,21,36,2026-12-27
+Fall 2026,NURS,207,Foundations of Nursing Practice (Clinical),1088,1,Laboratory,Wed : 7:00 AM-3:30 PM,2.0,"C Chike, L Clemente, J Jackson",0,6,2026-12-27
+Fall 2026,NURS,207,Foundations of Nursing Practice (Clinical),1089,2,Laboratory,Wed : 7:00 AM-3:30 PM,2.0,J Jackson,6,6,2026-12-27
+Fall 2026,NURS,207,Foundations of Nursing Practice (Clinical),1090,3,Laboratory,Wed : 7:00 AM-3:30 PM,2.0,M Njoku,5,6,2026-12-27
+Fall 2026,NURS,207,Foundations of Nursing Practice (Clinical),1091,4,Laboratory,Wed : 7:00 AM-3:30 PM,2.0,I Okonkwo,6,6,2026-12-27
+Fall 2026,NURS,207,Foundations of Nursing Practice (Clinical),1092,5,Laboratory,Wed : 7:00 AM-3:30 PM,2.0,O Alabi,6,6,2026-12-27
+Fall 2026,NURS,207,Foundations of Nursing Practice (Clinical),1093,6,Laboratory,Thu : 7:00 AM-3:30 PM,2.0,J Jackson,6,6,2026-12-27
+Fall 2026,NURS,207,Foundations of Nursing Practice (Clinical),1096,9,Laboratory,Thu : 7:00 AM-3:30 PM,2.0,M Fadojutimi,6,6,2026-12-27
+Fall 2026,NURS,207,Foundations of Nursing Practice (Clinical),1098,11,Laboratory,Fri : 7:00 AM-3:30 PM,2.0,D Watson-Haye,6,6,2026-12-27
+Fall 2026,NURS,207,Foundations of Nursing Practice (Clinical),1099,12,Laboratory,Fri : 7:00 AM-3:30 PM,2.0,"M Fadojutimi, C Obizoba",6,6,2026-12-27
+Fall 2026,NURS,207,Foundations of Nursing Practice (Clinical),1100,13,Laboratory,Fri : 7:00 AM-3:30 PM,2.0,L Clemente,6,6,2026-12-27
+Fall 2026,NURS,207,Foundations of Nursing Practice (Clinical),1101,14,Laboratory,Fri : 7:00 AM-3:30 PM,2.0,O Alabi,5,6,2026-12-27
+Fall 2026,NURS,207,Foundations of Nursing Practice (Clinical),1102,15,Laboratory,Fri : 7:00 AM-3:30 PM,2.0,T Williams,6,6,2026-12-27
+Fall 2026,NURS,320,Cultural Diversity and Special Populations,1103,555,Lecture,To Be Announced,3.0,J Williams,19,20,2026-12-27
+Fall 2026,NURS,320,Cultural Diversity and Special Populations,1104,556,Lecture,To Be Announced,3.0,"T Rigsby-Robinson, S Wilks, J Williams",17,28,2026-12-27
+Fall 2026,NURS,320,Cultural Diversity and Special Populations,2747,557,Lecture,To Be Announced,3.0,"T Rigsby-Robinson, S Wilks",23,20,2026-12-27
+Fall 2026,NURS,346,Patho-pharmacology I,1105,1,Lecture,Tue : 11:30 AM-2:00 PM,3.0,"K McCormick, J Payne-Borden",35,50,2026-12-27
+Fall 2026,NURS,346,Patho-pharmacology I,1106,2,Lecture,Tue : 11:30 AM-2:00 PM,3.0,"K McCormick, J Payne-Borden",37,50,2026-12-27
+Fall 2026,NURS,346,Patho-pharmacology I,2695,5,Lecture,Tue : 8:00 AM-10:30 AM,3.0,"K McCormick, J Payne-Borden",45,50,2026-12-27
+Fall 2026,NURS,347,Patho-pharmacology II,1109,1,Lecture,Wed : 8:30 AM-11:00 AM,3.0,P Sutton,21,36,2026-12-27
+Fall 2026,NURS,348,Adult Practice,1111,1,Lecture,Tue : 8:30 AM-11:00 AM,3.0,T Rigsby-Robinson,27,36,2026-12-27
+Fall 2026,NURS,348,Adult Practice,1112,2,Lecture,Tue : 11:30 AM-2:00 PM,3.0,T Rigsby-Robinson,26,36,2026-12-27
+Fall 2026,NURS,349,Adult Practice Clinical,1150,1,Clinical,Thu : 7:00 AM-3:30 PM,2.0,D Aikins,6,6,2026-12-27
+Fall 2026,NURS,349,Adult Practice Clinical,1151,2,Clinical,Fri : 3:00 PM-11:30 PM,2.0,I Ndukwe,6,6,2026-12-27
+Fall 2026,NURS,349,Adult Practice Clinical,1152,3,Clinical,Thu : 7:00 AM-3:30 PM,2.0,S Taylor-Alfred,6,6,2026-12-27
+Fall 2026,NURS,349,Adult Practice Clinical,1153,4,Clinical,Sat : 7:00 AM-9:30 AM,2.0,A Brame,6,6,2026-12-27
+Fall 2026,NURS,349,Adult Practice Clinical,1155,6,Clinical,Thu : 3:00 PM-11:30 PM,2.0,"M Davis, K Joseph",6,6,2026-12-27
+Fall 2026,NURS,349,Adult Practice Clinical,1156,7,Clinical,Mon : 7:00 AM-3:30 PM,2.0,K Leonard,5,6,2026-12-27
+Fall 2026,NURS,349,Adult Practice Clinical,1158,9,Clinical,Fri : 7:00 AM-3:30 PM,2.0,K Reid-Young,6,6,2026-12-27
+Fall 2026,NURS,349,Adult Practice Clinical,1159,10,Clinical,Fri : 7:00 AM-3:30 PM,2.0,J Dunn,6,6,2026-12-27
+Fall 2026,NURS,349,Adult Practice Clinical,1160,11,Clinical,Sat : 7:00 AM-9:30 AM,2.0,"T Rigsby-Robinson, K Wormack",6,6,2026-12-27
+Fall 2026,NURS,380,Maternal-Newborn and Women's Health Nursing Maternal-Newborn and Women¿s Health Nursing,1161,1,Lecture,Wed : 11:30 AM-2:00 PM,3.0,M Davis,21,23,2026-12-27
+Fall 2026,NURS,381,Maternal-Newb0rn & Women's Health Clincal,1163,1,Clinical,Tue : 7:00 AM-3:30 PM,2.0,"M Davis, T Francois",6,6,2026-12-27
+Fall 2026,NURS,381,Maternal-Newb0rn & Women's Health Clincal,1164,2,Clinical,Sat : 7:00 AM-3:30 PM,2.0,"M Davis, T Shabazz",6,6,2026-12-27
+Fall 2026,NURS,381,Maternal-Newb0rn & Women's Health Clincal,1165,3,Clinical,Sat : 7:00 AM-3:30 PM,2.0,"E Darby-Littlejohn, M Davis",5,5,2026-12-27
+Fall 2026,NURS,381,Maternal-Newb0rn & Women's Health Clincal,2453,4,Clinical,Sun : 7:00 AM-3:30 PM,2.0,"M Azadi, M Davis",4,6,2026-12-27
+Fall 2026,NURS,385,Psychiatric Mental Health Nursing,1166,1,Lecture,Wed : 2:30 PM-5:00 PM,3.0,J Payne-Borden,21,36,2026-12-27
+Fall 2026,NURS,386,Psychiatric Mental Health Nursing,1167,1,Clinical,Sat : 7:00 AM-3:30 PM,2.0,"J Basava, J Payne-Borden",6,6,2026-12-27
+Fall 2026,NURS,386,Psychiatric Mental Health Nursing,1168,2,Clinical,Thu : 7:00 AM-3:30 PM,2.0,"E Nnadozie, J Payne-Borden",6,6,2026-12-27
+Fall 2026,NURS,386,Psychiatric Mental Health Nursing,1169,3,Clinical,Fri : 7:00 AM-3:30 PM,2.0,"E Nnadozie, J Payne-Borden",5,5,2026-12-27
+Fall 2026,NURS,386,Psychiatric Mental Health Nursing,1170,4,Clinical,Sat : 7:00 AM-3:30 PM,2.0,"N Baptiste-Delerme, J Payne-Borden",4,5,2026-12-27
+Fall 2026,NURS,390,Intro To Nsg Research,1172,555,Lecture,To Be Announced,3.0,C Obizoba,28,29,2026-12-27
+Fall 2026,NURS,406,Nursing Pract: Comm.,1174,1,Lecture,Thu : 11:00 AM-1:30 PM,3.0,K McCormick,28,36,2026-12-27
+Fall 2026,NURS,409,Clinical Concepts in Community Health,1176,1,Clinical,Tue : 7:00 AM-3:30 PM,2.0,"O Linzer, K McCormick",5,6,2026-12-27
+Fall 2026,NURS,409,Clinical Concepts in Community Health,1177,2,Clinical,Wed : 7:00 AM-3:30 PM,2.0,"W Mason, K McCormick",5,6,2026-12-27
+Fall 2026,NURS,409,Clinical Concepts in Community Health,1178,3,Clinical,Mon : 7:00 AM-3:30 PM,2.0,"O Linzer, K McCormick",5,6,2026-12-27
+Fall 2026,NURS,409,Clinical Concepts in Community Health,2456,4,Clinical,Tue : 7:00 AM-3:30 PM,2.0,"K McCormick, D Williams",4,5,2026-12-27
+Fall 2026,NURS,409,Clinical Concepts in Community Health,2457,5,Clinical,Wed : 7:00 AM-3:30 PM,2.0,K McCormick,5,5,2026-12-27
+Fall 2026,NURS,409,Clinical Concepts in Community Health,2458,6,Clinical,Mon : 7:00 AM-3:30 PM,2.0,"A George, K McCormick",4,5,2026-12-27
+Fall 2026,NURS,410,Care of Complex Clients,1179,1,Lecture,Mon : 9:00 AM-11:30 AM,3.0,E Toussaint,18,36,2026-12-27
+Fall 2026,NURS,411,Care of Complex Clients Clinical,2464,1,Clinical,Thu : 7:00 AM-3:30 PM,2.0,A McLean,4,5,2026-12-27
+Fall 2026,NURS,411,Care of Complex Clients Clinical,1180,2,Clinical,Fri : 7:00 AM-3:30 PM,2.0,"M Davis, J Onuoha",5,5,2026-12-27
+Fall 2026,NURS,411,Care of Complex Clients Clinical,1181,3,Clinical,Fri : 7:00 AM-3:30 PM,2.0,J Basava,5,5,2026-12-27
+Fall 2026,NURS,411,Care of Complex Clients Clinical,2465,4,Clinical,Wed : 7:00 AM-3:30 PM,2.0,M Ejikemeh,4,5,2026-12-27
+Fall 2026,NURS,415,Nursing Care of the Child and Family Nursing Care of the Child and Adolescent Client,1182,1,Lecture,Thu : 8:00 AM-10:30 AM,3.0,M Davis,28,36,2026-12-27
+Fall 2026,NURS,416,Nursing Care of the Child and Family Clinical,1184,1,Clinical,Mon : 7:00 AM-3:30 PM,2.0,"O Balogun, M Davis",5,5,2026-12-27
+Fall 2026,NURS,416,Nursing Care of the Child and Family Clinical,1185,2,Clinical,Tue : 7:00 AM-3:30 PM,2.0,"A Brooks, M Davis",5,5,2026-12-27
+Fall 2026,NURS,416,Nursing Care of the Child and Family Clinical,1186,3,Clinical,Wed : 7:00 AM-3:30 PM,2.0,"A Brooks, M Davis",5,5,2026-12-27
+Fall 2026,NURS,416,Nursing Care of the Child and Family Clinical,2459,4,Clinical,Mon : 7:00 AM-3:30 PM,2.0,"M Davis, R Lancaster",4,5,2026-12-27
+Fall 2026,NURS,416,Nursing Care of the Child and Family Clinical,2460,5,Clinical,Tue : 7:00 AM-3:30 PM,2.0,"M Davis, S Faison",5,5,2026-12-27
+Fall 2026,NURS,416,Nursing Care of the Child and Family Clinical,2461,6,Clinical,Wed : 7:00 AM-3:30 PM,2.0,"O Balogun, M Davis",4,5,2026-12-27
+Fall 2026,NURS,425,Transition into Professional Nursing Practice,1187,1,Lecture,Mon : 1:00 PM-3:30 PM,3.0,B Archie,18,36,2026-12-27
+Fall 2026,NURS,426,Transition into Professional Nursing Practice,1188,1,Clinical,Fri : 7:00 AM-3:30 PM,2.0,"D Cochran, N Oparaoji",4,7,2026-12-27
+Fall 2026,NURS,426,Transition into Professional Nursing Practice,1189,2,Clinical,Sat : 7:00 AM-3:30 PM,2.0,"D Cochran, N Oparaoji",5,7,2026-12-27
+Fall 2026,NURS,426,Transition into Professional Nursing Practice,2462,3,Clinical,Sat : 7:00 AM-3:30 PM,2.0,"D Cochran, N Oparaoji",5,7,2026-12-27
+Fall 2026,NURS,426,Transition into Professional Nursing Practice,2463,4,Clinical,Sat : 7:00 AM-3:30 PM,2.0,"D Cochran, N Oparaoji",4,5,2026-12-27
+Fall 2026,NURS,499,Nursing Capstone,1193,555,Lecture,Tue : 9:00 AM-11:00 AM,2.0,S Wilks,18,21,2026-12-27
+Fall 2026,NURS,502,Conceptual and Theoretical Foundations of Advanced Practice Nursing,1197,556,Lecture,Tue : 6:00 PM-9:30 PM,4.0,"L Burrell-Gates, J Williams",1,10,2026-12-27
+Fall 2026,NURS,607,Advanced Health Assmt.,1200,556,Lecture/Lab,Mon : 5:00 PM-10:00 PM,4.0,"M Davis, M Wanna, J Williams",3,10,2026-12-27
+Fall 2026,NURS,610,Adv Pathophysiology,1202,555,Lecture,To Be Announced,3.0,"S Camphor, J Williams",2,10,2026-12-27
+Fall 2026,NURS,621,Specialty in Advanced Practice Nursing,1204,555,Lecture,To Be Announced,3.0,M Davis,1,10,2026-12-27
+Fall 2026,NURS,714,Primary Care II: Women's Hlth. Obst and Ped Clients,1206,555,Lecture,Wed : 6:00 PM-9:30 PM,5.0,J Williams,9,10,2026-12-27
+Fall 2026,NURS,715,Practicum,1208,555,Practicum,Sun : 8:00 AM-4:00 PM,3.0,J Williams,9,10,2026-12-27
+Fall 2026,NURS,799,Comp Exam-Nurs,1209,555,Examination,Sat : 8:00 AM-10:30 AM,0.0,"J Williams, A Woody",5,10,2026-12-27
+Fall 2026,NURS,808,Teaching Nursing Online,2689,1,Lecture,To Be Announced,3.0,S Farrell,2,25,2026-12-27
+Fall 2026,NURS,810,Historical and Philosophical Influences on Nursing Education and Nursing Practice,2690,1,Lecture,Wed : 6:00 PM-9:00 PM,3.0,S Farrell,9,25,2026-12-27
+Fall 2026,NURS,811,Theory and Research for Evidence-Based Practice,2691,1,Lecture,Thu : 6:00 PM-9:00 PM,3.0,L Burrell-Gates,7,25,2026-12-27
+Fall 2026,NURS,815,Advanced Statistics for Nurse Educators,2692,1,Lecture,Tue : 6:00 PM-9:00 PM,3.0,A Woody,8,25,2026-12-27
+Fall 2026,ORGC,502,Comm Theory & Research,1967,191,Lecture,Mon : 5:00 PM-10:30 PM,3.0,A Krishnasamy,19,25,2026-12-27
+Fall 2026,ORGC,504,Organizational Communica,1990,191,Lecture,Tue : 5:00 PM-7:30 PM,3.0,U Onuzulike,15,25,2026-12-27
+Fall 2026,ORGC,538,Research Writing and Meta-Analysis,1966,191,Lecture,Wed : 5:00 PM-7:30 PM,3.0,J Cubbage,10,25,2026-12-27
+Fall 2026,ORGC,607,Leadership & Change Communication,2347,191,Lecture,Tue : 5:00 PM-10:30 PM,3.0,C Nwokeafor,6,10,2026-12-27
+Fall 2026,ORGC,607,Leadership & Change Communication,2667,192,Lecture,Mon : 5:00 PM-7:30 PM,3.0,C Nwokeafor,4,10,2026-12-27
+Fall 2026,ORGC,608,International Communication Development,2348,191,Lecture,Wed : 5:00 PM-7:30 PM,3.0,C Nwokeafor,3,10,2026-12-27
+Fall 2026,ORGC,612,Special Topics on Organizational Communication Approval Required,1968,555,Lecture,Thu : 7:30 PM-10:00 PM,3.0,A Krishnasamy,2,10,2026-12-27
+Fall 2026,ORGC,627,Mediation Conflict,2115,555,Lecture,Mon : 5:00 PM-10:30 PM,3.0,B Verzinski,10,10,2026-12-27
+Fall 2026,ORGC,634,Pub Relations Managmnt,1960,555,Lecture,Wed : 5:00 PM-7:30 PM,3.0,D Ellis,9,10,2026-12-27
+Fall 2026,ORGC,634,Pub Relations Managmnt Approval Required,2727,556,Lecture,To Be Announced,3.0,D Ellis,1,1,2026-12-27
+Fall 2026,ORGC,640,Postmodern Approaches to Organizational Communications,1969,191,Lecture,Thu : 5:00 PM-10:30 PM,3.0,A Krishnasamy,7,10,2026-12-27
+Fall 2026,ORGC,645,Communication Ethics,2597,191,Lecture,To Be Announced,3.0,U Onuzulike,6,10,2026-12-27
+Fall 2026,ORGC,739,Qualitative Research Design,1965,191,Lecture,Mon : 5:00 PM-7:30 PM,3.0,J Cubbage,4,10,2026-12-27
+Fall 2026,ORGC,799,Comp Exam-Orgc,2598,191,Examination,To Be Announced,0.0,U Onuzulike,2,10,2026-12-27
+Fall 2026,ORGC,810,Practicum in Organizational Culture Approval Required,2585,191,Practicum,To Be Announced,3.0,B Verzinski,0,1,2026-12-27
+Fall 2026,PHED,190,Elementary Activities,2633,101,Lecture,Fri : 5:00 PM-6:00 PM,1.0,A Kaya,24,25,2026-12-27
+Fall 2026,PHIL,101,Intro To Philosophy,1688,1,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,R Birt,26,25,2026-12-27
+Fall 2026,PHIL,101,Intro To Philosophy,1689,2,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,J Shook,24,25,2026-12-27
+Fall 2026,PHIL,101,Intro To Philosophy,1690,3,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,W Allen,23,25,2026-12-27
+Fall 2026,PHIL,101,Intro To Philosophy,1691,4,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,W Allen,20,25,2026-12-27
+Fall 2026,PHIL,101,Intro To Philosophy,1692,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,W Allen,23,25,2026-12-27
+Fall 2026,PHIL,101,Intro To Philosophy,1693,575,Lecture,Tue : 5:00 PM-7:30 PM,3.0,J Shook,26,25,2026-12-27
+Fall 2026,PHIL,103,Intro Princ Of Reasoning,1704,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,R Birt,29,30,2026-12-27
+Fall 2026,PHIL,103,Intro Princ Of Reasoning,1705,2,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,W Allen,29,30,2026-12-27
+Fall 2026,PHIL,103,Intro Princ Of Reasoning,1707,4,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,R Birt,28,30,2026-12-27
+Fall 2026,PHIL,103,Intro Princ Of Reasoning,1709,102,Lecture,Tue : 5:00 PM-7:30 PM,3.0,R Birt,27,30,2026-12-27
+Fall 2026,PHIL,103,Intro Princ Of Reasoning,1710,555,Lecture,To Be Announced,3.0,B Arah,36,30,2026-12-27
+Fall 2026,PHIL,208,Introduction to the New Testament,1734,555,Lecture,To Be Announced,3.0,K Kwakye- Nuako,30,30,2026-12-27
+Fall 2026,PHIL,209,Phil & Theory Afro-Amer Approval Required,2742,200,Lecture,Fri : 5:00 PM-7:30 PM,3.0,B Arah,32,25,2026-12-27
+Fall 2026,PHIL,305,Ethics And Public Policy,1735,555,Lecture,To Be Announced,3.0,J Shook,24,20,2026-12-27
+Fall 2026,PHIS,361,Public Health Information Systems Analysis & Design,1625,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,H Alabsi,21,25,2026-12-27
+Fall 2026,PHIS,367,Fundamentals of Public and Population Dava Privacy and Security,2602,101,Lecture/Lab,Mon : 5:00 PM-7:30 PM,3.0,A Mangle,7,25,2026-12-27
+Fall 2026,PHIS,410,Public Health & Clinical Classifications systems,1627,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,S Srinivasan,13,25,2026-12-27
+Fall 2026,PHIS,475,Public Health Informatics Project Management,1629,555,Lecture/Lab,To Be Announced,3.0,To Be Announced,9,25,2026-12-27
+Fall 2026,PHIS,556,Public Health Informatics,2702,400,Lecture/Lab,To Be Announced,3.0,V Boateng,3,25,2026-12-27
+Fall 2026,PHIS,660,"Security, Privacy, Ethical and Legal Aspects in Public Health Informatics",2739,400,Lecture,To Be Announced,3.0,A Mangle,1,25,2026-12-27
+Fall 2026,PHIT,285,Intro to Public Health Informatics and Technology,2757,555,Lecture,To Be Announced,3.0,J Akwarandu,7,25,2026-12-27
+Fall 2026,PHIT,320,Public Health Predictive Analytics,1623,1,Lecture,Fri : -; Mon Wed : 12:00 PM-12:50 PM,3.0,R Obeidat,13,25,2026-12-27
+Fall 2026,PHIT,480,Big Data and Analytics Public Health,2439,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,A Zenebe,16,25,2026-12-27
+Fall 2026,PHIT,485,Special Topics in PHIT,2438,555,Lecture,To Be Announced,3.0,S Srinivasan,14,25,2026-12-27
+Fall 2026,PHSC,100,Physical Science,1580,555,Lecture/Lab,To Be Announced,4.0,S Sertsu,62,65,2026-12-27
+Fall 2026,PHSC,101,Earth Science I,1587,1,Lecture/Lab,To Be Announced; Mon Wed : 10:00 AM-11:15 AM,4.0,S Sertsu,24,25,2026-12-27
+Fall 2026,PHSC,101,Earth Science I,1581,555,Lecture/Lab,To Be Announced,4.0,S Sertsu,67,65,2026-12-27
+Fall 2026,PHSS,200,Intro to Human Disease,2127,555,Lecture,Mon Wed Fri : 6:00 PM-6:50 PM,3.0,J Akwarandu,23,25,2026-12-27
+Fall 2026,PHSS,300,Health Equity and Social Justice,2132,555,Lecture,Mon Wed Fri : 4:00 PM-4:50 PM,3.0,J Akwarandu,22,25,2026-12-27
+Fall 2026,PHSS,304,Fundamentals of Epidemiology,2138,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,E Akinfiresoye,9,25,2026-12-27
+Fall 2026,PHSS,350,Public Health Perspectives,2139,1,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,E Akinfiresoye,5,25,2026-12-27
+Fall 2026,PHSS,406,Public Health Research,2584,700,Lecture,To Be Announced,3.0,J Akwarandu,14,25,2026-12-27
+Fall 2026,PHSS,420,Public Health Strategic Planning,2140,101,Lecture,Tue : 5:30 PM-8:00 PM,3.0,B Lane,13,25,2026-12-27
+Fall 2026,PHSS,450,Special Topics in Public and Population Health,2145,555,Lecture,Fri : 9:00 AM-11:30 AM,3.0,E Akinfiresoye,12,25,2026-12-27
+Fall 2026,PHSS,490,Internship,2149,1,Field Studies,To Be Announced,4.0,J Akwarandu,14,25,2026-12-27
+Fall 2026,PHYS,251,Principles Of Physics I,1595,1,Lecture,Wed : 2:20 PM-4:00 PM; Mon : 2:20 PM-4:50 PM,4.0,D Hailu,27,25,2026-12-27
+Fall 2026,PHYS,251,Principles Of Physics I,1596,2,Lecture,Fri : 3:30 PM-5:20 PM; Wed : 3:30 PM-6:00 PM,4.0,P Ezekwenna,13,25,2026-12-27
+Fall 2026,PHYS,252,Prin Physics II,1599,101,Lecture,Fri : 2:20 PM-4:50 PM; Wed : 4:40 PM-6:20 PM,4.0,D Hailu,20,27,2026-12-27
+Fall 2026,PHYS,271,General Physics I,1601,1,Lecture,Thu : 11:30 AM-2:00 PM; Wed : 11:30 AM-2:00 PM,4.0,P Ezekwenna,10,25,2026-12-27
+Fall 2026,PHYS,272,General Physics II,1602,1,Lecture,Thu : 9:00 AM-10:50 AM; Tue : 9:00 AM-11:30 AM,4.0,D Hailu,6,25,2026-12-27
+Fall 2026,PPEC,491,"Capstone II: Seminar in Philosophy, Politics, and Economics: Internship or Thesis Approval Required",1736,555,Lecture,To Be Announced,3.0,W Allen,3,25,2026-12-27
+Fall 2026,PSYC,101,General Psychology,1022,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,D Ford,27,30,2026-12-27
+Fall 2026,PSYC,101,General Psychology,1023,2,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,D Ford,27,30,2026-12-27
+Fall 2026,PSYC,101,General Psychology,1024,3,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,D Ford,24,30,2026-12-27
+Fall 2026,PSYC,101,General Psychology,1025,4,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,G Wright,24,30,2026-12-27
+Fall 2026,PSYC,101,General Psychology,1026,5,Lecture,Tue Thu : 8:00 AM-9:20 AM,3.0,M McGee,25,30,2026-12-27
+Fall 2026,PSYC,101,General Psychology,1027,6,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,M Duchene-Kelly,23,30,2026-12-27
+Fall 2026,PSYC,101,General Psychology,2729,7,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,M McGee,28,30,2026-12-27
+Fall 2026,PSYC,101,General Psychology,1028,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,K Johnson-Styles,25,30,2026-12-27
+Fall 2026,PSYC,101,General Psychology Approval Required,1029,555,Lecture,To Be Announced,3.0,S Stout,25,25,2026-12-27
+Fall 2026,PSYC,200,Introduction to Psychopathology,1920,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,A Lynch,27,30,2026-12-27
+Fall 2026,PSYC,200,Introduction to Psychopathology,1030,180,Lecture,Tue Thu : 9:00 AM-11:50 AM,3.0,V Cooke,28,25,2026-12-27
+Fall 2026,PSYC,200,Introduction to Psychopathology Approval Required,1031,555,Lecture,To Be Announced,3.0,V Cooke,21,20,2026-12-27
+Fall 2026,PSYC,202,Learning and Memory,1032,1,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,J Burt,30,30,2026-12-27
+Fall 2026,PSYC,202,Learning and Memory Approval Required,1033,555,Lecture,To Be Announced,3.0,J Burt,24,25,2026-12-27
+Fall 2026,PSYC,204,Statistics I Approval Required,1034,101,Lecture,Tue : 5:30 PM-8:00 PM,3.0,F Ilori,29,30,2026-12-27
+Fall 2026,PSYC,204,Statistics I,1035,180,Lecture,Mon Wed : 9:00 AM-11:50 AM,3.0,S Seo,27,30,2026-12-27
+Fall 2026,PSYC,205,Research Methods in Psychology,1036,1,Lecture/Lab,Thu : 12:20 PM-1:20 PM; Tue Thu : 11:00 AM-12:15 PM,4.0,J Bryant,27,30,2026-12-27
+Fall 2026,PSYC,205,Research Methods in Psychology,1037,101,Lecture/Lab,Thu : 5:00 PM-6:30 PM; Mon : 5:00 PM-7:00 PM,4.0,"J Bryant, M Geuss",30,30,2026-12-27
+Fall 2026,PSYC,298,Coop-Psyc Approval Required,2445,555,Field Studies,To Be Announced,12.0,R Price,1,5,2026-12-27
+Fall 2026,PSYC,301,Applied Behavior Analysis,1759,1,Lecture,Wed : 3:00 PM-5:30 PM,3.0,R Drummond,20,25,2026-12-27
+Fall 2026,PSYC,302,Childhood and Adolescence,1038,1,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,M Duchene-Kelly,29,30,2026-12-27
+Fall 2026,PSYC,302,Childhood and Adolescence Approval Required,1039,555,Lecture,To Be Announced,3.0,M Duchene-Kelly,25,25,2026-12-27
+Fall 2026,PSYC,307,Psychology of Personality,1040,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,M Frazier,30,30,2026-12-27
+Fall 2026,PSYC,307,Psychology of Personality,1041,555,Lecture,To Be Announced,3.0,M Frazier,24,25,2026-12-27
+Fall 2026,PSYC,308,Social Psychology,1042,1,Lecture,Tue Thu : 8:00 AM-9:20 AM,3.0,S Wiggins-Rose,28,30,2026-12-27
+Fall 2026,PSYC,308,Social Psychology Approval Required,1043,555,Lecture,To Be Announced,3.0,S Wiggins-Rose,23,25,2026-12-27
+Fall 2026,PSYC,311,Cross-Cultural Psychology,1044,1,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,A Lynch,29,30,2026-12-27
+Fall 2026,PSYC,311,Cross-Cultural Psychology Approval Required,1045,555,Lecture,To Be Announced,3.0,A Lynch,25,25,2026-12-27
+Fall 2026,PSYC,312,Sports Psychology,1055,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,J Spears,17,20,2026-12-27
+Fall 2026,PSYC,312,Sports Psychology,1056,2,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,J Spears,17,20,2026-12-27
+Fall 2026,PSYC,320,Physiological Psychology,1046,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,J Bryant,29,30,2026-12-27
+Fall 2026,PSYC,320,Physiological Psychology Approval Required,1047,555,Lecture,To Be Announced,3.0,J Bryant,23,25,2026-12-27
+Fall 2026,PSYC,321,Sensation and Perception,1057,1,Lecture,Mon Wed : 11:00 AM-1:50 PM,3.0,M Geuss,30,30,2026-12-27
+Fall 2026,PSYC,330,Health Psychology,1760,1,Lecture,Tue Thu : 8:00 AM-9:20 AM,3.0,J Bryant,13,30,2026-12-27
+Fall 2026,PSYC,340,Statistics II,1049,101,Laboratory,Wed : 5:00 PM-7:30 PM,3.0,"M Geuss, K Kardiasmenos",26,30,2026-12-27
+Fall 2026,PSYC,340,Statistics II,1048,170,Laboratory,Mon Wed : 10:00 AM-12:50 PM,3.0,K Kardiasmenos,26,30,2026-12-27
+Fall 2026,PSYC,350,Special Topics in Psychology,1921,1,Lecture,Wed : 12:00 PM-2:30 PM,3.0,A Lynch,15,30,2026-12-27
+Fall 2026,PSYC,398,Coop-Psyc Approval Required,2444,555,Field Studies,To Be Announced,6.0,R Price,2,5,2026-12-27
+Fall 2026,PSYC,401,Drugs & Human Behavior,1058,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,O Lewis-Jack,30,30,2026-12-27
+Fall 2026,PSYC,404,Psychological Testing,1050,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,B Williams,18,30,2026-12-27
+Fall 2026,PSYC,404,Psychological Testing Approval Required,1051,555,Lecture,To Be Announced,3.0,B Williams,23,17,2026-12-27
+Fall 2026,PSYC,412,Educational Psychology Approval Required,1757,180,Lecture,Mon Wed : 2:00 PM-3:20 PM,3.0,J Burt,26,30,2026-12-27
+Fall 2026,PSYC,415,Cognitive Psychology Approval Required,1052,555,Lecture,To Be Announced,3.0,K Kardiasmenos,24,20,2026-12-27
+Fall 2026,PSYC,421,Independent Research Approval Required,2673,555,,To Be Announced,,O Lewis-Jack,5,5,2026-12-27
+Fall 2026,PSYC,431,Senior Research Seminar in Psychology,1053,101,Lecture,Wed : 5:00 PM-7:30 PM,4.0,J Burt,12,17,2026-12-27
+Fall 2026,PSYC,431,Senior Research Seminar in Psychology,1054,180,Lecture,To Be Announced; Mon Wed : 10:00 AM-12:50 PM,4.0,K Kardiasmenos,6,12,2026-12-27
+Fall 2026,PSYC,431,Senior Research Seminar in Psychology,1059,555,Lecture,To Be Announced,4.0,K Kardiasmenos,12,17,2026-12-27
+Fall 2026,PSYC,441,Practicum In Psychology Approval Required,2443,555,Practicum,To Be Announced,3.0,O Lewis-Jack,1,5,2026-12-27
+Fall 2026,PSYC,502,Principles and Philosophy of Counseling,2182,191,Lecture,Wed : 4:55 PM-7:25 PM,3.0,S Pair,19,20,2026-12-27
+Fall 2026,PSYC,608,Career Counseling & Dev,2188,191,Lecture,Tue : 4:55 PM-7:25 PM,3.0,M Duvernay,7,20,2026-12-27
+Fall 2026,PSYC,609,Internship in Addictions,2678,191,Lecture,Wed : 4:55 PM-7:25 PM,3.0,C Bragg,0,1,2026-12-27
+Fall 2026,PSYC,614,"Appraisal, Assessment and Evaluation",2187,191,Lecture,Tue : 4:55 PM-7:25 PM,3.0,S Aljami,7,20,2026-12-27
+Fall 2026,PSYC,633,Multicultural Counseling,2195,191,Lecture,Mon : 7:35 PM-10:05 PM,3.0,E Humphrey,19,20,2026-12-27
+Fall 2026,PSYC,730,Adlerian & Other Counseling Theories,2181,191,Lecture,Wed : 4:55 PM-7:25 PM,3.0,M Duvernay,10,20,2026-12-27
+Fall 2026,PSYC,730,Adlerian & Other Counseling Theories,2510,243,Lecture,Thu : 4:55 PM-9:55 PM,3.0,M Riggio,0,25,2026-12-27
+Fall 2026,PSYC,732,Family Counseling,2194,191,Lecture,Mon : 7:35 PM-10:05 PM,3.0,R Jeter-Twilley,12,20,2026-12-27
+Fall 2026,PSYC,732,Family Counseling,2504,243,Lecture,Wed : 4:55 PM-9:55 PM,3.0,R Johnson,6,25,2026-12-27
+Fall 2026,PSYC,733,Group Counseling,2193,191,Lecture,Mon : 4:55 PM-7:25 PM,3.0,R Jeter-Twilley,13,13,2026-12-27
+Fall 2026,PSYC,733,Group Counseling,2506,243,Lecture,Wed : 4:55 PM-9:55 PM,3.0,R Johnson,12,12,2026-12-27
+Fall 2026,PSYC,737,Life Style Assessment,2505,243,Lecture,Thu : 4:55 PM-9:55 PM,3.0,M Duvernay,9,25,2026-12-27
+Fall 2026,PSYC,744,Psychodynamics of Psychopathology-DSM-IV-TR,2180,191,Lecture,Thu : 4:55 PM-7:25 PM,3.0,L Stephens,11,20,2026-12-27
+Fall 2026,PSYC,744,Psychodynamics of Psychopathology-DSM-IV-TR,2517,243,Lecture,Mon : 4:55 PM-9:55 PM,3.0,S Aljami,3,25,2026-12-27
+Fall 2026,PSYC,775,Psychopharmacology,2516,243,Lecture,Mon : 4:55 PM-9:55 PM,3.0,R Porter,9,25,2026-12-27
+Fall 2026,PSYC,780,Legal and Ethical Issues in Counseling and Therapy,2186,191,Lecture,Tue : 7:35 PM-10:05 PM,3.0,R Neely,12,20,2026-12-27
+Fall 2026,PSYC,780,Legal and Ethical Issues in Counseling and Therapy,2835,243,Lecture,Tue : 5:00 PM-10:00 PM,3.0,O Williams,1,1,2026-12-27
+Fall 2026,PSYC,793,Art Therapy For Young Ch,2185,191,Lecture,Tue : 7:35 PM-10:05 PM,3.0,L Vance,18,20,2026-12-27
+Fall 2026,PSYC,799,Comp Exam-Adl,2433,555,Examination,Sat : 10:00 AM-2:00 PM,0.0,To Be Announced,10,25,2026-12-27
+Fall 2026,PSYC,833,Advanced Techniques in Psychotherapy,2183,191,Lecture,Wed : 7:35 PM-10:05 PM,3.0,S Wiggins-Rose,18,20,2026-12-27
+Fall 2026,PSYC,836,Practicum in Counseling Psychology Approval Required,2191,191,Lecture,Wed : 4:55 PM-7:25 PM,3.0,R Jeter-Twilley,13,12,2026-12-27
+Fall 2026,PSYC,836,Practicum in Counseling Psychology,2512,243,Lecture,Tue : 4:55 PM-7:25 PM,3.0,M Riggio,8,12,2026-12-27
+Fall 2026,PSYC,858,Internship In Coun Psyc Approval Required,2184,191,Lecture,Wed : 4:55 PM-7:25 PM,3.0,C Bragg,7,12,2026-12-27
+Fall 2026,PSYC,858,Internship In Coun Psyc,2513,243,Lecture,Fri : 4:55 PM-9:55 PM,3.0,M Riggio,1,1,2026-12-27
+Fall 2026,PSYC,861,Seminar In Counseling Psychology Approval Required,2189,191,Laboratory,Mon : 7:35 PM-10:05 PM,3.0,S Pair,6,20,2026-12-27
+Fall 2026,PSYC,861,Seminar In Counseling Psychology,2511,243,Laboratory,Wed : -,3.0,M Riggio,9,25,2026-12-27
+Fall 2026,PUAD,502,Qualitative Research Mth,1278,191,Lecture,Mon : 5:00 PM-7:30 PM,3.0,J Steinfeld,15,25,2026-12-27
+Fall 2026,PUAD,524,Public Budgeting,1282,191,Lecture,Tue : 5:00 PM-7:30 PM,3.0,J Steinfeld,4,25,2026-12-27
+Fall 2026,PUAD,601,Concepts of Public Admin,1283,191,Lecture,Tue : 7:30 PM-10:00 PM,3.0,Q Sun,16,25,2026-12-27
+Fall 2026,PUAD,605,Manager In Tech Society,2725,201,Lecture,Tue : 5:00 PM-10:00 PM,3.0,T Thomas,3,25,2026-12-27
+Fall 2026,PUAD,630,Public Policy Analysis,1284,190,Lecture,To Be Announced,3.0,J Steinfeld,2,25,2026-12-27
+Fall 2026,PUAD,704,Evaluation Research,1285,191,Lecture,Tue : 7:30 PM-10:00 PM,3.0,J Steinfeld,4,25,2026-12-27
+Fall 2026,PUAD,710,Intergov'T Relations Sem,1286,191,Lecture,Tue : 5:00 PM-7:30 PM,3.0,Q Sun,4,25,2026-12-27
+Fall 2026,PUAD,799,Comp Exam-Puad,2496,101,Examination,Sat : 5:30 PM-10:00 PM,0.0,K Kapur,10,25,2026-12-27
+Fall 2026,RLIT,544,Literacy Principles & Applications,2232,400,Lecture,Tue : 5:00 PM-7:30 PM,3.0,P Parker,17,26,2026-12-27
+Fall 2026,RLIT,544,Literacy Principles & Applications,2705,411,Lecture,To Be Announced,3.0,J Knight,11,25,2026-12-27
+Fall 2026,RLIT,545,Disciplinary Literacy II,2547,409,Lecture,Thu : -,3.0,S Figueroa,17,25,2026-12-27
+Fall 2026,RLIT,633,Culturally Sustaining Practices & Children's Literature,2233,402,Lecture,Wed : 5:00 PM-7:30 PM,3.0,J Sweeney,10,25,2026-12-27
+Fall 2026,RLIT,646,Literacy Assessment I,2234,401,Lecture,Tue : -,3.0,O Pabon,23,25,2026-12-27
+Fall 2026,RLIT,647,Literacy Foundations,2235,404,Lecture,Thu : 5:00 PM-7:30 PM,3.0,J Sweeney,17,25,2026-12-27
+Fall 2026,RLIT,650,Literacy Evaluation & Measurement,2701,400,Lecture,To Be Announced,3.0,O Pabon,3,3,2026-12-27
+Fall 2026,RLIT,653,Diversity & Literacy Instruction,2236,406,Lecture,Wed : -,3.0,O Pabon,11,25,2026-12-27
+Fall 2026,RLIT,706,Literacy Research I,2237,408,Lecture,To Be Announced,3.0,D Lee,23,25,2026-12-27
+Fall 2026,RLIT,749,Literacy Assessment II,2238,409,Lecture,Tue : -,3.0,O Pabon,21,25,2026-12-27
+Fall 2026,SCED,305,Practicum III Approval Required,2501,192,Practicum,Thu : 3:30 PM-5:15 PM,1.0,L Long,10,25,2026-12-27
+Fall 2026,SCED,305,Practicum III Approval Required,2787,400,Practicum,To Be Announced,1.0,L Long,0,17,2026-12-27
+Fall 2026,SCED,450,Methods of Teaching Reading Secondary,2498,555,Lecture,Tue Thu : 5:00 PM-8:30 PM,3.0,M Morrison,11,25,2026-12-27
+Fall 2026,SCED,451,Pract App Of Meth Of Tch,2500,556,Lecture,Tue Thu : 5:00 PM-8:30 PM,3.0,M Morrison,8,25,2026-12-27
+Fall 2026,SOCI,101,Intro To Sociology,1245,2,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,J Amprey,30,30,2026-12-27
+Fall 2026,SOCI,101,Intro To Sociology,1246,3,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,J Amprey,30,30,2026-12-27
+Fall 2026,SOCI,101,Intro To Sociology,1247,4,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,M Dovil,30,30,2026-12-27
+Fall 2026,SOCI,101,Intro To Sociology,1248,5,Lecture,Mon : 5:00 PM-7:30 PM,3.0,A Nickens,26,30,2026-12-27
+Fall 2026,SOCI,101,Intro To Sociology,2603,6,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,A Askar,25,30,2026-12-27
+Fall 2026,SOCI,101,Intro To Sociology,1244,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,C Adams,26,30,2026-12-27
+Fall 2026,SOCI,101,Intro To Sociology,1249,555,Lecture,To Be Announced,3.0,A Leslie,28,30,2026-12-27
+Fall 2026,SOCI,198,Coop-Soci Approval Required,1250,101,Field Studies,To Be Announced,12.0,R Price,2,25,2026-12-27
+Fall 2026,SOCI,201,Writing for the Social Sciences Approval Required,2782,200,Lecture,Mon : -,3.0,B Gatewood,11,20,2026-12-27
+Fall 2026,SOCI,202,The Miseducation of Black Folk and the Significance of the HBCU,1251,555,Lecture,To Be Announced,3.0,A Jackson,25,25,2026-12-27
+Fall 2026,SOCI,203,Deviant Behavior,1252,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,A Nickens,22,25,2026-12-27
+Fall 2026,SOCI,203,Deviant Behavior,1253,102,Lecture,Thu : 5:00 PM-7:30 PM,3.0,A Chinn,18,25,2026-12-27
+Fall 2026,SOCI,209,Social Problems,1254,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,M Dovil,24,25,2026-12-27
+Fall 2026,SOCI,212,Special Topics in Sociology Approval Required,2551,200,Lecture,Tue : 5:00 PM-7:30 PM,3.0,A Jackson,32,25,2026-12-27
+Fall 2026,SOCI,215,Introduction to Medical Sociology Approval Required,1256,200,Lecture,Wed : 3:00 PM-5:30 PM,3.0,A Askar,32,25,2026-12-27
+Fall 2026,SOCI,298,Coop-Soci Approval Required,1257,101,Field Studies,To Be Announced,12.0,R Price,0,25,2026-12-27
+Fall 2026,SOCI,303,Sociology of Hip Hop Culture,1749,1,Lecture,Tue : 5:00 PM-7:30 PM,3.0,L Taylor,12,25,2026-12-27
+Fall 2026,SOCI,304,Sex Roles Marr & Family,2698,555,Lecture,To Be Announced,3.0,A Leslie,11,20,2026-12-27
+Fall 2026,SOCI,307,Sociological Theory,1259,555,Lecture,To Be Announced,3.0,A Jackson,14,25,2026-12-27
+Fall 2026,SOCI,309,Elem Statistics In Soci,1262,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,C McKinzie Bishop,26,25,2026-12-27
+Fall 2026,SOCI,309,Elem Statistics In Soci,1266,555,Lecture,To Be Announced,3.0,F Chacon,29,25,2026-12-27
+Fall 2026,SOCI,310,Race/Ethnic Relations,1268,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,C Adams,25,25,2026-12-27
+Fall 2026,SOCI,312,Sociology of Poverty,2422,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,K Peters,13,25,2026-12-27
+Fall 2026,SOCI,312,Sociology of Poverty Approval Required,2550,200,Lecture,Thu : 5:00 PM-7:30 PM,3.0,A Jackson,32,25,2026-12-27
+Fall 2026,SOCI,398,Coop-Soci Approval Required,1269,1,Field Studies,To Be Announced,6.0,R Price,0,25,2026-12-27
+Fall 2026,SOCI,400,Prac in Soci/Crim Jus,1270,555,Practicum,Mon Wed Fri : 3:00 PM-3:50 PM,3.0,C Adams,32,25,2026-12-27
+Fall 2026,SOCI,408,Activism & Social Change,1274,101,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,A Askar,16,25,2026-12-27
+Fall 2026,SOCI,412,Meth Of Soc Research,1275,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,A Leslie,10,25,2026-12-27
+Fall 2026,SOCI,412,Meth Of Soc Research,1277,555,Lecture,To Be Announced,3.0,A Leslie,19,18,2026-12-27
+Fall 2026,SOCI,413,Data Analysis Seminar,1279,1,Lecture/Lab,Tue Thu : 11:00 AM-12:15 PM,3.0,F Chacon,26,25,2026-12-27
+Fall 2026,SOCI,413,Data Analysis Seminar Approval Required,2400,200,Lecture/Lab,To Be Announced,3.0,A Askar,9,18,2026-12-27
+Fall 2026,SOCI,413,Data Analysis Seminar,1280,555,Lecture/Lab,To Be Announced,3.0,S Ndubuisi,30,25,2026-12-27
+Fall 2026,SOWK,200,Intro to the Profession of Social Work,1002,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,P Gillians,14,17,2026-12-27
+Fall 2026,SOWK,200,Intro to the Profession of Social Work,1003,555,Lecture,Tue : 5:00 PM-7:30 PM,3.0,P Gillians,16,17,2026-12-27
+Fall 2026,SOWK,201,Social Welfare Policy I Approval Required,1004,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,M Sermon,14,15,2026-12-27
+Fall 2026,SOWK,201,Social Welfare Policy I Approval Required,1005,100,Lecture,Tue : 5:00 PM-7:30 PM,3.0,E Perkins,15,15,2026-12-27
+Fall 2026,SOWK,203,Writing in the Social Work Profession,1700,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,M Green,19,18,2026-12-27
+Fall 2026,SOWK,203,Writing in the Social Work Profession,1007,100,Lecture,Wed : 5:00 PM-7:30 PM,3.0,C Stewart,11,18,2026-12-27
+Fall 2026,SOWK,300,Human Behavior Approval Required,1010,555,Lecture,To Be Announced,3.0,C Stewart,33,25,2026-12-27
+Fall 2026,SOWK,301,Human Behavior II Approval Required,1012,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,D Gwynn,15,15,2026-12-27
+Fall 2026,SOWK,301,Human Behavior II Approval Required,1013,100,Lecture,Mon : 5:00 PM-7:30 PM,3.0,T Parker,15,15,2026-12-27
+Fall 2026,SOWK,302,Social Work Research,1014,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,E Perkins,15,15,2026-12-27
+Fall 2026,SOWK,309,Social Work And Addictions,1060,555,Lecture,To Be Announced,3.0,E Perkins,17,17,2026-12-27
+Fall 2026,SOWK,401,Social Work Methods II Approval Required,1016,1,Lecture/Lab,Tue Thu : 11:00 AM-12:15 PM,3.0,M Sermon,16,15,2026-12-27
+Fall 2026,SOWK,401,Social Work Methods II Approval Required,1017,100,Lecture/Lab,Thu : 5:00 PM-7:30 PM,3.0,M Sermon,15,15,2026-12-27
+Fall 2026,SOWK,402,Field Instruction I and Seminar Approval Required,1018,1,Lecture/Lab,Mon : 6:00 PM-7:30 PM,5.0,D Gwynn,18,15,2026-12-27
+Fall 2026,SOWK,402,Field Instruction I and Seminar Approval Required,1019,100,Lecture/Lab,Mon : 7:30 PM-9:00 PM,5.0,D Gwynn,13,15,2026-12-27
+Fall 2026,SOWK,404,Social & Ethical Issues Seminar Approval Required,1020,1,Seminar,Tue Thu : 3:30 PM-4:45 PM,3.0,E Perkins,20,15,2026-12-27
+Fall 2026,SOWK,404,Social & Ethical Issues Seminar Approval Required,1021,100,Seminar,Wed : 5:00 PM-7:30 PM,3.0,T Gregory,11,15,2026-12-27
+Fall 2026,SOWK,407,Male/Female Relationships,1061,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,P Gillians,10,15,2026-12-27
+Fall 2026,SOWK,407,Male/Female Relationships,1062,555,Lecture,To Be Announced,3.0,P Gillians,15,15,2026-12-27
+Fall 2026,SOWK,408,Crisis Intervention,1064,555,Lecture,To Be Announced,3.0,M Sermon,19,20,2026-12-27
+Fall 2026,SPAN,101,First Year Spanish I,2290,1,Lecture,Mon Wed Fri : 4:00 PM-4:50 PM,3.0,K Richardson,24,25,2026-12-27
+Fall 2026,SPAN,101,First Year Spanish I,2292,2,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,A Gonzalez-Nunez,3,25,2026-12-27
+Fall 2026,SPAN,101,First Year Spanish I,2293,3,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,A Gonzalez-Nunez,12,25,2026-12-27
+Fall 2026,SPAN,101,First Year Spanish I,2294,4,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,A Gonzalez-Nunez,24,25,2026-12-27
+Fall 2026,SPAN,101,First Year Spanish I,2335,555,Lecture,Tue Thu : 7:00 PM-8:20 PM,3.0,M Harris,23,25,2026-12-27
+Fall 2026,SPAN,101,First Year Spanish I,2336,556,Lecture,Mon Wed : 12:00 PM-1:20 PM,3.0,M Harris,24,25,2026-12-27
+Fall 2026,SPAN,102,First Year Spanish II,2331,2,Lecture,Mon Wed Fri : 3:00 PM-3:50 PM,3.0,K Richardson,9,25,2026-12-27
+Fall 2026,SPAN,102,First Year Spanish II,2330,555,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,M Harris,14,25,2026-12-27
+Fall 2026,SPAN,201,Second Year Spanish,2332,1,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,K Richardson,9,25,2026-12-27
+Fall 2026,SPAN,201,Second Year Spanish,2394,555,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,M Harris,9,25,2026-12-27
+Fall 2026,SPAN,202,Second Year Spanish II,2333,1,Lecture,To Be Announced,3.0,K Richardson,8,25,2026-12-27
+Fall 2026,SPED,403,Orientation To Special Education,2283,192,Lecture,Tue Thu : 9:00 AM-10:15 AM,3.0,Y Crawford,22,25,2026-12-27
+Fall 2026,SPED,405,Diagnosis in Sped,2284,192,Lecture,To Be Announced; Tue Thu : 11:45 AM-1:00 PM,3.0,W Drakeford,6,25,2026-12-27
+Fall 2026,SPED,405,Diagnosis in Sped,2535,400,Lecture,Fri : 5:00 PM-7:30 PM,3.0,W Drakeford,15,25,2026-12-27
+Fall 2026,SPED,406,Observation and Participation with Mild and Moderately Disabled,2277,192,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,2.0,A Charles-Strowbridge,13,25,2026-12-27
+Fall 2026,SPED,407,Theory and Research in Special Education Approval Required,2800,555,Lecture,To Be Announced,3.0,W Drakeford,1,2,2026-12-27
+Fall 2026,SPED,409,Management and Program Planning for Special Education Approval Required,2801,555,Lecture,To Be Announced,3.0,W Drakeford,1,2,2026-12-27
+Fall 2026,SPED,511,Spec Educ Perspectives,2617,192,Lecture,Tue : 7:30 PM-10:05 PM,3.0,M Fyock,21,25,2026-12-27
+Fall 2026,SPED,520,Instruct Meth & Curr Pla Approval Required,2156,191,Lecture,To Be Announced; Wed : 4:55 PM-7:25 PM,3.0,D Scott,11,11,2026-12-27
+Fall 2026,SPED,520,Instruct Meth & Curr Pla Approval Required,2813,192,Lecture,Thu : 5:00 PM-7:30 PM,3.0,W Mazher,0,1,2026-12-27
+Fall 2026,SPED,545,Comp and Tech In Spec Educ Approval Required,2812,192,Lecture,Tue : 5:00 PM-7:30 PM,3.0,W Mazher,1,1,2026-12-27
+Fall 2026,SPED,602,"Math, Science & Soc Stud Approval Required",2815,192,Lecture,Fri : 5:00 AM-7:30 AM,3.0,W Mazher,0,1,2026-12-27
+Fall 2026,SPED,615,Practicum In Sped-Is,2354,192,Lecture,Wed : 5:00 PM-7:30 PM,3.0,K Anderson,25,25,2026-12-27
+Fall 2026,SPED,615,Practicum In Sped-Is,2359,193,Lecture,Wed : 5:00 PM-7:30 PM,3.0,C Ricks,17,25,2026-12-27
+Fall 2026,SPED,615,Practicum In Sped-Is,2356,556,Lecture,Tue : 5:00 PM-7:30 PM,3.0,J Stephanson,23,25,2026-12-27
+Fall 2026,SPED,626,Language & Reading Devmt,2363,192,Lecture,Mon : 5:00 PM-7:30 PM,3.0,W Mazher,24,25,2026-12-27
+Fall 2026,SPED,626,Language & Reading Devmt,2365,193,Lecture,Tue : 5:00 PM-7:30 PM,3.0,V Wheeler-Davenport,24,25,2026-12-27
+Fall 2026,SPED,626,Language & Reading Devmt,2361,557,Lecture,Wed : 5:00 PM-7:30 PM,3.0,W Mazher,25,25,2026-12-27
+Fall 2026,SPED,629,"Assmt, Comm & Intervent Approval Required",2816,192,Lecture,Fri : 7:35 AM-10:05 AM,3.0,W Mazher,0,1,2026-12-27
+Fall 2026,SPED,715,Practicum In Sped Approval Required,2814,192,Practicum,Thu : 7:35 PM-10:05 PM,3.0,W Mazher,0,1,2026-12-27
+Fall 2026,SPM,101,Introduction to Sport Management,1970,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,E Fulmore,22,23,2026-12-27
+Fall 2026,SPM,101,Introduction to Sport Management,1971,2,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,E Fulmore,24,25,2026-12-27
+Fall 2026,SPM,203,Ethics In Sport Management,1972,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,A Kaya,23,25,2026-12-27
+Fall 2026,SPM,210,Role of Sport in the Society,1973,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,E Fulmore,19,22,2026-12-27
+Fall 2026,SPM,303,Sport Marketing and Promotion,1974,1,Lecture,Mon : 9:00 AM-11:30 AM,3.0,A Anderson,21,25,2026-12-27
+Fall 2026,SPM,305,Facility Management and Design,1975,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,A Kaya,23,25,2026-12-27
+Fall 2026,SPM,310,Governance in Sport,1976,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,A Kaya,22,25,2026-12-27
+Fall 2026,SPM,313,Independent Research/Study in Sport Management Approval Required,1987,1,Independent Study,To Be Announced,2.0,A Anderson,16,20,2026-12-27
+Fall 2026,SPM,315,Legal Aspect of Sports,1977,1,Lecture,Wed : 9:00 AM-11:30 AM,3.0,J Spears,24,25,2026-12-27
+Fall 2026,SPM,325,Finance and Economics of Sport,1978,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,J Spears,22,25,2026-12-27
+Fall 2026,SPM,405,Organization and Administration of Sports,1979,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,E Fulmore,23,25,2026-12-27
+Fall 2026,SPM,410,Diversity in Sport Management,1980,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,A Kaya,20,25,2026-12-27
+Fall 2026,SPM,410,Diversity in Sport Management,2833,192,Lecture,To Be Announced,3.0,A Kaya,1,1,2026-12-27
+Fall 2026,SPM,451,Internship in Sport Management Approval Required,1991,555,Field Studies,Mon Tue Wed Thu Fri : -,12.0,A Anderson,14,20,2026-12-27
+Fall 2026,SPSY,504,Psychopathology of Childhood,2152,191,Lecture,Tue : 4:55 PM-7:25 PM,3.0,A Nortey,7,20,2026-12-27
+Fall 2026,SPSY,601,Human Learning,2743,191,Lecture,Tue : 5:00 PM-10:00 PM,3.0,D Scott,1,1,2026-12-27
+Fall 2026,SPSY,607,Practicum I,2150,191,Practicum,Thu : 4:55 PM-7:25 PM,3.0,M Sevon,7,20,2026-12-27
+Fall 2026,SPSY,702,Seminar in Ethics & Professional Issues in School Psychology,2148,191,Lecture,Mon : 4:55 PM-7:25 PM,3.0,M Sevon,7,20,2026-12-27
+Fall 2026,SPSY,800,Thesis,2154,191,Lecture,Fri : 10:00 AM-12:30 PM,3.0,D Scott,4,20,2026-12-27
+Fall 2026,SPSY,805,School Internship I,2155,191,Field Studies,Fri : 4:55 PM-7:25 PM,3.0,A Nortey,10,20,2026-12-27
+Fall 2026,THEA,100,Acting (For Non Majors) Approval Required,2053,1,Studio,Fri : 11:00 AM-12:50 PM,3.0,M Washington,23,23,2026-12-27
+Fall 2026,THEA,105,Introduction To Theatre Approval Required,1442,1,Lecture,Tue Thu : 10:30 AM-11:50 AM,3.0,M Washington,21,23,2026-12-27
+Fall 2026,THEA,105,Introduction To Theatre,2684,181,Lecture,Wed Fri : 1:00 PM-3:30 PM,3.0,P Kong,12,18,2026-12-27
+Fall 2026,THEA,107,Stage Movement Approval Required,1441,1,Lecture/Lab,Tue Thu : 11:00 AM-12:50 PM,3.0,Q Johnson,20,20,2026-12-27
+Fall 2026,THEA,108,Stage Movement Approval Required,2579,171,Lecture/Lab,To Be Announced,3.0,J Dorsey,2,2,2026-12-27
+Fall 2026,THEA,110,Pilates Fitness,1439,171,Lecture,Tue Thu : 10:00 AM-12:50 PM,3.0,J Dorsey,18,18,2026-12-27
+Fall 2026,THEA,110,Pilates Fitness,1440,181,Lecture,Tue Thu : 10:00 AM-12:50 PM,3.0,J Dorsey,15,18,2026-12-27
+Fall 2026,THEA,123,Fundamentals of Modern Dance,1438,1,Lecture,Mon Wed : 9:00 AM-10:50 AM,3.0,E Smith,9,16,2026-12-27
+Fall 2026,THEA,200,History and Culture of Black American Dance,1437,1,Lecture,Mon Wed : 11:30 AM-12:45 PM,3.0,S Short,16,18,2026-12-27
+Fall 2026,THEA,206,Acting II Scene Study Approval Required,2685,181,Studio,Wed Fri : 4:00 PM-7:40 PM,3.0,E Velasco,1,18,2026-12-27
+Fall 2026,THEA,259,Tap Dance Technique,1434,1,Lecture,Tue Thu : 9:00 AM-10:50 AM,3.0,Q Johnson,7,18,2026-12-27
+Fall 2026,THEA,261,Stage Management Approval Required,1433,555,Lecture/Lab,To Be Announced,3.0,E Velasco,3,3,2026-12-27
+Fall 2026,THEA,301,Play Production,1432,555,Lecture,Fri : 3:00 PM-5:30 PM,2.0,J Dorsey,9,16,2026-12-27
+Fall 2026,THEA,302,Play Production Approval Required,2799,181,Lecture,To Be Announced,2.0,S Short,1,1,2026-12-27
+Fall 2026,THEA,305,Ballet Technique II,1436,101,Lecture,Mon Wed : 1:00 PM-2:50 PM,3.0,S Short,4,18,2026-12-27
+Fall 2026,THEA,308,Oral Training for the Actor,1431,1,Lecture/Lab,Mon Wed : 11:00 AM-12:50 PM,3.0,E Velasco,12,18,2026-12-27
+Fall 2026,THEA,322,Costume Design I,2741,181,Lecture/Lab,Tue Thu : 1:00 PM-4:40 PM,3.0,M Stubbs,5,11,2026-12-27
+Fall 2026,THEA,400,Practicum Choreography Performance,1428,101,Lecture,Mon Wed : 3:00 PM-4:50 PM,3.0,S Short,2,18,2026-12-27
+Fall 2026,THEA,401,Play Production Approval Required,1427,181,Lecture/Lab,Tue : 6:30 PM-8:50 PM,2.0,E Velasco,5,18,2026-12-27
+Fall 2026,THEA,407,Play Directing I Approval Required,2714,101,Laboratory,Mon : 5:00 PM-8:40 PM,3.0,E Velasco,6,25,2026-12-27
+Fall 2026,THEA,410,African American Performance and Theatre History,1426,1,Lecture,Tue Thu : 9:00 AM-10:20 AM,3.0,M Washington,10,18,2026-12-27
+Fall 2026,THEA,460,Teaching Methods: Dance and Movement,1425,1,Lecture/Lab,Fri : 9:00 AM-12:50 PM,4.0,S Short,5,16,2026-12-27
+Fall 2026,THEA,461,Senior Seminar I: Scholarship Approval Required,1424,555,Lecture,To Be Announced,3.0,J Dorsey,2,10,2026-12-27
+Fall 2026,THEA,462,Senior Seminar II: Production,1423,555,Laboratory,Mon : 1:00 PM-4:20 PM,3.0,E Velasco,8,12,2026-12-27
+Fall 2026,VCDM,219,Portfolio Review and Assessment I Approval Required,1397,171,Lecture,To Be Announced,0.0,"D Brown, O Chieke, T Melchishua",37,35,2026-12-27
+Fall 2026,VCDM,219,Portfolio Review and Assessment I Approval Required,2759,181,Lecture,To Be Announced,0.0,"D Brown, O Chieke, T Melchishua",7,5,2026-12-27
+Fall 2026,VCDM,230,Intro To Computer Graphics Approval Required,1395,1,Studio,Mon Wed : 9:00 AM-10:50 AM,3.0,O Chieke,23,24,2026-12-27
+Fall 2026,VCDM,230,Intro To Computer Graphics Approval Required,1396,101,Studio,Tue : 5:00 PM-8:40 PM,3.0,K Holder,17,18,2026-12-27
+Fall 2026,VCDM,230,Intro To Computer Graphics,2650,102,Studio,Wed Fri : 6:00 PM-7:50 PM,3.0,C Marsh,13,16,2026-12-27
+Fall 2026,VCDM,231,"Visual Literacy: Elements of Design, Color & Typography",1394,1,Studio,Mon Wed : 11:00 AM-12:50 PM,3.0,O Chieke,13,18,2026-12-27
+Fall 2026,VCDM,231,"Visual Literacy: Elements of Design, Color & Typography",1393,2,Studio,Mon Wed : 2:00 PM-3:50 PM,3.0,O Chieke,18,18,2026-12-27
+Fall 2026,VCDM,270,Introduction to Fashion Design,1392,101,Lecture,Fri : 2:00 PM-5:50 PM,3.0,M Stubbs,10,13,2026-12-27
+Fall 2026,VCDM,295,Introduction to Textiles,1391,1,Studio,Mon Wed : 10:00 AM-11:50 AM,3.0,D Brown,10,12,2026-12-27
+Fall 2026,VCDM,340,Visual Communication,1389,101,Studio,Mon Wed : 1:30 PM-3:20 PM,3.0,R Williams,18,20,2026-12-27
+Fall 2026,VCDM,340,Visual Communication,2819,181,Studio,To Be Announced,3.0,O Chieke,1,1,2026-12-27
+Fall 2026,VCDM,340,Visual Communication,1390,555,Studio,Wed : 4:00 PM-7:50 PM,3.0,O Chieke,14,20,2026-12-27
+Fall 2026,VCDM,360,Digital Cinematography I Approval Required,1388,101,Studio,Tue : 5:00 PM-8:50 PM,3.0,S Williams,20,20,2026-12-27
+Fall 2026,VCDM,365,History of Fashion Approval Required,1387,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,D Vernon,18,20,2026-12-27
+Fall 2026,VCDM,370,Screenwriting: Creating Narratives for Film and Video,1386,555,Lecture,Wed : 5:00 PM-7:30 PM,3.0,A Yancey,19,20,2026-12-27
+Fall 2026,VCDM,380,Flat Pattern Design,1385,1,Studio,Mon Wed : 12:00 PM-1:50 PM,3.0,D Brown,6,11,2026-12-27
+Fall 2026,VCDM,386,Fashion Draping I,1384,1,Studio,Mon Wed : 2:00 PM-3:50 PM,3.0,D Brown,6,11,2026-12-27
+Fall 2026,VCDM,390,Fashion Illustration,1383,1,Studio,Fri : 10:00 AM-1:50 PM,3.0,D Vernon,9,18,2026-12-27
+Fall 2026,VCDM,392,Motion Graphics I Approval Required,1382,555,Lecture,Mon Wed : 9:30 AM-10:45 AM,3.0,M Moore,18,18,2026-12-27
+Fall 2026,VCDM,395,Stop-Motion and Experimental Animation Approval Required,2817,181,Lecture,To Be Announced,3.0,P Ikegwuono,1,1,2026-12-27
+Fall 2026,VCDM,395,Stop-Motion and Experimental Animation Approval Required,1380,555,Lecture,Fri : 1:00 PM-4:50 PM,3.0,P Ikegwuono,22,23,2026-12-27
+Fall 2026,VCDM,396,2-D Animation I,1379,1,Studio,Tue Thu : 9:30 AM-11:20 AM,3.0,P Ikegwuono,15,18,2026-12-27
+Fall 2026,VCDM,396,2-D Animation I Approval Required,1378,555,Studio,Thu : 12:00 PM-1:50 PM; Tue : 12:00 PM-1:50 PM,3.0,T Melchishua,17,18,2026-12-27
+Fall 2026,VCDM,408,Visual Culture Approval Required,1498,555,Lecture,Thu : 5:00 PM-7:30 PM,3.0,"S Jackson, T Melchishua",22,22,2026-12-27
+Fall 2026,VCDM,419,Portfolio Review and Assessment II Approval Required,1398,181,Lecture,To Be Announced,0.0,"D Brown, O Chieke, T Melchishua",18,18,2026-12-27
+Fall 2026,VCDM,450,Multimedia Workshop: Web Design & Digital Media Approval Required,1375,555,Studio,Thu : 5:00 PM-8:50 PM,3.0,A Hammond,27,27,2026-12-27
+Fall 2026,VCDM,465,Computer Aided Design (CAD) Approval Required,1374,555,Studio,Tue Thu : 10:00 AM-11:50 AM,3.0,D Brown,5,12,2026-12-27
+Fall 2026,VCDM,470,Self Promotion & Marketing for the Arts Approval Required,1399,181,Lecture,Thu : 11:00 AM-1:50 PM; Tue : 11:00 AM-1:50 PM,3.0,M Francois,16,18,2026-12-27
+Fall 2026,VCDM,470,Self Promotion & Marketing for the Arts Approval Required,1400,556,Lecture,Wed : 2:00 PM-3:15 PM; Mon : 2:00 PM-3:15 PM,3.0,A Reynolds,14,18,2026-12-27
+Fall 2026,VCDM,475,"Advanced Digital Studio:Digital Filmaking, Animation & New Media Approval Required",2760,181,Lecture,To Be Announced,3.0,T Melchishua,0,5,2026-12-27
+Fall 2026,VCDM,475,"Advanced Digital Studio:Digital Filmaking, Animation & New Media Approval Required",1371,555,Lecture,Wed : 12:00 PM-1:15 PM; Mon : 12:00 PM-1:15 PM,3.0,T Melchishua,20,24,2026-12-27
+Fall 2026,VCDM,490,"Museum, Gallery & Studio Seminar",1370,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,J Pryor,7,18,2026-12-27
+Fall 2026,VCDM,491,"Internship in Art, Visual Communication & Multimedia Approval Required",1369,555,Studio,To Be Announced,1.0,T Melchishua,25,24,2026-12-27
+Fall 2026,VCDM,495,Advanced Digital Imaging: Topics in Design & Digital Imaging Approval Required,2789,181,Supervision,To Be Announced,3.0,R Williams,1,1,2026-12-27
+Fall 2026,VCDM,495,Advanced Digital Imaging: Topics in Design & Digital Imaging,1368,555,Supervision,To Be Announced; Thu : 5:00 PM-8:50 PM,3.0,R Williams,7,18,2026-12-27
+Fall 2026,VCDM,496,3D Animation & Modeling I Approval Required,1367,1,Studio,Fri : 9:00 AM-12:50 PM,3.0,P Ikegwuono,22,24,2026-12-27
+Fall 2026,VCDM,496,3D Animation & Modeling I Approval Required,2818,181,Studio,To Be Announced,3.0,P Ikegwuono,1,1,2026-12-27
+Fall 2026,VCDM,498,Senior Thesis and Exhibition Approval Required,1366,101,,Mon : 4:00 PM-7:50 PM,,"T Melchishua, R Williams",17,18,2026-12-27
+Fall 2026,VCDM,498,Senior Thesis and Exhibition Approval Required,2763,181,,To Be Announced,,T Melchishua,1,1,2026-12-27
+Fall 2026,VCDM,499,Independent Study Approval Required,2761,181,Independent Study,To Be Announced,3.0,T Melchishua,2,5,2026-12-27
