@@ -547,10 +547,19 @@ function subjectModal(t, subj, sum, own) {
 // Instructors teaching any of these subjects in a semester, from the all-subjects collection (AFISE subjects
 // fall back to the hourly AFISE sections). Sections with no named instructor share one card.
 const FAC_TBA = "Staff / not assigned yet", FAC_TBA_RE = /staff|to be announced|\btba\b/i;
+const FORMATS = ["In person", "Online", "Hybrid"];
+// "In person" when a section has set meeting times, "Online" when it has none (no room is listed for the
+// whole university); AFISE sections use the hourly collection's own format, which also knows hybrids.
+function formatOf(meet, known) {
+  if (known) return known;
+  return !meet || /to be announced|\btba\b/i.test(meet) ? "Online" : "In person";
+}
 function facultyOf(t, subjects) {
-  const rows = [];
+  const rows = [], known = {};
+  (t.sections || []).forEach(x => { if (x.mod) known[`${x.s} ${x.cat}-${x.sec}`] = x.mod; });
   subjects.forEach(sj => (((t.uni_secs || {})[sj]) || afiseSecs(t, sj)).forEach(([cat, title, sec, comp, meet, e, cap, ins]) =>
-    rows.push({s: sj, cat, title, sec, comp, meet, e: e || 0, cap: cap || 0, ins: !(ins || "").trim() || FAC_TBA_RE.test(ins) ? FAC_TBA : ins.trim()})));
+    rows.push({s: sj, cat, title, sec, comp, meet, mod: formatOf(meet, known[`${sj} ${cat}-${sec}`]),
+               e: e || 0, cap: cap || 0, ins: !(ins || "").trim() || FAC_TBA_RE.test(ins) ? FAC_TBA : ins.trim()})));
   const fac = {};
   rows.forEach(x => { const f = fac[x.ins] || (fac[x.ins] = {n: x.ins, rows: [], e: 0, cap: 0, subj: new Set()});
     f.rows.push(x); f.e += x.e; f.cap += x.cap; f.subj.add(x.s); });
@@ -560,6 +569,20 @@ const pctTxt = (e, c) => c ? Math.round(e / c * 100) + "%" : "–";
 function facCardsHtml(fl) {
   return fl.map((f, i) => `<button class="faccard" data-i="${i}"><b>${esc(f.n)}</b><span>${fmt(f.e)} registrations · ${f.rows.length} section${f.rows.length === 1 ? "" : "s"} · ${pctTxt(f.e, f.cap)} filled</span><span class="mod">${[...f.subj].sort().join(", ")}</span></button>`).join("");
 }
+// Online, in person and hybrid classes: section counts and registrations side by side.
+function formatCharts(p, rows) {
+  const kinds = FORMATS.filter(k => rows.some(r => r.mod === k));
+  if (!kinds.length) return;
+  const secs = kinds.map(k => rows.filter(r => r.mod === k).length), regs = kinds.map(k => rows.filter(r => r.mod === k).reduce((x, r) => x + (r.e || 0), 0));
+  const col = {"In person": C.blue, "Online": C.gold, "Hybrid": C.purple};
+  add(p, "h2", "Online and in-person classes");
+  add(p, "p", kinds.map((k, i) => `<b>${k}:</b> ${secs[i]} class${secs[i] === 1 ? "" : "es"} (${fmt(regs[i])} registrations)`).join(" · "));
+  const [a, b] = cols2(p);
+  hbar(box(a), kinds, secs, {xLabel: "Classes (sections)", rowHeight: 26, colors: kinds.map(k => col[k])});
+  hbar(box(b), kinds, regs, {xLabel: "Registrations", rowHeight: 26, colors: kinds.map(k => col[k])});
+  add(p, "p", "In person means the class has set meeting days and times; online means it has none. AFISE classes use the class search's own format, which also shows hybrid classes.", "cap");
+}
+
 // One instructor's charts in a pop-up. `of` is what the registrations share is measured against.
 function facultyModal(t, f, of) {
   const S = a => a.reduce((x, y) => x + (y || 0), 0), grad = x => parseInt(x.cat, 10) >= 500;
@@ -575,12 +598,13 @@ function facultyModal(t, f, of) {
     add(pb, "h2", "Undergraduate and graduate");
     hbar(box(pb), ["Undergraduate", "Graduate"], [ug, gr], {xLabel: "Registrations", rowHeight: 26, colors: [C.blue, C.purple]});
     add(pn, "p", "Graduate means course numbers 500 and above.", "cap");
+    formatCharts(pn, f.rows);
     const ms = [...f.rows].sort((a, b) => b.e - a.e);
     add(pn, "h2", "Registrations in each class");
     hbar(box(pn), ms.map(x => `${x.s} ${x.cat}-${x.sec} (${fmt(x.e)}/${fmt(x.cap)})`), ms.map(x => x.e), {xLabel: "Registrations", rowHeight: 22, colors: ms.map(x => x.cap && x.e >= x.cap ? C.magenta : C.blue)});
     add(pn, "p", "Each bar is one section, with registrations / seat limit; full sections are pink. Cross-listed sections appear as separate bars.", "cap");
-    table(pn, ms.map(x => ({c: `${x.s} ${x.cat}`, t: x.title || "", sec: x.sec, comp: x.comp || "", m: x.meet || "", e: x.e, cap: x.cap, f: pctTxt(x.e, x.cap)})),
-      [{k: "c", label: "Course"}, {k: "t", label: "Title"}, {k: "sec", label: "Section"}, {k: "comp", label: "Type"}, {k: "m", label: "Meets"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Seats", num: true}, {k: "f", label: "Filled"}]);
+    table(pn, ms.map(x => ({c: `${x.s} ${x.cat}`, t: x.title || "", sec: x.sec, comp: x.comp || "", fm: x.mod, m: x.meet || "", e: x.e, cap: x.cap, f: pctTxt(x.e, x.cap)})),
+      [{k: "c", label: "Course"}, {k: "t", label: "Title"}, {k: "sec", label: "Section"}, {k: "comp", label: "Type"}, {k: "fm", label: "Format"}, {k: "m", label: "Meets"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Seats", num: true}, {k: "f", label: "Filled"}]);
   });
 }
 
@@ -1313,6 +1337,7 @@ const RENDER = {
         const ksub = [...Object.keys(DATA.subjects), ...Object.keys(DATA.extra)].filter(s => secs.some(x => x.s === s));
         heat(box(kb), ksub, kinds, ksub.map(s => kinds.map(k => sum(secs.filter(x => x.s === s && kind(x) === k).map(x => x.e)))), {legend: "Registrations", rowHeight: 34});
         add(p, "p", "Graduate means course numbers 500 and above. Rows are subjects (BUIS, INSS, PHIS, PHIT and any other subject taught).", "cap");
+        formatCharts(p, secs.map(x => ({mod: x.mod || formatOf(x.m), e: x.e || 0})));
         const ms = [...secs].sort((a, b) => (b.e || 0) - (a.e || 0));
         add(p, "h2", "Registrations in each class");
         hbar(box(p), ms.map(x => `${x.c}-${x.sec} (${fmt(x.e || 0)}/${fmt(x.cap || 0)})`), ms.map(x => x.e || 0), {colors: ms.map(x => SUBJ_COLORS[x.s] || C.blue), xLabel: "Registrations"});
