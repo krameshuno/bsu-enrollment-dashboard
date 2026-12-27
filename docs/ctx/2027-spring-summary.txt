@@ -1,13 +1,13 @@
 Semester: Spring 2027. Data as of Sat, Dec 26, 2026. Classes run 2027-01-25 to 2027-05-10.
 
-AFISE totals: 1089 registrations, 2525 seats, 101 sections, 54 courses.
+AFISE totals: 1091 registrations, 2525 seats, 101 sections, 54 courses.
 
-Open sections 86, closed (full) sections 15, seats still open 1436, fill 43.1%, average registrations per section 10.8.
+Open sections 85, closed (full) sections 16, seats still open 1434, fill 43.2%, average registrations per section 10.8.
 
 Spring 2027 by subject (precomputed; use these instead of adding up rows):
 subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
-ACCT,272,500,20,4,2,18,0,54.4,228
-BUIS,243,325,13,5,3,9,0,74.8,82
+ACCT,273,500,20,5,2,18,0,54.6,227
+BUIS,244,325,13,5,3,9,0,75.1,81
 DANL,32,75,3,0,0,2,2,42.7,43
 ECON,338,700,28,6,5,23,10,48.3,362
 FINA,135,350,14,0,3,8,1,38.6,215
@@ -19,16 +19,16 @@ Sections by format: In person 65, Online 29, Hybrid 7. Sections with no instruct
 Spring 2027 undergraduate (course numbers below 500) and graduate (500 and above):
 level,registrations,sections
 Graduate,82,24
-Undergraduate,1007,77
+Undergraduate,1009,77
 
 
 Spring 2027 courses ranked by registrations (precomputed):
 course,title,registrations,seats,sections
 ECON 211,Principles of Macroeconomics,104,150,6
-ACCT 212,Princ Of Accounting II,97,100,4
+ACCT 212,Princ Of Accounting II,98,100,4
 ACCT 211,Princ Of Accounting I,90,125,5
 ECON 212,Prin of Microeconomics,77,75,3
-BUIS 360,Infor Systems For Mgmt,70,75,3
+BUIS 360,Infor Systems For Mgmt,71,75,3
 BUIS 260,Computer App In Business,63,75,3
 FINA 320,Principles Of Finance,51,125,5
 ECON 483,Quantitative Methods Dm,42,100,4
@@ -83,8 +83,8 @@ INSS 785,Special Topics,1,50,2
 Spring 2027 AFISE instructors ranked by registrations (precomputed; TBA sections excluded):
 instructor,registrations,sections,online,courses
 H Haughton,88,4,0,"BUIS 260, BUIS 360"
-E Osei,82,4,0,"ACCT 211, ACCT 212, ACCT 312"
-H Alabsi,62,3,2,"BUIS 360, INSS 540"
+E Osei,83,4,0,"ACCT 211, ACCT 212, ACCT 312"
+H Alabsi,63,3,2,"BUIS 360, INSS 540"
 A Mangle,58,7,5,"BUIS 463, INSS 573, INSS 778"
 L McNeil,57,4,0,"ECON 211, ECON 341, ECON 351, ECON 422"
 T Badibanga,55,4,0,"ECON 211, ECON 321, ECON 351, ECON 483"
@@ -116,9 +116,9 @@ R Duyile,3,1,0,FINA 222
 Spring 2027 AFISE Faculty tab: every instructor across AFISE, PHIS and PHIT (precomputed; use this for questions about one instructor's total load or all their classes):
 instructor,registrations,sections,online,in_person,subjects,courses
 H Haughton,88,4,0,4,BUIS,"BUIS 260, BUIS 360"
-E Osei,82,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 312"
+E Osei,83,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 312"
 A Mangle,69,8,5,3,"BUIS, INSS, PHIS","BUIS 463, INSS 573, INSS 778, PHIS 367"
-H Alabsi,67,4,2,2,"BUIS, INSS, PHIS","BUIS 360, INSS 540, PHIS 361"
+H Alabsi,68,4,2,2,"BUIS, INSS, PHIS","BUIS 360, INSS 540, PHIS 361"
 S Srinivasan,62,7,4,3,"BUIS, INSS, PHIS, PHIT","BUIS 305, BUIS 362, BUIS 400, INSS 785, PHIS 305, PHIT 485"
 L McNeil,57,4,0,4,ECON,"ECON 211, ECON 341, ECON 351, ECON 422"
 T Badibanga,55,4,0,4,ECON,"ECON 211, ECON 321, ECON 351, ECON 483"
@@ -167,7 +167,7 @@ AFISE registrations by collection day:
 2026-12-23: 1087
 2026-12-24: 1087
 2026-12-25: 1085
-2026-12-26: 1089
+2026-12-26: 1091
 
 UNIVERSITY ENROLLMENT (Spring 2027, all-subjects collection 2026-12-26; every subject at Bowie State, AFISE included): 14966 registrations, 33525 seats (45% filled), 1463 sections, 849 courses, 45544 credit hours, 67 subject areas.
 
@@ -251,7 +251,7 @@ Emptiest (5+ sections): CRTL 5%, HURD 6%, INSS 12%, MUSA 14%, ORGC 17%, PUAD 19%
 
 University change from 2026-12-25 to 2026-12-26: total +15. Biggest gains: COSC +4, MKTG +2, BUIS +2, ORGC +2, ENGL +1, ART +1, EDAD +1, INSS +1. Biggest drops: MGMT -2, CHEM -1, PUAD -1, GEOG -1.
 
-Whole university (2026-12-26): 14966 registrations; AFISE share 7.3%. University credit hours 45544, AFISE 3267 (7.2%).
+Whole university (2026-12-26): 14966 registrations; AFISE share 7.3%. University credit hours 45544, AFISE 3273 (7.2%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
