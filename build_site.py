@@ -310,6 +310,9 @@ PAGE = r"""<!doctype html>
   tbody.cg tr.crs { cursor: pointer; } tbody.cg tr.crs:hover td { background: #262626; }
   tbody.cg tr.secrow { display: none; } tbody.cg.open tr.secrow { display: table-row; }
   .car { display: inline-block; width: 14px; color: var(--muted); transition: transform .15s; } tbody.cg.open .car { transform: rotate(90deg); }
+  .faccard .two { color: #ff8389; font-weight: 600; font-size: 0.8rem; margin-top: 2px; }
+  .warn-red { background: #2d0709; border: 1px solid #da1e28; color: #ffd7d9; border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+  .same-name { margin: 6px 0 10px; }
   .fbar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 4px 0 10px; }
   .fbar .fq { margin: 0; }
   .fq-big { width: min(420px, 100%); font-size: 1rem; padding: 10px 14px; }
@@ -548,6 +551,32 @@ function subjectModal(t, subj, sum, own) {
 // fall back to the hourly AFISE sections). Sections with no named instructor share one card.
 const FAC_TBA = "Staff / not assigned yet", FAC_TBA_RE = /staff|to be announced|\btba\b/i;
 const FORMATS = ["In person", "Online", "Hybrid"];
+// The class search lists instructors as first initial and last name ("J Smith"), so two people with the
+// same initial and last name look like one. A clear sign of that: the "one" instructor teaches two
+// different classes at overlapping times. Left out, because one person can teach them together: sections at
+// exactly the same times (cross-listed), sections of the same course, and classes that start at the same time.
+const SAME_NAME_NOTE = "The class search lists each instructor by first initial and last name only, so two people with the same initial and last name (for example two different \"J Smith\"s) appear here as one instructor. There is no way to tell them apart from the class search.";
+function meetSlots(meet) {
+  const out = [], toMin = (h, m, ap) => (h % 12 + (/p/i.test(ap) ? 12 : 0)) * 60 + m;
+  (meet || "").split(";").forEach(part => {
+    const m = part.match(/^\s*([A-Za-z ]+?)\s*:\s*(\d{1,2}):(\d{2})\s*([AP]M)\s*-\s*(\d{1,2}):(\d{2})\s*([AP]M)/i);
+    if (!m) return;
+    const a = toMin(+m[2], +m[3], m[4]), b = toMin(+m[5], +m[6], m[7]);
+    m[1].trim().split(/\s+/).forEach(d => out.push({d, a, b}));
+  });
+  return out;
+}
+function maybeTwoPeople(rows) {
+  const slots = rows.map(r => ({r, s: meetSlots(r.meet)})).filter(x => x.s.length);
+  for (let i = 0; i < slots.length; i++) for (let j = i + 1; j < slots.length; j++) {
+    const A = slots[i], B = slots[j];
+    if ((A.r.meet || "").trim() === (B.r.meet || "").trim()) continue;      // identical times: cross-listed
+    if (A.r.s === B.r.s && A.r.cat === B.r.cat) continue;                    // sections of one course, taught together
+    for (const x of A.s) for (const y of B.s)                                 // same start: a combined or paired class
+      if (x.d === y.d && x.a !== y.a && x.a < y.b && y.a < x.b) return `${A.r.s} ${A.r.cat}-${A.r.sec} (${A.r.meet}) and ${B.r.s} ${B.r.cat}-${B.r.sec} (${B.r.meet})`;
+  }
+  return null;
+}
 // "In person" when a section has set meeting times, "Online" when it has none (no room is listed for the
 // whole university); AFISE sections use the hourly collection's own format, which also knows hybrids.
 function formatOf(meet, known) {
@@ -563,11 +592,17 @@ function facultyOf(t, subjects) {
   const fac = {};
   rows.forEach(x => { const f = fac[x.ins] || (fac[x.ins] = {n: x.ins, rows: [], e: 0, cap: 0, subj: new Set()});
     f.rows.push(x); f.e += x.e; f.cap += x.cap; f.subj.add(x.s); });
+  Object.values(fac).forEach(f => { f.two = f.n === FAC_TBA ? null : maybeTwoPeople(f.rows); });
   return {rows, fl: Object.values(fac).sort((a, b) => (a.n === FAC_TBA) - (b.n === FAC_TBA) || b.e - a.e)};
 }
 const pctTxt = (e, c) => c ? Math.round(e / c * 100) + "%" : "–";
 function facCardsHtml(fl) {
-  return fl.map((f, i) => `<button class="faccard" data-i="${i}"><b>${esc(f.n)}</b><span>${fmt(f.e)} registrations · ${f.rows.length} section${f.rows.length === 1 ? "" : "s"} · ${pctTxt(f.e, f.cap)} filled</span><span class="mod">${[...f.subj].sort().join(", ")}</span></button>`).join("");
+  return fl.map((f, i) => `<button class="faccard" data-i="${i}"><b>${esc(f.n)}</b><span>${fmt(f.e)} registrations · ${f.rows.length} section${f.rows.length === 1 ? "" : "s"} · ${pctTxt(f.e, f.cap)} filled</span><span class="mod">${[...f.subj].sort().join(", ")}</span>${f.two ? '<span class="two">⚠ May be two people with this name</span>' : ""}</button>`).join("");
+}
+// The red warning inside a pop-up, for a name that looks like two people
+function twoPeopleNote(p, clash) {
+  if (!clash) return;
+  add(p, "div", `<b>⚠ This may be two different people.</b> One "instructor" with this name is listed for two classes that meet at overlapping times: ${esc(clash)}. One person can't teach both, so these are likely two instructors with the same first initial and last name. Their numbers are combined here.`, "warn-red");
 }
 // Online, in person and hybrid classes: section counts and registrations side by side.
 function formatCharts(p, rows) {
@@ -587,6 +622,7 @@ function formatCharts(p, rows) {
 function facultyModal(t, f, of) {
   const S = a => a.reduce((x, y) => x + (y || 0), 0), grad = x => parseInt(x.cat, 10) >= 500;
   panelModal(`${f.n} · ${t.name}`, `<span><b>${fmt(f.e)}</b> registrations</span><span><b>${f.rows.length}</b> sections</span><span><b>${pctTxt(f.e, f.cap)}</b> of seats filled</span><span>${[...f.subj].sort().join(", ")}</span>`, pn => {
+    twoPeopleNote(pn, f.two);
     const k = add(pn, "div", "", "kpis");
     k.innerHTML = [["Registrations", fmt(f.e), `${(f.e / Math.max(of.total, 1) * 100).toFixed(1)}% of ${of.label} ${fmt(of.total)}`], ["Seats still open", fmt(Math.max(f.cap - f.e, 0)), "seats left before sections fill"], ["Seats filled", pctTxt(f.e, f.cap), `${fmt(f.cap)} seats`]]
       .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
@@ -1032,6 +1068,7 @@ const RENDER = {
       add(fb, "h2", `6. Who teaches in ${g.length === 1 ? g[0].s : "these programs"} (${fl.filter(f => f.n !== TBA).length} instructors)`);
       if (!rows.length) { add(fb, "div", "Instructors appear after the next all-subjects collection.", "note"); return; }
       add(fb, "p", "Sorted by registrations. Sections with no named instructor are grouped in the last card. <b>Click a card</b> to open that instructor's charts in a pop-up window.", "cap");
+      add(fb, "div", SAME_NAME_NOTE + " Names marked in red teach two classes at overlapping times, a sign that they are two people.", "note same-name");
       // Find people fast: search by name, and/or show one program's instructors only
       const fbar = add(fb, "div", "", "fbar");
       const fq = add(fbar, "input", "", "fq"); fq.type = "search"; fq.placeholder = "Find an instructor";
@@ -1069,6 +1106,7 @@ const RENDER = {
     add(p, "h2", `Find an instructor · ${t.name}`);
     if (!rows.length) { add(p, "div", "Instructors appear after the next all-subjects collection.", "note"); return; }
     add(p, "p", `Type part of a name to find anyone teaching at Bowie State this semester (${fmt(named.length)} instructors across ${subjects.length} subjects). <b>Click a card</b> to open that instructor's charts in a pop-up window. Sections with no named instructor are grouped in one card.`, "cap");
+    add(p, "div", SAME_NAME_NOTE + " Names marked in red teach two classes at overlapping times, a sign that they are two people.", "note same-name");
     const bar = add(p, "div", "", "fbar");
     const q = add(bar, "input", "", "fq fq-big"); q.type = "search"; q.placeholder = "Type an instructor's name, e.g. Kang";
     const count = add(bar, "span", "", "fcount");
@@ -1306,6 +1344,8 @@ const RENDER = {
     // Only the subjects picked above; PHIS and PHIT are included while every AFISE subject is picked.
     const inSel = s => state.subjects.includes(s.s) || (allSel && DATA.extra[s.s]);
     add(p, "p", `Every instructor the class search lists for AFISE, PHIS and PHIT sections in ${t.name}. Sections listed with no named instructor ("Staff", "To Be Announced" or blank) are grouped in the TBA card. <b>Click a card</b> to open that instructor's charts in a pop-up window.`, "cap");
+    add(p, "div", SAME_NAME_NOTE + " Names marked in red teach two classes at overlapping times, a sign that they are two people.", "note same-name");
+    const clashOf = n => n === t.tba ? null : maybeTwoPeople(ofFac(n).map(x => ({s: x.s, cat: x.cat, sec: x.sec, meet: x.m})));
     const TBA_RE = /staff|to be announced|\btba\b/i, isTba = s => !(s.ins || "").trim() || TBA_RE.test(s.ins);
     const ofFac = n => t.sections.filter(s => inSel(s) && (n === t.tba ? isTba(s) : (s.ins || "").trim() === n));
     const names = (t.fac_names || []).filter(n => ofFac(n).length);
@@ -1314,13 +1354,14 @@ const RENDER = {
     const grid = add(p, "div", "", "faccards");
     const modTxt = ss => ["In person", "Online", "Hybrid"].map(m => [m, ss.filter(s => s.mod === m).length]).filter(([, n]) => n).map(([m, n]) => `${n} ${m.toLowerCase()}`).join(" · ");
     grid.innerHTML = names.map(n => { const ss = ofFac(n), x = totals(ss);
-      return `<button class="faccard${n === state.fac ? " on" : ""}" data-n="${esc(n)}"><b>${esc(n)}</b><span>${fmt(x.enrolled)} registrations · ${x.sections} section${x.sections === 1 ? "" : "s"} · ${pct(x.fill)} filled</span><span class="mod">${modTxt(ss)}</span></button>`; }).join("");
+      return `<button class="faccard${n === state.fac ? " on" : ""}" data-n="${esc(n)}"><b>${esc(n)}</b><span>${fmt(x.enrolled)} registrations · ${x.sections} section${x.sections === 1 ? "" : "s"} · ${pct(x.fill)} filled</span><span class="mod">${modTxt(ss)}</span>${clashOf(n) ? '<span class="two">⚠ May be two people with this name</span>' : ""}</button>`; }).join("");
     grid.querySelectorAll(".faccard").forEach(b => b.onclick = () => { state.fac = b.dataset.n;
       grid.querySelectorAll(".faccard").forEach(c => c.classList.toggle("on", c === b)); facModal(b.dataset.n); });
     const facModal = name => {
       const secs = ofFac(name), x = totals(secs);
       panelModal(`${name} · ${t.name}`, `<span><b>${fmt(x.enrolled)}</b> registrations</span><span><b>${x.sections}</b> section${x.sections === 1 ? "" : "s"}</span><span><b>${pct(x.fill)}</b> of seats filled</span><span>${modTxt(secs) || ""}</span>`, p => {
         if (!secs.length) { add(p, "div", `No sections listed for this instructor in ${t.name}.`, "note"); return; }
+        twoPeopleNote(p, clashOf(name));
         add(p, "p", `<b>Sections by format:</b> ${modTxt(secs) || "none"}. ` + "Online means an online room or no set meeting times; in person means set meeting times (the class search's instruction mode is used once it is read).", "cap");
         if (name === t.tba) { const c = {}; secs.forEach(s => { const k = (s.ins || "").trim() || "(blank)"; c[k] = (c[k] || 0) + 1; });
           add(p, "p", `<b>${secs.length} sections</b> have no instructor assigned yet: ${Object.entries(c).map(([k, v]) => `${esc(k)} (${v})`).join(", ")}.`); }
