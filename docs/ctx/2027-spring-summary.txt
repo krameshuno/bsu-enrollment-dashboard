@@ -1,8 +1,8 @@
 Semester: Spring 2027. Data as of Sun, Dec 27, 2026. Classes run 2027-01-25 to 2027-05-10.
 
-AFISE totals: 1092 registrations, 2525 seats, 101 sections, 54 courses.
+AFISE totals: 1091 registrations, 2525 seats, 101 sections, 54 courses.
 
-Open sections 86, closed (full) sections 15, seats still open 1433, fill 43.2%, average registrations per section 10.8.
+Open sections 86, closed (full) sections 15, seats still open 1434, fill 43.2%, average registrations per section 10.8.
 
 Spring 2027 by subject (precomputed; use these instead of adding up rows):
 subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
@@ -11,14 +11,14 @@ BUIS,245,325,13,5,3,9,0,75.4,80
 DANL,32,75,3,0,0,2,2,42.7,43
 ECON,338,700,28,5,5,23,10,48.3,362
 FINA,135,350,14,0,3,8,1,38.6,215
-INSS,69,575,23,0,16,5,7,12.0,506
+INSS,68,575,23,0,16,5,7,11.8,507
 
 
 Sections by format: In person 65, Online 29, Hybrid 7. Sections with no instructor assigned (TBA, Staff or blank): 20.
 
 Spring 2027 undergraduate (course numbers below 500) and graduate (500 and above):
 level,registrations,sections
-Graduate,82,24
+Graduate,81,24
 Undergraduate,1010,77
 
 
@@ -63,12 +63,12 @@ ACCT 311,Inter Accounting I,6,25,1
 ACCT 416,Managerial Accounting,6,25,1
 INSS 725,Issues in Information Sys Management,6,50,2
 ACCT 417,Accounting Systems,5,25,1
-INSS 675,Information Systems Project Management,5,50,2
+ECON 312,Intermediate Microeconomics,5,25,1
 FINA 422,Investments,5,25,1
 INSS 515,Principles and Practices of Information Systems Development,5,50,2
-ECON 312,Intermediate Microeconomics,5,25,1
 ECON 311,Intermediate Macroeconomics,4,25,1
 FINA 421,Corp Finance,4,25,1
+INSS 675,Information Systems Project Management,4,50,2
 ECON 493,Elements of Econometrics,3,25,1
 ECON 423,Monetary And Fiscal Policy,3,25,1
 INSS 662,Decision Support & Intel Systs,3,50,2
@@ -168,7 +168,7 @@ AFISE registrations by collection day:
 2026-12-24: 1087
 2026-12-25: 1085
 2026-12-26: 1091
-2026-12-27: 1092
+2026-12-27: 1091
 
 UNIVERSITY ENROLLMENT (Spring 2027, all-subjects collection 2026-12-27; every subject at Bowie State, AFISE included): 15003 registrations, 33525 seats (45% filled), 1463 sections, 849 courses, 45653 credit hours, 67 subject areas.
 
@@ -252,7 +252,7 @@ Emptiest (5+ sections): CRTL 5%, HURD 6%, INSS 12%, MUSA 14%, ORGC 17%, PUAD 19%
 
 University change from 2026-12-26 to 2026-12-27: total +31. Biggest gains: COSC +6, NURS +3, CAAS +3, CRJU +2, ELEC +2, ORGC +2, PSYC +2, MATH +2. Biggest drops: INSS -1.
 
-Whole university (2026-12-27): 15003 registrations; AFISE share 7.3%. University credit hours 45653, AFISE 3276 (7.2%).
+Whole university (2026-12-27): 15003 registrations; AFISE share 7.3%. University credit hours 45653, AFISE 3273 (7.2%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
