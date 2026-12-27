@@ -40,7 +40,7 @@ Spring 2027,ART,299,Art Survey,1321,556,Lecture,To Be Announced,3.0,S Queen,30,3
 Spring 2027,ART,302,Art History II ( Renaissance through Romantic),1322,555,Lecture,To Be Announced,3.0,G Lewis,30,30,2026-12-27
 Spring 2027,ART,310,Portrait & Figure Sculpt,1323,101,Studio,Wed : 4:00 PM-7:20 PM,3.0,P Burris,16,20,2026-12-27
 Spring 2027,ART,312,Directed Project I Approval Required,1324,555,Lecture/Lab,Wed : 12:00 PM-1:50 PM; Mon : -,3.0,A Vidrine IV,8,20,2026-12-27
-Spring 2027,ART,312,Directed Project I Approval Required,2578,556,Lecture/Lab,To Be Announced,3.0,A Vidrine IV,0,2,2026-12-27
+Spring 2027,ART,312,Directed Project I Approval Required,2578,556,Lecture/Lab,To Be Announced,3.0,A Vidrine IV,1,2,2026-12-27
 Spring 2027,ART,320,Intro To Painting Approval Required,1325,101,Studio,Thu : 5:00 PM-8:40 PM,3.0,K Holder,16,20,2026-12-27
 Spring 2027,ART,342,New Media: Installation & Public Art Approval Required,1326,555,Studio,Thu : 9:00 AM-10:50 AM; Tue : 9:00 AM-10:50 AM,3.0,G Lewis,4,20,2026-12-27
 Spring 2027,ART,404,History Of Modern Art Approval Required,1327,1,Lecture,Mon Wed : 10:30 AM-11:45 AM,3.0,J Pryor,0,25,2026-12-27
@@ -120,10 +120,10 @@ Spring 2027,BUIS,360,Infor Systems For Mgmt,2149,555,Lecture,To Be Announced,3.0
 Spring 2027,BUIS,362,Database For Business,2150,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,S Srinivasan,19,25,2026-12-27
 Spring 2027,BUIS,400,Special Topics in Information Systems,2151,555,Lecture,To Be Announced,3.0,S Srinivasan,26,25,2026-12-27
 Spring 2027,BUIS,462,Decision Science and Analytics,2152,1,Lecture,Wed : 5:00 PM-7:30 PM,3.0,R Obeidat,6,25,2026-12-27
-Spring 2027,BUIS,463,Digital Business Innovation & Entrepreneurship,2153,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,A Mangle,11,25,2026-12-27
+Spring 2027,BUIS,463,Digital Business Innovation & Entrepreneurship,2153,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,A Mangle,12,25,2026-12-27
 Spring 2027,BUIS,463,Digital Business Innovation & Entrepreneurship,2155,555,Lecture,To Be Announced,3.0,A Mangle,25,25,2026-12-27
 Spring 2027,BUIS,475,Information Systems Proj Mgmt,2156,121,Lecture,Tue : 5:00 PM-7:30 PM,3.0,M Sullivan,17,25,2026-12-27
-Spring 2027,CAAS,101,Introduction to Child and Adolescent Development,1226,2,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,C McKinzie Bishop,17,25,2026-12-27
+Spring 2027,CAAS,101,Introduction to Child and Adolescent Development,1226,2,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,C McKinzie Bishop,18,25,2026-12-27
 Spring 2027,CAAS,101,Introduction to Child and Adolescent Development,1225,170,Lecture,Mon Wed : 9:00 AM-11:50 AM,3.0,A Gilchrist,8,25,2026-12-27
 Spring 2027,CAAS,101,Introduction to Child and Adolescent Development,1243,555,Lecture,To Be Announced,3.0,K Barnett,25,25,2026-12-27
 Spring 2027,CAAS,230,Adolescent Development and Social Change,1239,100,Lecture,Tue : 5:00 PM-7:30 PM,3.0,L Davis,12,25,2026-12-27
@@ -1222,7 +1222,7 @@ Spring 2027,PHYS,353,Physics for Bioinformatics,2060,1,Lecture/Lab,Tue Thu : 11:
 Spring 2027,PPEC,160,"Foundations of Philosophy, Politics, and Economics",1940,555,Lecture,To Be Announced,3.0,W Allen,18,25,2026-12-27
 Spring 2027,PSYC,101,General Psychology,1026,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,D Ford,30,30,2026-12-27
 Spring 2027,PSYC,101,General Psychology,1027,2,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,D Ford,30,30,2026-12-27
-Spring 2027,PSYC,101,General Psychology,1028,3,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,D Ford,18,30,2026-12-27
+Spring 2027,PSYC,101,General Psychology,1028,3,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,D Ford,19,30,2026-12-27
 Spring 2027,PSYC,101,General Psychology,1043,4,Lecture,Tue Thu : 8:00 AM-9:15 AM,3.0,M McGee,29,30,2026-12-27
 Spring 2027,PSYC,101,General Psychology,1044,5,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,M McGee,30,30,2026-12-27
 Spring 2027,PSYC,101,General Psychology,1483,6,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,M McGee,30,30,2026-12-27
@@ -1236,12 +1236,12 @@ Spring 2027,PSYC,202,Learning and Memory Approval Required,1046,555,Lecture,To B
 Spring 2027,PSYC,204,Statistics I Approval Required,1031,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,S Seo,28,30,2026-12-27
 Spring 2027,PSYC,204,Statistics I Approval Required,1032,2,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,S Seo,31,30,2026-12-27
 Spring 2027,PSYC,205,Research Methods in Psychology,1033,1,Lecture/Lab,Wed : 5:00 PM-6:30 PM; Tue : 5:00 PM-7:30 PM,4.0,F Ilori,9,30,2026-12-27
-Spring 2027,PSYC,205,Research Methods in Psychology,1486,2,Lecture/Lab,Mon Wed : 2:00 PM-3:50 PM,4.0,J Burt,30,30,2026-12-27
+Spring 2027,PSYC,205,Research Methods in Psychology,1486,2,Lecture/Lab,Mon Wed : 2:00 PM-3:50 PM,4.0,J Burt,29,30,2026-12-27
 Spring 2027,PSYC,210,Psychology of Human Sexuality Approval Required,1470,555,Lecture,To Be Announced,3.0,V Cooke,23,25,2026-12-27
 Spring 2027,PSYC,215,Careers in Psychology Approval Required,1148,555,Lecture,Tue Thu : 3:30 PM-4:45 PM,3.0,To Be Announced,21,25,2026-12-27
 Spring 2027,PSYC,302,Childhood and Adolescence,1034,170,Lecture,Mon Wed : 10:00 AM-12:50 PM,3.0,M Duchene-Kelly,18,30,2026-12-27
 Spring 2027,PSYC,302,Childhood and Adolescence Approval Required,1047,555,Lecture,To Be Announced,3.0,M Duchene-Kelly,22,25,2026-12-27
-Spring 2027,PSYC,307,Psychology of Personality,1035,1,Lecture,Tue Thu : 8:00 AM-9:20 AM,3.0,M Frazier,8,30,2026-12-27
+Spring 2027,PSYC,307,Psychology of Personality,1035,1,Lecture,Tue Thu : 8:00 AM-9:20 AM,3.0,M Frazier,9,30,2026-12-27
 Spring 2027,PSYC,307,Psychology of Personality Approval Required,1048,555,Lecture,To Be Announced,3.0,M Frazier,23,25,2026-12-27
 Spring 2027,PSYC,308,Social Psychology,1036,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,S Wiggins-Rose,15,30,2026-12-27
 Spring 2027,PSYC,308,Social Psychology Approval Required,1049,555,Lecture,To Be Announced,3.0,S Wiggins-Rose,24,25,2026-12-27
