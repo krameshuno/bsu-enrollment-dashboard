@@ -310,6 +310,13 @@ PAGE = r"""<!doctype html>
   tbody.cg tr.crs { cursor: pointer; } tbody.cg tr.crs:hover td { background: #262626; }
   tbody.cg tr.secrow { display: none; } tbody.cg.open tr.secrow { display: table-row; }
   .car { display: inline-block; width: 14px; color: var(--muted); transition: transform .15s; } tbody.cg.open .car { transform: rotate(90deg); }
+  .fbar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 4px 0 10px; }
+  .fbar .fq { margin: 0; }
+  .fchips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .fcl { color: var(--muted); font-size: 0.85rem; }
+  .fchip { background: #262626; color: #f4f4f4; border: 1px solid #525252; border-radius: 999px; padding: 3px 10px; cursor: pointer; font-size: 0.85rem; }
+  .fchip small { color: #a8a8a8; } .fchip.on { background: #0f62fe; border-color: #0f62fe; } .fchip.on small { color: #d0e2ff; }
+  .fcount { color: var(--muted); font-size: 0.85rem; }
   .fq { background: #0f1522; border: 1px solid #3b4a6b; color: #f4f4f4; border-radius: 8px; padding: 8px 12px; margin: 4px 0 10px; width: min(320px, 100%); }
   .mh { display: flex; justify-content: space-between; align-items: center; } .mh h2 { margin: 0; }
   .msum { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0; color: var(--muted); } .msum b { color: var(--text); }
@@ -965,11 +972,29 @@ const RENDER = {
       add(fb, "h2", `6. Who teaches in ${g.length === 1 ? g[0].s : "these programs"} (${fl.filter(f => f.n !== TBA).length} instructors)`);
       if (!rows.length) { add(fb, "div", "Instructors appear after the next all-subjects collection.", "note"); return; }
       add(fb, "p", "Sorted by registrations. Sections with no named instructor are grouped in the last card. <b>Click a card</b> to open that instructor's charts in a pop-up window.", "cap");
-      const fq = add(fb, "input", "", "fq"); fq.type = "search"; fq.placeholder = "Find an instructor";
+      // Find people fast: search by name, and/or show one program's instructors only
+      const fbar = add(fb, "div", "", "fbar");
+      const fq = add(fbar, "input", "", "fq"); fq.type = "search"; fq.placeholder = "Find an instructor";
+      const progs = g.map(r => r.s).filter(sj => fl.some(f => f.subj.has(sj)));
+      let fprog = null;
+      const fchips = add(fbar, "div", "", "fchips");
+      fchips.innerHTML = `<span class="fcl">Program:</span><button type="button" class="fchip on" data-p="">All</button>` +
+        progs.map(sj => `<button type="button" class="fchip" data-p="${sj}">${sj} <small>${fl.filter(f => f.n !== TBA && f.subj.has(sj)).length}</small></button>`).join("");
+      const fcount = add(fbar, "span", "", "fcount");
       const fg = add(fb, "div", "", "faccards");
       const pctTxt = (e, c) => c ? Math.round(e / c * 100) + "%" : "–";
       fg.innerHTML = fl.map((f, i) => `<button class="faccard" data-i="${i}"><b>${esc(f.n)}</b><span>${fmt(f.e)} registrations · ${f.rows.length} section${f.rows.length === 1 ? "" : "s"} · ${pctTxt(f.e, f.cap)} filled</span><span class="mod">${[...f.subj].sort().join(", ")}</span></button>`).join("");
-      fq.oninput = () => { const v = fq.value.trim().toLowerCase(); fg.querySelectorAll(".faccard").forEach(c => c.style.display = !v || fl[c.dataset.i].n.toLowerCase().includes(v) ? "" : "none"); };
+      const ffilter = () => {
+        const v = fq.value.trim().toLowerCase(); let n = 0;
+        fg.querySelectorAll(".faccard").forEach(c => { const f = fl[c.dataset.i];
+          const ok = (!v || f.n.toLowerCase().includes(v)) && (!fprog || f.subj.has(fprog));
+          c.style.display = ok ? "" : "none"; if (ok && f.n !== TBA) n++; });
+        fcount.textContent = `${n} instructor${n === 1 ? "" : "s"} shown`;
+      };
+      fq.oninput = ffilter;
+      fchips.querySelectorAll(".fchip").forEach(b => b.onclick = () => { fprog = b.dataset.p || null;
+        fchips.querySelectorAll(".fchip").forEach(x => x.classList.toggle("on", x === b)); ffilter(); });
+      ffilter();
       fg.querySelectorAll(".faccard").forEach(c => c.onclick = () => {
         fg.querySelectorAll(".faccard").forEach(o => o.classList.toggle("on", o === c));
         const f = fl[c.dataset.i], grad = x => parseInt(x.cat, 10) >= 500;
