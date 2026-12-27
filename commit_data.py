@@ -73,12 +73,15 @@ def merge_into(saved: Path) -> None:
 
 
 def rebuild_site() -> None:
-    """Re-create the fast dashboard page (docs/index.html) from the merged data."""
-    try:
-        import build_site
-        build_site.build()
-    except Exception as exc:                     # the data still gets saved
-        print(f"Could not rebuild the fast page: {exc}")
+    """Re-create the fast dashboard page (docs/index.html) from the merged data.
+
+    It runs as a fresh program each time: after the reset to the newest commit, the page must be
+    built with the newest build_site.py, not the copy this run loaded when it started (a change to the
+    page pushed during a long run would otherwise be undone by that run's publish)."""
+    import sys
+    r = subprocess.run([sys.executable, "build_site.py"], text=True, capture_output=True)
+    if r.returncode:                              # the data still gets saved
+        print(f"Could not rebuild the fast page: {(r.stderr or r.stdout).strip()[-500:]}")
 
 
 def main(message: str) -> int:
