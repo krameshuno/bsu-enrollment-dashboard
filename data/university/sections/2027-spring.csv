@@ -182,7 +182,7 @@ Spring 2027,COMM,101,Oral Communications,1274,9,Lecture,Mon Wed Fri : 3:00 PM-3:
 Spring 2027,COMM,101,Oral Communications,1352,10,Lecture,Mon Wed : 12:00 PM-1:20 PM,3.0,C Staff,25,25,2026-12-27
 Spring 2027,COMM,101,Oral Communications,1518,12,Lecture,Tue Thu : 10:00 AM-11:20 AM,3.0,S Briscoe,25,25,2026-12-27
 Spring 2027,COMM,101,Oral Communications,1539,101,Lecture,Mon Tue Thu : 5:00 PM-5:50 PM,3.0,M Ogan,21,25,2026-12-27
-Spring 2027,COMM,101,Oral Communications,1540,171,Lecture,Tue Thu : 5:00 PM-7:30 PM,3.0,L Jones,11,25,2026-12-27
+Spring 2027,COMM,101,Oral Communications,1540,171,Lecture,Tue Thu : 5:00 PM-7:30 PM,3.0,L Jones,12,25,2026-12-27
 Spring 2027,COMM,101,Oral Communications,1541,181,Lecture,Tue Thu : 5:00 PM-7:30 PM,3.0,L Jones,5,25,2026-12-27
 Spring 2027,COMM,101,Oral Communications,1203,555,Lecture,To Be Announced,3.0,T Dunn-Square,25,25,2026-12-27
 Spring 2027,COMM,103,Public Speaking,1519,1,Lecture,Tue Thu : 12:00 PM-1:20 PM,3.0,S Briscoe,25,25,2026-12-27
@@ -755,7 +755,7 @@ Spring 2027,HEED,102,Life And Health,2466,9,Lecture,Tue Thu : 12:30 PM-1:45 PM,3
 Spring 2027,HEED,102,Life And Health,2364,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,F Williams,25,25,2026-12-27
 Spring 2027,HEED,200,Fund Of Sex Education,2365,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,A Watson,25,25,2026-12-27
 Spring 2027,HIST,110,World Civilization To 1500,1988,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,D Graham,5,25,2026-12-27
-Spring 2027,HIST,111,World Civil Since 1500,1989,555,Lecture,To Be Announced,3.0,D Graham,25,25,2026-12-27
+Spring 2027,HIST,111,World Civil Since 1500,1989,555,Lecture,To Be Announced,3.0,D Graham,24,25,2026-12-27
 Spring 2027,HIST,114,African American History to 1865,2001,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,G Reid,25,25,2026-12-27
 Spring 2027,HIST,114,African American History to 1865,2002,2,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,G Reid,25,25,2026-12-27
 Spring 2027,HIST,114,African American History to 1865,2003,3,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,S Miller,25,25,2026-12-27
@@ -824,9 +824,9 @@ Spring 2027,IDIS,460,Transcult Hlth+Wellness,1464,556,Lecture,To Be Announced,3.
 Spring 2027,INSS,400,Introduction to Information Systems,2554,400,Lecture,To Be Announced,3.0,B Staff,1,25,2026-12-27
 Spring 2027,INSS,400,Introduction to Information Systems,2162,555,Lecture,To Be Announced,3.0,B Staff,0,25,2026-12-27
 Spring 2027,INSS,515,Principles and Practices of Information Systems Development,2163,191,Lecture,Wed : 5:00 PM-7:30 PM,3.0,D Anyiwo,3,25,2026-12-27
-Spring 2027,INSS,515,Principles and Practices of Information Systems Development,2555,400,Lecture,To Be Announced,3.0,B Staff,2,25,2026-12-27
+Spring 2027,INSS,515,Principles and Practices of Information Systems Development,2555,400,Lecture,To Be Announced,3.0,B Staff,3,25,2026-12-27
 Spring 2027,INSS,540,Information Systems Analysis and Design,2165,191,Lecture,Mon : 5:00 PM-7:30 PM,3.0,To Be Announced,1,25,2026-12-27
-Spring 2027,INSS,540,Information Systems Analysis and Design,2164,400,Lecture,To Be Announced,3.0,H Alabsi,17,25,2026-12-27
+Spring 2027,INSS,540,Information Systems Analysis and Design,2164,400,Lecture,To Be Announced,3.0,H Alabsi,18,25,2026-12-27
 Spring 2027,INSS,573,Digital Innovation & Entrepreneurship,2166,191,Lecture,Thu : 5:00 PM-7:30 PM,3.0,A Mangle,9,25,2026-12-27
 Spring 2027,INSS,573,Digital Innovation & Entrepreneurship,2167,400,Lecture,To Be Announced,3.0,A Mangle,12,25,2026-12-27
 Spring 2027,INSS,573,Digital Innovation & Entrepreneurship,2168,555,Lecture,To Be Announced,3.0,A Mangle,0,25,2026-12-27
@@ -1354,9 +1354,6 @@ Spring 2027,SOWK,302,Social Work Research Approval Required,1013,100,Lecture,Tue
 Spring 2027,SOWK,303,Poverty: Myths and Realities Approval Required,2470,555,Lecture,To Be Announced,3.0,M Green,8,15,2026-12-27
 Spring 2027,SOWK,306,Social Work With Black Families,1014,555,Lecture,To Be Announced,3.0,M Green,19,17,2026-12-27
 Spring 2027,SOWK,309,Social Work And Addictions,1015,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,E Perkins,3,17,2026-12-27
-Spring 2027,SOWK,309,Social Work And Addictions,1016,555,Lecture,To Be Announced,3.0,E Perkins,17,17,2026-12-27
-Spring 2027,SOWK,312,"Religion,Spirituality and Helping Professions",1017,555,Lecture,To Be Announced,3.0,M Sermon,18,17,2026-12-27
-Spring 2027,SOWK,316,Social Work and HIV/AIDS,1018,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,E Perkins,0,17,2026-12-27
 Spring 2027,SOWK,400,Social Work Methods I Approval Required,1019,1,Lecture/Lab,Tue Thu : 12:30 PM-1:45 PM,3.0,M Sermon,16,17,2026-12-27
 Spring 2027,SOWK,400,Social Work Methods I Approval Required,1020,100,Lecture/Lab,Thu : 5:00 PM-7:30 PM,3.0,M Sermon,11,17,2026-12-27
 Spring 2027,SOWK,403,Field Instruction II & Seminar Approval Required,1021,100,Lecture/Lab,Thu : 5:30 PM-7:00 PM,5.0,D Gwynn,13,15,2026-12-27
@@ -1368,7 +1365,7 @@ Spring 2027,SPAN,101,First Year Spanish I,1784,2,Lecture,Tue Thu : 9:30 AM-10:50
 Spring 2027,SPAN,101,First Year Spanish I,1785,3,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,To Be Announced,5,25,2026-12-27
 Spring 2027,SPAN,101,First Year Spanish I,1786,4,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,To Be Announced,14,25,2026-12-27
 Spring 2027,SPAN,101,First Year Spanish I,1787,575,Lecture,Tue Thu : 7:00 PM-8:20 PM,3.0,M Harris,19,25,2026-12-27
-Spring 2027,SPAN,101,First Year Spanish I,1788,576,Lecture,Mon Wed : 12:00 PM-1:20 PM,3.0,M Harris,25,25,2026-12-27
+Spring 2027,SPAN,101,First Year Spanish I,1788,576,Lecture,Mon Wed : 12:00 PM-1:20 PM,3.0,M Harris,24,25,2026-12-27
 Spring 2027,SPAN,102,First Year Spanish II,1789,1,Lecture,Mon Wed Fri : 3:00 PM-3:50 PM,3.0,K Richardson,11,25,2026-12-27
 Spring 2027,SPAN,102,First Year Spanish II,1790,575,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,M Harris,19,25,2026-12-27
 Spring 2027,SPAN,201,Second Year Spanish,1791,1,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,K Richardson,7,25,2026-12-27
@@ -1392,7 +1389,7 @@ Spring 2027,SPED,715,Practicum In Sped,2224,192,Practicum,Tue : 5:00 PM-7:30 PM,
 Spring 2027,SPED,730,Seminar In Sped,2221,191,Lecture,Wed : 5:00 PM-7:00 PM,3.0,W Mazher,23,25,2026-12-27
 Spring 2027,SPED,730,Seminar In Sped,2220,192,Lecture,Mon : 5:00 PM-7:30 PM,3.0,W Mazher,8,25,2026-12-27
 Spring 2027,SPED,730,Seminar In Sped,2222,193,Lecture,Mon : 5:00 PM-7:30 PM,3.0,V Wheeler-Davenport,16,25,2026-12-27
-Spring 2027,SPM,101,Introduction to Sport Management,1152,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,E Fulmore,15,20,2026-12-27
+Spring 2027,SPM,101,Introduction to Sport Management,1152,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,E Fulmore,16,20,2026-12-27
 Spring 2027,SPM,101,Introduction to Sport Management,1658,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,J Spears,12,25,2026-12-27
 Spring 2027,SPM,203,Ethics In Sport Management,1178,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,A Kaya,23,25,2026-12-27
 Spring 2027,SPM,210,Role of Sport in the Society,1153,1,Lecture,Mon Wed Fri : 11:00 PM-11:50 PM,3.0,E Fulmore,7,18,2026-12-27
