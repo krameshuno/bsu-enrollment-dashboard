@@ -66,19 +66,19 @@ AFISE registrations by collection day:
 2026-12-27: 114
 2026-12-28: 114
 
-UNIVERSITY ENROLLMENT (Winter 2027, all-subjects collection 2026-12-28; every subject at Bowie State, AFISE included): 741 registrations, 1345 seats (55% filled), 59 sections, 54 courses, 2304 credit hours, 26 subject areas.
+UNIVERSITY ENROLLMENT (Winter 2027, all-subjects collection 2026-12-28; every subject at Bowie State, AFISE included): 742 registrations, 1345 seats (55% filled), 59 sections, 54 courses, 2307 credit hours, 26 subject areas.
 
 UNIVERSITY ENROLLMENT BY SUBJECT (Winter 2027, 2026-12-28; rank = rank by registrations):
 rank,subject,registrations,seats,fill_pct,sections,courses,credit_hours,reg_share_pct,ch_share_pct
-1,MATH,114,300,38.0,12,12,374,15.38,16.23
-2,HIST,88,115,77.0,5,3,264,11.88,11.46
-3,ECON,83,85,98.0,5,5,249,11.2,10.81
-4,BIOL,82,100,82.0,3,3,288,11.07,12.5
-5,COMM,55,100,55.0,4,4,165,7.42,7.16
-6,PSYC,39,50,78.0,2,2,117,5.26,5.08
-7,CRJU,38,90,42.0,6,3,114,5.13,4.95
-8,PHIL,36,50,72.0,2,2,108,4.86,4.69
-9,EDUC,29,85,34.0,3,3,87,3.91,3.78
+1,MATH,115,300,38.0,12,12,377,15.5,16.34
+2,HIST,88,115,77.0,5,3,264,11.86,11.44
+3,ECON,83,85,98.0,5,5,249,11.19,10.79
+4,BIOL,82,100,82.0,3,3,288,11.05,12.48
+5,COMM,55,100,55.0,4,4,165,7.41,7.15
+6,PSYC,39,50,78.0,2,2,117,5.26,5.07
+7,CRJU,38,90,42.0,6,3,114,5.12,4.94
+8,PHIL,36,50,72.0,2,2,108,4.85,4.68
+9,EDUC,29,85,34.0,3,3,87,3.91,3.77
 10,CAAS,19,25,76.0,1,1,57,2.56,2.47
 11,FINA,17,17,100.0,1,1,51,2.29,2.21
 12,ART,17,17,100.0,1,1,51,2.29,2.21
@@ -91,7 +91,7 @@ rank,subject,registrations,seats,fill_pct,sections,courses,credit_hours,reg_shar
 19,THEA,8,17,47.0,1,1,24,1.08,1.04
 20,COUN,8,25,32.0,1,1,24,1.08,1.04
 21,MKTG,8,25,32.0,1,1,24,1.08,1.04
-22,COSC,7,25,28.0,1,1,28,0.94,1.22
+22,COSC,7,25,28.0,1,1,28,0.94,1.21
 23,HURD,5,25,20.0,1,1,15,0.67,0.65
 24,ORGC,4,25,16.0,1,1,12,0.54,0.52
 25,HSAM,2,25,8.0,1,1,6,0.27,0.26
@@ -99,15 +99,15 @@ rank,subject,registrations,seats,fill_pct,sections,courses,credit_hours,reg_shar
 
 
 University rankings (Winter 2027, 2026-12-28):
-Most registrations: MATH 114, HIST 88, ECON 83, BIOL 82, COMM 55, PSYC 39, CRJU 38, PHIL 36, EDUC 29, CAAS 19
-Most credit hours: MATH 374, BIOL 288, HIST 264, ECON 249, COMM 165, PSYC 117, CRJU 114, PHIL 108, EDUC 87, CAAS 57
+Most registrations: MATH 115, HIST 88, ECON 83, BIOL 82, COMM 55, PSYC 39, CRJU 38, PHIL 36, EDUC 29, CAAS 19
+Most credit hours: MATH 377, BIOL 288, HIST 264, ECON 249, COMM 165, PSYC 117, CRJU 114, PHIL 108, EDUC 87, CAAS 57
 Most sections: MATH 12, CRJU 6, HIST 5, ECON 5, COMM 4, BIOL 3, EDUC 3, PSYC 2, PHIL 2, CAAS 1
 Fullest (5+ sections, % of seats filled): ECON 98%, HIST 77%, CRJU 42%, MATH 38%
 Emptiest (5+ sections): MATH 38%, CRJU 42%, HIST 77%, ECON 98%
 
-University change from 2026-12-27 to 2026-12-28: total +0. Biggest gains: . Biggest drops: .
+University change from 2026-12-27 to 2026-12-28: total +1. Biggest gains: MATH +1. Biggest drops: .
 
-Whole university (2026-12-28): 741 registrations; AFISE share 15.4%. University credit hours 2304, AFISE 342 (14.8%).
+Whole university (2026-12-28): 742 registrations; AFISE share 15.4%. University credit hours 2307, AFISE 342 (14.8%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
