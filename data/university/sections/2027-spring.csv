@@ -250,7 +250,7 @@ Spring 2027,COSC,214,Data Struct & Algorithms,1333,2,Lecture/Lab,Mon Wed : 9:30 
 Spring 2027,COSC,214,Data Struct & Algorithms Approval Required,1334,400,Lecture/Lab,To Be Announced,4.0,M Sarker,0,25,2026-12-28
 Spring 2027,COSC,215,Introduction to Programmable Logic,1575,1,Lecture/Lab,Mon Wed : 8:40 AM-9:55 AM,3.0,M Conn,10,25,2026-12-28
 Spring 2027,COSC,245,Cybersecurity Fundamentals,1578,1,Lecture,Tue Thu : 12:45 PM-2:00 PM,3.0,L Dali,26,25,2026-12-28
-Spring 2027,COSC,245,Cybersecurity Fundamentals,1579,2,Lecture,Wed : 5:00 PM-7:30 PM,3.0,M Thiam,4,25,2026-12-28
+Spring 2027,COSC,245,Cybersecurity Fundamentals,1579,2,Lecture,Wed : 5:00 PM-7:30 PM,3.0,M Thiam,5,25,2026-12-28
 Spring 2027,COSC,245,Cybersecurity Fundamentals Approval Required,1581,400,Lecture,To Be Announced,3.0,L Dali,2,25,2026-12-28
 Spring 2027,COSC,284,Computer Architecture and Organization,1583,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,H El-Sayed,25,25,2026-12-28
 Spring 2027,COSC,284,Computer Architecture and Organization,2546,2,Lecture,Thu : 5:00 PM-7:30 PM,3.0,M Conn,12,25,2026-12-28
@@ -307,7 +307,7 @@ Spring 2027,COSC,491,Selected Topics In Cosc,2335,101,Lecture,Wed : 6:00 PM-8:30
 Spring 2027,COSC,492,Slected Topics In Cosc Approval Required,2530,1,Lecture,To Be Announced,3.0,M Sarker,1,25,2026-12-28
 Spring 2027,COSC,495,Senior Seminar In Cosc,2324,1,Lecture,Mon : 7:35 PM-10:05 PM,3.0,A EdouKou,16,25,2026-12-28
 Spring 2027,COSC,495,Senior Seminar In Cosc Approval Required,2325,400,Lecture,To Be Announced,3.0,A EdouKou,2,25,2026-12-28
-Spring 2027,COSC,502,Computer Organization,2336,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,J Gil De Lamadrid,3,25,2026-12-28
+Spring 2027,COSC,502,Computer Organization,2336,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,J Gil De Lamadrid,2,25,2026-12-28
 Spring 2027,COSC,502,Computer Organization Approval Required,2337,400,Lecture,To Be Announced,3.0,J Gil De Lamadrid,1,25,2026-12-28
 Spring 2027,COSC,503,Software Design & Dev I,2338,101,Lecture,Tue Thu : 7:35 PM-9:40 PM,4.0,To Be Announced,1,25,2026-12-28
 Spring 2027,COSC,503,Software Design & Dev I Approval Required,2339,400,Lecture,To Be Announced,4.0,To Be Announced,0,25,2026-12-28
@@ -315,7 +315,7 @@ Spring 2027,COSC,504,Software Design & Dev II,2340,101,Lecture,Mon : 7:35 PM-10:
 Spring 2027,COSC,504,Software Design & Dev II Approval Required,2341,400,Lecture,To Be Announced,3.0,To Be Announced,0,25,2026-12-28
 Spring 2027,COSC,509,UNIX and Systems Programming,2350,101,Laboratory,Mon Wed : 10:00 AM-11:15 AM,3.0,S Choi,0,25,2026-12-28
 Spring 2027,COSC,509,UNIX and Systems Programming Approval Required,2449,400,Laboratory,To Be Announced,3.0,To Be Announced,0,25,2026-12-28
-Spring 2027,COSC,514,Operating Systems I,2355,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,M Sarker,4,25,2026-12-28
+Spring 2027,COSC,514,Operating Systems I,2355,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,M Sarker,5,25,2026-12-28
 Spring 2027,COSC,514,Operating Systems I Approval Required,2356,400,Lecture,To Be Announced,3.0,M Sarker,0,25,2026-12-28
 Spring 2027,COSC,522,Discrete Structures,2487,101,Lecture,Wed : 7:35 PM-10:05 PM,3.0,A EdouKou,7,25,2026-12-28
 Spring 2027,COSC,522,Discrete Structures Approval Required,2529,400,Lecture,To Be Announced,3.0,A EdouKou,1,25,2026-12-28
@@ -401,7 +401,7 @@ Spring 2027,CRJU,204,Introduction to Law Enforcement,2434,555,Lecture,To Be Anno
 Spring 2027,CRJU,301,Constitutional Law/Civil Rights,1536,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,K Abrams,10,25,2026-12-28
 Spring 2027,CRJU,302,Legal Research/Writing,1543,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,To Be Announced,5,25,2026-12-28
 Spring 2027,CRJU,312,Women and the Law Approval Required,1643,400,Lecture,Mon Wed Fri : 4:00 PM-4:50 PM,3.0,To Be Announced,2,25,2026-12-28
-Spring 2027,CRJU,312,Women and the Law,1642,555,Lecture,Mon Wed Fri : 4:00 PM-4:50 PM,3.0,To Be Announced,16,25,2026-12-28
+Spring 2027,CRJU,312,Women and the Law,1642,555,Lecture,Mon Wed Fri : 4:00 PM-4:50 PM,3.0,To Be Announced,17,25,2026-12-28
 Spring 2027,CRJU,316,Advanced Criminal Procedure and Evidence,1544,1,Lecture,Mon Wed Fri : 3:00 PM-3:50 PM,3.0,S Theodore-Lewis,24,25,2026-12-28
 Spring 2027,CRJU,321,Juvenile Justice System Approval Required,1549,401,Lecture,To Be Announced,3.0,N Branch-Ellis,2,25,2026-12-28
 Spring 2027,CRJU,321,Juvenile Justice System,1548,555,Lecture,To Be Announced,3.0,N Branch-Ellis,12,25,2026-12-28
@@ -427,7 +427,7 @@ Spring 2027,CRJU,408,Current Issues in Corrections Approval Required,1640,401,Le
 Spring 2027,CRJU,408,Current Issues in Corrections,1639,555,Lecture,To Be Announced,3.0,K Brittingham,10,25,2026-12-28
 Spring 2027,CRJU,411,Special Topics in Criminal Justice II Approval Required,1645,401,Lecture,Sat : 10:00 AM-12:30 PM,3.0,To Be Announced,1,10,2026-12-28
 Spring 2027,CRJU,411,Special Topics in Criminal Justice II,2428,555,Lecture,Sat : 10:00 AM-12:30 PM,3.0,To Be Announced,3,25,2026-12-28
-Spring 2027,CRJU,412,Professionl Ethics,1646,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,A Adkins,16,25,2026-12-28
+Spring 2027,CRJU,412,Professionl Ethics,1646,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,A Adkins,17,25,2026-12-28
 Spring 2027,CRJU,415,Global Securities Approval Required,1648,400,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,M Blow,2,25,2026-12-28
 Spring 2027,CRJU,415,Global Securities,1647,556,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,M Blow,14,25,2026-12-28
 Spring 2027,CRJU,418,Seminar in Criminal Justice,1650,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,A Adkins,38,40,2026-12-28
@@ -817,7 +817,7 @@ Spring 2027,IDIS,215,Nutrition In Health & Disease,1457,557,Lecture,To Be Announ
 Spring 2027,IDIS,215,Nutrition In Health & Disease,1458,558,Lecture,To Be Announced,3.0,R Collington,1,20,2026-12-28
 Spring 2027,IDIS,240,Medical Terminology,1459,555,Lecture,To Be Announced,3.0,G Natal,20,20,2026-12-28
 Spring 2027,IDIS,240,Medical Terminology,1460,556,Lecture,To Be Announced,3.0,G Natal,20,20,2026-12-28
-Spring 2027,IDIS,240,Medical Terminology,1461,557,Lecture,To Be Announced,3.0,G Natal,6,20,2026-12-28
+Spring 2027,IDIS,240,Medical Terminology,1461,557,Lecture,To Be Announced,3.0,G Natal,7,20,2026-12-28
 Spring 2027,IDIS,240,Medical Terminology,1462,558,Lecture,To Be Announced,3.0,C Obizoba,20,20,2026-12-28
 Spring 2027,IDIS,460,Transcult Hlth+Wellness,1463,555,Lecture,To Be Announced,3.0,B Archie,9,20,2026-12-28
 Spring 2027,IDIS,460,Transcult Hlth+Wellness,1464,556,Lecture,To Be Announced,3.0,G Natal,11,20,2026-12-28
@@ -900,7 +900,7 @@ Spring 2027,MATH,155,Intro Probability & Statistics,1922,101,Lecture,Thu : 5:00 
 Spring 2027,MATH,155,Intro Probability & Statistics,1875,556,Lecture,To Be Announced,3.0,S Constantin,25,25,2026-12-28
 Spring 2027,MATH,215,Elements Of Calculus,1879,2,Lecture,Tue Thu : 11:00 AM-12:40 PM,4.0,C Scott,3,25,2026-12-28
 Spring 2027,MATH,215,Elements Of Calculus,1882,181,Lecture,To Be Announced; Tue Thu : -,4.0,C Scott,3,25,2026-12-28
-Spring 2027,MATH,215,Elements Of Calculus,1880,555,Lecture,To Be Announced,4.0,C Scott,10,25,2026-12-28
+Spring 2027,MATH,215,Elements Of Calculus,1880,555,Lecture,To Be Announced,4.0,C Scott,11,25,2026-12-28
 Spring 2027,MATH,225,Calculus I,1886,2,Lecture,Mon Wed : 11:00 AM-12:40 PM,4.0,S LaLonde,13,25,2026-12-28
 Spring 2027,MATH,225,Calculus I,2414,181,Lecture,To Be Announced; Mon Wed : -,4.0,E Klimova,3,25,2026-12-28
 Spring 2027,MATH,225,Calculus I,1887,555,Lecture,To Be Announced,4.0,E Klimova,18,20,2026-12-28
@@ -909,7 +909,7 @@ Spring 2027,MATH,226,Calculus II,1889,181,Lecture,To Be Announced,4.0,S LaLonde,
 Spring 2027,MATH,226,Calculus II,2408,555,Lecture,To Be Announced,4.0,S LaLonde,16,25,2026-12-28
 Spring 2027,MATH,228,Linear Algebra,1890,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,C Liu,4,25,2026-12-28
 Spring 2027,MATH,228,Linear Algebra,1891,555,Lecture,To Be Announced,3.0,C Liu,25,25,2026-12-28
-Spring 2027,MATH,355,Basics of Quantum Computation,2406,1,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,C Liu,3,25,2026-12-28
+Spring 2027,MATH,355,Basics of Quantum Computation,2406,1,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,C Liu,2,25,2026-12-28
 Spring 2027,MATH,470,Complex Analysis,1924,101,Lecture,Thu : 5:00 PM-7:50 PM,3.0,M Mahdavi,2,25,2026-12-28
 Spring 2027,MATH,491,Selected Topics In Math,2455,101,Lecture,Wed : 4:55 PM-7:35 PM,3.0,A EdouKou,4,25,2026-12-28
 Spring 2027,MATH,492,Selected Topics,2405,1,,Tue Thu : 3:30 PM-4:50 PM,,M Etefa,4,25,2026-12-28
@@ -1084,7 +1084,7 @@ Spring 2027,NURS,346,Patho-pharmacology I Approval Required,1290,2,Lecture,Tue :
 Spring 2027,NURS,346,Patho-pharmacology I Approval Required,1291,3,Lecture,Tue : 11:30 AM-2:00 PM,3.0,"K McCormick, J Payne-Borden",0,30,2026-12-28
 Spring 2027,NURS,347,Patho-pharmacology II,1298,1,Lecture,Mon : 8:30 AM-11:00 AM,3.0,N Staff,10,30,2026-12-28
 Spring 2027,NURS,347,Patho-pharmacology II,1299,2,Lecture,Mon : 11:30 AM-2:00 PM,3.0,P Sutton,23,25,2026-12-28
-Spring 2027,NURS,347,Patho-pharmacology II,2496,3,Lecture,Mon : 8:30 AM-11:00 AM,3.0,To Be Announced,19,25,2026-12-28
+Spring 2027,NURS,347,Patho-pharmacology II,2496,3,Lecture,Mon : 8:30 AM-11:00 AM,3.0,To Be Announced,20,25,2026-12-28
 Spring 2027,NURS,347,Patho-pharmacology II,2497,4,Lecture,Mon : 11:30 AM-2:00 PM,3.0,To Be Announced,18,25,2026-12-28
 Spring 2027,NURS,348,Adult Practice,1292,1,Lecture,Tue : 8:30 AM-11:00 AM,3.0,T Rigsby-Robinson,26,35,2026-12-28
 Spring 2027,NURS,348,Adult Practice,1293,2,Lecture,Tue : 11:30 AM-2:00 PM,3.0,I Okonkwo,21,35,2026-12-28
@@ -1100,10 +1100,10 @@ Spring 2027,NURS,349,Adult Practice Clinical,1236,9,Clinical,To Be Announced,2.0
 Spring 2027,NURS,349,Adult Practice Clinical,1237,10,Clinical,To Be Announced,2.0,J Dunn,5,6,2026-12-28
 Spring 2027,NURS,349,Adult Practice Clinical,1238,11,Clinical,To Be Announced,2.0,K Wormack,5,6,2026-12-28
 Spring 2027,NURS,380,Maternal-Newborn and Women's Health Nursing Maternal-Newborn and Women¿s Health Nursing,1294,1,Lecture,Wed : 11:30 AM-2:00 PM,3.0,N Staff,21,30,2026-12-28
-Spring 2027,NURS,380,Maternal-Newborn and Women's Health Nursing Maternal-Newborn and Women¿s Health Nursing,1295,2,Lecture,Wed : 2:30 PM-5:00 PM,3.0,N Staff,13,30,2026-12-28
+Spring 2027,NURS,380,Maternal-Newborn and Women's Health Nursing Maternal-Newborn and Women¿s Health Nursing,1295,2,Lecture,Wed : 2:30 PM-5:00 PM,3.0,N Staff,14,30,2026-12-28
 Spring 2027,NURS,381,Maternal-Newb0rn & Women's Health Clincal,1245,1,Clinical,To Be Announced,2.0,E Darby-Littlejohn,6,6,2026-12-28
 Spring 2027,NURS,381,Maternal-Newb0rn & Women's Health Clincal,1246,2,Clinical,To Be Announced,2.0,T Shabazz,4,6,2026-12-28
-Spring 2027,NURS,381,Maternal-Newb0rn & Women's Health Clincal,1247,3,Clinical,To Be Announced,2.0,L Clemente,2,6,2026-12-28
+Spring 2027,NURS,381,Maternal-Newb0rn & Women's Health Clincal,1247,3,Clinical,To Be Announced,2.0,L Clemente,3,6,2026-12-28
 Spring 2027,NURS,381,Maternal-Newb0rn & Women's Health Clincal,1248,4,Clinical,To Be Announced,2.0,M Azadi,3,6,2026-12-28
 Spring 2027,NURS,381,Maternal-Newb0rn & Women's Health Clincal,1249,5,Clinical,To Be Announced,2.0,M Azadi,4,6,2026-12-28
 Spring 2027,NURS,381,Maternal-Newb0rn & Women's Health Clincal,2507,6,Clinical,To Be Announced,2.0,O Linzer,2,6,2026-12-28
@@ -1111,10 +1111,10 @@ Spring 2027,NURS,381,Maternal-Newb0rn & Women's Health Clincal,2508,7,Clinical,T
 Spring 2027,NURS,381,Maternal-Newb0rn & Women's Health Clincal,2509,8,Clinical,To Be Announced,2.0,J Akintonde,2,6,2026-12-28
 Spring 2027,NURS,381,Maternal-Newb0rn & Women's Health Clincal,2510,9,Clinical,To Be Announced,2.0,J Akintonde,4,6,2026-12-28
 Spring 2027,NURS,385,Psychiatric Mental Health Nursing,1296,1,Lecture,Wed : 2:30 PM-5:00 PM,3.0,J Payne-Borden,15,30,2026-12-28
-Spring 2027,NURS,385,Psychiatric Mental Health Nursing,1297,2,Lecture,Wed : 11:30 AM-2:00 PM,3.0,J Payne-Borden,12,30,2026-12-28
+Spring 2027,NURS,385,Psychiatric Mental Health Nursing,1297,2,Lecture,Wed : 11:30 AM-2:00 PM,3.0,J Payne-Borden,13,30,2026-12-28
 Spring 2027,NURS,386,Psychiatric Mental Health Nursing,1252,1,Clinical,To Be Announced,2.0,J Basava,4,6,2026-12-28
 Spring 2027,NURS,386,Psychiatric Mental Health Nursing,1253,2,Clinical,To Be Announced,2.0,E Nnadozie,5,6,2026-12-28
-Spring 2027,NURS,386,Psychiatric Mental Health Nursing,1254,3,Clinical,To Be Announced,2.0,E Nnadozie,2,6,2026-12-28
+Spring 2027,NURS,386,Psychiatric Mental Health Nursing,1254,3,Clinical,To Be Announced,2.0,E Nnadozie,3,6,2026-12-28
 Spring 2027,NURS,386,Psychiatric Mental Health Nursing,1255,4,Clinical,To Be Announced,2.0,E Nnadozie,4,6,2026-12-28
 Spring 2027,NURS,386,Psychiatric Mental Health Nursing,1256,5,Clinical,To Be Announced,2.0,N Baptiste-Delerme,4,6,2026-12-28
 Spring 2027,NURS,386,Psychiatric Mental Health Nursing,2511,6,Clinical,To Be Announced,2.0,D Collins,1,6,2026-12-28
@@ -1370,7 +1370,7 @@ Spring 2027,SPAN,101,First Year Spanish I,1786,4,Lecture,Tue Thu : 12:30 PM-1:50
 Spring 2027,SPAN,101,First Year Spanish I,1787,575,Lecture,Tue Thu : 7:00 PM-8:20 PM,3.0,M Harris,19,25,2026-12-28
 Spring 2027,SPAN,101,First Year Spanish I,1788,576,Lecture,Mon Wed : 12:00 PM-1:20 PM,3.0,M Harris,24,25,2026-12-28
 Spring 2027,SPAN,102,First Year Spanish II,1789,1,Lecture,Mon Wed Fri : 3:00 PM-3:50 PM,3.0,K Richardson,11,25,2026-12-28
-Spring 2027,SPAN,102,First Year Spanish II,1790,575,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,M Harris,19,25,2026-12-28
+Spring 2027,SPAN,102,First Year Spanish II,1790,575,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,M Harris,20,25,2026-12-28
 Spring 2027,SPAN,201,Second Year Spanish,1791,1,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,K Richardson,7,25,2026-12-28
 Spring 2027,SPAN,201,Second Year Spanish,1792,575,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,M Harris,7,25,2026-12-28
 Spring 2027,SPAN,202,Second Year Spanish II,1793,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,K Richardson,4,25,2026-12-28
