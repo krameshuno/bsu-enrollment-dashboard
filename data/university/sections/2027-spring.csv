@@ -352,7 +352,7 @@ Spring 2027,COSC,729,Virtual Reality and its Applications,2475,1,Lecture,Wed : 5
 Spring 2027,COSC,774,Deep Learning I,2347,101,Lecture,Thu : 7:35 PM-10:05 PM,3.0,J Kang,0,25,2026-12-28
 Spring 2027,COSC,799,Comp Exam-Cosc Approval Required,2387,101,Lecture,To Be Announced,0.0,To Be Announced,0,25,2026-12-28
 Spring 2027,COSC,825,Application in Signal Processing,2394,101,Lecture,Tue : 7:35 PM-10:05 PM,3.0,To Be Announced,1,25,2026-12-28
-Spring 2027,COSC,831,Adv Data Warehousing and Data Mining,2476,101,Lecture,Wed : 7:35 PM-10:05 PM,3.0,To Be Announced,3,25,2026-12-28
+Spring 2027,COSC,831,Adv Data Warehousing and Data Mining,2476,101,Lecture,Wed : 7:35 PM-10:05 PM,3.0,To Be Announced,2,25,2026-12-28
 Spring 2027,COSC,890,Selected Topics in Computer Science,2395,1,,Wed : 7:35 PM-10:05 PM,,To Be Announced,0,25,2026-12-28
 Spring 2027,COSC,900,Dissertation,2541,100,,To Be Announced,,D Josyula,1,1,2026-12-28
 Spring 2027,COSC,900,Dissertation,2542,101,,To Be Announced,,D Josyula,1,1,2026-12-28
@@ -378,7 +378,7 @@ Spring 2027,COUN,732,Family Counseling,2281,191,Lecture,Wed : 4:55 PM-7:25 PM,3.
 Spring 2027,COUN,734,Counseling Theory and Practice,2297,191,Lecture,Thu : 4:55 PM-7:25 PM,3.0,R Scott,25,20,2026-12-28
 Spring 2027,COUN,762,Drug and Alcohol Counseling,2241,191,Lecture,Mon : 4:55 PM-7:25 PM,3.0,W Leggett,20,20,2026-12-28
 Spring 2027,COUN,762,Drug and Alcohol Counseling,2298,192,Lecture,Thu : 4:55 PM-7:25 PM,3.0,W Leggett,7,20,2026-12-28
-Spring 2027,COUN,762,Drug and Alcohol Counseling,2248,243,Lecture,Thu : 4:55 PM-9:55 PM,3.0,R Porter,4,20,2026-12-28
+Spring 2027,COUN,762,Drug and Alcohol Counseling,2248,243,Lecture,Thu : 4:55 PM-9:55 PM,3.0,R Porter,5,20,2026-12-28
 Spring 2027,COUN,780,Legal and Ethical Issues in Counseling,2266,191,Lecture,Tue : 4:55 PM-7:25 PM,3.0,K Mills,14,20,2026-12-28
 Spring 2027,COUN,799,Comp Exam,2438,555,Examination,Sat : 9:00 AM-2:00 PM,0.0,M Humphrey,11,25,2026-12-28
 Spring 2027,COUN,836,Practicum In School Counseling Approval Required,2300,191,Practicum,Thu : 4:55 PM-7:25 PM,3.0,M Humphrey,6,20,2026-12-28
@@ -792,7 +792,7 @@ Spring 2027,HSAM,310,Professional Development,1493,1,Lecture,Thu : 5:00 PM-7:30 
 Spring 2027,HSAM,312,Health Services Research,1494,1,Lecture,Fri : 5:00 PM-7:30 PM,3.0,G Jaeger,8,25,2026-12-28
 Spring 2027,HSAM,314,Healthcare Financial Management,1495,1,Lecture,Tue Thu : 3:00 PM-4:20 PM,3.0,C Obi,8,25,2026-12-28
 Spring 2027,HSAM,400,Healthcare Operations Management,1496,1,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,M Uzukwu,4,25,2026-12-28
-Spring 2027,HSAM,402,Long Term Care Administration,1497,1,Lecture,Wed : 5:00 PM-7:30 PM,3.0,M Azadi,4,25,2026-12-28
+Spring 2027,HSAM,402,Long Term Care Administration,1497,1,Lecture,Wed : 5:00 PM-7:30 PM,3.0,M Azadi,5,25,2026-12-28
 Spring 2027,HSAM,490,Health Services Administration Internship,1498,1,Field Studies,Fri : 2:00 PM-4:30 PM,7.0,M Uzukwu,3,25,2026-12-28
 Spring 2027,HURD,601,Human Resource Dev,1095,191,Discussion,Tue : 5:00 PM-10:00 PM,3.0,M Jackson,5,25,2026-12-28
 Spring 2027,HURD,690,Fund Of Adult Learning,1096,191,Lecture,Mon : 5:00 PM-10:00 PM,3.0,A Ayodeji-Ogundiran,3,25,2026-12-28
@@ -827,13 +827,13 @@ Spring 2027,INSS,515,Principles and Practices of Information Systems Development
 Spring 2027,INSS,515,Principles and Practices of Information Systems Development,2555,400,Lecture,To Be Announced,3.0,B Staff,3,25,2026-12-28
 Spring 2027,INSS,540,Information Systems Analysis and Design,2165,191,Lecture,Mon : 5:00 PM-7:30 PM,3.0,To Be Announced,1,25,2026-12-28
 Spring 2027,INSS,540,Information Systems Analysis and Design,2164,400,Lecture,To Be Announced,3.0,H Alabsi,18,25,2026-12-28
-Spring 2027,INSS,573,Digital Innovation & Entrepreneurship,2166,191,Lecture,Thu : 5:00 PM-7:30 PM,3.0,A Mangle,10,25,2026-12-28
+Spring 2027,INSS,573,Digital Innovation & Entrepreneurship,2166,191,Lecture,Thu : 5:00 PM-7:30 PM,3.0,A Mangle,9,25,2026-12-28
 Spring 2027,INSS,573,Digital Innovation & Entrepreneurship,2167,400,Lecture,To Be Announced,3.0,A Mangle,12,25,2026-12-28
 Spring 2027,INSS,573,Digital Innovation & Entrepreneurship,2168,555,Lecture,To Be Announced,3.0,A Mangle,0,25,2026-12-28
 Spring 2027,INSS,662,Decision Support & Intel Systs,2556,400,Lecture,To Be Announced,3.0,B Staff,2,25,2026-12-28
 Spring 2027,INSS,662,Decision Support & Intel Systs,2169,562,Lecture,Wed : 5:00 PM-7:30 PM,3.0,R Obeidat,2,25,2026-12-28
 Spring 2027,INSS,675,Information Systems Project Management,2170,191,Lecture,Tue : 5:00 PM-7:30 PM,3.0,M Sullivan,4,25,2026-12-28
-Spring 2027,INSS,675,Information Systems Project Management,2557,400,Lecture,To Be Announced,3.0,B Staff,0,25,2026-12-28
+Spring 2027,INSS,675,Information Systems Project Management,2557,400,Lecture,To Be Announced,3.0,B Staff,1,25,2026-12-28
 Spring 2027,INSS,725,Issues in Information Sys Management,2171,400,Lecture,To Be Announced,3.0,D Anyiwo,5,25,2026-12-28
 Spring 2027,INSS,725,Issues in Information Sys Management,2172,555,Lecture,To Be Announced,3.0,D Anyiwo,1,25,2026-12-28
 Spring 2027,INSS,778,Information Systems Risk Management,2173,400,Lecture,To Be Announced,3.0,A Mangle,0,25,2026-12-28
@@ -1267,7 +1267,7 @@ Spring 2027,PSYC,502,Principles and Philosophy of Counseling,2287,191,Lecture,We
 Spring 2027,PSYC,502,Principles and Philosophy of Counseling,2231,243,Lecture,Tue : 4:55 PM-9:55 PM,3.0,C Staff,0,25,2026-12-28
 Spring 2027,PSYC,608,Career Counseling & Dev,2288,191,Lecture,Wed : 7:35 PM-10:05 PM,3.0,M Duvernay,13,20,2026-12-28
 Spring 2027,PSYC,608,Career Counseling & Dev,2229,243,Lecture,Mon : 4:55 PM-9:55 PM,3.0,R Porter,6,25,2026-12-28
-Spring 2027,PSYC,614,"Appraisal, Assessment and Evaluation",2289,191,Lecture,Wed : 4:55 PM-7:25 PM,3.0,S Aljami,15,20,2026-12-28
+Spring 2027,PSYC,614,"Appraisal, Assessment and Evaluation",2289,191,Lecture,Wed : 4:55 PM-7:25 PM,3.0,S Aljami,16,20,2026-12-28
 Spring 2027,PSYC,614,"Appraisal, Assessment and Evaluation",2232,243,Lecture,Tue : 4:55 PM-9:55 PM,3.0,D Ham,1,25,2026-12-28
 Spring 2027,PSYC,633,Multicultural Counseling,2253,191,Lecture,Mon : 4:55 PM-7:25 PM,3.0,E Humphrey,6,20,2026-12-28
 Spring 2027,PSYC,633,Multicultural Counseling,2228,243,Lecture,Thu : 4:55 PM-9:55 PM,3.0,R Johnson,5,25,2026-12-28
@@ -1386,10 +1386,10 @@ Spring 2027,SPED,409,Management and Program Planning for Special Education Appro
 Spring 2027,SPED,409,Management and Program Planning for Special Education Approval Required,1668,500,Lecture,Thu : 5:00 PM-7:30 PM,3.0,To Be Announced,6,25,2026-12-28
 Spring 2027,SPED,511,Spec Educ Perspectives,2226,191,Lecture,Mon : 7:30 PM-10:00 PM,3.0,Y Crawford,19,25,2026-12-28
 Spring 2027,SPED,522,Behav Inter & Clsrm Mgmt,2318,191,Lecture,Tue : 7:30 PM-10:00 PM,3.0,T Staff,12,25,2026-12-28
-Spring 2027,SPED,649,Part & Life Styles,2319,191,Lecture,Tue : 5:00 PM-7:30 PM,3.0,C Ricks,16,25,2026-12-28
+Spring 2027,SPED,649,Part & Life Styles,2319,191,Lecture,Tue : 5:00 PM-7:30 PM,3.0,C Ricks,17,25,2026-12-28
 Spring 2027,SPED,715,Practicum In Sped,2223,191,Practicum,Mon : 7:35 PM-10:05 PM,3.0,T Staff,11,25,2026-12-28
 Spring 2027,SPED,715,Practicum In Sped,2224,192,Practicum,Tue : 5:00 PM-7:30 PM,3.0,J Stephanson,17,25,2026-12-28
-Spring 2027,SPED,730,Seminar In Sped,2221,191,Lecture,Wed : 5:00 PM-7:00 PM,3.0,W Mazher,23,25,2026-12-28
+Spring 2027,SPED,730,Seminar In Sped,2221,191,Lecture,Wed : 5:00 PM-7:00 PM,3.0,W Mazher,24,25,2026-12-28
 Spring 2027,SPED,730,Seminar In Sped,2220,192,Lecture,Mon : 5:00 PM-7:30 PM,3.0,W Mazher,8,25,2026-12-28
 Spring 2027,SPED,730,Seminar In Sped,2222,193,Lecture,Mon : 5:00 PM-7:30 PM,3.0,V Wheeler-Davenport,16,25,2026-12-28
 Spring 2027,SPM,101,Introduction to Sport Management,1152,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,E Fulmore,16,20,2026-12-28
