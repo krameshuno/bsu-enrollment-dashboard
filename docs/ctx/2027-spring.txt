@@ -1,16 +1,16 @@
 Semester: Spring 2027. Data as of Mon, Dec 28, 2026. Classes run 2027-01-25 to 2027-05-10.
 
-AFISE totals: 1104 registrations, 2525 seats, 101 sections, 54 courses.
+AFISE totals: 1109 registrations, 2525 seats, 101 sections, 54 courses.
 
-Open sections 84, closed (full) sections 17, seats still open 1421, fill 43.7%, average registrations per section 10.9.
+Open sections 83, closed (full) sections 18, seats still open 1416, fill 43.9%, average registrations per section 11.0.
 
 Spring 2027 by subject (precomputed; use these instead of adding up rows):
 subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
-ACCT,275,500,20,6,2,18,0,55.0,225
+ACCT,276,500,20,7,2,18,0,55.2,224
 BUIS,247,325,13,5,3,9,0,76.0,78
 DANL,32,75,3,0,0,2,2,42.7,43
-ECON,340,700,28,6,5,23,10,48.6,360
-FINA,137,350,14,0,3,8,1,39.1,213
+ECON,343,700,28,6,5,23,10,49.0,357
+FINA,138,350,14,0,3,8,1,39.4,212
 INSS,73,575,23,0,16,5,7,12.7,502
 
 
@@ -19,18 +19,18 @@ Sections by format: In person 65, Online 29, Hybrid 7. Sections with no instruct
 Spring 2027 undergraduate (course numbers below 500) and graduate (500 and above):
 level,registrations,sections
 Graduate,86,24
-Undergraduate,1018,77
+Undergraduate,1023,77
 
 
 Spring 2027 courses ranked by registrations (precomputed):
 course,title,registrations,seats,sections
 ECON 211,Principles of Macroeconomics,104,150,6
-ACCT 212,Princ Of Accounting II,99,100,4
+ACCT 212,Princ Of Accounting II,100,100,4
 ACCT 211,Princ Of Accounting I,91,125,5
 ECON 212,Prin of Microeconomics,77,75,3
 BUIS 360,Infor Systems For Mgmt,71,75,3
 BUIS 260,Computer App In Business,65,75,3
-FINA 320,Principles Of Finance,52,125,5
+FINA 320,Principles Of Finance,53,125,5
 ECON 483,Quantitative Methods Dm,43,100,4
 ECON 321,"Money, Banking and Financial Markets",42,125,5
 FINA 222,Personal Finance,41,100,4
@@ -43,7 +43,7 @@ INSS 573,Digital Innovation & Entrepreneurship,21,75,3
 INSS 540,Information Systems Analysis and Design,19,50,2
 BUIS 362,Database For Business,19,25,1
 BUIS 475,Information Systems Proj Mgmt,17,25,1
-ECON 341,International Trade and Finance,13,25,1
+ECON 341,International Trade and Finance,14,25,1
 ACCT 316,Corp & Partnership Acct,13,25,1
 ACCT 413,Gvt & Institutional Acct,10,25,1
 ACCT 312,Inter Accounting II,9,25,1
@@ -61,13 +61,13 @@ BUIS 305,Fundamentals of Programming and Application Development for Business,6,
 ACCT 412,Advanced Accounting II,6,25,1
 ACCT 311,Inter Accounting I,6,25,1
 ACCT 416,Managerial Accounting,6,25,1
-INSS 725,Issues in Information Sys Management,6,50,2
+ECON 312,Intermediate Microeconomics,6,25,1
 FINA 520,Financial Management,6,25,1
+INSS 725,Issues in Information Sys Management,6,50,2
 ACCT 417,Accounting Systems,5,25,1
 FINA 422,Investments,5,25,1
+ECON 311,Intermediate Macroeconomics,5,25,1
 INSS 675,Information Systems Project Management,5,50,2
-ECON 312,Intermediate Microeconomics,5,25,1
-ECON 311,Intermediate Macroeconomics,4,25,1
 INSS 662,Decision Support & Intel Systs,4,50,2
 FINA 421,Corp Finance,4,25,1
 ECON 423,Monetary And Fiscal Policy,3,25,1
@@ -86,12 +86,12 @@ H Haughton,90,4,0,"BUIS 260, BUIS 360"
 E Osei,84,4,0,"ACCT 211, ACCT 212, ACCT 312"
 H Alabsi,64,3,2,"BUIS 360, INSS 540"
 A Mangle,59,7,5,"BUIS 463, INSS 573, INSS 778"
-L McNeil,56,4,0,"ECON 211, ECON 341, ECON 351, ECON 422"
+L McNeil,57,4,0,"ECON 211, ECON 341, ECON 351, ECON 422"
 T Badibanga,56,4,0,"ECON 211, ECON 321, ECON 351, ECON 483"
 S Srinivasan,52,5,3,"BUIS 305, BUIS 362, BUIS 400, INSS 785"
 E Faux,50,4,0,"ECON 212, ECON 321, ECON 351, ECON 483"
 B Mcneal,50,4,0,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
-S Manyara,48,4,0,"ACCT 211, ACCT 212, ACCT 411"
+S Manyara,49,4,0,"ACCT 211, ACCT 212, ACCT 411"
 J Mulusa,43,2,0,"ECON 211, ECON 212"
 T Assefa,39,3,1,"FINA 320, FINA 323, FINA 424"
 S Sengupta,37,4,1,"FINA 320, FINA 422, FINA 520"
@@ -120,11 +120,11 @@ E Osei,84,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 312"
 A Mangle,70,8,5,3,"BUIS, INSS, PHIS","BUIS 463, INSS 573, INSS 778, PHIS 367"
 H Alabsi,69,4,2,2,"BUIS, INSS, PHIS","BUIS 360, INSS 540, PHIS 361"
 S Srinivasan,62,7,4,3,"BUIS, INSS, PHIS, PHIT","BUIS 305, BUIS 362, BUIS 400, INSS 785, PHIS 305, PHIT 485"
-L McNeil,56,4,0,4,ECON,"ECON 211, ECON 341, ECON 351, ECON 422"
+L McNeil,57,4,0,4,ECON,"ECON 211, ECON 341, ECON 351, ECON 422"
 T Badibanga,56,4,0,4,ECON,"ECON 211, ECON 321, ECON 351, ECON 483"
 E Faux,50,4,0,4,ECON,"ECON 212, ECON 321, ECON 351, ECON 483"
 B Mcneal,50,4,0,4,ACCT,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
-S Manyara,48,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 411"
+S Manyara,49,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 411"
 J Mulusa,43,2,0,2,ECON,"ECON 211, ECON 212"
 T Assefa,39,3,1,2,FINA,"FINA 320, FINA 323, FINA 424"
 S Sengupta,37,4,1,2,FINA,"FINA 320, FINA 422, FINA 520"
@@ -169,7 +169,7 @@ AFISE registrations by collection day:
 2026-12-25: 1085
 2026-12-26: 1091
 2026-12-27: 1094
-2026-12-28: 1104
+2026-12-28: 1109
 
 AFISE registrations by subject and collection day (last 15 days):
 date,ACCT,BUIS,DANL,ECON,FINA,INSS
@@ -185,7 +185,7 @@ date,ACCT,BUIS,DANL,ECON,FINA,INSS
 2026-12-25,272,241,32,338,134,68
 2026-12-26,273,244,32,338,135,69
 2026-12-27,273,245,32,338,136,70
-2026-12-28,275,247,32,340,137,73
+2026-12-28,276,247,32,343,138,73
 
 
 UNIVERSITY ENROLLMENT (Spring 2027, all-subjects collection 2026-12-28; every subject at Bowie State, AFISE included): 15060 registrations, 33525 seats (45% filled), 1463 sections, 849 courses, 45826 credit hours, 67 subject areas.
@@ -328,7 +328,7 @@ All other subjects,15,74,107,133,149,118,47,40,56,162,167,166,41,35
 
 AFISE share of university sections in session, by hour (percent): 8 AM 13.3%, 9 AM 10.7%, 10 AM 10.1%, 11 AM 7.4%, 12 PM 4.6%, 1 PM 5.5%, 2 PM 4.4%, 3 PM 0.0%, 4 PM 0.0%, 5 PM 6.0%, 6 PM 5.4%, 7 PM 5.8%, 8 PM 1.6%, 9 PM 2.1%.
 
-Whole university (2026-12-28): 15060 registrations; AFISE share 7.3%. University credit hours 45826, AFISE 3312 (7.2%).
+Whole university (2026-12-28): 15060 registrations; AFISE share 7.4%. University credit hours 45826, AFISE 3327 (7.3%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
@@ -341,7 +341,7 @@ ACCT,ACCT 211,Princ Of Accounting I,002,M Yomi,Tue Thu : 9:30 AM-10:45 AM,TBA,25
 ACCT,ACCT 211,Princ Of Accounting I,003,S Paylor,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,25,25,,Closed,3.0,In person
 ACCT,ACCT 211,Princ Of Accounting I,004,S Manyara,Mon Wed Fri : 10:00 AM-10:50 AM,TBA,10,25,,Open,3.0,In person
 ACCT,ACCT 211,Princ Of Accounting I,005,S Manyara,Tue : 8:00 AM-10:30 AM,TBA,6,25,,Open,3.0,In person
-ACCT,ACCT 212,Princ Of Accounting II,001,S Manyara,Mon Wed Fri : 12:00 PM-12:50 PM,TBA,24,25,,Open,3.0,In person
+ACCT,ACCT 212,Princ Of Accounting II,001,S Manyara,Mon Wed Fri : 12:00 PM-12:50 PM,TBA,25,25,,Closed,3.0,In person
 ACCT,ACCT 212,Princ Of Accounting II,002,E Osei,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,25,25,,Closed,3.0,In person
 ACCT,ACCT 212,Princ Of Accounting II,003,E Osei,Tue Thu : 12:30 PM-1:45 PM,TBA,25,25,,Closed,3.0,In person
 ACCT,ACCT 212,Princ Of Accounting II,004,B Mcneal,Mon Wed Fri : 9:00 AM-9:50 AM,TBA,25,25,,Closed,3.0,In person
@@ -381,14 +381,14 @@ ECON,ECON 211,Principles of Macroeconomics,101,A Staff,Wed : 5:00 PM-7:30 PM,TBA
 ECON,ECON 212,Prin of Microeconomics,001,A Staff,Tue Thu : 12:30 PM-1:45 PM,TBA,26,25,,Closed,3.0,In person
 ECON,ECON 212,Prin of Microeconomics,002,J Mulusa,Mon Wed Fri : 10:00 AM-10:50 AM,TBA,26,25,,Closed,3.0,In person
 ECON,ECON 212,Prin of Microeconomics,100,E Faux,Wed : 5:00 PM-7:30 PM,TBA,25,25,,Closed,3.0,In person
-ECON,ECON 311,Intermediate Macroeconomics,555,A Staff,To Be Announced,TBA,4,25,,Open,3.0,Online
-ECON,ECON 312,Intermediate Microeconomics,555,A Staff,To Be Announced,TBA,5,25,,Open,3.0,Online
+ECON,ECON 311,Intermediate Macroeconomics,555,A Staff,To Be Announced,TBA,5,25,,Open,3.0,Online
+ECON,ECON 312,Intermediate Microeconomics,555,A Staff,To Be Announced,TBA,6,25,,Open,3.0,Online
 ECON,ECON 321,"Money, Banking and Financial Markets",001,E Faux,Mon Wed Fri : 2:00 PM-2:50 PM,TBA,10,25,,Open,3.0,In person
 ECON,ECON 321,"Money, Banking and Financial Markets",002,T Badibanga,Tue Thu : 9:30 AM-10:45 AM,TBA,11,25,,Open,3.0,In person
 ECON,ECON 321,"Money, Banking and Financial Markets",101,K Lare-Lantone,Mon : 5:00 PM-7:30 PM,TBA,1,25,,Open,3.0,In person
 ECON,ECON 321,"Money, Banking and Financial Markets",102,A Staff,Mon : 5:00 PM-7:30 PM,TBA,0,25,,Open,3.0,In person
 ECON,ECON 321,"Money, Banking and Financial Markets",555,A Staff,To Be Announced,TBA,20,25,,Open,3.0,Online
-ECON,ECON 341,International Trade and Finance,001,L McNeil,Mon Wed Fri : 10:00 AM-10:50 AM,TBA,13,25,,Open,3.0,In person
+ECON,ECON 341,International Trade and Finance,001,L McNeil,Mon Wed Fri : 10:00 AM-10:50 AM,TBA,14,25,,Open,3.0,In person
 ECON,ECON 351,Bus/Econ Stat I,001,E Faux,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,9,25,,Open,3.0,In person
 ECON,ECON 351,Bus/Econ Stat I,002,T Badibanga,Tue Thu : 11:00 AM-12:15 PM,TBA,17,25,,Open,3.0,In person
 ECON,ECON 351,Bus/Econ Stat I,100,L McNeil,Tue : 5:00 PM-7:30 PM,TBA,12,25,,Open,3.0,In person
@@ -408,7 +408,7 @@ FINA,FINA 320,Principles Of Finance,002,S Sengupta,Tue Thu : 9:30 AM-10:45 AM,TB
 FINA,FINA 320,Principles Of Finance,003,T Assefa,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,10,25,,Open,3.0,In person
 FINA,FINA 320,Principles Of Finance,004,S Sengupta,Tue Thu : 11:00 AM-12:15 PM,TBA,12,25,,Open,3.0,In person
 FINA,FINA 320,Principles Of Finance,100,T Haque Simu,Mon : 5:00 PM-7:30 PM,TBA,7,25,,Open,3.0,Hybrid
-FINA,FINA 320,Principles Of Finance,102,A Staff,To Be Announced,TBA,9,25,,Open,3.0,In person
+FINA,FINA 320,Principles Of Finance,102,A Staff,To Be Announced,TBA,10,25,,Open,3.0,In person
 FINA,FINA 323,Small Business Finance and Accounting,555,T Assefa,To Be Announced,TBA,22,25,,Open,3.0,Online
 FINA,FINA 421,Corp Finance,001,T Haque Simu,Thu : 5:00 PM-7:30 PM,TBA,4,25,,Open,3.0,Hybrid
 FINA,FINA 422,Investments,101,S Sengupta,Wed : 5:00 PM-7:30 PM,TBA,5,25,,Open,3.0,Hybrid
