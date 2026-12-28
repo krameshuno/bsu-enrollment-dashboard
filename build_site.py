@@ -310,11 +310,13 @@ PAGE = r"""<!doctype html>
   .dept-modal .subjrow { margin-top: 6px; } .dept-modal .srow { margin-top: 6px; }
   .dtools { display: flex; gap: 12px; align-items: center; } .dtools label { color: var(--muted); font-size: 0.85rem; }
   .dtools select { background: #1e1e1e; color: #f4f4f4; border: 1px solid #525252; border-radius: 6px; padding: 4px 8px; margin-left: 4px; }
-  body.dept-open { overflow: hidden; }
+  body.page-open { overflow: hidden; }
   .deptcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; margin-top: 10px; }
   .deptcard { text-align: left; background: #1e1e1e; border: 1px solid #FFB000; border-radius: 10px; padding: 14px 16px; color: #f4f4f4; cursor: pointer; display: flex; flex-direction: column; gap: 6px; font: inherit; }
   .deptcard b { font-size: 1.3rem; color: #FFB000; } .deptcard .full { color: var(--muted); font-size: 0.9rem; } .deptcard .go { color: #78a9ff; font-weight: 600; }
-  .deptcard:hover { background: #262626; } .srow { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 6px; }
+  .deptcard:hover { background: #262626; }
+  .hubcard { border-color: #648FFF; padding: 12px 14px; gap: 4px; } .hubcard b { color: #78a9ff; font-size: 1.1rem; }
+  .hubcards { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); } .srow { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 6px; }
   .subjrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
   .subjrow .sl { font-size: 13px; color: var(--muted); font-weight: 600; }
   .gtab { padding: 8px 16px; border-radius: 18px; cursor: pointer; border: 1px solid var(--line); color: var(--muted); font-weight: 600; }
@@ -420,9 +422,9 @@ const DATA = JSON.parse(document.getElementById("data").textContent);
 const TEMPLATE = __TEMPLATE__;
 const C = __COLORS__;
 const SUBJ_COLORS = {ACCT: C.blue, BUIS: C.magenta, ECON: C.gold, FINA: C.purple, INSS: C.orange, DANL: "#009D9A", PHIS: C.gold, PHIT: C.purple};
-const TABS = ["Departments", "Overview", "Growth", "Courses", "Schedule", "University schedule", "University enrollment", "Subject group", "University changes", "University semesters", "Faculty search", "Rooms", "Changes", "All sections",
+const TABS = ["University", "Departments", "Overview", "Growth", "Courses", "Schedule", "University schedule", "University enrollment", "Subject group", "University changes", "University semesters", "Faculty search", "Rooms", "Changes", "All sections",
               "Compare semesters", "PHIS & PHIT", "AFISE Faculty", "Data health"];
-let state = {term: DATA.newest || (DATA.terms[0] || {}).name, subjects: Object.keys(DATA.subjects), tab: "University enrollment", fac: null, inclWinter: false, inclSummer: false};
+let state = {lastHub: "University", term: DATA.newest || (DATA.terms[0] || {}).name, subjects: Object.keys(DATA.subjects), tab: "University", fac: null, inclWinter: false, inclSummer: false};
 
 // ---------- formatting ----------
 const nf = new Intl.NumberFormat("en-US");
@@ -1134,6 +1136,26 @@ const RENDER = {
     };
     drawPick(); drawOut();
   },
+  "University"(p) {
+    const t = T(), rows = (t.uni_subj || {}).rows || [];
+    const tot = rows.reduce((x, r) => x + r[2], 0), secs = rows.reduce((x, r) => x + r[1], 0);
+    const nIns = new Set(Object.values(t.uni_secs || {}).flatMap(a => a.map(r => r[7]).filter(n => n && !FAC_TBA_RE.test(n)))).size;
+    const fullest = [...rows].filter(r => r[1] >= 5 && r[3]).sort((a, b) => b[2] / b[3] - a[2] / a[3])[0];
+    const cards = [
+      ["University enrollment", "Every subject's registrations, credit hours and seats, with a clickable map of the university.", rows.length ? `${fmt(tot)} registrations · ${rows.length} subjects` : ""],
+      ["University schedule", "When classes meet across the week: busiest days and times.", secs ? `${fmt(secs)} sections` : ""],
+      ["University changes", "What changed since the last check, subject by subject and section by section.", ""],
+      ["University semesters", "Every semester's totals, and how any two semesters differ, subject by subject.", `${DATA.terms.length} semesters`],
+      ["Faculty search", "Find any instructor and open their classes, formats and fill rates.", nIns ? `${fmt(nIns)} instructors` : ""],
+      ["Subject group", "Pick programs and see what they add up to together, and who teaches them.", fullest ? `Fullest: ${fullest[0]} ${Math.round(fullest[2] / fullest[3] * 100)}%` : ""],
+      ["Data health", "Is the data current? Collection times, checks and Ask AI use.", ""],
+    ];
+    add(p, "h2", `University · ${t.name}`);
+    add(p, "p", "Pick a page. Each opens in a pop-up window, so this page stays short; close it (or press Esc) to come back here.", "cap");
+    const grid = add(p, "div", "", "deptcards hubcards");
+    grid.innerHTML = cards.map(([n, d, k]) => `<button type="button" class="deptcard hubcard" data-n="${n}"><b>${esc(LABEL[n] || n)}</b><span class="full">${esc(d)}</span>${k ? `<span>${esc(k)}</span>` : ""}<span class="go">Open →</span></button>`).join("");
+    grid.querySelectorAll(".hubcard").forEach(b => b.onclick = () => SHOW(b.dataset.n));
+  },
   "Departments"(p) {
     const t = T(), us = (t.uni_subj || {}).rows || [], uTot = us.reduce((x, r) => x + r[2], 0);
     add(p, "h2", `Departments · ${t.name}`);
@@ -1146,6 +1168,7 @@ const RENDER = {
         (x ? `<span>${fmt(x.enrolled)} registrations · ${x.sections} sections · ${pct(x.fill)} filled${share}</span>` : "") + `<span class="go">Open ${esc(d)} →</span></button>`;
     }).join("");
     grid.querySelectorAll(".deptcard").forEach(b => b.onclick = () => { const d = DEPTS.find(([k]) => k === b.dataset.d); SHOW(lastIn["dept:" + d[0]] || d[2][0]); });
+    add(p, "p", "Each department opens in a pop-up window with its own pages. Close it (or press Esc) to come back here.", "cap");
   },
   "Faculty search"(p) {
     const t = T();
@@ -1475,7 +1498,7 @@ const DEPTS = [
    ["Overview", "Growth", "Courses", "Schedule", "Rooms", "Changes", "All sections", "Compare semesters", "AFISE Faculty", "PHIS & PHIT"]],
 ];
 const GROUPS = [
-  ["University", ["University enrollment", "University schedule", "University changes", "University semesters", "Faculty search"]],
+  ["University", ["University", "University enrollment", "University schedule", "University changes", "University semesters", "Faculty search"]],
   ["Departments", ["Departments", ...DEPTS.flatMap(([, , ts]) => ts)]],
   ["Data health", ["Data health"]],
   // Pick any subjects (programs) and see their combined registrations and credit hours
@@ -1488,67 +1511,78 @@ const lastIn = {};                     // the last tab used in each group, so sw
 // AFISE subject buttons sit right under the group buttons, for the groups that use them (built once, kept across redraws)
 const SUBJROW = h("div", {class: "subjrow"},
   `<span class="sl">AFISE subjects</span><div class="chips" id="subjects"></div><span class="muted">Click to include or leave out a subject.</span>`);
+// The main page shows a group's cards (University, Departments); each page opens in one large pop-up with a
+// fixed top (group, its pages, semester, Ask AI, Close) and a scrolling body, so the page itself stays short.
+const HUBS = ["University", "Departments"];
+const ASKQ = {   // the "Ask AI about this" question for each page
+  "University enrollment": t => `Which subjects have the most registrations and credit hours in ${t}, and which are the fullest?`,
+  "University schedule": t => `When do most classes meet in ${t}, and which days and times are busiest?`,
+  "University changes": t => `What changed in university enrollment since the last check in ${t}?`,
+  "University semesters": t => `How does ${t} compare with earlier semesters in registrations and credit hours?`,
+  "Faculty search": t => `Which instructors teach the most students in ${t}?`,
+  "Data health": t => `Is the enrollment data up to date, and when was it last collected?`,
+  "Subject group": t => `Which programs add the most registrations and credit hours in ${t}?`,
+};
+const groupLabel = name => deptOf(name) || (groupOf(name) === "Combine programs" ? "Combine programs" : groupOf(name));
 function renderTabs() {
   const tabs = document.getElementById("tabs"), panes = document.getElementById("panes"), deptbox = document.getElementById("deptbox");
   tabs.innerHTML = ""; panes.innerHTML = "";
   document.querySelector(".dept-bg")?.remove();
-  const gRow = h("div", {class: "grow"}), dRow = h("div", {class: "drow"}), sRow = h("div", {class: "srow"});
+  const gRow = h("div", {class: "grow"}), sRow = h("div", {class: "srow"});
   const subjRow = SUBJROW;
-  tabs.append(gRow, dRow, sRow);
-  // A department opens in its own large pop-up: fixed top (name, semester, subjects, its tabs), scrolling body
-  const dBg = h("div", {class: "dept-bg"}), dModal = h("div", {class: "modal dept-modal", role: "dialog", "aria-modal": "true"});
-  dModal.innerHTML = `<div class="mtop"><div class="mh"><h2 id="dTitle"></h2><div class="dtools"><span id="dAsk"></span><label>Semester <select id="dTerm"></select></label><button class="mx" id="dClose" aria-label="Close">✕ Close</button></div></div></div><div class="mbody" id="dBody"></div>`;
-  dBg.appendChild(dModal); document.body.appendChild(dBg); dBg.style.display = "none";
-  const dTop = dModal.querySelector(".mtop"), dBody = dModal.querySelector("#dBody"), dPanes = h("div");
-  dTop.append(subjRow, sRow);
-  dBody.append(deptbox, dPanes);
-  const dTerm = dModal.querySelector("#dTerm");
-  dTerm.innerHTML = DATA.terms.map(t => `<option value="${esc(t.name)}">${esc(t.name + (t.name === DATA.newest ? " (newest)" : ""))}</option>`).join("");
-  dTerm.value = state.term;
-  dTerm.onchange = () => { state.term = dTerm.value; document.getElementById("term").value = state.term; renderAll(); };
+  tabs.append(gRow);
+  const pBg = h("div", {class: "dept-bg"}), pModal = h("div", {class: "modal dept-modal", role: "dialog", "aria-modal": "true"});
+  pModal.innerHTML = `<div class="mtop"><div class="mh"><h2 id="dTitle"></h2><div class="dtools"><span id="dAsk"></span><label>Semester <select id="dTerm"></select></label><button class="mx" id="dClose" aria-label="Close">✕ Close</button></div></div></div><div class="mbody" id="dBody"></div>`;
+  pBg.appendChild(pModal); document.body.appendChild(pBg); pBg.style.display = "none";
+  const pTop = pModal.querySelector(".mtop"), pBody = pModal.querySelector("#dBody"), pPanes = h("div");
+  pTop.append(subjRow, sRow);
+  pBody.append(deptbox, pPanes);
+  const pTerm = pModal.querySelector("#dTerm");
+  pTerm.innerHTML = DATA.terms.map(t => `<option value="${esc(t.name)}">${esc(t.name + (t.name === DATA.newest ? " (newest)" : ""))}</option>`).join("");
+  pTerm.value = state.term;
+  pTerm.onchange = () => { state.term = pTerm.value; document.getElementById("term").value = state.term; renderAll(); };
   const paneOf = {};
-  TABS.forEach(name => { const pane = h("div", {class: "pane"}); paneOf[name] = pane; (deptOf(name) ? dPanes : panes).appendChild(pane); });
-  const closeDept = () => show("Departments");
-  dModal.querySelector("#dClose").onclick = closeDept;
-  dBg.onclick = e => { if (e.target === dBg) closeDept(); };
+  TABS.forEach(name => { const pane = h("div", {class: "pane"}); paneOf[name] = pane; (HUBS.includes(name) ? panes : pPanes).appendChild(pane); });
+  let hub = HUBS.includes(state.lastHub) ? state.lastHub : "University";
+  const close = () => show(hub);
+  pModal.querySelector("#dClose").onclick = close;
+  pBg.onclick = e => { if (e.target === pBg) close(); };
   const show = name => {
+    if (!TABS.includes(name)) name = "University";
     state.tab = name; const g = groupOf(name), dept = deptOf(name); lastIn[g] = name;
-    gRow.querySelectorAll(".gtab").forEach(x => x.classList.toggle("on", x.dataset.g === g));
-    dRow.style.display = g === "Departments" ? "" : "none";
-    dRow.innerHTML = `<span class="sl">Department</span>` + DEPTS.map(([d]) => `<button type="button" class="dbtn" data-d="${d}">${esc(d)}</button>`).join("") +
-      `<span class="muted">opens in a pop-up window</span>`;
-    dRow.querySelectorAll(".dbtn").forEach(b => b.onclick = () => { const d = DEPTS.find(([k]) => k === b.dataset.d); show(lastIn["dept:" + d[0]] || d[2][0]); });
-    if (dept) lastIn["dept:" + dept] = name;
-    // the department pop-up
-    dBg.style.display = dept ? "" : "none";
-    document.body.classList.toggle("dept-open", !!dept);
-    if (dept) {
-      const full = DEPTS.find(([k]) => k === dept)[1];
-      dModal.querySelector("#dTitle").innerHTML = `${esc(dept)} <small>${esc(full)}</small>`;
-      dModal.querySelector("#dAsk").innerHTML = askBtn(`How is ${dept} doing in ${state.term}? Registrations by subject, the fullest sections and the share of the university.`);
+    if (HUBS.includes(name)) hub = state.lastHub = name;
+    gRow.querySelectorAll(".gtab").forEach(x => x.classList.toggle("on", x.dataset.g === (HUBS.includes(name) ? g : groupOf(hub))));
+    const inPop = !HUBS.includes(name);
+    pBg.style.display = inPop ? "" : "none";
+    document.body.classList.toggle("page-open", inPop);
+    if (inPop) {
+      const label = groupLabel(name), full = dept ? DEPTS.find(([k]) => k === dept)[1] : "";
+      pModal.querySelector("#dTitle").innerHTML = `${esc(label)}${full ? ` <small>${esc(full)}</small>` : ""}`;
+      const q = dept ? `How is ${dept} doing in ${state.term}? Registrations by subject, the fullest sections and the share of the university.`
+                     : (ASKQ[name] ? ASKQ[name](state.term) : "");
+      pModal.querySelector("#dAsk").innerHTML = q ? askBtn(q) : "";
       deptbox.style.display = dept === "AFISE" ? "" : "none";
       subjRow.style.display = dept === "AFISE" ? "" : "none";
+      const list = dept ? DEPTS.find(([k]) => k === dept)[2] : GROUPS.find(([k]) => k === g)[1].filter(n => !HUBS.includes(n));
+      sRow.innerHTML = "";
+      list.forEach(n => { const tb = h("div", {class: "tab" + (n === name ? " on" : "")}, esc(LABEL[n] || n)); tb.onclick = () => show(n); sRow.appendChild(tb); });
+      sRow.style.display = list.length > 1 ? "" : "none";
+      if (dept) lastIn["dept:" + dept] = name;
     }
-    const list = dept ? DEPTS.find(([k]) => k === dept)[2] : GROUPS.find(([k]) => k === g)[1].filter(() => g !== "Departments");
-    sRow.innerHTML = "";
-    list.forEach(n => { const tb = h("div", {class: "tab" + (n === name ? " on" : "")}, esc(LABEL[n] || n)); tb.onclick = () => show(n); sRow.appendChild(tb); });
-    sRow.style.display = list.length > 1 ? "" : "none";
-    if (dept) { tabs.contains(sRow) && dTop.appendChild(sRow); } else if (!tabs.contains(sRow)) tabs.appendChild(sRow);
-    // outside a department, the main page keeps showing the Departments page behind the pop-up
-    const base = dept ? "Departments" : name;
-    Object.entries(paneOf).forEach(([n, pn]) => pn.classList.toggle("on", n === name || n === base));
-    [base, name].forEach(n => { const pane = paneOf[n]; if (!pane.dataset.done) { RENDER[n](pane); pane.dataset.done = 1; } });
-    if (dept) dBody.scrollTop = 0;
+    Object.entries(paneOf).forEach(([n, pn]) => pn.classList.toggle("on", n === name || n === hub));
+    [hub, name].forEach(n => { const pane = paneOf[n]; if (!pane.dataset.done) { RENDER[n](pane); pane.dataset.done = 1; } });
+    if (inPop) pBody.scrollTop = 0;
   };
   SHOW = show;
   GROUPS.forEach(([g, list]) => {
     const b = h("div", {class: "gtab", "data-g": g}, esc(g));
-    b.onclick = () => show(g === "Departments" ? "Departments" : (lastIn[g] || list[0])); gRow.appendChild(b);
+    // University and Departments show their cards; Data health and Combine programs open straight in the pop-up
+    b.onclick = () => show(HUBS.includes(list[0]) ? list[0] : (lastIn[g] || list[0])); gRow.appendChild(b);
   });
-  show(TABS.includes(state.tab) ? state.tab : "University enrollment");
+  show(TABS.includes(state.tab) ? state.tab : "University");
 }
-// Esc closes the department pop-up, unless a smaller pop-up (an instructor, a subject) is open on top of it
-document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("dept-open") && !document.querySelector(".modal-bg")) SHOW && SHOW("Departments"); });
+// Esc closes the page pop-up, unless a smaller pop-up (an instructor, a subject) is open on top of it
+document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("page-open") && !document.querySelector(".modal-bg")) SHOW && SHOW(state.lastHub || "University"); });
 let SHOW = null;
 function renderAll() { renderHeader(); renderTabs(); }
 function init() {
@@ -1601,11 +1635,8 @@ function initChat() {
 </div>`);
   if (!DATA.chat_url) return;
   // A question box right under the summary, where people already look; it opens the chat with their question
-  document.getElementById("ukpis").insertAdjacentHTML("afterend", `<form class="ask-box" id="askBox">
-  <div class="ask-head"><span class="ask-badge">✨ Ask AI</span><span class="ask-lead">Questions about enrollment? Ask in plain words and get an answer from this page's data.</span></div>
-  <div class="ask-row"><input id="askIn" type="text" autocomplete="off" placeholder="e.g. How many students take Nursing?"><button type="submit">Ask</button></div>
-  <div class="ask-chips">${["Which classes are almost full?", "Who teaches COSC 112?", "What share of the university is AFISE?"]
-    .map(t => `<button type="button" class="ask-chip">${t}</button>`).join("")}</div></form>`);
+  document.getElementById("ukpis").insertAdjacentHTML("afterend", `<form class="ask-mini" id="askBox" title="Ask a question about enrollment in plain words">
+  <input id="askIn" type="text" autocomplete="off" placeholder="Ask about enrollment, e.g. How many students take Nursing?"><button type="submit">✨ Ask AI</button></form>`);
   const $ = id => document.getElementById(id), pop = $("aiPop"), log = $("aiLog"), q = $("aiQ");
   const HINTS = ["How many students take Nursing?", "Which classes are almost full?", "Who teaches COSC 112?",
     "What share of the university is AFISE?"];
@@ -1724,7 +1755,7 @@ function initChat() {
   window.askAI = t => { if (pop.hidden) hit("ctx"); else src = "ctx"; open(true); ask(t); };
   document.addEventListener("click", e => { const b = e.target.closest(".ask-ctx"); if (b) { e.preventDefault(); window.askAI(b.dataset.q); } });
   $("askBox").onsubmit = e => { e.preventDefault(); fromBox($("askIn").value); };
-  document.querySelectorAll(".ask-chip").forEach(b => b.onclick = () => fromBox(b.textContent));
+
   $("aiNudgeX").onclick = () => { $("aiNudge").hidden = true; };
   $("aiX").onclick = () => open(false);
   $("aiNew").onclick = reset;
@@ -1755,6 +1786,10 @@ function initChat() {
 .ask-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:13px}
 .ask-chip{background:#262f45;color:#d0e2ff;border:1px solid #3b4a6b;border-radius:999px;padding:4px 11px;cursor:pointer;font-size:12.5px}
 .ask-chip:hover{background:#0f62fe;color:#fff;border-color:#0f62fe}
+.ask-mini{display:flex;max-width:520px;margin:12px 0 2px;border-radius:999px;background:#161b26;box-shadow:0 0 0 1px #3b4a6b,0 4px 16px rgba(120,94,240,.25);overflow:hidden}
+.ask-mini input{flex:1;min-width:0;background:transparent;border:0;color:#f4f4f4;padding:9px 16px;font-size:14px}
+.ask-mini input:focus{outline:none} .ask-mini:focus-within{box-shadow:0 0 0 2px #785EF0,0 4px 16px rgba(120,94,240,.35)}
+.ask-mini button{background:linear-gradient(90deg,#648FFF,#785EF0);color:#fff;border:0;padding:8px 16px;font-weight:700;cursor:pointer;font-size:14px;white-space:nowrap}
 .ask-ctx{background:linear-gradient(90deg,#648FFF,#785EF0);color:#fff;border:0;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;font-size:13px;white-space:nowrap}
 .ask-ctx:hover{filter:brightness(1.12)}
 .mh-r{display:flex;gap:10px;align-items:center}
