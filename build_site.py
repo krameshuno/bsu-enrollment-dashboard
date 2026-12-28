@@ -685,6 +685,28 @@ function facultyModal(t, f, of) {
   }, `What does ${f.n} teach in ${t.name}, and how full are those classes?`);
 }
 
+// One subject's changed classes in a pop-up: sections whose registrations, limit or status moved, new ones,
+// and ones no longer listed. `when` says which two checks are compared.
+function changesModal(t, subj, g, when) {
+  const n = g.changed.length + g.added.length + g.removed.length;
+  panelModal(`${subj}: what changed · ${t.name}`, `<span>${esc(when)}</span><span><b>${g.changed.length}</b> sections changed</span><span><b>${g.added.length}</b> new</span><span><b>${g.removed.length}</b> no longer listed</span>`, pn => {
+    if (!n) { add(pn, "div", `No class in ${subj} changed; its total moved only through sections the comparison could not match.`, "note"); return; }
+    if (g.changed.length) { add(pn, "h2", "Sections that changed");
+      table(pn, g.changed, [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "b", label: "Before", num: true}, {k: "e", label: "Now", num: true}, {k: "d", label: "Change", num: true, fmt: signed}, {k: "cap", label: "Limit", num: true}, ...(g.changed.some(x => x.st) ? [{k: "st", label: "Status"}] : [])]); }
+    if (g.added.length) { add(pn, "h2", "New sections"); table(pn, g.added, [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Limit", num: true}]); }
+    if (g.removed.length) { add(pn, "h2", "Sections no longer listed"); table(pn, g.removed, [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Limit", num: true}]); }
+  }, `What changed in ${subj} enrollment in ${t.name} since the last check, and which classes gained or lost students?`);
+}
+// A table of subjects that changed; each row opens that subject's changed classes
+function changedSubjectsTable(p, rows, open, extraCols = []) {
+  const wrap = h("div", {class: "tbl tbl-compact"}); p.appendChild(wrap);
+  const cols = [["s", "Subject"], ["b", "Before"], ["e", "Now"], ["d", "Change"], ...extraCols, ["k", "Classes changed"]];
+  wrap.innerHTML = `<table class="ut"><thead><tr>${cols.map(([k, l]) => `<th class="${k === "s" || k === "note" ? "t" : "n"}">${l}</th>`).join("")}</tr></thead><tbody>` +
+    rows.map(r => `<tr data-s="${esc(r.s)}" title="Click to see which ${esc(r.s)} classes changed"><td class="t"><a class="subj">${esc(r.s)}</a></td>` +
+      cols.slice(1).map(([k]) => `<td class="${k === "note" ? "t" : "n"}">${k === "d" || k === "dc" ? `<span style="color:${(r[k] || 0) >= 0 ? "#78a9ff" : "#ff832b"}">${signed(r[k] || 0)}</span>` : k === "k" ? (r.k ? `<a class="subj">${r.k} →</a>` : "–") : (r[k] == null ? "" : typeof r[k] === "number" ? fmt(r[k]) : esc(r[k]))}</td>`).join("") + "</tr>").join("") + "</tbody></table>";
+  wrap.querySelectorAll("tbody tr").forEach(tr => tr.onclick = () => open(tr.dataset.s));
+}
+
 // A general pop-up: fixed top (title, summary, Close) and a scrolling body that fill(body) draws into
 function panelModal(title, sumHtml, fill, question) {
   document.querySelector(".modal-bg")?.remove();
@@ -1221,28 +1243,32 @@ const RENDER = {
     kp.innerHTML = [["Total registrations", fmt(uh.tot_e[k]), `${signed(dT)} since ${pd}`], ["Total credit hours", fmt(Math.round(uh.tot_ch[k])), `${signed(dC)} since ${pd}`],
       ["Subjects that gained", subs.filter(r => r.d > 0).length, "registrations up"], ["Subjects that lost", subs.filter(r => r.d < 0).length, "registrations down"]]
       .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join("");
-    const moved = subs.filter(r => r.d !== 0 || r.dc !== 0).sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
+    // Section by section, grouped by subject, when the previous day's sections were kept
+    const up = t.uni_prev, bySubj = {};
+    const grp = sj => bySubj[sj] || (bySubj[sj] = {changed: [], added: [], removed: []});
+    if (up && up.rows) {
+      const pr = up.rows, nowN = new Set();
+      Object.entries(t.uni_secs || {}).forEach(([sj, list]) => list.forEach(x => { const nb = x[8]; nowN.add(nb);
+        const row = {c: `${sj} ${x[0]}`, t: x[1], sec: x[2], e: x[5], cap: x[6]};
+        if (!pr[nb]) grp(sj).added.push(row);
+        else if (pr[nb][3] !== x[5] || pr[nb][4] !== x[6]) grp(sj).changed.push({...row, b: pr[nb][3], d: (x[5] || 0) - (pr[nb][3] || 0)}); }));
+      Object.entries(pr).forEach(([nb, v]) => { if (!nowN.has(nb)) grp(v[0]).removed.push({c: `${v[0]} ${v[1]}`, sec: v[2], t: v[5], e: v[3], cap: v[4]}); });
+      Object.values(bySubj).forEach(g => g.changed.sort((x, y) => Math.abs(y.d) - Math.abs(x.d)));
+    }
+    const nChanged = g => g ? g.changed.length + g.added.length + g.removed.length : 0;
+    const moved = subs.filter(r => r.d !== 0 || r.dc !== 0 || nChanged(bySubj[r.s])).map(r => ({...r, k: nChanged(bySubj[r.s])}))
+      .sort((a, b) => Math.abs(b.d) - Math.abs(a.d) || b.k - a.k);
+    const when = up && up.rows ? `${up.date || pd} → ${t.uni_secs_date || nd}` : `${pd} → ${nd}`;
+    const openSubj = sj => changesModal(t, sj, bySubj[sj] || {changed: [], added: [], removed: []}, when);
     const [a, b] = cols2(p);
     add(a, "h3", "Biggest changes by subject");
     if (moved.length) hbar(box(a), moved.slice(0, 15).map(r => r.s + (r.note ? " *" : "")), moved.slice(0, 15).map(r => r.d), {xLabel: "Change in registrations", rowHeight: 20, colors: moved.slice(0, 15).map(r => r.d >= 0 ? C.blue : C.orange)});
     else add(a, "p", "No subject's registrations changed.");
     add(b, "h3", "Every subject that changed");
-    if (moved.length) table(b, moved, [{k: "s", label: "Subject"}, {k: "b", label: "Before", num: true}, {k: "e", label: "Now", num: true}, {k: "d", label: "Change", num: true}, {k: "dc", label: "Credit hours change", num: true}, {k: "note", label: "Note"}]);
-    else add(b, "p", "Nothing changed.");
-    // Section by section, when the previous day's sections were kept
-    const up = t.uni_prev, now = [];
-    Object.entries(t.uni_secs || {}).forEach(([s, list]) => list.forEach(x => now.push({s, c: `${s} ${x[0]}`, t: x[1], sec: x[2], e: x[5], cap: x[6], n: x[8]})));
-    add(p, "h2", "Section by section");
-    if (!up || !up.rows) { add(p, "p", "Section-by-section changes start with the next all-subjects collection, which keeps the previous day's sections to compare against.", "cap"); return; }
-    add(p, "p", `Comparing the sections collected on ${up.date || pd} with ${t.uni_secs_date || nd}.`, "cap");
-    const pr = up.rows, nowN = new Set(now.map(x => x.n));
-    const ch = now.filter(x => pr[x.n] && (pr[x.n][3] !== x.e || pr[x.n][4] !== x.cap)).map(x => ({...x, b: pr[x.n][3], d: (x.e || 0) - (pr[x.n][3] || 0), capb: pr[x.n][4]})).sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
-    const added = now.filter(x => !pr[x.n]), removed = Object.entries(pr).filter(([n]) => !nowN.has(n)).map(([n, v]) => ({c: `${v[0]} ${v[1]}`, sec: v[2], t: v[5], e: v[3], cap: v[4]}));
-    const fl = add(p, "div", "", "cap"); fl.innerHTML = `<b>${ch.length}</b> sections changed · <b>${added.length}</b> new · <b>${removed.length}</b> no longer listed`;
-    if (ch.length) table(p, ch, [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "b", label: "Before", num: true}, {k: "e", label: "Now", num: true}, {k: "d", label: "Change", num: true}, {k: "cap", label: "Limit", num: true}]);
-    const [c1, c2] = cols2(p);
-    if (added.length) { add(c1, "h3", "New sections"); table(c1, added, [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Limit", num: true}]); }
-    if (removed.length) { add(c2, "h3", "Sections no longer listed"); table(c2, removed, [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Limit", num: true}]); }
+    if (moved.length) {
+      add(b, "p", up && up.rows ? "<b>Click a subject</b> to see exactly which of its classes changed." : "Class-by-class detail starts with the next all-subjects collection.", "cap");
+      changedSubjectsTable(b, moved, openSubj, [["dc", "Credit hours"], ["note", "Note"]]);
+    } else add(b, "p", "Nothing changed.");
   },
   "University semesters"(p) {
     // Each semester's latest all-subjects collection, for every subject at the university
@@ -1329,15 +1355,22 @@ const RENDER = {
   "Changes"(p) {
     const t = T(); if (!t.prev) { add(p, "div", "Changes appear after the second collection.", "note"); return; }
     const now = afiseSections(t), prev = t.prev_sections; add(p, "h2", `What changed from ${fmtDay(t.prev)} to ${fmtDay(t.latest)}`);
-    const changed = now.filter(s => prev[s.n] && (prev[s.n][0] !== s.e || prev[s.n][1] !== s.cap || prev[s.n][2] !== s.st))
-      .map(s => ({c: s.c, sec: s.sec, t: s.t, b: prev[s.n][0], e: s.e, d: (s.e || 0) - (prev[s.n][0] || 0), cap: s.cap, st: prev[s.n][2] !== s.st ? `${prev[s.n][2]} → ${s.st}` : ""}))
-      .sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
-    if (changed.length) table(p, changed, [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "b", label: "Before", num: true}, {k: "e", label: "Now", num: true}, {k: "d", label: "Change", num: true, fmt: signed}, {k: "cap", label: "Limit", num: true}, {k: "st", label: "Status"}]);
-    else add(p, "p", "No enrollment, limit, or status changes.");
-    const added = now.filter(s => !prev[s.n]), nowN = new Set(now.map(s => s.n));
-    const removed = Object.entries(prev).filter(([n, v]) => !nowN.has(n) && state.subjects.includes((v[3] || "").split(" ")[0])).map(([n, v]) => ({c: v[3], sec: v[4], t: v[5], e: v[0], cap: v[1]}));
-    if (added.length) { add(p, "h3", "New sections"); table(p, added, [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "m", label: "Meets"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Limit", num: true}]); }
-    if (removed.length) { add(p, "h3", "Sections no longer listed"); table(p, removed, [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Limit", num: true}]); }
+    const by = {}, g = sj => by[sj] || (by[sj] = {changed: [], added: [], removed: [], b: 0, e: 0});
+    now.forEach(s => { const sj = s.s, x = g(sj); x.e += s.e || 0;
+      if (!prev[s.n]) { x.added.push({c: s.c, sec: s.sec, t: s.t, e: s.e, cap: s.cap}); return; }
+      x.b += prev[s.n][0] || 0;
+      if (prev[s.n][0] !== s.e || prev[s.n][1] !== s.cap || prev[s.n][2] !== s.st)
+        x.changed.push({c: s.c, sec: s.sec, t: s.t, b: prev[s.n][0], e: s.e, d: (s.e || 0) - (prev[s.n][0] || 0), cap: s.cap, st: prev[s.n][2] !== s.st ? `${prev[s.n][2]} → ${s.st}` : ""}); });
+    const nowN = new Set(now.map(s => s.n));
+    Object.entries(prev).forEach(([n, v]) => { const sj = (v[3] || "").split(" ")[0];
+      if (!nowN.has(n) && state.subjects.includes(sj)) { const x = g(sj); x.b += v[0] || 0; x.removed.push({c: v[3], sec: v[4], t: v[5], e: v[0], cap: v[1]}); } });
+    Object.values(by).forEach(x => x.changed.sort((a, b) => Math.abs(b.d) - Math.abs(a.d)));
+    const rows = Object.entries(by).map(([sj, x]) => ({s: sj, b: x.b, e: x.e, d: x.e - x.b, k: x.changed.length + x.added.length + x.removed.length})).filter(r => r.k)
+      .sort((a, b) => Math.abs(b.d) - Math.abs(a.d) || b.k - a.k);
+    if (!rows.length) { add(p, "p", "No enrollment, limit, or status changes."); return; }
+    const tot = rows.reduce((x, r) => x + r.k, 0);
+    add(p, "p", `<b>${tot}</b> class${tot === 1 ? "" : "es"} changed in <b>${rows.length}</b> subject${rows.length === 1 ? "" : "s"}. <b>Click a subject</b> to see exactly which classes changed.`, "cap");
+    changedSubjectsTable(p, rows, sj => changesModal(t, sj, by[sj], `${fmtDay(t.prev)} → ${fmtDay(t.latest)}`));
   },
   "All sections"(p) {
     const t = T(), secs = afiseSections(t).map(s => ({...s, f: s.cap ? s.e / s.cap : null, dd: t.prev_sections[s.n] ? (s.e || 0) - (t.prev_sections[s.n][0] || 0) : null}));
