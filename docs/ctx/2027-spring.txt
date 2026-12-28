@@ -1,15 +1,15 @@
 Semester: Spring 2027. Data as of Mon, Dec 28, 2026. Classes run 2027-01-25 to 2027-05-10.
 
-AFISE totals: 1094 registrations, 2525 seats, 101 sections, 54 courses.
+AFISE totals: 1097 registrations, 2525 seats, 101 sections, 54 courses.
 
-Open sections 86, closed (full) sections 15, seats still open 1431, fill 43.3%, average registrations per section 10.8.
+Open sections 84, closed (full) sections 17, seats still open 1428, fill 43.4%, average registrations per section 10.9.
 
 Spring 2027 by subject (precomputed; use these instead of adding up rows):
 subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
-ACCT,273,500,20,5,2,18,0,54.6,227
-BUIS,245,325,13,5,3,9,0,75.4,80
+ACCT,274,500,20,6,2,18,0,54.8,226
+BUIS,246,325,13,5,3,9,0,75.7,79
 DANL,32,75,3,0,0,2,2,42.7,43
-ECON,338,700,28,5,5,23,10,48.3,362
+ECON,339,700,28,6,5,23,10,48.4,361
 FINA,136,350,14,0,3,8,1,38.9,214
 INSS,70,575,23,0,16,5,7,12.2,505
 
@@ -19,17 +19,17 @@ Sections by format: In person 65, Online 29, Hybrid 7. Sections with no instruct
 Spring 2027 undergraduate (course numbers below 500) and graduate (500 and above):
 level,registrations,sections
 Graduate,83,24
-Undergraduate,1011,77
+Undergraduate,1014,77
 
 
 Spring 2027 courses ranked by registrations (precomputed):
 course,title,registrations,seats,sections
-ECON 211,Principles of Macroeconomics,103,150,6
+ECON 211,Principles of Macroeconomics,104,150,6
 ACCT 212,Princ Of Accounting II,98,100,4
-ACCT 211,Princ Of Accounting I,90,125,5
+ACCT 211,Princ Of Accounting I,91,125,5
 ECON 212,Prin of Microeconomics,77,75,3
 BUIS 360,Infor Systems For Mgmt,71,75,3
-BUIS 260,Computer App In Business,63,75,3
+BUIS 260,Computer App In Business,64,75,3
 FINA 320,Principles Of Finance,51,125,5
 ECON 483,Quantitative Methods Dm,43,100,4
 FINA 222,Personal Finance,41,100,4
@@ -82,12 +82,12 @@ INSS 785,Special Topics,1,50,2
 
 Spring 2027 AFISE instructors ranked by registrations (precomputed; TBA sections excluded):
 instructor,registrations,sections,online,courses
-H Haughton,88,4,0,"BUIS 260, BUIS 360"
-E Osei,83,4,0,"ACCT 211, ACCT 212, ACCT 312"
+H Haughton,89,4,0,"BUIS 260, BUIS 360"
+E Osei,84,4,0,"ACCT 211, ACCT 212, ACCT 312"
 H Alabsi,64,3,2,"BUIS 360, INSS 540"
 A Mangle,59,7,5,"BUIS 463, INSS 573, INSS 778"
 L McNeil,56,4,0,"ECON 211, ECON 341, ECON 351, ECON 422"
-T Badibanga,55,4,0,"ECON 211, ECON 321, ECON 351, ECON 483"
+T Badibanga,56,4,0,"ECON 211, ECON 321, ECON 351, ECON 483"
 S Srinivasan,52,5,3,"BUIS 305, BUIS 362, BUIS 400, INSS 785"
 E Faux,50,4,0,"ECON 212, ECON 321, ECON 351, ECON 483"
 B Mcneal,50,4,0,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
@@ -115,13 +115,13 @@ R Duyile,3,1,0,FINA 222
 
 Spring 2027 AFISE Faculty tab: every instructor across AFISE, PHIS and PHIT (precomputed; use this for questions about one instructor's total load or all their classes):
 instructor,registrations,sections,online,in_person,subjects,courses
-H Haughton,88,4,0,4,BUIS,"BUIS 260, BUIS 360"
-E Osei,83,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 312"
+H Haughton,89,4,0,4,BUIS,"BUIS 260, BUIS 360"
+E Osei,84,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 312"
 A Mangle,70,8,5,3,"BUIS, INSS, PHIS","BUIS 463, INSS 573, INSS 778, PHIS 367"
 H Alabsi,69,4,2,2,"BUIS, INSS, PHIS","BUIS 360, INSS 540, PHIS 361"
 S Srinivasan,62,7,4,3,"BUIS, INSS, PHIS, PHIT","BUIS 305, BUIS 362, BUIS 400, INSS 785, PHIS 305, PHIT 485"
 L McNeil,56,4,0,4,ECON,"ECON 211, ECON 341, ECON 351, ECON 422"
-T Badibanga,55,4,0,4,ECON,"ECON 211, ECON 321, ECON 351, ECON 483"
+T Badibanga,56,4,0,4,ECON,"ECON 211, ECON 321, ECON 351, ECON 483"
 E Faux,50,4,0,4,ECON,"ECON 212, ECON 321, ECON 351, ECON 483"
 B Mcneal,50,4,0,4,ACCT,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
 S Manyara,47,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 411"
@@ -169,7 +169,7 @@ AFISE registrations by collection day:
 2026-12-25: 1085
 2026-12-26: 1091
 2026-12-27: 1094
-2026-12-28: 1094
+2026-12-28: 1097
 
 AFISE registrations by subject and collection day (last 15 days):
 date,ACCT,BUIS,DANL,ECON,FINA,INSS
@@ -185,7 +185,7 @@ date,ACCT,BUIS,DANL,ECON,FINA,INSS
 2026-12-25,272,241,32,338,134,68
 2026-12-26,273,244,32,338,135,69
 2026-12-27,273,245,32,338,136,70
-2026-12-28,273,245,32,338,136,70
+2026-12-28,274,246,32,339,136,70
 
 
 UNIVERSITY ENROLLMENT (Spring 2027, all-subjects collection 2026-12-28; every subject at Bowie State, AFISE included): 15033 registrations, 33525 seats (45% filled), 1463 sections, 849 courses, 45744 credit hours, 67 subject areas.
@@ -328,7 +328,7 @@ All other subjects,15,74,107,133,149,118,47,40,56,162,167,166,41,35
 
 AFISE share of university sections in session, by hour (percent): 8 AM 13.3%, 9 AM 10.7%, 10 AM 10.1%, 11 AM 7.4%, 12 PM 4.6%, 1 PM 5.5%, 2 PM 4.4%, 3 PM 0.0%, 4 PM 0.0%, 5 PM 6.0%, 6 PM 5.4%, 7 PM 5.8%, 8 PM 1.6%, 9 PM 2.1%.
 
-Whole university (2026-12-28): 15033 registrations; AFISE share 7.3%. University credit hours 45744, AFISE 3282 (7.2%).
+Whole university (2026-12-28): 15033 registrations; AFISE share 7.3%. University credit hours 45744, AFISE 3291 (7.2%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
@@ -336,7 +336,7 @@ Winter 2027: 114 AFISE registrations (latest)
 
 Spring 2027 every section (registrations = enrolled; location is the room; waitlist is students waiting):
 subject,course,title,section,instructor,meetings,location,enrolled,capacity,waitlist,status,units,format
-ACCT,ACCT 211,Princ Of Accounting I,001,E Osei,Mon Wed Fri : 1:00 PM-1:50 PM,TBA,24,25,,Open,3.0,In person
+ACCT,ACCT 211,Princ Of Accounting I,001,E Osei,Mon Wed Fri : 1:00 PM-1:50 PM,TBA,25,25,,Closed,3.0,In person
 ACCT,ACCT 211,Princ Of Accounting I,002,M Yomi,Tue Thu : 9:30 AM-10:45 AM,TBA,25,25,,Closed,3.0,In person
 ACCT,ACCT 211,Princ Of Accounting I,003,S Paylor,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,25,25,,Closed,3.0,In person
 ACCT,ACCT 211,Princ Of Accounting I,004,S Manyara,Mon Wed Fri : 10:00 AM-10:50 AM,TBA,10,25,,Open,3.0,In person
@@ -356,7 +356,7 @@ ACCT,ACCT 416,Managerial Accounting,001,B Mcneal,Mon Wed Fri : 2:00 PM-2:50 PM,T
 ACCT,ACCT 417,Accounting Systems,555,S Akinyele,Mon : 7:30 PM-10:00 PM,TBA,5,25,,Open,3.0,Online
 ACCT,ACCT 418,Auditing,001,S Afolabi,Mon Wed Fri : 9:00 AM-9:50 AM,TBA,8,25,,Open,3.0,In person
 ACCT,ACCT 611,Accounting for Decision Making,555,M Yomi,Mon : 7:30 PM-10:00 PM,TBA,7,25,,Open,3.0,Online
-BUIS,BUIS 260,Computer App In Business,001,H Haughton,Mon Wed Fri : 9:00 AM-9:50 AM,TBA,16,25,,Open,3.0,In person
+BUIS,BUIS 260,Computer App In Business,001,H Haughton,Mon Wed Fri : 9:00 AM-9:50 AM,TBA,17,25,,Open,3.0,In person
 BUIS,BUIS 260,Computer App In Business,002,H Haughton,Mon Wed Fri : 10:00 AM-10:50 AM,TBA,25,25,,Closed,3.0,In person
 BUIS,BUIS 260,Computer App In Business,121,H Haughton,Mon : 5:00 PM-7:30 PM,TBA,22,25,,Open,3.0,In person
 BUIS,BUIS 305,Fundamentals of Programming and Application Development for Business,001,S Srinivasan,Tue Thu : 1:00 PM-2:15 PM,TBA,6,25,,Open,3.0,In person
@@ -375,7 +375,7 @@ DANL,DANL 480,Big Data Analytics,121,B Staff,Tue Thu : 12:30 PM-1:45 PM,TBA,1,25
 ECON,ECON 211,Principles of Macroeconomics,001,K Lare-Lantone,Tue Thu : 11:00 AM-12:15 PM,TBA,25,25,,Closed,3.0,In person
 ECON,ECON 211,Principles of Macroeconomics,002,L McNeil,Mon Wed Fri : 1:00 PM-1:50 PM,TBA,24,25,,Open,3.0,In person
 ECON,ECON 211,Principles of Macroeconomics,003,J Mulusa,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,17,25,,Open,3.0,In person
-ECON,ECON 211,Principles of Macroeconomics,004,T Badibanga,Tue Thu : 12:30 PM-1:45 PM,TBA,24,25,,Open,3.0,In person
+ECON,ECON 211,Principles of Macroeconomics,004,T Badibanga,Tue Thu : 12:30 PM-1:45 PM,TBA,25,25,,Closed,3.0,In person
 ECON,ECON 211,Principles of Macroeconomics,005,A Staff,Mon Wed Fri : 8:00 AM-8:50 AM,TBA,8,25,,Open,3.0,In person
 ECON,ECON 211,Principles of Macroeconomics,101,A Staff,Wed : 5:00 PM-7:30 PM,TBA,5,25,,Open,3.0,In person
 ECON,ECON 212,Prin of Microeconomics,001,A Staff,Tue Thu : 12:30 PM-1:45 PM,TBA,26,25,,Closed,3.0,In person
