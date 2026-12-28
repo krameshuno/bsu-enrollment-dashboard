@@ -81,32 +81,32 @@ date,BUIS,ECON,FINA
 2026-12-28,14,83,17
 
 
-UNIVERSITY ENROLLMENT (Winter 2027, all-subjects collection 2026-12-28; every subject at Bowie State, AFISE included): 740 registrations, 1345 seats (55% filled), 59 sections, 54 courses, 2300 credit hours, 26 subject areas.
+UNIVERSITY ENROLLMENT (Winter 2027, all-subjects collection 2026-12-28; every subject at Bowie State, AFISE included): 738 registrations, 1345 seats (55% filled), 59 sections, 54 courses, 2293 credit hours, 26 subject areas.
 
 UNIVERSITY ENROLLMENT BY SUBJECT (Winter 2027, 2026-12-28; rank = rank by registrations):
 rank,subject,registrations,seats,fill_pct,sections,courses,credit_hours,reg_share_pct,ch_share_pct
-1,MATH,115,300,38.0,12,12,377,15.54,16.39
-2,HIST,88,115,77.0,5,3,264,11.89,11.48
-3,ECON,83,85,98.0,5,5,249,11.22,10.83
-4,BIOL,82,100,82.0,3,3,288,11.08,12.52
-5,COMM,54,100,54.0,4,4,162,7.3,7.04
-6,PSYC,40,50,80.0,2,2,120,5.41,5.22
-7,CRJU,38,90,42.0,6,3,114,5.14,4.96
-8,PHIL,36,50,72.0,2,2,108,4.86,4.7
-9,EDUC,29,85,34.0,3,3,87,3.92,3.78
-10,CAAS,19,25,76.0,1,1,57,2.57,2.48
+1,MATH,115,300,38.0,12,12,377,15.58,16.44
+2,HIST,88,115,77.0,5,3,264,11.92,11.51
+3,ECON,83,85,98.0,5,5,249,11.25,10.86
+4,BIOL,81,100,81.0,3,3,284,10.98,12.39
+5,COMM,54,100,54.0,4,4,162,7.32,7.06
+6,PSYC,40,50,80.0,2,2,120,5.42,5.23
+7,CRJU,38,90,42.0,6,3,114,5.15,4.97
+8,PHIL,36,50,72.0,2,2,108,4.88,4.71
+9,EDUC,29,85,34.0,3,3,87,3.93,3.79
+10,CAAS,19,25,76.0,1,1,57,2.57,2.49
 11,FINA,17,17,100.0,1,1,51,2.3,2.22
 12,ART,17,17,100.0,1,1,51,2.3,2.22
 13,GEOG,15,25,60.0,1,1,45,2.03,1.96
 14,MUSC,15,17,88.0,1,1,45,2.03,1.96
-15,BUIS,14,17,82.0,1,1,42,1.89,1.83
-16,MGMT,14,25,56.0,1,1,42,1.89,1.83
-17,MHCO,11,25,44.0,1,1,33,1.49,1.43
-18,SOCI,11,25,44.0,1,1,33,1.49,1.43
-19,THEA,8,17,47.0,1,1,24,1.08,1.04
-20,COUN,8,25,32.0,1,1,24,1.08,1.04
-21,MKTG,8,25,32.0,1,1,24,1.08,1.04
-22,COSC,6,25,24.0,1,1,24,0.81,1.04
+15,BUIS,14,17,82.0,1,1,42,1.9,1.83
+16,MGMT,13,25,52.0,1,1,39,1.76,1.7
+17,MHCO,11,25,44.0,1,1,33,1.49,1.44
+18,SOCI,11,25,44.0,1,1,33,1.49,1.44
+19,THEA,8,17,47.0,1,1,24,1.08,1.05
+20,COUN,8,25,32.0,1,1,24,1.08,1.05
+21,MKTG,8,25,32.0,1,1,24,1.08,1.05
+22,COSC,6,25,24.0,1,1,24,0.81,1.05
 23,HURD,5,25,20.0,1,1,15,0.68,0.65
 24,ORGC,4,25,16.0,1,1,12,0.54,0.52
 25,HSAM,2,25,8.0,1,1,6,0.27,0.26
@@ -114,13 +114,13 @@ rank,subject,registrations,seats,fill_pct,sections,courses,credit_hours,reg_shar
 
 
 University rankings (Winter 2027, 2026-12-28):
-Most registrations: MATH 115, HIST 88, ECON 83, BIOL 82, COMM 54, PSYC 40, CRJU 38, PHIL 36, EDUC 29, CAAS 19
-Most credit hours: MATH 377, BIOL 288, HIST 264, ECON 249, COMM 162, PSYC 120, CRJU 114, PHIL 108, EDUC 87, CAAS 57
+Most registrations: MATH 115, HIST 88, ECON 83, BIOL 81, COMM 54, PSYC 40, CRJU 38, PHIL 36, EDUC 29, CAAS 19
+Most credit hours: MATH 377, BIOL 284, HIST 264, ECON 249, COMM 162, PSYC 120, CRJU 114, PHIL 108, EDUC 87, CAAS 57
 Most sections: MATH 12, CRJU 6, HIST 5, ECON 5, COMM 4, BIOL 3, EDUC 3, PSYC 2, PHIL 2, CAAS 1
 Fullest (5+ sections, % of seats filled): ECON 98%, HIST 77%, CRJU 42%, MATH 38%
 Emptiest (5+ sections): MATH 38%, CRJU 42%, HIST 77%, ECON 98%
 
-University change from 2026-12-27 to 2026-12-28: total -1. Biggest gains: PSYC +1, MATH +1. Biggest drops: COSC -1, COMM -1, MUSC -1.
+University change from 2026-12-27 to 2026-12-28: total -3. Biggest gains: PSYC +1, MATH +1. Biggest drops: BIOL -1, COMM -1, COSC -1, MGMT -1, MUSC -1.
 
 UNIVERSITY SCHEDULE TAB (Winter 2027, every subject at Bowie State, latest collection): 59 sections in 26 subjects; 8 have set meeting times, the rest are online or to be announced.
 
@@ -158,7 +158,7 @@ THEA,0,4,4,4,4,0,0,0,0,0
 
 AFISE share of university sections in session, by hour (percent): 9 AM 57.1%, 10 AM 36.4%, 11 AM 36.4%, 12 PM 36.4%, 1 PM 0.0%, 5 PM 0.0%, 6 PM 0.0%, 7 PM 0.0%, 8 PM 0.0%, 9 PM 0.0%.
 
-Whole university (2026-12-28): 740 registrations; AFISE share 15.4%. University credit hours 2300, AFISE 342 (14.9%).
+Whole university (2026-12-28): 738 registrations; AFISE share 15.4%. University credit hours 2293, AFISE 342 (14.9%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)

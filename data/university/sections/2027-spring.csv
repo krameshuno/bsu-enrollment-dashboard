@@ -35,7 +35,7 @@ Spring 2027,ART,202,Ceramics (Wheel Throwing),1316,101,Studio,Mon Wed : 2:00 PM-
 Spring 2027,ART,250,Film Photography,1317,101,Studio,Mon Wed : 3:00 PM-4:50 PM,3.0,R Green,13,20,2026-12-28
 Spring 2027,ART,251,Digital Photography Approval Required,1318,1,Studio,Tue Thu : 12:00 PM-1:50 PM,3.0,A Vidrine IV,21,25,2026-12-28
 Spring 2027,ART,251,Digital Photography,1319,2,Studio,Mon Wed : 12:00 PM-1:50 PM,3.0,R Green,14,25,2026-12-28
-Spring 2027,ART,299,Art Survey,1320,555,Lecture,To Be Announced,3.0,R May,27,30,2026-12-28
+Spring 2027,ART,299,Art Survey,1320,555,Lecture,To Be Announced,3.0,R May,28,30,2026-12-28
 Spring 2027,ART,299,Art Survey,1321,556,Lecture,To Be Announced,3.0,S Queen,30,30,2026-12-28
 Spring 2027,ART,302,Art History II ( Renaissance through Romantic),1322,555,Lecture,To Be Announced,3.0,G Lewis,30,30,2026-12-28
 Spring 2027,ART,310,Portrait & Figure Sculpt,1323,101,Studio,Wed : 4:00 PM-7:20 PM,3.0,P Burris,16,20,2026-12-28
@@ -408,7 +408,7 @@ Spring 2027,CRJU,321,Juvenile Justice System,1548,555,Lecture,To Be Announced,3.
 Spring 2027,CRJU,322,Drugs and Crime Approval Required,1553,402,Lecture,To Be Announced,3.0,A Adkins,1,25,2026-12-28
 Spring 2027,CRJU,322,Drugs and Crime,1552,555,Lecture,To Be Announced,3.0,A Adkins,8,25,2026-12-28
 Spring 2027,CRJU,323,Criminal Justice Administration Approval Required,1625,402,Lecture,To Be Announced,3.0,K Brittingham,2,25,2026-12-28
-Spring 2027,CRJU,323,Criminal Justice Administration,1624,555,Lecture,To Be Announced,3.0,K Brittingham,6,25,2026-12-28
+Spring 2027,CRJU,323,Criminal Justice Administration,1624,555,Lecture,To Be Announced,3.0,K Brittingham,7,25,2026-12-28
 Spring 2027,CRJU,324,Criminal Investigation,1626,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,P Newsome,15,25,2026-12-28
 Spring 2027,CRJU,325,Multicultural Issues in Criminal Justice,1627,1,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,S Theodore-Lewis,8,25,2026-12-28
 Spring 2027,CRJU,326,Forensic Anthropology,1628,101,Lecture,Thu : 5:00 PM-7:30 PM,3.0,A Raza,6,17,2026-12-28
@@ -693,7 +693,7 @@ Spring 2027,ENGL,362,Technical Writing for Computer Science and Technology and S
 Spring 2027,ENGL,362,Technical Writing for Computer Science and Technology and Security,1765,575,Lecture,To Be Announced,3.0,N Wilson,25,25,2026-12-28
 Spring 2027,ENGL,380,Identity and Social Media,1767,1,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,S Uddin,6,25,2026-12-28
 Spring 2027,ENGL,408,Shakespeare and Film/New Media,1770,1,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,D Kaloustian,4,25,2026-12-28
-Spring 2027,ENGL,413,"Perception, Politics, and Pleasure: Film and American Society",2093,555,Lecture,To Be Announced,3.0,M Love,7,25,2026-12-28
+Spring 2027,ENGL,413,"Perception, Politics, and Pleasure: Film and American Society",2093,555,Lecture,To Be Announced,3.0,M Love,8,25,2026-12-28
 Spring 2027,ENGL,417,Contemporary American Literature,2085,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,M Love,2,25,2026-12-28
 Spring 2027,ENGL,437,History Of Literary Criticism and Theory,1771,1,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,D Kaloustian,9,25,2026-12-28
 Spring 2027,ENGL,437,History Of Literary Criticism and Theory Approval Required,2535,2,Lecture,To Be Announced,3.0,D Kaloustian,1,1,2026-12-28
@@ -735,7 +735,7 @@ Spring 2027,GOVT,130,Intro To Political Sci,1944,1,Lecture,Tue Thu : 11:00 AM-12
 Spring 2027,GOVT,130,Intro To Political Sci,1945,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,W Jackson,9,25,2026-12-28
 Spring 2027,GOVT,140,Intro To Comp Politics,1946,1,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,D Robertson,11,25,2026-12-28
 Spring 2027,GOVT,240,Black Politics,1947,555,Lecture,To Be Announced,3.0,D Robertson,11,25,2026-12-28
-Spring 2027,GOVT,283,Policy Analysis and Social Justice,1950,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,C Walker,11,25,2026-12-28
+Spring 2027,GOVT,283,Policy Analysis and Social Justice,1950,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,C Walker,12,25,2026-12-28
 Spring 2027,GOVT,300,Women and Politics,1948,555,Lecture,To Be Announced,3.0,C Walker,20,25,2026-12-28
 Spring 2027,GOVT,316,Modern Political Phil,2538,575,Lecture,Thu : 5:00 PM-7:30 PM,3.0,C Walker,2,25,2026-12-28
 Spring 2027,GOVT,318,US Constitutional Law & History II,1949,1,Lecture,Wed : 10:00 AM-12:30 PM,3.0,W Jackson,3,25,2026-12-28
@@ -1085,7 +1085,7 @@ Spring 2027,NURS,346,Patho-pharmacology I Approval Required,1291,3,Lecture,Tue :
 Spring 2027,NURS,347,Patho-pharmacology II,1298,1,Lecture,Mon : 8:30 AM-11:00 AM,3.0,N Staff,10,30,2026-12-28
 Spring 2027,NURS,347,Patho-pharmacology II,1299,2,Lecture,Mon : 11:30 AM-2:00 PM,3.0,P Sutton,23,25,2026-12-28
 Spring 2027,NURS,347,Patho-pharmacology II,2496,3,Lecture,Mon : 8:30 AM-11:00 AM,3.0,To Be Announced,20,25,2026-12-28
-Spring 2027,NURS,347,Patho-pharmacology II,2497,4,Lecture,Mon : 11:30 AM-2:00 PM,3.0,To Be Announced,18,25,2026-12-28
+Spring 2027,NURS,347,Patho-pharmacology II,2497,4,Lecture,Mon : 11:30 AM-2:00 PM,3.0,To Be Announced,17,25,2026-12-28
 Spring 2027,NURS,348,Adult Practice,1292,1,Lecture,Tue : 8:30 AM-11:00 AM,3.0,T Rigsby-Robinson,26,35,2026-12-28
 Spring 2027,NURS,348,Adult Practice,1293,2,Lecture,Tue : 11:30 AM-2:00 PM,3.0,I Okonkwo,21,35,2026-12-28
 Spring 2027,NURS,349,Adult Practice Clinical,1228,1,Clinical,To Be Announced,2.0,D Aikins,4,6,2026-12-28
@@ -1108,7 +1108,7 @@ Spring 2027,NURS,381,Maternal-Newb0rn & Women's Health Clincal,1248,4,Clinical,T
 Spring 2027,NURS,381,Maternal-Newb0rn & Women's Health Clincal,1249,5,Clinical,To Be Announced,2.0,M Azadi,4,6,2026-12-28
 Spring 2027,NURS,381,Maternal-Newb0rn & Women's Health Clincal,2507,6,Clinical,To Be Announced,2.0,O Linzer,2,6,2026-12-28
 Spring 2027,NURS,381,Maternal-Newb0rn & Women's Health Clincal,2508,7,Clinical,To Be Announced,2.0,O Linzer,3,6,2026-12-28
-Spring 2027,NURS,381,Maternal-Newb0rn & Women's Health Clincal,2509,8,Clinical,To Be Announced,2.0,J Akintonde,2,6,2026-12-28
+Spring 2027,NURS,381,Maternal-Newb0rn & Women's Health Clincal,2509,8,Clinical,To Be Announced,2.0,J Akintonde,1,6,2026-12-28
 Spring 2027,NURS,381,Maternal-Newb0rn & Women's Health Clincal,2510,9,Clinical,To Be Announced,2.0,J Akintonde,4,6,2026-12-28
 Spring 2027,NURS,385,Psychiatric Mental Health Nursing,1296,1,Lecture,Wed : 2:30 PM-5:00 PM,3.0,J Payne-Borden,15,30,2026-12-28
 Spring 2027,NURS,385,Psychiatric Mental Health Nursing,1297,2,Lecture,Wed : 11:30 AM-2:00 PM,3.0,J Payne-Borden,13,30,2026-12-28
@@ -1119,7 +1119,7 @@ Spring 2027,NURS,386,Psychiatric Mental Health Nursing,1255,4,Clinical,To Be Ann
 Spring 2027,NURS,386,Psychiatric Mental Health Nursing,1256,5,Clinical,To Be Announced,2.0,N Baptiste-Delerme,4,6,2026-12-28
 Spring 2027,NURS,386,Psychiatric Mental Health Nursing,2511,6,Clinical,To Be Announced,2.0,D Collins,1,6,2026-12-28
 Spring 2027,NURS,386,Psychiatric Mental Health Nursing,2512,7,Clinical,To Be Announced,2.0,N Staff,3,6,2026-12-28
-Spring 2027,NURS,386,Psychiatric Mental Health Nursing,2513,8,Clinical,To Be Announced,2.0,N Staff,2,6,2026-12-28
+Spring 2027,NURS,386,Psychiatric Mental Health Nursing,2513,8,Clinical,To Be Announced,2.0,N Staff,1,6,2026-12-28
 Spring 2027,NURS,386,Psychiatric Mental Health Nursing,2514,9,Clinical,To Be Announced,2.0,N Staff,2,6,2026-12-28
 Spring 2027,NURS,390,Intro To Nsg Research,1300,555,Lecture,To Be Announced,3.0,C Obizoba,18,20,2026-12-28
 Spring 2027,NURS,406,Nursing Pract: Comm.,1301,1,Lecture,Thu : 11:00 AM-1:30 PM,3.0,K McCormick,0,35,2026-12-28
@@ -1192,7 +1192,7 @@ Spring 2027,PHIL,103,Intro Princ Of Reasoning,1932,3,Lecture,Tue Thu : 12:30 PM-
 Spring 2027,PHIL,103,Intro Princ Of Reasoning,1933,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,J Shook,24,25,2026-12-28
 Spring 2027,PHIL,103,Intro Princ Of Reasoning,1934,555,Lecture,To Be Announced,3.0,B Arah,30,30,2026-12-28
 Spring 2027,PHIL,215,Liberation Ethics and Global Justice,1936,575,Lecture,Tue : 5:00 PM-7:30 PM,3.0,R Birt,13,25,2026-12-28
-Spring 2027,PHIL,300,Phil Of Human Nature,1938,555,Lecture,To Be Announced,3.0,J Shook,19,25,2026-12-28
+Spring 2027,PHIL,300,Phil Of Human Nature,1938,555,Lecture,To Be Announced,3.0,J Shook,20,25,2026-12-28
 Spring 2027,PHIS,305,Programming for Healthcare,1509,1,Lecture/Lab,Tue Thu : 1:00 PM-2:15 PM,3.0,S Srinivasan,8,30,2026-12-28
 Spring 2027,PHIS,361,Public Health Information Systems Analysis & Design,1511,101,Lecture,Thu : 5:00 PM-7:30 PM,3.0,H Alabsi,5,25,2026-12-28
 Spring 2027,PHIS,362,Public Health Data Management,1510,1,Lecture/Lab,Tue Thu : 11:00 AM-12:15 PM,3.0,A Zenebe,12,25,2026-12-28
