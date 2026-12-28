@@ -319,6 +319,7 @@ PAGE = r"""<!doctype html>
   .tbl-compact td, .tbl-compact th { padding-top: 4px; padding-bottom: 4px; }
   .tbl-compact thead th { position: sticky; top: 0; background: var(--panel); z-index: 1; }
   a.lnk { color: #78a9ff; cursor: pointer; text-decoration: underline; }
+  .kpi .vs { font-weight: 700; font-size: 0.85rem; margin-top: 4px; }
   .hubcards { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); } .srow { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 6px; }
   .subjrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
   .subjrow .sl { font-size: 13px; color: var(--muted); font-weight: 600; }
@@ -761,12 +762,26 @@ function renderHeader() {
   if (us && us.rows.length) {
     const ur = us.rows, ue = sum(ur.map(r => r[2])), ucap = sum(ur.map(r => r[3])), usec = sum(ur.map(r => r[1]));
     const ucourses = Object.values(t.uni_secs || {}).reduce((n, list) => n + new Set(list.map(x => x[0])).size, 0);
+    // Compared with the previous fall or spring semester's registrations (its latest, usually final, count)
+    const tkey = n => { const m = /(Winter|Spring|Summer|Fall) (\d{4})/.exec(n) || []; return (+m[2] || 0) * 10 + ({Winter: 1, Spring: 2, Summer: 3, Fall: 4}[m[1]] || 0); };
+    const ref = !/Spring|Fall/.test(t.name) ? null : DATA.terms.filter(x => x.name !== t.name && /Spring|Fall/.test(x.name) && tkey(x.name) < tkey(t.name) && x.uni_subj && x.uni_subj.rows.length)
+      .sort((a, b) => tkey(b.name) - tkey(a.name))[0];
+    let vs = "";
+    if (ref) {
+      const re = sum(ref.uni_subj.rows.map(r => r[2])), dd = ue - re, pc = re ? Math.abs(dd) / re * 100 : 0;
+      const up = dd >= 0, col = up ? "#42be65" : "#fa4d56";
+      // a semester that has not started yet is compared with the earlier one's last count, so say so
+      const rEnd = (ref.info || {}).last_class_day || "";
+      const fin = rEnd && ref.uni_subj.date >= rEnd ? "final" : "latest";
+      vs = `<div class="vs" style="color:${col}" title="${fmt(ue)} now vs ${fmt(re)} in ${esc(ref.name)} (its latest count, ${esc(ref.uni_subj.date)})">` +
+        `${up ? "▲" : "▼"} ${fmt(Math.abs(dd))} ${up ? "ahead of" : "behind"} ${esc(ref.name)} (${pc.toFixed(1)}%) · ${esc(ref.name)}'s ${fin} count was ${fmt(re)}</div>`;
+    }
     uk.innerHTML = [
-      ["University registrations", fmt(ue), uniChange(t) + ` · AFISE is ${(tot.enrolled / Math.max(ue, 1) * 100).toFixed(1)}%`],
+      ["University registrations", fmt(ue), uniChange(t) + ` · AFISE is ${(tot.enrolled / Math.max(ue, 1) * 100).toFixed(1)}%`, vs],
       ["University seats filled", pct(ue / Math.max(ucap, 1)), `${fmt(ucap)} seats in total`],
       ["University sections", fmt(usec), `${fmt(Math.round(sum(ur.map(r => r[4]))))} credit hours`],
       ["University courses", ucourses ? fmt(ucourses) : "–", `${ur.length} subject areas`],
-    ].map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join("");
+    ].map(([l, v, d, extra]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${esc(d)}</div>${extra || ""}</div>`).join("");
     uk.style.display = "";
   } else uk.style.display = "none";
   const subj = bySubject(secs, Object.keys(DATA.subjects)).sort((a, b) => b.enrolled - a.enrolled);
