@@ -216,6 +216,22 @@ def term_payload(term: str, info: dict) -> dict | None:
     return payload
 
 
+def _check_script(page: str) -> None:
+    """Refuse to write the page if its script doesn't parse (one stray quote blanks the whole dashboard).
+    Uses node when it is installed; GitHub's runners have it."""
+    import os, re, shutil, subprocess, tempfile
+    node = shutil.which("node")
+    if not node:
+        return
+    for js in re.findall(r"<script>(.*?)</script>", page, re.S):
+        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as f:
+            f.write(js)
+        r = subprocess.run([node, "--check", f.name], capture_output=True, text=True)
+        os.unlink(f.name)
+        if r.returncode:
+            raise SystemExit("The page's script does not parse, so the page was not written:\n" + r.stderr[-1500:])
+
+
 def build() -> str:
     terms = en.load_terms()
     payload_terms = []
@@ -246,6 +262,7 @@ def build() -> str:
                                                "gold": d3charts.GOLD, "purple": d3charts.PURPLE,
                                                "orange": d3charts.ORANGE})))
     OUT.parent.mkdir(parents=True, exist_ok=True)
+    _check_script(page)                           # never replace a working page with a broken one
     OUT.write_text(page)
     return str(OUT)
 
@@ -1426,7 +1443,7 @@ const RENDER = {
     table(p, rows, [{k: "n", label: "Semester"}, {k: "posted", label: "Classes posted"}, {k: "checked", label: "Last checked"}, {k: "last", label: "Last collection"}, {k: "sections", label: "AFISE sections", num: true}, {k: "fin", label: "Final recorded"}]);
     if (DATA.chat_url) {
       add(p, "h2", "Ask AI use");
-      add(p, "p", "How often people open the chat and ask questions, by day, and where they started: the question box, the Ask AI tab on the right edge, or an "Ask AI about this" button in a pop-up. Only counts are kept: no questions, names or addresses.", "cap");
+      add(p, "p", "How often people open the chat and ask questions, by day, and where they started: the question box, the Ask AI tab on the right edge, or an “Ask AI about this” button in a pop-up. Only counts are kept: no questions, names or addresses.", "cap");
       const box = add(p, "div", "Loading…", "note");
       fetch(DATA.chat_url + "/usage").then(r => r.json()).then(u => {
         const days = {};
