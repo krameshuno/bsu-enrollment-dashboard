@@ -273,7 +273,7 @@ Spring 2027,COSC,369,Software Engineering Approval Required,1600,400,Lecture,To 
 Spring 2027,COSC,370,"Computer Ethics, Social & Legal Issues",1824,1,Lecture/Lab,Tue Thu : 11:00 AM-12:15 PM,3.0,W Oblitey,26,25,2026-12-28
 Spring 2027,COSC,370,"Computer Ethics, Social & Legal Issues Approval Required",1825,400,Lecture/Lab,To Be Announced,3.0,W Oblitey,2,25,2026-12-28
 Spring 2027,COSC,402,Software and Operating System Security,1828,101,Lecture,Mon Wed : 11:30 AM-12:45 PM,3.0,R Agada,21,25,2026-12-28
-Spring 2027,COSC,410,Data Communications and Networks,1829,101,Lecture,Wed : 7:35 PM-10:05 PM,3.0,S Choi,16,25,2026-12-28
+Spring 2027,COSC,410,Data Communications and Networks,1829,101,Lecture,Wed : 7:35 PM-10:05 PM,3.0,S Choi,17,25,2026-12-28
 Spring 2027,COSC,410,Data Communications and Networks Approval Required,1830,400,Lecture,To Be Announced,3.0,S Choi,4,25,2026-12-28
 Spring 2027,COSC,414,Operating Systems,1836,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,R Olusegun,25,25,2026-12-28
 Spring 2027,COSC,414,Operating Systems Approval Required,1859,400,Lecture,To Be Announced,3.0,R Olusegun,0,25,2026-12-28
@@ -827,11 +827,11 @@ Spring 2027,INSS,515,Principles and Practices of Information Systems Development
 Spring 2027,INSS,515,Principles and Practices of Information Systems Development,2555,400,Lecture,To Be Announced,3.0,B Staff,3,25,2026-12-28
 Spring 2027,INSS,540,Information Systems Analysis and Design,2165,191,Lecture,Mon : 5:00 PM-7:30 PM,3.0,To Be Announced,1,25,2026-12-28
 Spring 2027,INSS,540,Information Systems Analysis and Design,2164,400,Lecture,To Be Announced,3.0,H Alabsi,18,25,2026-12-28
-Spring 2027,INSS,573,Digital Innovation & Entrepreneurship,2166,191,Lecture,Thu : 5:00 PM-7:30 PM,3.0,A Mangle,9,25,2026-12-28
+Spring 2027,INSS,573,Digital Innovation & Entrepreneurship,2166,191,Lecture,Thu : 5:00 PM-7:30 PM,3.0,A Mangle,10,25,2026-12-28
 Spring 2027,INSS,573,Digital Innovation & Entrepreneurship,2167,400,Lecture,To Be Announced,3.0,A Mangle,12,25,2026-12-28
 Spring 2027,INSS,573,Digital Innovation & Entrepreneurship,2168,555,Lecture,To Be Announced,3.0,A Mangle,0,25,2026-12-28
 Spring 2027,INSS,662,Decision Support & Intel Systs,2556,400,Lecture,To Be Announced,3.0,B Staff,2,25,2026-12-28
-Spring 2027,INSS,662,Decision Support & Intel Systs,2169,562,Lecture,Wed : 5:00 PM-7:30 PM,3.0,R Obeidat,1,25,2026-12-28
+Spring 2027,INSS,662,Decision Support & Intel Systs,2169,562,Lecture,Wed : 5:00 PM-7:30 PM,3.0,R Obeidat,2,25,2026-12-28
 Spring 2027,INSS,675,Information Systems Project Management,2170,191,Lecture,Tue : 5:00 PM-7:30 PM,3.0,M Sullivan,4,25,2026-12-28
 Spring 2027,INSS,675,Information Systems Project Management,2557,400,Lecture,To Be Announced,3.0,B Staff,0,25,2026-12-28
 Spring 2027,INSS,725,Issues in Information Sys Management,2171,400,Lecture,To Be Announced,3.0,D Anyiwo,5,25,2026-12-28
@@ -927,7 +927,7 @@ Spring 2027,MGMT,256,Professional Development & Ethics,1063,1,Lecture,Tue Thu : 
 Spring 2027,MGMT,256,Professional Development & Ethics,1064,2,Lecture,Mon Wed : 12:00 PM-2:50 PM,3.0,D Brown,27,30,2026-12-28
 Spring 2027,MGMT,256,Professional Development & Ethics Approval Required,2423,101,Lecture,To Be Announced,3.0,W Edmonds,1,1,2026-12-28
 Spring 2027,MGMT,256,Professional Development & Ethics,1065,555,Lecture,To Be Announced,3.0,D Craig,30,30,2026-12-28
-Spring 2027,MGMT,344,Organizational Behavior,1066,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,I Brown,14,30,2026-12-28
+Spring 2027,MGMT,344,Organizational Behavior,1066,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,I Brown,15,30,2026-12-28
 Spring 2027,MGMT,344,Organizational Behavior,1067,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,M Bumpus,5,30,2026-12-28
 Spring 2027,MGMT,344,Organizational Behavior Approval Required,2424,101,Lecture,To Be Announced,3.0,W Edmonds,1,1,2026-12-28
 Spring 2027,MGMT,344,Organizational Behavior,1068,102,Lecture,Mon Wed : 11:00 AM-11:50 AM,3.0,I Brown,9,30,2026-12-28
@@ -1354,6 +1354,9 @@ Spring 2027,SOWK,302,Social Work Research Approval Required,1013,100,Lecture,Tue
 Spring 2027,SOWK,303,Poverty: Myths and Realities Approval Required,2470,555,Lecture,To Be Announced,3.0,M Green,8,15,2026-12-28
 Spring 2027,SOWK,306,Social Work With Black Families,1014,555,Lecture,To Be Announced,3.0,M Green,19,17,2026-12-28
 Spring 2027,SOWK,309,Social Work And Addictions,1015,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,E Perkins,3,17,2026-12-28
+Spring 2027,SOWK,309,Social Work And Addictions,1016,555,Lecture,To Be Announced,3.0,E Perkins,17,17,2026-12-28
+Spring 2027,SOWK,312,"Religion,Spirituality and Helping Professions",1017,555,Lecture,To Be Announced,3.0,M Sermon,18,17,2026-12-28
+Spring 2027,SOWK,316,Social Work and HIV/AIDS,1018,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,E Perkins,0,17,2026-12-28
 Spring 2027,SOWK,400,Social Work Methods I Approval Required,1019,1,Lecture/Lab,Tue Thu : 12:30 PM-1:45 PM,3.0,M Sermon,16,17,2026-12-28
 Spring 2027,SOWK,400,Social Work Methods I Approval Required,1020,100,Lecture/Lab,Thu : 5:00 PM-7:30 PM,3.0,M Sermon,11,17,2026-12-28
 Spring 2027,SOWK,403,Field Instruction II & Seminar Approval Required,1021,100,Lecture/Lab,Thu : 5:30 PM-7:00 PM,5.0,D Gwynn,13,15,2026-12-28
