@@ -253,7 +253,7 @@ def build() -> str:
 PAGE = r"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AFISE dashboard</title>
+<title>Enrollment Dashboard</title>
 <style>
   :root { --bg:#161616; --panel:#262626; --line:#393939; --text:#F4F4F4; --muted:#A8A8A8; --blue:#648FFF; }
   * { box-sizing: border-box; }
@@ -279,7 +279,16 @@ PAGE = r"""<!doctype html>
   .kpi .v { font-size: 32px; font-weight: 600; } .kpi .d { font-size: 13px; color: var(--muted); }
   .insight { background: #1d2a44; border-left: 4px solid var(--blue); padding: 12px 16px; border-radius: 6px; color: #DDE6FF; }
   .tabs { border-bottom: 1px solid var(--line); margin-top: 22px; position: sticky; top: 0; background: var(--bg); z-index: 5; padding-top: 6px; }
-  .grow { display: flex; flex-wrap: wrap; gap: 8px; } .srow { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 6px; }
+  .grow { display: flex; flex-wrap: wrap; gap: 8px; }
+  .drow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+  .drow .sl { color: var(--muted); font-size: 0.85rem; margin-right: 2px; }
+  .dbtn { background: #262626; color: #f4f4f4; border: 1px solid #525252; border-radius: 999px; padding: 5px 14px; cursor: pointer; font-weight: 600; }
+  .dbtn.on { background: #FFB000; color: #161616; border-color: #FFB000; }
+  .deptbox { margin-top: 12px; } .deptbox .insight { margin-top: 10px; }
+  .deptcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; margin-top: 10px; }
+  .deptcard { text-align: left; background: #1e1e1e; border: 1px solid #FFB000; border-radius: 10px; padding: 14px 16px; color: #f4f4f4; cursor: pointer; display: flex; flex-direction: column; gap: 6px; font: inherit; }
+  .deptcard b { font-size: 1.3rem; color: #FFB000; } .deptcard .full { color: var(--muted); font-size: 0.9rem; } .deptcard .go { color: #78a9ff; font-weight: 600; }
+  .deptcard:hover { background: #262626; } .srow { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 6px; }
   .subjrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
   .subjrow .sl { font-size: 13px; color: var(--muted); font-weight: 600; }
   .gtab { padding: 8px 16px; border-radius: 18px; cursor: pointer; border: 1px solid var(--line); color: var(--muted); font-weight: 600; }
@@ -365,18 +374,17 @@ PAGE = r"""<!doctype html>
   footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
 </style></head>
 <body><div class="wrap">
-  <h1>AFISE dashboard</h1>
-  <div class="sub">Accounting, Business Information Systems, Economics, Finance, and Information Systems sections from Bowie State's public class search, checked every hour.</div>
+  <h1>Enrollment Dashboard</h1>
+  <div class="sub">Bowie State University enrollment by subject, department and instructor, from the university's public class search, checked every hour.</div>
   <p class="live" id="live-status" role="status">Latest enrollment checked …</p>
   <div class="controls">
     <div><label for="term">Semester</label><select id="term"></select></div>
 
     <div class="cap" id="meta"></div>
   </div>
-  <div class="kpis" id="kpis"></div>
   <div class="kpis" id="ukpis"></div>
-  <div class="insight" id="insight"></div>
   <div class="tabs" id="tabs"></div>
+  <div class="deptbox" id="deptbox"><div class="kpis" id="kpis"></div><div class="insight" id="insight"></div></div>
   <div id="panes"></div>
   <footer id="footer"></footer>
 </div>
@@ -386,9 +394,9 @@ const DATA = JSON.parse(document.getElementById("data").textContent);
 const TEMPLATE = __TEMPLATE__;
 const C = __COLORS__;
 const SUBJ_COLORS = {ACCT: C.blue, BUIS: C.magenta, ECON: C.gold, FINA: C.purple, INSS: C.orange, DANL: "#009D9A", PHIS: C.gold, PHIT: C.purple};
-const TABS = ["Overview", "Growth", "Courses", "Schedule", "University schedule", "University enrollment", "Subject group", "University changes", "University semesters", "Faculty search", "Rooms", "Changes", "All sections",
+const TABS = ["Departments", "Overview", "Growth", "Courses", "Schedule", "University schedule", "University enrollment", "Subject group", "University changes", "University semesters", "Faculty search", "Rooms", "Changes", "All sections",
               "Compare semesters", "PHIS & PHIT", "AFISE Faculty", "Data health"];
-let state = {term: DATA.newest || (DATA.terms[0] || {}).name, subjects: Object.keys(DATA.subjects), tab: "Overview", fac: null, inclWinter: false, inclSummer: false};
+let state = {term: DATA.newest || (DATA.terms[0] || {}).name, subjects: Object.keys(DATA.subjects), tab: "University enrollment", fac: null, inclWinter: false, inclSummer: false};
 
 // ---------- formatting ----------
 const nf = new Intl.NumberFormat("en-US");
@@ -914,7 +922,7 @@ const RENDER = {
     if (!u) { add(p, "div", `University enrollment by subject for ${t.name} fills in after the next all-subjects collection.`, "note"); return; }
     const S = a => a.reduce((x, y) => x + (y || 0), 0);
     const rows = u.rows.map(r => ({s: r[0], sec: r[1], e: r[2], cap: r[3], ch: Math.round(r[4]), f: r[5], rs: r[6], cs: r[7], af: !!r[8], ph: r[0] in (DATA.extra || {})}));
-    add(p, "p", `The whole university: every subject with classes this semester, from the all-subjects collection on ${u.date}. For AFISE on its own, use the AFISE tabs.`, "cap");
+    add(p, "p", `The whole university: every subject with classes this semester, from the all-subjects collection on ${u.date}. For AFISE on its own, open Departments, then AFISE.`, "cap");
     const reg = S(rows.map(r => r.e)), cap = S(rows.map(r => r.cap));
     const k = add(p, "div", "", "kpis");
     k.innerHTML = [["Subject areas offered", rows.length, "course prefixes (BIOL, COSC, ...) with classes this semester"],
@@ -1097,6 +1105,19 @@ const RENDER = {
       });
     };
     drawPick(); drawOut();
+  },
+  "Departments"(p) {
+    const t = T(), us = (t.uni_subj || {}).rows || [], uTot = us.reduce((x, r) => x + r[2], 0);
+    add(p, "h2", `Departments · ${t.name}`);
+    add(p, "p", "Pick a department to see its own pages: overview, growth, courses, schedule, rooms, changes, all sections, semester comparisons and faculty. More departments will be added here.", "cap");
+    const grid = add(p, "div", "", "deptcards");
+    grid.innerHTML = DEPTS.map(([d, full]) => {
+      const x = d === "AFISE" ? totals(t.sections.filter(s => s.s in DATA.subjects)) : null;
+      const share = x && uTot ? ` · ${(x.enrolled / uTot * 100).toFixed(1)}% of the university` : "";
+      return `<button type="button" class="deptcard" data-d="${d}"><b>${esc(d)}</b><span class="full">${esc(full)}</span>` +
+        (x ? `<span>${fmt(x.enrolled)} registrations · ${x.sections} sections · ${pct(x.fill)} filled${share}</span>` : "") + `<span class="go">Open ${esc(d)} →</span></button>`;
+    }).join("");
+    grid.querySelectorAll(".deptcard").forEach(b => b.onclick = () => { const d = DEPTS.find(([k]) => k === b.dataset.d); SHOW(lastIn["dept:" + d[0]] || d[2][0]); });
   },
   "Faculty search"(p) {
     const t = T();
@@ -1419,14 +1440,20 @@ const RENDER = {
 
 // ---------- wiring ----------
 // Tabs come in groups: pick a group (AFISE, University, Data health, Combine programs), then one of its tabs
+// Each department's pages. AFISE is the first; add a department here, with its pages, to give it a button.
+// PHIS & PHIT sits with AFISE for navigation only; its numbers never count toward AFISE totals.
+const DEPTS = [
+  ["AFISE", "Accounting, Business Information Systems, Data Analytics, Economics, Finance and Information Systems",
+   ["Overview", "Growth", "Courses", "Schedule", "Rooms", "Changes", "All sections", "Compare semesters", "AFISE Faculty", "PHIS & PHIT"]],
+];
 const GROUPS = [
-  // PHIS & PHIT sits with AFISE for navigation only; its numbers never count toward AFISE totals
-  ["AFISE", ["Overview", "Growth", "Courses", "Schedule", "Rooms", "Changes", "All sections", "Compare semesters", "AFISE Faculty", "PHIS & PHIT"]],
   ["University", ["University enrollment", "University schedule", "University changes", "University semesters", "Faculty search"]],
+  ["Departments", ["Departments", ...DEPTS.flatMap(([, , ts]) => ts)]],
   ["Data health", ["Data health"]],
   // Pick any subjects (programs) and see their combined registrations and credit hours
   ["Combine programs", ["Subject group"]],
 ];
+const deptOf = name => (DEPTS.find(([, , ts]) => ts.includes(name)) || [null])[0];
 const LABEL = {"University changes": "Changes", "University semesters": "Compare semesters", "Subject group": "Combine programs"};   // shorter names on the tab buttons
 const groupOf = name => (GROUPS.find(([, ts]) => ts.includes(name)) || GROUPS[0])[0];
 const lastIn = {};                     // the last tab used in each group, so switching back returns to it
@@ -1434,30 +1461,41 @@ const lastIn = {};                     // the last tab used in each group, so sw
 const SUBJROW = h("div", {class: "subjrow"},
   `<span class="sl">AFISE subjects</span><div class="chips" id="subjects"></div><span class="muted">Click to include or leave out a subject.</span>`);
 function renderTabs() {
-  const tabs = document.getElementById("tabs"), panes = document.getElementById("panes");
+  const tabs = document.getElementById("tabs"), panes = document.getElementById("panes"), deptbox = document.getElementById("deptbox");
   tabs.innerHTML = ""; panes.innerHTML = "";
-  const gRow = h("div", {class: "grow"}), sRow = h("div", {class: "srow"});
+  const gRow = h("div", {class: "grow"}), dRow = h("div", {class: "drow"}), sRow = h("div", {class: "srow"});
   const subjRow = SUBJROW;
-  tabs.append(gRow, subjRow, sRow);
+  tabs.append(gRow, dRow, deptbox, subjRow, sRow);
   const paneOf = {};
   TABS.forEach(name => { const pane = h("div", {class: "pane"}); paneOf[name] = pane; panes.appendChild(pane); });
   const show = name => {
-    state.tab = name; const g = groupOf(name); lastIn[g] = name;
-    const list = GROUPS.find(([k]) => k === g)[1];
+    state.tab = name; const g = groupOf(name), dept = deptOf(name); lastIn[g] = name;
     gRow.querySelectorAll(".gtab").forEach(x => x.classList.toggle("on", x.dataset.g === g));
-    subjRow.style.display = g === "AFISE" ? "" : "none";     // the University tabs always cover every subject
+    // Departments: a department button row; inside a department, its numbers, subject buttons and pages
+    dRow.style.display = g === "Departments" ? "" : "none";
+    dRow.innerHTML = `<span class="sl">Department</span>` + [["", "All departments"], ...DEPTS.map(([d]) => [d, d])]
+      .map(([d, lbl]) => `<button type="button" class="dbtn${(dept || "") === d ? " on" : ""}" data-d="${d}">${esc(lbl)}</button>`).join("");
+    dRow.querySelectorAll(".dbtn").forEach(b => b.onclick = () => {
+      const d = DEPTS.find(([k]) => k === b.dataset.d);
+      show(d ? (lastIn["dept:" + d[0]] || d[2][0]) : "Departments"); });
+    if (dept) lastIn["dept:" + dept] = name;
+    deptbox.style.display = dept === "AFISE" ? "" : "none";
+    subjRow.style.display = dept === "AFISE" ? "" : "none";     // the University tabs always cover every subject
+    const list = dept ? DEPTS.find(([k]) => k === dept)[2] : GROUPS.find(([k]) => k === g)[1].filter(n => !(g === "Departments"));
     sRow.innerHTML = "";
     list.forEach(n => { const tb = h("div", {class: "tab" + (n === name ? " on" : "")}, esc(LABEL[n] || n)); tb.onclick = () => show(n); sRow.appendChild(tb); });
     sRow.style.display = list.length > 1 ? "" : "none";
     Object.entries(paneOf).forEach(([n, pn]) => pn.classList.toggle("on", n === name));
     const pane = paneOf[name]; if (!pane.dataset.done) { RENDER[name](pane); pane.dataset.done = 1; }
   };
+  SHOW = show;
   GROUPS.forEach(([g, list]) => {
     const b = h("div", {class: "gtab", "data-g": g}, esc(g));
     b.onclick = () => show(lastIn[g] || list[0]); gRow.appendChild(b);
   });
-  show(TABS.includes(state.tab) ? state.tab : "Overview");
+  show(TABS.includes(state.tab) ? state.tab : "University enrollment");
 }
+let SHOW = null;
 function renderAll() { renderHeader(); renderTabs(); }
 function init() {
   if (!DATA.terms.length) { document.getElementById("insight").textContent = "No enrollment collected yet."; return; }
@@ -1509,7 +1547,7 @@ function initChat() {
 </div>`);
   if (!DATA.chat_url) return;
   // A question box right under the summary, where people already look; it opens the chat with their question
-  document.getElementById("insight").insertAdjacentHTML("afterend", `<form class="ask-box" id="askBox">
+  document.getElementById("ukpis").insertAdjacentHTML("afterend", `<form class="ask-box" id="askBox">
   <div class="ask-row"><span class="ask-ic">💬</span><input id="askIn" type="text" autocomplete="off"
     placeholder="Ask a question about AFISE or university enrollment, e.g. How many students take Nursing?">
     <button type="submit">Ask AI</button></div>
