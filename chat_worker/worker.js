@@ -52,7 +52,7 @@ export class Usage {
     return new Response(JSON.stringify(Object.fromEntries(all)), { headers: { "Content-Type": "application/json" } });
   }
 }
-const SRC = new Set(["box", "tab", "hint", "chat"]);
+const SRC = new Set(["box", "tab", "hint", "chat", "ctx"]);   // ctx: an "Ask AI about this" button in a pop-up
 function siteOf(origin) { return ECON.has(origin) ? "econ" : BUFFETT.has(origin) ? "buffett" : "afise"; }
 function count(env, ctx, origin, ev, src) {
   if (!env.USAGE) return;

@@ -285,6 +285,15 @@ PAGE = r"""<!doctype html>
   .dbtn { background: #262626; color: #f4f4f4; border: 1px solid #525252; border-radius: 999px; padding: 5px 14px; cursor: pointer; font-weight: 600; }
   .dbtn.on { background: #FFB000; color: #161616; border-color: #FFB000; }
   .deptbox { margin-top: 12px; } .deptbox .insight { margin-top: 10px; }
+  .dept-bg { position: fixed; inset: 0; background: rgba(0,0,0,.65); z-index: 40; display: flex; align-items: center; justify-content: center; padding: 14px; }
+  .modal.dept-modal { width: min(1280px, 100%); max-height: none; height: calc(100vh - 28px); }
+  .dept-modal .mx { white-space: nowrap; }
+  .dept-modal .mtop { padding-bottom: 6px; }
+  .dept-modal .mh h2 small { color: var(--muted); font-weight: 400; font-size: 0.9rem; margin-left: 8px; }
+  .dept-modal .subjrow { margin-top: 6px; } .dept-modal .srow { margin-top: 6px; }
+  .dtools { display: flex; gap: 12px; align-items: center; } .dtools label { color: var(--muted); font-size: 0.85rem; }
+  .dtools select { background: #1e1e1e; color: #f4f4f4; border: 1px solid #525252; border-radius: 6px; padding: 4px 8px; margin-left: 4px; }
+  body.dept-open { overflow: hidden; }
   .deptcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; margin-top: 10px; }
   .deptcard { text-align: left; background: #1e1e1e; border: 1px solid #FFB000; border-radius: 10px; padding: 14px 16px; color: #f4f4f4; cursor: pointer; display: flex; flex-direction: column; gap: 6px; font: inherit; }
   .deptcard b { font-size: 1.3rem; color: #FFB000; } .deptcard .full { color: var(--muted); font-size: 0.9rem; } .deptcard .go { color: #78a9ff; font-weight: 600; }
@@ -520,6 +529,8 @@ function afiseSecs(t, subj) {
   // AFISE sections from the hourly collection, in the pop-up's row format, with instructor and status
   return t.sections.filter(x => x.s === subj).map(x => [x.cat, x.t, x.sec, x.st, x.m, x.e, x.cap, x.ins2]);
 }
+// A button that opens the chat with a ready question (only when the chat is available)
+const askBtn = q => DATA.chat_url ? `<button type="button" class="ask-ctx" data-q="${esc(q)}" title="Opens the chat with this question">💬 Ask AI about this</button>` : "";
 function subjectModal(t, subj, sum, own) {
   const secs = own || (t.uni_secs || {})[subj] || [];
   document.querySelector(".modal-bg")?.remove();
@@ -536,7 +547,7 @@ function subjectModal(t, subj, sum, own) {
   const fillTxt = (e, c) => c ? Math.round(e / c * 100) + "%" : "";
   // Fixed top (title, summary, close, find, expand) and a scrolling list below it, so Close is always in reach
   const open = list.length <= 4;          // short lists start with every section showing
-  m.innerHTML = `<div class="mtop"><div class="mh"><h2>${esc(subj)} classes · ${esc(t.name)}</h2><button class="mx" aria-label="Close">✕ Close</button></div>` +
+  m.innerHTML = `<div class="mtop"><div class="mh"><h2>${esc(subj)} classes · ${esc(t.name)}</h2><div class="mh-r">${askBtn(`Tell me about ${subj} in ${t.name}: its biggest courses, which sections are full, and who teaches the most students.`)}<button class="mx" aria-label="Close">✕ Close</button></div></div>` +
     (sum ? `<div class="msum"><span><b>${list.length}</b> courses</span><span><b>${sum.sec}</b> sections</span><span><b>${fmt(sum.e)}</b> registrations (${sum.rs.toFixed(1)}% of the university)</span><span><b>${fmt(sum.ch)}</b> credit hours</span><span><b>${sum.f == null ? "–" : Math.round(sum.f) + "%"}</b> of seats filled</span></div>` : "") +
     (list.length ? `<div class="mtools"><input type="search" class="mq" placeholder="Find a course, title or instructor"><button class="mall">${open ? "Hide sections" : "Show all sections"}</button><span class="muted">Click a course to show or hide its sections.</span></div>` : "") +
     `</div><div class="mbody">` +
@@ -649,18 +660,18 @@ function facultyModal(t, f, of) {
     add(pn, "p", "Each bar is one section, with registrations / seat limit; full sections are pink. Cross-listed sections appear as separate bars.", "cap");
     table(pn, ms.map(x => ({c: `${x.s} ${x.cat}`, t: x.title || "", sec: x.sec, comp: x.comp || "", fm: x.mod, m: x.meet || "", e: x.e, cap: x.cap, f: pctTxt(x.e, x.cap)})),
       [{k: "c", label: "Course"}, {k: "t", label: "Title"}, {k: "sec", label: "Section"}, {k: "comp", label: "Type"}, {k: "fm", label: "Format"}, {k: "m", label: "Meets"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Seats", num: true}, {k: "f", label: "Filled"}]);
-  });
+  }, `What does ${f.n} teach in ${t.name}, and how full are those classes?`);
 }
 
 // A general pop-up: fixed top (title, summary, Close) and a scrolling body that fill(body) draws into
-function panelModal(title, sumHtml, fill) {
+function panelModal(title, sumHtml, fill, question) {
   document.querySelector(".modal-bg")?.remove();
   const bg = h("div", {class: "modal-bg"}), m = h("div", {class: "modal", role: "dialog", "aria-modal": "true"});
   bg.appendChild(m); document.body.appendChild(bg);
   const close = () => { bg.remove(); document.removeEventListener("keydown", onKey); };
   const onKey = e => { if (e.key === "Escape") close(); };
   document.addEventListener("keydown", onKey); bg.onclick = e => { if (e.target === bg) close(); };
-  m.innerHTML = `<div class="mtop"><div class="mh"><h2>${esc(title)}</h2><button class="mx" aria-label="Close">✕ Close</button></div>` +
+  m.innerHTML = `<div class="mtop"><div class="mh"><h2>${esc(title)}</h2><div class="mh-r">${question ? askBtn(question) : ""}<button class="mx" aria-label="Close">✕ Close</button></div></div>` +
     (sumHtml ? `<div class="msum">${sumHtml}</div>` : "") + `</div><div class="mbody"></div>`;
   m.querySelector(".mx").onclick = close; m.querySelector(".mx").focus();
   fill(m.querySelector(".mbody"));
@@ -1405,7 +1416,7 @@ const RENDER = {
         hbar(box(p), ms.map(x => `${x.c}-${x.sec} (${fmt(x.e || 0)}/${fmt(x.cap || 0)})`), ms.map(x => x.e || 0), {colors: ms.map(x => SUBJ_COLORS[x.s] || C.blue), xLabel: "Registrations"});
         add(p, "p", "Each bar is one section, with registrations / seat limit. Cross-listed sections appear as separate bars.", "cap");
         if (t.dates.length >= 2) { add(p, "h2", "Registrations over time"); line(box(p), t.dates, [{label: "Registrations", color: C.blue, values: t.fac_daily[name]}], {yLabel: "Registrations"}); }
-      });
+      }, `What does ${name} teach in ${t.name}, and how full are those classes?`);
     };
   },
   "Data health"(p) {
@@ -1415,21 +1426,21 @@ const RENDER = {
     table(p, rows, [{k: "n", label: "Semester"}, {k: "posted", label: "Classes posted"}, {k: "checked", label: "Last checked"}, {k: "last", label: "Last collection"}, {k: "sections", label: "AFISE sections", num: true}, {k: "fin", label: "Final recorded"}]);
     if (DATA.chat_url) {
       add(p, "h2", "Ask AI use");
-      add(p, "p", "How often people open the chat and ask questions, by day, and where they started: the question box under the summary or the Ask AI tab on the right edge. Only counts are kept: no questions, names or addresses.", "cap");
+      add(p, "p", "How often people open the chat and ask questions, by day, and where they started: the question box, the Ask AI tab on the right edge, or an "Ask AI about this" button in a pop-up. Only counts are kept: no questions, names or addresses.", "cap");
       const box = add(p, "div", "Loading…", "note");
       fetch(DATA.chat_url + "/usage").then(r => r.json()).then(u => {
         const days = {};
         for (const [k, n] of Object.entries(u)) {
           const [d, site, ev, sr] = k.split("|"); if (site !== "afise") continue;
-          const r = days[d] = days[d] || {d, open_box: 0, open_tab: 0, ask: 0, ask_box: 0};
-          if (ev === "open") r[sr === "box" ? "open_box" : "open_tab"] += n;
+          const r = days[d] = days[d] || {d, open_box: 0, open_tab: 0, open_ctx: 0, ask: 0, ask_box: 0};
+          if (ev === "open") r[sr === "box" ? "open_box" : sr === "ctx" ? "open_ctx" : "open_tab"] += n;
           if (ev === "ask") { r.ask += n; if (sr === "box") r.ask_box += n; }
         }
         const rows = Object.values(days).sort((a, b) => b.d.localeCompare(a.d)).map(r => ({...r, day: fmtDay(r.d)}));
         box.remove();
         if (!rows.length) { add(p, "div", "No chats counted yet. Counting started Dec 25, 2026.", "note"); return; }
         table(p, rows.slice(0, 30), [{k: "day", label: "Day"}, {k: "open_box", label: "Opened from the question box", num: true},
-          {k: "open_tab", label: "Opened from the Ask AI tab", num: true}, {k: "ask", label: "Questions asked", num: true},
+          {k: "open_tab", label: "Opened from the Ask AI tab", num: true}, {k: "open_ctx", label: "Opened from \"Ask AI about this\"", num: true}, {k: "ask", label: "Questions asked", num: true},
           {k: "ask_box", label: "Questions started in the box", num: true}]);
       }).catch(() => { box.textContent = "Usage counts could not be loaded right now."; });
     }
@@ -1463,38 +1474,64 @@ const SUBJROW = h("div", {class: "subjrow"},
 function renderTabs() {
   const tabs = document.getElementById("tabs"), panes = document.getElementById("panes"), deptbox = document.getElementById("deptbox");
   tabs.innerHTML = ""; panes.innerHTML = "";
+  document.querySelector(".dept-bg")?.remove();
   const gRow = h("div", {class: "grow"}), dRow = h("div", {class: "drow"}), sRow = h("div", {class: "srow"});
   const subjRow = SUBJROW;
-  tabs.append(gRow, dRow, deptbox, subjRow, sRow);
+  tabs.append(gRow, dRow, sRow);
+  // A department opens in its own large pop-up: fixed top (name, semester, subjects, its tabs), scrolling body
+  const dBg = h("div", {class: "dept-bg"}), dModal = h("div", {class: "modal dept-modal", role: "dialog", "aria-modal": "true"});
+  dModal.innerHTML = `<div class="mtop"><div class="mh"><h2 id="dTitle"></h2><div class="dtools"><span id="dAsk"></span><label>Semester <select id="dTerm"></select></label><button class="mx" id="dClose" aria-label="Close">✕ Close</button></div></div></div><div class="mbody" id="dBody"></div>`;
+  dBg.appendChild(dModal); document.body.appendChild(dBg); dBg.style.display = "none";
+  const dTop = dModal.querySelector(".mtop"), dBody = dModal.querySelector("#dBody"), dPanes = h("div");
+  dTop.append(subjRow, sRow);
+  dBody.append(deptbox, dPanes);
+  const dTerm = dModal.querySelector("#dTerm");
+  dTerm.innerHTML = DATA.terms.map(t => `<option value="${esc(t.name)}">${esc(t.name + (t.name === DATA.newest ? " (newest)" : ""))}</option>`).join("");
+  dTerm.value = state.term;
+  dTerm.onchange = () => { state.term = dTerm.value; document.getElementById("term").value = state.term; renderAll(); };
   const paneOf = {};
-  TABS.forEach(name => { const pane = h("div", {class: "pane"}); paneOf[name] = pane; panes.appendChild(pane); });
+  TABS.forEach(name => { const pane = h("div", {class: "pane"}); paneOf[name] = pane; (deptOf(name) ? dPanes : panes).appendChild(pane); });
+  const closeDept = () => show("Departments");
+  dModal.querySelector("#dClose").onclick = closeDept;
+  dBg.onclick = e => { if (e.target === dBg) closeDept(); };
   const show = name => {
     state.tab = name; const g = groupOf(name), dept = deptOf(name); lastIn[g] = name;
     gRow.querySelectorAll(".gtab").forEach(x => x.classList.toggle("on", x.dataset.g === g));
-    // Departments: a department button row; inside a department, its numbers, subject buttons and pages
     dRow.style.display = g === "Departments" ? "" : "none";
-    dRow.innerHTML = `<span class="sl">Department</span>` + [["", "All departments"], ...DEPTS.map(([d]) => [d, d])]
-      .map(([d, lbl]) => `<button type="button" class="dbtn${(dept || "") === d ? " on" : ""}" data-d="${d}">${esc(lbl)}</button>`).join("");
-    dRow.querySelectorAll(".dbtn").forEach(b => b.onclick = () => {
-      const d = DEPTS.find(([k]) => k === b.dataset.d);
-      show(d ? (lastIn["dept:" + d[0]] || d[2][0]) : "Departments"); });
+    dRow.innerHTML = `<span class="sl">Department</span>` + DEPTS.map(([d]) => `<button type="button" class="dbtn" data-d="${d}">${esc(d)}</button>`).join("") +
+      `<span class="muted">opens in a pop-up window</span>`;
+    dRow.querySelectorAll(".dbtn").forEach(b => b.onclick = () => { const d = DEPTS.find(([k]) => k === b.dataset.d); show(lastIn["dept:" + d[0]] || d[2][0]); });
     if (dept) lastIn["dept:" + dept] = name;
-    deptbox.style.display = dept === "AFISE" ? "" : "none";
-    subjRow.style.display = dept === "AFISE" ? "" : "none";     // the University tabs always cover every subject
-    const list = dept ? DEPTS.find(([k]) => k === dept)[2] : GROUPS.find(([k]) => k === g)[1].filter(n => !(g === "Departments"));
+    // the department pop-up
+    dBg.style.display = dept ? "" : "none";
+    document.body.classList.toggle("dept-open", !!dept);
+    if (dept) {
+      const full = DEPTS.find(([k]) => k === dept)[1];
+      dModal.querySelector("#dTitle").innerHTML = `${esc(dept)} <small>${esc(full)}</small>`;
+      dModal.querySelector("#dAsk").innerHTML = askBtn(`How is ${dept} doing in ${state.term}? Registrations by subject, the fullest sections and the share of the university.`);
+      deptbox.style.display = dept === "AFISE" ? "" : "none";
+      subjRow.style.display = dept === "AFISE" ? "" : "none";
+    }
+    const list = dept ? DEPTS.find(([k]) => k === dept)[2] : GROUPS.find(([k]) => k === g)[1].filter(() => g !== "Departments");
     sRow.innerHTML = "";
     list.forEach(n => { const tb = h("div", {class: "tab" + (n === name ? " on" : "")}, esc(LABEL[n] || n)); tb.onclick = () => show(n); sRow.appendChild(tb); });
     sRow.style.display = list.length > 1 ? "" : "none";
-    Object.entries(paneOf).forEach(([n, pn]) => pn.classList.toggle("on", n === name));
-    const pane = paneOf[name]; if (!pane.dataset.done) { RENDER[name](pane); pane.dataset.done = 1; }
+    if (dept) { tabs.contains(sRow) && dTop.appendChild(sRow); } else if (!tabs.contains(sRow)) tabs.appendChild(sRow);
+    // outside a department, the main page keeps showing the Departments page behind the pop-up
+    const base = dept ? "Departments" : name;
+    Object.entries(paneOf).forEach(([n, pn]) => pn.classList.toggle("on", n === name || n === base));
+    [base, name].forEach(n => { const pane = paneOf[n]; if (!pane.dataset.done) { RENDER[n](pane); pane.dataset.done = 1; } });
+    if (dept) dBody.scrollTop = 0;
   };
   SHOW = show;
   GROUPS.forEach(([g, list]) => {
     const b = h("div", {class: "gtab", "data-g": g}, esc(g));
-    b.onclick = () => show(lastIn[g] || list[0]); gRow.appendChild(b);
+    b.onclick = () => show(g === "Departments" ? "Departments" : (lastIn[g] || list[0])); gRow.appendChild(b);
   });
   show(TABS.includes(state.tab) ? state.tab : "University enrollment");
 }
+// Esc closes the department pop-up, unless a smaller pop-up (an instructor, a subject) is open on top of it
+document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("dept-open") && !document.querySelector(".modal-bg")) SHOW && SHOW("Departments"); });
 let SHOW = null;
 function renderAll() { renderHeader(); renderTabs(); }
 function init() {
@@ -1548,10 +1585,9 @@ function initChat() {
   if (!DATA.chat_url) return;
   // A question box right under the summary, where people already look; it opens the chat with their question
   document.getElementById("ukpis").insertAdjacentHTML("afterend", `<form class="ask-box" id="askBox">
-  <div class="ask-row"><span class="ask-ic">💬</span><input id="askIn" type="text" autocomplete="off"
-    placeholder="Ask a question about AFISE or university enrollment, e.g. How many students take Nursing?">
-    <button type="submit">Ask AI</button></div>
-  <div class="ask-chips"><span>Try:</span>${["Which classes are almost full?", "Who teaches COSC 112?", "What share of the university is AFISE?"]
+  <div class="ask-head"><span class="ask-badge">✨ Ask AI</span><span class="ask-lead">Questions about enrollment? Ask in plain words and get an answer from this page's data.</span></div>
+  <div class="ask-row"><input id="askIn" type="text" autocomplete="off" placeholder="e.g. How many students take Nursing?"><button type="submit">Ask</button></div>
+  <div class="ask-chips">${["Which classes are almost full?", "Who teaches COSC 112?", "What share of the university is AFISE?"]
     .map(t => `<button type="button" class="ask-chip">${t}</button>`).join("")}</div></form>`);
   const $ = id => document.getElementById(id), pop = $("aiPop"), log = $("aiLog"), q = $("aiQ");
   const HINTS = ["How many students take Nursing?", "Which classes are almost full?", "Who teaches COSC 112?",
@@ -1667,6 +1703,9 @@ function initChat() {
   const fromBox = t => { t = (t || "").trim(); $("aiNudge").hidden = true; if (pop.hidden) hit("box"); else src = "box";
     open(true); if (t) { ask(t); $("askIn").value = ""; } };
   if (matchMedia("(max-width:700px)").matches) $("askIn").placeholder = "Ask about enrollment…";
+  // "Ask AI about this" buttons in the subject, instructor and department pop-ups
+  window.askAI = t => { if (pop.hidden) hit("ctx"); else src = "ctx"; open(true); ask(t); };
+  document.addEventListener("click", e => { const b = e.target.closest(".ask-ctx"); if (b) { e.preventDefault(); window.askAI(b.dataset.q); } });
   $("askBox").onsubmit = e => { e.preventDefault(); fromBox($("askIn").value); };
   document.querySelectorAll(".ask-chip").forEach(b => b.onclick = () => fromBox(b.textContent));
   $("aiNudgeX").onclick = () => { $("aiNudge").hidden = true; };
@@ -1682,16 +1721,26 @@ function initChat() {
 <style>
 .ai-fab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:1001;background:#0f62fe;color:#fff;padding:14px 9px;border-radius:12px 0 0 12px;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:-4px 4px 16px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px}
 .ai-fab:hover{background:#0043ce;padding-right:12px}
-.ask-box{margin:12px 0 4px;background:#1a2233;border:1px solid #2f3d5c;border-radius:10px;padding:12px 14px}
-.ask-row{display:flex;gap:10px;align-items:center}
-.ask-ic{font-size:20px}
-.ask-row input{flex:1;min-width:0;background:#0f1522;border:1px solid #3b4a6b;color:#f4f4f4;border-radius:8px;padding:11px 12px;font-size:15px}
+.ask-box{margin:14px 0 4px;max-width:760px;position:relative;background:#161b26;border-radius:12px;padding:12px 14px;
+  border:1px solid transparent;background-clip:padding-box;box-shadow:0 0 0 1px #3b4a6b, 0 6px 24px rgba(15,98,254,.18)}
+.ask-box::before{content:"";position:absolute;inset:-2px;border-radius:14px;z-index:-1;
+  background:linear-gradient(120deg,#648FFF,#785EF0,#DC267F,#FE6100,#FFB000,#648FFF);background-size:300% 300%;animation:askglow 8s ease infinite}
+@keyframes askglow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@media (prefers-reduced-motion:reduce){.ask-box::before{animation:none}}
+.ask-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.ask-badge{background:linear-gradient(90deg,#648FFF,#785EF0);color:#fff;font-weight:700;border-radius:999px;padding:3px 12px;font-size:13px}
+.ask-lead{color:#c6c6c6;font-size:13.5px}
+.ask-row{display:flex;gap:8px;align-items:center}
+.ask-row input{flex:1;min-width:0;background:#0f1522;border:1px solid #3b4a6b;color:#f4f4f4;border-radius:8px;padding:9px 12px;font-size:15px}
 .ask-row input:focus{outline:2px solid #0f62fe;border-color:#0f62fe}
-.ask-row button{background:#0f62fe;color:#fff;border:0;border-radius:8px;padding:11px 18px;font-weight:700;cursor:pointer;font-size:15px}
+.ask-row button{background:#0f62fe;color:#fff;border:0;border-radius:8px;padding:9px 18px;font-weight:700;cursor:pointer;font-size:15px}
 .ask-row button:hover{background:#0043ce}
-.ask-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:13px;color:#a8a8a8}
-.ask-chip{background:#262f45;color:#d0e2ff;border:1px solid #3b4a6b;border-radius:999px;padding:5px 12px;cursor:pointer;font-size:13px}
+.ask-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:13px}
+.ask-chip{background:#262f45;color:#d0e2ff;border:1px solid #3b4a6b;border-radius:999px;padding:4px 11px;cursor:pointer;font-size:12.5px}
 .ask-chip:hover{background:#0f62fe;color:#fff;border-color:#0f62fe}
+.ask-ctx{background:linear-gradient(90deg,#648FFF,#785EF0);color:#fff;border:0;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;font-size:13px;white-space:nowrap}
+.ask-ctx:hover{filter:brightness(1.12)}
+.mh-r{display:flex;gap:10px;align-items:center}
 @media (max-width:700px){
   .ai-fab{top:auto;bottom:18px;right:18px;transform:none;border-radius:999px;padding:14px;flex-direction:row}
   .ai-fab:hover{padding-right:14px}
