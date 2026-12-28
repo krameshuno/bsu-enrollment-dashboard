@@ -1,8 +1,8 @@
 Semester: Spring 2027. Data as of Sun, Dec 27, 2026. Classes run 2027-01-25 to 2027-05-10.
 
-AFISE totals: 1091 registrations, 2525 seats, 101 sections, 54 courses.
+AFISE totals: 1092 registrations, 2525 seats, 101 sections, 54 courses.
 
-Open sections 86, closed (full) sections 15, seats still open 1434, fill 43.2%, average registrations per section 10.8.
+Open sections 86, closed (full) sections 15, seats still open 1433, fill 43.2%, average registrations per section 10.8.
 
 Spring 2027 by subject (precomputed; use these instead of adding up rows):
 subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
@@ -10,7 +10,7 @@ ACCT,273,500,20,5,2,18,0,54.6,227
 BUIS,245,325,13,5,3,9,0,75.4,80
 DANL,32,75,3,0,0,2,2,42.7,43
 ECON,338,700,28,5,5,23,10,48.3,362
-FINA,135,350,14,0,3,8,1,38.6,215
+FINA,136,350,14,0,3,8,1,38.9,214
 INSS,68,575,23,0,16,5,7,11.8,507
 
 
@@ -19,7 +19,7 @@ Sections by format: In person 65, Online 29, Hybrid 7. Sections with no instruct
 Spring 2027 undergraduate (course numbers below 500) and graduate (500 and above):
 level,registrations,sections
 Graduate,81,24
-Undergraduate,1010,77
+Undergraduate,1011,77
 
 
 Spring 2027 courses ranked by registrations (precomputed):
@@ -32,8 +32,8 @@ BUIS 360,Infor Systems For Mgmt,71,75,3
 BUIS 260,Computer App In Business,63,75,3
 FINA 320,Principles Of Finance,51,125,5
 ECON 483,Quantitative Methods Dm,43,100,4
+FINA 222,Personal Finance,41,100,4
 ECON 321,"Money, Banking and Financial Markets",41,125,5
-FINA 222,Personal Finance,40,100,4
 ECON 351,Bus/Econ Stat I,38,75,3
 BUIS 463,Digital Business Innovation & Entrepreneurship,37,50,2
 BUIS 400,Special Topics in Information Systems,26,25,1
@@ -101,7 +101,7 @@ R Obeidat,31,3,0,"BUIS 462, DANL 280, INSS 662"
 K Lare-Lantone,26,2,0,"ECON 211, ECON 321"
 S Paylor,25,1,0,ACCT 211
 M Sullivan,21,2,0,"BUIS 475, INSS 675"
-B Toure,14,1,1,FINA 222
+B Toure,15,1,1,FINA 222
 A Ntembe,10,2,1,"ECON 483, ECON 522"
 S Williams,10,1,0,ACCT 413
 D Anyiwo,9,4,2,"INSS 515, INSS 725, INSS 780"
@@ -135,7 +135,7 @@ K Lare-Lantone,26,2,0,2,ECON,"ECON 211, ECON 321"
 S Paylor,25,1,0,1,ACCT,ACCT 211
 M Sullivan,21,2,0,2,"BUIS, INSS","BUIS 475, INSS 675"
 A Zenebe,19,3,1,2,"INSS, PHIS","INSS 788, PHIS 362"
-B Toure,14,1,1,0,FINA,FINA 222
+B Toure,15,1,1,0,FINA,FINA 222
 S Williams,10,1,0,1,ACCT,ACCT 413
 A Ntembe,10,2,1,1,ECON,"ECON 483, ECON 522"
 D Anyiwo,9,4,2,2,INSS,"INSS 515, INSS 725, INSS 780"
@@ -168,7 +168,7 @@ AFISE registrations by collection day:
 2026-12-24: 1087
 2026-12-25: 1085
 2026-12-26: 1091
-2026-12-27: 1091
+2026-12-27: 1092
 
 UNIVERSITY ENROLLMENT (Spring 2027, all-subjects collection 2026-12-27; every subject at Bowie State, AFISE included): 15005 registrations, 33525 seats (45% filled), 1463 sections, 849 courses, 45659 credit hours, 67 subject areas.
 
@@ -252,7 +252,7 @@ Emptiest (5+ sections): CRTL 5%, HURD 6%, INSS 12%, MUSA 14%, ORGC 18%, PUAD 19%
 
 University change from 2026-12-26 to 2026-12-27: total +33. Biggest gains: COSC +6, ORGC +4, CAAS +3, NURS +3, CRJU +2, PSYC +2, ELEC +2, MATH +2. Biggest drops: INSS -1.
 
-Whole university (2026-12-27): 15005 registrations; AFISE share 7.3%. University credit hours 45659, AFISE 3273 (7.2%).
+Whole university (2026-12-27): 15005 registrations; AFISE share 7.3%. University credit hours 45659, AFISE 3276 (7.2%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
