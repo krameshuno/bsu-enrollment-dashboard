@@ -774,7 +774,7 @@ function renderHeader() {
       const rEnd = (ref.info || {}).last_class_day || "";
       const fin = rEnd && ref.uni_subj.date >= rEnd ? "final" : "latest";
       vs = `<div class="vs" style="color:${col}" title="${fmt(ue)} now vs ${fmt(re)} in ${esc(ref.name)} (its latest count, ${esc(ref.uni_subj.date)})">` +
-        `${up ? "▲" : "▼"} ${fmt(Math.abs(dd))} ${up ? "ahead of" : "behind"} ${esc(ref.name)} (${pc.toFixed(1)}%) · ${esc(ref.name)}'s ${fin} count was ${fmt(re)}</div>`;
+        `${up ? "▲" : "▼"} ${fmt(Math.abs(dd))} ${up ? "ahead of" : "behind"} ${esc(ref.name)} (${pc.toFixed(1)}%)</div><div class="d">${esc(ref.name)}'s ${fin} count: ${fmt(re)}</div>`;
     }
     uk.innerHTML = [
       ["University registrations", fmt(ue), uniChange(t) + ` · AFISE is ${(tot.enrolled / Math.max(ue, 1) * 100).toFixed(1)}%`, vs],
