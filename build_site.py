@@ -316,6 +316,9 @@ PAGE = r"""<!doctype html>
   .deptcard b { font-size: 1.3rem; color: #FFB000; } .deptcard .full { color: var(--muted); font-size: 0.9rem; } .deptcard .go { color: #78a9ff; font-weight: 600; }
   .deptcard:hover { background: #262626; }
   .hubcard { border-color: #648FFF; padding: 12px 14px; gap: 4px; } .hubcard b { color: #78a9ff; font-size: 1.1rem; }
+  .tbl-compact td, .tbl-compact th { padding-top: 4px; padding-bottom: 4px; }
+  .tbl-compact thead th { position: sticky; top: 0; background: var(--panel); z-index: 1; }
+  a.lnk { color: #78a9ff; cursor: pointer; text-decoration: underline; }
   .hubcards { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); } .srow { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 6px; }
   .subjrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
   .subjrow .sl { font-size: 13px; color: var(--muted); font-weight: 600; }
@@ -422,7 +425,7 @@ const DATA = JSON.parse(document.getElementById("data").textContent);
 const TEMPLATE = __TEMPLATE__;
 const C = __COLORS__;
 const SUBJ_COLORS = {ACCT: C.blue, BUIS: C.magenta, ECON: C.gold, FINA: C.purple, INSS: C.orange, DANL: "#009D9A", PHIS: C.gold, PHIT: C.purple};
-const TABS = ["University", "Departments", "Overview", "Growth", "Courses", "Schedule", "University schedule", "University enrollment", "Subject group", "University changes", "University semesters", "Faculty search", "Rooms", "Changes", "All sections",
+const TABS = ["University", "Departments", "Subjects at a glance", "Overview", "Growth", "Courses", "Schedule", "University schedule", "University enrollment", "Subject group", "University changes", "University semesters", "Faculty search", "Rooms", "Changes", "All sections",
               "Compare semesters", "PHIS & PHIT", "AFISE Faculty", "Data health"];
 let state = {lastHub: "University", term: DATA.newest || (DATA.terms[0] || {}).name, subjects: Object.keys(DATA.subjects), tab: "University", fac: null, inclWinter: false, inclSummer: false};
 
@@ -966,12 +969,33 @@ const RENDER = {
     const ins = add(p, "div", "", "insight");
     ins.innerHTML = `<b>Largest:</b> ${top5.map(r => `${esc(r.s)} (${fmt(r.e)})`).join(", ")}; these five hold ${top5Share.toFixed(0)}% of all registrations, and ${n50} of ${rows.length} subjects hold half.` +
       (full.length ? `<br><b>Fullest</b> (5+ sections): ${full.slice(0, 3).map(r => `${esc(r.s)} ${Math.round(r.f)}%`).join(", ")}. <b>Most empty seats:</b> ${full.slice(-3).reverse().map(r => `${esc(r.s)} ${Math.round(r.f)}%`).join(", ")}.` : "");
-    add(p, "h2", "Every subject at a glance");
-    add(p, "p", "<b>Click a subject</b> to see its classes and their enrollment. Click a column heading to sort (click again to reverse). Bars compare each subject with the largest one; the seats-filled bar is out of 100%. Type in the box to find a subject.", "cap");
+    // The whole university in one picture: a tile per subject, sized by its registrations or credit hours
+    add(p, "h2", "How the university's classes divide up, by subject");
+    add(p, "p", `For every subject's numbers in a sortable table, open <a class="lnk" data-go="Subjects at a glance">Subjects at a glance</a>.`, "cap");
+    add(p, "p", `Every subject is a tile, sized by its share of the university (the percent on each tile). Darker blue means a subject's seats are fuller. Hover a tile for its numbers; <b>click it to open its classes.</b>`, "cap");
+    const tg = add(p, "div", "", "cap"); let tmKey = state.tmKey || "e";
+    const tmBox = box(p);
+    const blue = f => d3color(f);
+    const drawTM = () => {
+      tmBox.innerHTML = "";
+      tg.innerHTML = "Size tiles by " + [["e", "Registrations"], ["ch", "Credit hours"]].map(([k, l]) => `<label style="margin-right:12px"><input type="radio" name="tmk" value="${k}" ${tmKey === k ? "checked" : ""}> ${l}</label>`).join("");
+      tg.querySelectorAll("input").forEach(i => i.onchange = () => { tmKey = state.tmKey = i.value; drawTM(); });
+      chart(tmBox, "treemap", {unit: tmKey === "e" ? "registrations" : "credit hours", fmt: ",.0f", shareOf: "the university",
+        items: rows.map(r => ({label: r.s, key: r.s, value: r[tmKey], share: tmKey === "e" ? r.rs : r.cs, color: blue(r.f),
+          note: `${r.sec} sections · ${r.f == null ? "–" : Math.round(r.f) + "%"} of seats filled`}))}, 470);
+    };
+    drawTM();
+    PICK = key => { const r = rows.find(x => x.s === key); if (r) subjectModal(t, r.s, r, null); };
+  },
+  "Subjects at a glance"(p) {
+    const t = T(), u = t.uni_subj;
+    if (!u) { add(p, "div", `University enrollment by subject for ${t.name} fills in after the next all-subjects collection.`, "note"); return; }
+    const rows = u.rows.map(r => ({s: r[0], sec: r[1], e: r[2], cap: r[3], ch: Math.round(r[4]), f: r[5], rs: r[6], cs: r[7], af: !!r[8], ph: r[0] in (DATA.extra || {})}));
+    add(p, "p", `Every subject at Bowie State in ${esc(t.name)} (${rows.length}). <b>Click a subject</b> to see its classes and their enrollment. Click a column heading to sort (click again to reverse). Bars compare each subject with the largest one; the seats-filled bar is out of 100%. Type in the box to find a subject.`, "cap");
     const q = h("input", {type: "search", placeholder: "Find a subject, e.g. BIOL"}); p.appendChild(q);
     const maxE = Math.max(...rows.map(r => r.e), 1), maxC = Math.max(...rows.map(r => r.ch), 1);
     const barN = (v, m, txt, gold) => `<span class="bar${gold ? " gold" : ""}"><i style="width:${Math.round((v || 0) / m * 100)}%"></i></span><span class="bn">${txt}</span>`;
-    const wrap = h("div", {class: "tbl", style: "margin-top:8px"}); p.appendChild(wrap);
+    const wrap = h("div", {class: "tbl tbl-compact", style: "margin-top:8px"}); p.appendChild(wrap);
     const cols = [["s", "Subject", "t"], ["sec", "Sections", "n"], ["e", "Registrations (share of the university)", "b"],
                   ["ch", "Credit hours (share of the university)", "b"], ["f", "Seats filled", "b"]];
     let sortK = "e", asc = false;
@@ -989,22 +1013,6 @@ const RENDER = {
         subjectModal(t, r.s, r, null); });
     };
     q.oninput = draw; draw();
-    // The whole university in one picture: a tile per subject, sized by its registrations or credit hours
-    add(p, "h2", "How the university's classes divide up, by subject");
-    add(p, "p", `Every subject is a tile, sized by its share of the university (the percent on each tile). Darker blue means a subject's seats are fuller. Hover a tile for its numbers; <b>click it to open its classes.</b>`, "cap");
-    const tg = add(p, "div", "", "cap"); let tmKey = state.tmKey || "e";
-    const tmBox = box(p);
-    const blue = f => d3color(f);
-    const drawTM = () => {
-      tmBox.innerHTML = "";
-      tg.innerHTML = "Size tiles by " + [["e", "Registrations"], ["ch", "Credit hours"]].map(([k, l]) => `<label style="margin-right:12px"><input type="radio" name="tmk" value="${k}" ${tmKey === k ? "checked" : ""}> ${l}</label>`).join("");
-      tg.querySelectorAll("input").forEach(i => i.onchange = () => { tmKey = state.tmKey = i.value; drawTM(); });
-      chart(tmBox, "treemap", {unit: tmKey === "e" ? "registrations" : "credit hours", fmt: ",.0f", shareOf: "the university",
-        items: rows.map(r => ({label: r.s, key: r.s, value: r[tmKey], share: tmKey === "e" ? r.rs : r.cs, color: blue(r.f),
-          note: `${r.sec} sections · ${r.f == null ? "–" : Math.round(r.f) + "%"} of seats filled`}))}, 470);
-    };
-    drawTM();
-    PICK = key => { const r = rows.find(x => x.s === key); if (r) subjectModal(t, r.s, r, null); };
   },
   "Subject group"(p) {
     const t = T(), u = t.uni_subj;
@@ -1142,7 +1150,8 @@ const RENDER = {
     const nIns = new Set(Object.values(t.uni_secs || {}).flatMap(a => a.map(r => r[7]).filter(n => n && !FAC_TBA_RE.test(n)))).size;
     const fullest = [...rows].filter(r => r[1] >= 5 && r[3]).sort((a, b) => b[2] / b[3] - a[2] / a[3])[0];
     const cards = [
-      ["University enrollment", "Every subject's registrations, credit hours and seats, with a clickable map of the university.", rows.length ? `${fmt(tot)} registrations · ${rows.length} subjects` : ""],
+      ["University enrollment", "The whole university in numbers, with a clickable map of every subject.", rows.length ? `${fmt(tot)} registrations · ${rows.length} subjects` : ""],
+      ["Subjects at a glance", "Every subject in one sortable table: sections, registrations, credit hours, seats filled.", rows.length ? `${rows.length} subjects` : ""],
       ["University schedule", "When classes meet across the week: busiest days and times.", secs ? `${fmt(secs)} sections` : ""],
       ["University changes", "What changed since the last check, subject by subject and section by section.", ""],
       ["University semesters", "Every semester's totals, and how any two semesters differ, subject by subject.", `${DATA.terms.length} semesters`],
@@ -1498,14 +1507,14 @@ const DEPTS = [
    ["Overview", "Growth", "Courses", "Schedule", "Rooms", "Changes", "All sections", "Compare semesters", "AFISE Faculty", "PHIS & PHIT"]],
 ];
 const GROUPS = [
-  ["University", ["University", "University enrollment", "University schedule", "University changes", "University semesters", "Faculty search"]],
+  ["University", ["University", "University enrollment", "Subjects at a glance", "University schedule", "University changes", "University semesters", "Faculty search"]],
   ["Departments", ["Departments", ...DEPTS.flatMap(([, , ts]) => ts)]],
   ["Data health", ["Data health"]],
   // Pick any subjects (programs) and see their combined registrations and credit hours
   ["Combine programs", ["Subject group"]],
 ];
 const deptOf = name => (DEPTS.find(([, , ts]) => ts.includes(name)) || [null])[0];
-const LABEL = {"University changes": "Changes", "University semesters": "Compare semesters", "Subject group": "Combine programs"};   // shorter names on the tab buttons
+const LABEL = {"Subjects at a glance": "Subjects at a glance", "University changes": "Changes", "University semesters": "Compare semesters", "Subject group": "Combine programs"};   // shorter names on the tab buttons
 const groupOf = name => (GROUPS.find(([, ts]) => ts.includes(name)) || GROUPS[0])[0];
 const lastIn = {};                     // the last tab used in each group, so switching back returns to it
 // AFISE subject buttons sit right under the group buttons, for the groups that use them (built once, kept across redraws)
@@ -1516,6 +1525,7 @@ const SUBJROW = h("div", {class: "subjrow"},
 const HUBS = ["University", "Departments"];
 const ASKQ = {   // the "Ask AI about this" question for each page
   "University enrollment": t => `Which subjects have the most registrations and credit hours in ${t}, and which are the fullest?`,
+  "Subjects at a glance": t => `Which subjects are the fullest and which have the most empty seats in ${t}?`,
   "University schedule": t => `When do most classes meet in ${t}, and which days and times are busiest?`,
   "University changes": t => `What changed in university enrollment since the last check in ${t}?`,
   "University semesters": t => `How does ${t} compare with earlier semesters in registrations and credit hours?`,
@@ -1584,6 +1594,7 @@ function renderTabs() {
 // Esc closes the page pop-up, unless a smaller pop-up (an instructor, a subject) is open on top of it
 document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("page-open") && !document.querySelector(".modal-bg")) SHOW && SHOW(state.lastHub || "University"); });
 let SHOW = null;
+document.addEventListener("click", e => { const a = e.target.closest("a.lnk[data-go]"); if (a && SHOW) { e.preventDefault(); SHOW(a.dataset.go); } });
 function renderAll() { renderHeader(); renderTabs(); }
 function init() {
   if (!DATA.terms.length) { document.getElementById("insight").textContent = "No enrollment collected yet."; return; }
