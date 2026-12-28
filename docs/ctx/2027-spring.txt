@@ -39,7 +39,7 @@ BUIS 463,Digital Business Innovation & Entrepreneurship,37,50,2
 BUIS 400,Special Topics in Information Systems,26,25,1
 DANL 280,Fundamentals of Data Science and Analytics,24,25,1
 FINA 323,Small Business Finance and Accounting,22,25,1
-INSS 573,Digital Innovation & Entrepreneurship,22,75,3
+INSS 573,Digital Innovation & Entrepreneurship,21,75,3
 INSS 540,Information Systems Analysis and Design,19,50,2
 BUIS 362,Database For Business,19,25,1
 BUIS 475,Information Systems Proj Mgmt,17,25,1
@@ -65,11 +65,11 @@ INSS 725,Issues in Information Sys Management,6,50,2
 FINA 520,Financial Management,6,25,1
 ACCT 417,Accounting Systems,5,25,1
 FINA 422,Investments,5,25,1
+INSS 675,Information Systems Project Management,5,50,2
 ECON 312,Intermediate Microeconomics,5,25,1
 ECON 311,Intermediate Macroeconomics,4,25,1
-FINA 421,Corp Finance,4,25,1
-INSS 675,Information Systems Project Management,4,50,2
 INSS 662,Decision Support & Intel Systs,4,50,2
+FINA 421,Corp Finance,4,25,1
 ECON 423,Monetary And Fiscal Policy,3,25,1
 ECON 493,Elements of Econometrics,3,25,1
 ECON 522,Public Finance,1,25,1
@@ -85,7 +85,7 @@ instructor,registrations,sections,online,courses
 H Haughton,89,4,0,"BUIS 260, BUIS 360"
 E Osei,84,4,0,"ACCT 211, ACCT 212, ACCT 312"
 H Alabsi,64,3,2,"BUIS 360, INSS 540"
-A Mangle,60,7,5,"BUIS 463, INSS 573, INSS 778"
+A Mangle,59,7,5,"BUIS 463, INSS 573, INSS 778"
 L McNeil,56,4,0,"ECON 211, ECON 341, ECON 351, ECON 422"
 T Badibanga,56,4,0,"ECON 211, ECON 321, ECON 351, ECON 483"
 S Srinivasan,52,5,3,"BUIS 305, BUIS 362, BUIS 400, INSS 785"
@@ -117,7 +117,7 @@ Spring 2027 AFISE Faculty tab: every instructor across AFISE, PHIS and PHIT (pre
 instructor,registrations,sections,online,in_person,subjects,courses
 H Haughton,89,4,0,4,BUIS,"BUIS 260, BUIS 360"
 E Osei,84,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 312"
-A Mangle,71,8,5,3,"BUIS, INSS, PHIS","BUIS 463, INSS 573, INSS 778, PHIS 367"
+A Mangle,70,8,5,3,"BUIS, INSS, PHIS","BUIS 463, INSS 573, INSS 778, PHIS 367"
 H Alabsi,69,4,2,2,"BUIS, INSS, PHIS","BUIS 360, INSS 540, PHIS 361"
 S Srinivasan,62,7,4,3,"BUIS, INSS, PHIS, PHIT","BUIS 305, BUIS 362, BUIS 400, INSS 785, PHIS 305, PHIT 485"
 L McNeil,56,4,0,4,ECON,"ECON 211, ECON 341, ECON 351, ECON 422"
@@ -420,13 +420,13 @@ INSS,INSS 515,Principles and Practices of Information Systems Development,191,D 
 INSS,INSS 515,Principles and Practices of Information Systems Development,400,B Staff,To Be Announced,TBA,3,25,,Open,3.0,Online
 INSS,INSS 540,Information Systems Analysis and Design,191,To Be Announced,Mon : 5:00 PM-7:30 PM,TBA,1,25,,Open,3.0,Hybrid
 INSS,INSS 540,Information Systems Analysis and Design,400,H Alabsi,To Be Announced,TBA,18,25,,Open,3.0,Online
-INSS,INSS 573,Digital Innovation & Entrepreneurship,191,A Mangle,Thu : 5:00 PM-7:30 PM,TBA,10,25,,Open,3.0,In person
+INSS,INSS 573,Digital Innovation & Entrepreneurship,191,A Mangle,Thu : 5:00 PM-7:30 PM,TBA,9,25,,Open,3.0,In person
 INSS,INSS 573,Digital Innovation & Entrepreneurship,400,A Mangle,To Be Announced,TBA,12,25,,Open,3.0,Online
 INSS,INSS 573,Digital Innovation & Entrepreneurship,555,A Mangle,To Be Announced,TBA,0,25,,Open,3.0,Online
 INSS,INSS 662,Decision Support & Intel Systs,400,B Staff,To Be Announced,TBA,2,25,,Open,3.0,Online
 INSS,INSS 662,Decision Support & Intel Systs,562,R Obeidat,Wed : 5:00 PM-7:30 PM,TBA,2,25,,Open,3.0,Hybrid
 INSS,INSS 675,Information Systems Project Management,191,M Sullivan,Tue : 5:00 PM-7:30 PM,TBA,4,25,,Open,3.0,In person
-INSS,INSS 675,Information Systems Project Management,400,B Staff,To Be Announced,TBA,0,25,,Open,3.0,Online
+INSS,INSS 675,Information Systems Project Management,400,B Staff,To Be Announced,TBA,1,25,,Open,3.0,Online
 INSS,INSS 725,Issues in Information Sys Management,400,D Anyiwo,To Be Announced,TBA,5,25,,Open,3.0,Online
 INSS,INSS 725,Issues in Information Sys Management,555,D Anyiwo,To Be Announced,TBA,1,25,,Open,3.0,Online
 INSS,INSS 778,Information Systems Risk Management,400,A Mangle,To Be Announced,TBA,0,25,,Open,3.0,Online
