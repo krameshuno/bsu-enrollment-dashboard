@@ -2406,8 +2406,8 @@ function initChat() {
   const HINTS = ["Which classes are almost full?", "How is the College of Business doing?", "How many students take Nursing?",
     "What share of the university is AFISE?", "Who teaches COSC 112?"];
   let chat = [], busy = false, models = null;
-  const PREF = ["gemma4-12b", "qwen3-small", "gpt-oss"];
-  const NAMES = {"gemma4-12b": "Gemma 4 12B (recommended)", "qwen3-small": "Qwen 3 (fastest)", "gpt-oss": "GPT-OSS"};
+  const PREF = ["qwen3-small", "gemma4-12b", "gpt-oss"];
+  const NAMES = {"qwen3-small": "Qwen 3 (fastest, recommended)", "gemma4-12b": "Gemma 4 12B", "gpt-oss": "GPT-OSS"};
   function esc(t) { return String(t).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
   function md(t) {
     let h = esc(t);
