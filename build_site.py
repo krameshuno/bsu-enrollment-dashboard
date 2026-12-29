@@ -1199,7 +1199,7 @@ const RENDER = {
   "Overview"(p) {
     const t = T(), secs = afiseSections(t), subj = bySubject(secs, Object.keys(DATA.subjects));
     let trend = null;
-    subTabs(p, "afise-overview", [["In short", p => { INSIGHT.classList.add("sum"); p.appendChild(INSIGHT); }],
+    subTabs(p, "afise-overview", [["Summary", p => { INSIGHT.classList.add("sum"); p.appendChild(INSIGHT); }],
     ["Share of the university", p => {
     add(p, "h2", "AFISE within the whole university");
     if (!t.uni) { add(p, "p", "University-wide registrations are collected every hour; they will appear here after the first collection for this semester.", "cap");
@@ -1402,7 +1402,7 @@ const RENDER = {
     // The whole university in one picture: a tile per subject, sized by its registrations or credit hours
     subjectMap(p, rows, "the university", "subject", ` For every subject's numbers in a sortable table, open <a class="lnk" data-go="Subjects at a glance">Subjects at a glance</a>.`);
     }],
-    ["In short", p => {
+    ["Summary", p => {
     add(p, "p", `The whole university: every subject with classes this semester, from the all-subjects collection on ${u.date}. For AFISE on its own, open Departments, then AFISE.`, "cap");
     const reg = S(rows.map(r => r.e)), cap = S(rows.map(r => r.cap));
     const byE = rows.slice().sort((a, b) => b.e - a.e), top5 = byE.slice(0, 5), top5Share = S(top5.map(r => r.e)) / Math.max(reg, 1) * 100;
@@ -1982,7 +1982,7 @@ Object.assign(RENDER, {
     const note = cobNote(t); if (note) add(p, "div", note, "note");
     const u = cobUni(t, sel), k = u ? u.dates.length - 1 : -1;
     let trend = null;
-    subTabs(p, "college-overview", [["In short", p => { CINSIGHT.classList.add("sum"); p.appendChild(CINSIGHT); }],
+    subTabs(p, "college-overview", [["Summary", p => { CINSIGHT.classList.add("sum"); p.appendChild(CINSIGHT); }],
     ["Share of the university", p => {
     add(p, "h2", "The College of Business within the whole university");
     if (k < 0) add(p, "p", "University-wide registrations appear here after the first all-subjects collection for this semester.", "cap");
