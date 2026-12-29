@@ -890,12 +890,25 @@ function renderCollegeHeader(t) {
   const pe = sum(prevRows.map(v => v[0]));
   const u = cobUni(t, sel), k = u ? u.dates.length - 1 : -1;
   const sh = k >= 0 && u.tot_e[k] ? u.e[k] / u.tot_e[k] * 100 : null;
+  // Compared with the previous fall or spring semester's latest (usually final) all-subjects count, the same
+  // way as the university's registrations card: green up, red down, with the count and the percent
+  let vs = "";
+  const tkey = n => { const m = /(Winter|Spring|Summer|Fall) (\d{4})/.exec(n) || []; return (+m[2] || 0) * 10 + ({Winter: 1, Spring: 2, Summer: 3, Fall: 4}[m[1]] || 0); };
+  const ref = k < 0 || !/Spring|Fall/.test(t.name) ? null : DATA.terms.filter(x => x.name !== t.name && /Spring|Fall/.test(x.name) && tkey(x.name) < tkey(t.name) && x.uni_hist && x.uni_hist.dates.length)
+    .sort((a, b) => tkey(b.name) - tkey(a.name))[0];
+  if (ref) {
+    const ru = cobUni(ref, sel), rk = ru.dates.length - 1, now = u.e[k], re = ru.e[rk], dd = now - re, pc = re ? Math.abs(dd) / re * 100 : 0;
+    const up = dd >= 0, col = up ? "#42be65" : "#fa4d56", rEnd = (ref.info || {}).last_class_day || "";
+    const fin = rEnd && ru.dates[rk] >= rEnd ? "final" : "latest";
+    vs = `<div class="vs" style="color:${col}" title="${fmt(now)} now (${esc(u.dates[k])}) vs ${fmt(re)} in ${esc(ref.name)} (its latest count, ${esc(ru.dates[rk])})">` +
+      `${up ? "▲" : "▼"} ${fmt(Math.abs(dd))} ${up ? "ahead of" : "behind"} ${esc(ref.name)} (${pc.toFixed(1)}%)</div><div class="d">${esc(ref.name)}'s ${fin} count: ${fmt(re)}</div>`;
+  }
   document.getElementById("ckpis").innerHTML = [
-    [`${lab} registrations`, fmt(tot.enrolled), prevRows.length ? `${signed(tot.enrolled - pe)} since the last check` : "First collection"],
+    [`${lab} registrations`, fmt(tot.enrolled), prevRows.length ? `${signed(tot.enrolled - pe)} since the last check` : "First collection", vs],
     ["Seats filled", pct(tot.fill), `${fmt(tot.capacity)} seats in total`],
     ["Sections", tot.sections, `${tot.open} open, ${tot.closed} closed, ${tot.waitlist} wait list`],
     ["Courses", tot.courses, `${bySubject(secs).length} programs` + (sh == null ? "" : ` · ${sh.toFixed(1)}% of university registrations`)],
-  ].map(([l, v, d]) => `<div class="kpi hl"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join("");
+  ].map(([l, v, d, extra]) => `<div class="kpi hl"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${esc(d)}</div>${extra || ""}</div>`).join("");
   const subj = bySubject(secs, sel).sort((a, b) => b.enrolled - a.enrolled);
   const parts = [`As of ${fmtDay(t.latest)}, ${fmt(tot.enrolled)} seats are taken in the ${lab} in ${t.name} across ${tot.sections} sections, filling ${pct(tot.fill)} of ${fmt(tot.capacity)} seats.`];
   if (sh != null) parts.push(`On the ${u.dates[k]} all-subjects collection the college has ${sh.toFixed(1)}% of the university's registrations` + (u.tot_ch && u.tot_ch[k] ? ` and ${(u.ch[k] / u.tot_ch[k] * 100).toFixed(1)}% of its credit hours.` : "."));
