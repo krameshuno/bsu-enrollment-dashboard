@@ -2424,7 +2424,7 @@ function initChat() {
     let h = esc(t);
     h = h.replace(/```([\s\S]*?)```/g, (m, c) => `<pre>${c}</pre>`);
     h = h.replace(/^\s*\|(.+)\|\s*$/gm, l => "<tr>" + l.trim().slice(1, -1).split("|").map(c => /^\s*:?-{2,}:?\s*$/.test(c) ? "" : `<td>${c.trim()}</td>`).join("") + "</tr>");
-    h = h.replace(/(<tr>(?:<\/?td>|[^])*?<\/tr>\n?)+/g, m => `<table>${m.replace(/<tr><\/tr>\n?/g, "")}</table>`);
+    h = h.replace(/(<tr>(?:<\/?td>|[^])*?<\/tr>\n?)+/g, m => `<table>${m.replace(/<tr><\/tr>\n?/g, "").replace(/\n/g, "")}</table>`);
     h = h.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>");
     h = h.replace(/^#{1,4}\s*(.+)$/gm, "<b>$1</b>").replace(/^\s*[-*]\s+(.+)$/gm, "• $1");
     return h.replace(/\n/g, "<br>").replace(/<\/table><br>/g, "</table>");
@@ -2591,7 +2591,7 @@ body.ai-open .ai-fab{opacity:1}
 .ai-foot label{display:flex;gap:6px;align-items:center}
 .ai-foot .ai-note{font-style:italic}
 .ai-foot select{background:#262626;color:#f4f4f4;border:1px solid #393939;border-radius:6px;padding:2px 6px;font-size:11.5px;max-width:240px}
-.ai-pop{position:fixed;right:20px;bottom:76px;z-index:1000;width:min(540px,calc(100vw - 32px));height:min(780px,calc(100vh - 110px));font-size:15.5px;display:flex;flex-direction:column;background:#161616;color:#f4f4f4;border:1px solid #393939;border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,.6);overflow:hidden;animation:ainu .2s ease}
+.ai-pop{position:fixed;right:20px;bottom:76px;z-index:1000;width:min(540px,calc(100vw - 32px));height:min(780px,calc(100vh - 150px));font-size:15.5px;display:flex;flex-direction:column;background:#161616;color:#f4f4f4;border:1px solid #393939;border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,.6);overflow:hidden;animation:ainu .2s ease}
 .ai-pop[hidden]{display:none}
 .ai-head{display:flex;align-items:center;gap:10px;padding:14px 12px 14px 16px;background:linear-gradient(135deg,#3d5fd6,#6a4fd8);color:#fff}
 .ai-av{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex:none}
@@ -2611,7 +2611,8 @@ body.ai-open .ai-fab{opacity:1}
 .ai-hints button{background:#262626;color:#f4f4f4;border:1px solid #393939;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:14px}
 .ai-log{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:14px 14px 6px;display:flex;flex-direction:column;gap:8px}
 .ai-msg{max-width:90%;padding:10px 14px;border-radius:18px;line-height:1.6;font-size:15.5px;overflow-wrap:anywhere;flex-shrink:0}
-.ai-pop.big{width:min(880px,calc(100vw - 48px));height:calc(100vh - 110px)}
+.ai-pop.big{width:min(880px,calc(100vw - 48px));height:calc(100vh - 150px)}
+.ai-msg.bot:has(table){max-width:100%}
 .ai-log{scrollbar-width:thin;scrollbar-color:#6f6f6f transparent}
 .ai-log::-webkit-scrollbar{width:8px}.ai-log::-webkit-scrollbar-thumb{background:#6f6f6f;border-radius:4px}
 .ai-down{position:absolute;left:50%;transform:translateX(-50%);z-index:2;background:#0f62fe;color:#fff;border:0;border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4)}
