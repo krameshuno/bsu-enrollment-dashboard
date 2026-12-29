@@ -382,7 +382,7 @@ PAGE = r"""<!doctype html>
   a.lnk { color: #78a9ff; cursor: pointer; text-decoration: underline; }
   .kpi .vs { font-weight: 700; font-size: 0.85rem; margin-top: 4px; }
   .vs.up { color: #42be65; } .vs.down { color: #fa4d56; } .vs.same { color: #a8a8a8; }
-  .themewrap { margin-left: auto; } .themewrap label { display:block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  .controls #meta { flex: 1 1 320px; min-width: 0; } .themewrap { margin-left: auto; align-self: flex-start; } .themewrap label { display:block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
   .themesw { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--bg); }
   .themesw button { border: 0; background: transparent; color: var(--muted); border-radius: 999px; padding: 5px 12px; font-size: 13px; }
   .themesw button.on { background: var(--blue); color: #fff; }
