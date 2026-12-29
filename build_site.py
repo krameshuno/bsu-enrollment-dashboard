@@ -1896,6 +1896,7 @@ function initChat() {
 @keyframes aid{0%,80%,100%{opacity:.3}40%{opacity:1}}
 </style>
 
+<script src="https://sriramdashboards.web.app/health/badge.js" data-app="afise" defer></script>
 </body></html>
 """
 
