@@ -2508,7 +2508,9 @@ function initChat() {
     if (v) { $("aiNudge").hidden = true; loadModels(); warm(); if (!log.children.length) reset(); q.focus(); } };
   $("aiFab").onclick = e => { e.preventDefault(); if (pop.hidden) hit("tab"); open(pop.hidden); };
   // A small greeting above the launcher, once per visitor, a few seconds after the page opens
-  try { if (!localStorage.getItem("aiNudged")) setTimeout(() => { if (pop.hidden) { $("aiNudge").hidden = false; localStorage.setItem("aiNudged", "1"); } }, 4000); } catch (e) {}
+  // The greeting by the chat button shows on every visit (once per tab), so people know what the button is;
+  // it goes away when the chat opens or when someone closes it.
+  try { if (!sessionStorage.getItem("aiNudged")) setTimeout(() => { if (pop.hidden) { $("aiNudge").hidden = false; sessionStorage.setItem("aiNudged", "1"); } }, 2500); } catch (e) {}
   $("aiNudge").onclick = e => { if (e.target.id !== "aiNudgeX") { hit("tab"); open(true); } };
   // "Ask AI about this" buttons in the subject, instructor and department pop-ups
   window.askAI = t => { if (pop.hidden) hit("ctx"); else src = "ctx"; open(true); ask(t); };
@@ -2531,7 +2533,7 @@ function initChat() {
 .ai-fx{display:none} body.ai-open .ai-fi{display:none} body.ai-open .ai-fx{display:flex}
 .ai-fi,.ai-fx{align-items:center;justify-content:center} .ai-fi{display:flex}
 .mh-r{display:flex;gap:10px;align-items:center}
-.ai-nudge{position:fixed;right:24px;bottom:96px;z-index:1001;background:#f4f4f4;color:#161616;padding:12px 34px 12px 14px;border-radius:14px 14px 4px 14px;box-shadow:0 8px 24px rgba(0,0,0,.45);max-width:250px;font-size:14px;line-height:1.4;cursor:pointer;animation:ainu .3s ease}
+.ai-nudge{position:fixed;right:24px;bottom:96px;z-index:1001;background:#f4f4f4;color:#161616;padding:12px 34px 12px 14px;border-radius:14px 14px 4px 14px;box-shadow:0 8px 24px rgba(0,0,0,.45);max-width:340px;font-size:15px;line-height:1.45;cursor:pointer;animation:ainu .3s ease}
 .ai-nudge[hidden]{display:none}
 .ai-nudge button{position:absolute;right:8px;top:8px;border:0;background:none;color:#525252;cursor:pointer;padding:2px}
 @keyframes ainu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
