@@ -387,12 +387,13 @@ PAGE = r"""<!doctype html>
   .deptcard { text-align: left; background: #1e1e1e; border: 1px solid #FFB000; border-radius: 10px; padding: 14px 16px; color: #f4f4f4; cursor: pointer; display: flex; flex-direction: column; gap: 6px; font: inherit; }
   .deptcard b { font-size: 1.3rem; color: #FFB000; } .deptcard .full { color: var(--muted); font-size: 0.9rem; } .deptcard .go { color: #78a9ff; font-weight: 600; }
   .deptcard:hover { background: #262626; }
+  .deptcard .chg { font-size: 0.85rem; color: var(--muted); } .deptcard .chg .vs { font-weight: 700; }
   .hubcard { border-color: #648FFF; padding: 12px 14px; gap: 4px; } .hubcard b { color: #78a9ff; font-size: 1.1rem; }
   .tbl-compact td, .tbl-compact th { padding-top: 4px; padding-bottom: 4px; }
   .tbl-compact thead th { position: sticky; top: 0; background: var(--panel); z-index: 1; }
   a.lnk { color: #78a9ff; cursor: pointer; text-decoration: underline; }
   .kpi .vs { font-weight: 700; font-size: 0.85rem; margin-top: 4px; }
-  .vs.up { color: #42be65; } .vs.down { color: #fa4d56; } .vs.same { color: #a8a8a8; }
+  .vs.up { color: #42be65; } .vs.down { color: #fa4d56; } .vs.same { color: #f1c21b; }
   .controls #meta { flex: 1 1 320px; min-width: 0; } .themewrap { margin-left: auto; align-self: flex-start; } .themewrap label { display:block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
   .themesw { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--bg); }
   .themesw button { border: 0; background: transparent; color: var(--muted); border-radius: 999px; padding: 5px 12px; font-size: 13px; }
@@ -422,7 +423,7 @@ PAGE = r"""<!doctype html>
   html[data-theme="light"] .ut tbody tr:hover, html[data-theme="light"] tbody.cg tr.crs:hover td { background:#f4f4f4; }
   html[data-theme="light"] tr.crs td { border-top-color:#c6c6c6; }
   html[data-theme="light"] .kpi.hl { border-color:#b28600; } html[data-theme="light"] .kpi.hl .v { color:#8e6a00; }
-  html[data-theme="light"] .vs.up { color:#198038; } html[data-theme="light"] .vs.down { color:#da1e28; } html[data-theme="light"] .vs.same { color:#6f6f6f; }
+  html[data-theme="light"] .vs.up { color:#198038; } html[data-theme="light"] .vs.down { color:#da1e28; } html[data-theme="light"] .vs.same { color:#8e6a00; }
   html[data-theme="light"] tr.afrow td, html[data-theme="light"] .cpclear:hover, html[data-theme="light"] .pk.on { background:#fcf4d6; }
   html[data-theme="light"] .cphow, html[data-theme="light"] .cpzone.over { background:#edf5ff; border-color:#a6c8ff; }
   html[data-theme="light"] .cpzone.mine, html[data-theme="light"] .gchip.af { background:#fcf4d6; }
@@ -1001,6 +1002,28 @@ function cobShares(x, sel) {
   return [u.tot_e[k] ? u.e[k] / u.tot_e[k] * 100 : null, u.tot_ch && u.tot_ch[k] ? u.ch[k] / u.tot_ch[k] * 100 : null];
 }
 
+// One short colored change, like "▼ 650 registrations (36.8%)", for the department and college tiles
+function chgChip(now, was, noun, one, pctToo = true) {
+  if (now == null || was == null) return "";
+  const d = Math.round(now - was), cls = d > 0 ? "up" : d < 0 ? "down" : "same";
+  const word = Math.abs(d) === 1 ? one : noun, pc = was ? ` (${(Math.abs(d) / was * 100).toFixed(1)}%)` : "";
+  return `<span class="vs ${cls}">${d > 0 ? "▲" : d < 0 ? "▼" : "="} ${d ? fmt(Math.abs(d)) + " " + word + (pctToo ? pc : "") : "same " + noun}</span>`;
+}
+function shareChip(now, was) {
+  if (now == null || was == null) return "";
+  const d = now - was, cls = Math.abs(d) < 0.05 ? "same" : d > 0 ? "up" : "down";
+  return `<span class="vs ${cls}">${cls === "same" ? "= same share" : `${d > 0 ? "▲" : "▼"} ${Math.abs(d).toFixed(1)} points of share`}</span>`;
+}
+const chgLine = (ref, chips) => ref && chips.some(Boolean) ? `<span class="chg">vs ${esc(ref.name)}: ${chips.filter(Boolean).join(" · ")}</span>` : "";
+
+function colChg(t, codes) {
+  const ref = prevMainTerm(t, y => y.uni_hist && y.uni_hist.dates.length && y.uni_subj); if (!ref || !t.uni_subj) return "";
+  const nv = cobVals(t, codes), rv = cobVals(ref, codes), rows = x => (x.uni_subj.rows || []).filter(r => codes.includes(r[0]));
+  const secN = sum(rows(t).map(r => r[1])), secR = sum(rows(ref).map(r => r[1])), capN = sum(rows(t).map(r => r[3])), capR = sum(rows(ref).map(r => r[3]));
+  const sn = cobShares(t, codes), sp = cobShares(ref, codes);
+  return chgLine(ref, [nv && rv ? chgChip(nv.ae, rv.ae, "registrations", "registration") : "", chgChip(secN, secR, "sections", "section", false),
+    chgChip(capN, capR, "seats", "seat"), sn && sp ? shareChip(sn[0], sp[0]) : ""]);
+}
 // ---------- College of Business ----------
 // Its programs are every AFISE subject plus MGMT, MKTG, HURD and PUAD. A program the hourly collection reads
 // comes from it (status, rooms, format); the others come from the all-subjects collection until it reads them.
@@ -1581,8 +1604,13 @@ const RENDER = {
     grid.innerHTML = DEPTS.map(([d, full]) => {
       const x = d === "AFISE" ? totals(t.sections.filter(s => s.s in DATA.subjects)) : null;
       const share = x && uTot ? ` · ${(x.enrolled / uTot * 100).toFixed(1)}% of the university` : "";
+      let chg = "";
+      if (x) { const ref = prevMainTerm(t, y => (y.sections || []).some(s => s.s in DATA.subjects));
+        if (ref) { const rx = totals(ref.sections.filter(s => s.s in DATA.subjects)), sn = afiseShares(t, AFISE_CODES), sp = afiseShares(ref, AFISE_CODES);
+          chg = chgLine(ref, [chgChip(x.enrolled, rx.enrolled, "registrations", "registration"), chgChip(x.sections, rx.sections, "sections", "section", false),
+            chgChip(x.capacity, rx.capacity, "seats", "seat"), sn && sp ? shareChip(sn[0], sp[0]) : ""]); } }
       return `<button type="button" class="deptcard" data-d="${d}"><b>${esc(d)}</b><span class="full">${esc(full)}</span>` +
-        (x ? `<span>${fmt(x.enrolled)} registrations · ${x.sections} sections · ${pct(x.fill)} filled${share}</span>` : "") + `<span class="go">Open ${esc(d)} →</span></button>`;
+        (x ? `<span>${fmt(x.enrolled)} registrations · ${x.sections} sections · ${pct(x.fill)} filled${share}</span>${chg}` : "") + `<span class="go">Open ${esc(d)} →</span></button>`;
     }).join("");
     grid.querySelectorAll(".deptcard").forEach(b => b.onclick = () => { const d = DEPTS.find(([k]) => k === b.dataset.d); SHOW(lastIn["dept:" + d[0]] || d[2][0]); });
     add(p, "p", "Each department opens in a pop-up window with its own pages. Close it (or press Esc) to come back here.", "cap");
@@ -1944,7 +1972,7 @@ Object.assign(RENDER, {
       const share = k >= 0 && u.tot_e[k] ? ` · ${(u.e[k] / u.tot_e[k] * 100).toFixed(1)}% of the university` : "";
       return `<button type="button" class="deptcard" data-c="${esc(c)}"><b>${esc(c)}</b><span class="full">${codes.length} programs</span>` +
         `<span class="progs">${codes.map(s => `<span title="${esc(progName(s))}">${esc(s)}</span>`).join("")}</span>` +
-        `<span>${fmt(x.enrolled)} registrations · ${x.sections} sections · ${pct(x.fill)} filled${share}</span><span class="go">Open ${esc(c)} →</span></button>`;
+        `<span>${fmt(x.enrolled)} registrations · ${x.sections} sections · ${pct(x.fill)} filled${share}</span>${colChg(t, codes)}<span class="go">Open ${esc(c)} →</span></button>`;
     }).join("");
     grid.querySelectorAll(".deptcard").forEach(b => b.onclick = () => { const c = COLLEGES.find(([k]) => k === b.dataset.c); SHOW(lastIn["col:" + c[0]] || c[2][0]); });
     add(p, "p", "Each college opens in a pop-up window with its own pages. Close it (or press Esc) to come back here.", "cap");
@@ -2357,11 +2385,11 @@ init();
 initChat();
 function initChat() {
   const fab = DATA.chat_url ? "" : ` href="${DATA.app_url_chat}" target="_blank" rel="noopener"`;
-  const ICON_CHAT = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.8 2 11.5c0 2.4 1.2 4.6 3.1 6.1L4.3 21l3.9-1.9c1.2.4 2.5.6 3.8.6 5.5 0 10-3.8 10-8.5S17.5 3 12 3zm-4 9.7a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4zm4 0a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4zm4 0a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4z"/></svg>';
+  const ICON_CHAT = '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.8 2 11.5c0 2.4 1.2 4.6 3.1 6.1L4.3 21l3.9-1.9c1.2.4 2.5.6 3.8.6 5.5 0 10-3.8 10-8.5S17.5 3 12 3zm-4 9.7a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4zm4 0a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4zm4 0a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4z"/></svg>';
   const ICON_X = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M18.3 5.7L12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3z"/></svg>';
   const ICON_SEND = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4l17.5-7.5c.8-.4.8-1.5 0-1.8L3.4 3.6c-.7-.3-1.4.3-1.3 1l1.3 6.3 9.1 1.1-9.1 1.1-1.3 6.3c-.1.7.6 1.3 1.3 1z"/></svg>';
   document.body.insertAdjacentHTML("beforeend", `<a class="ai-fab" id="aiFab" role="button" aria-label="Chat: ask a question about enrollment" title="Ask AI about enrollment"${fab}><span class="ai-fi">${ICON_CHAT}</span><span class="ai-fx">${ICON_X}</span></a>
-<div class="ai-nudge" id="aiNudge" hidden><b>👋 Questions about enrollment?</b><br>Ask me in plain words, like "Which classes are almost full?" <button id="aiNudgeX" aria-label="Dismiss">✕</button></div>
+<div class="ai-nudge" id="aiNudge" hidden><b>👋 Questions about enrollment?</b> Ask me here. <button id="aiNudgeX" aria-label="Dismiss">✕</button></div>
 <div class="ai-pop" id="aiPop" hidden role="dialog" aria-label="Ask AI about enrollment">
   <div class="ai-head">
     <div class="ai-av" aria-hidden="true">${ICON_CHAT}</div>
@@ -2510,7 +2538,7 @@ function initChat() {
   // A small greeting above the launcher, once per visitor, a few seconds after the page opens
   // The greeting by the chat button shows on every visit (once per tab), so people know what the button is;
   // it goes away when the chat opens or when someone closes it.
-  try { if (!sessionStorage.getItem("aiNudged")) setTimeout(() => { if (pop.hidden) { $("aiNudge").hidden = false; sessionStorage.setItem("aiNudged", "1"); } }, 2500); } catch (e) {}
+  try { if (!sessionStorage.getItem("aiNudged")) setTimeout(() => { if (pop.hidden) { $("aiNudge").hidden = false; sessionStorage.setItem("aiNudged", "1"); setTimeout(() => { $("aiNudge").hidden = true; }, 7000); } }, 2500); } catch (e) {}
   $("aiNudge").onclick = e => { if (e.target.id !== "aiNudgeX") { hit("tab"); open(true); } };
   // "Ask AI about this" buttons in the subject, instructor and department pop-ups
   window.askAI = t => { if (pop.hidden) hit("ctx"); else src = "ctx"; open(true); ask(t); };
@@ -2527,20 +2555,21 @@ function initChat() {
 }
 </script>
 <style>
-.ai-fab{position:fixed;right:24px;bottom:24px;z-index:1001;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#648FFF,#785EF0);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 4px rgba(100,143,255,.18);transition:transform .15s ease,box-shadow .15s ease}
-.ai-fab:hover{transform:scale(1.07);box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 0 6px rgba(100,143,255,.25)}
+.ai-fab{position:fixed;right:20px;bottom:20px;z-index:1001;width:46px;height:46px;opacity:.85;border-radius:50%;background:linear-gradient(135deg,#648FFF,#785EF0);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.35);transition:transform .15s ease,box-shadow .15s ease,opacity .15s ease}
+.ai-fab:hover{opacity:1;transform:scale(1.06);box-shadow:0 6px 16px rgba(0,0,0,.45)}
+body.ai-open .ai-fab{opacity:1}
 .ai-fab:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .ai-fx{display:none} body.ai-open .ai-fi{display:none} body.ai-open .ai-fx{display:flex}
 .ai-fi,.ai-fx{align-items:center;justify-content:center} .ai-fi{display:flex}
 .mh-r{display:flex;gap:10px;align-items:center}
-.ai-nudge{position:fixed;right:24px;bottom:96px;z-index:1001;background:#f4f4f4;color:#161616;padding:12px 34px 12px 14px;border-radius:14px 14px 4px 14px;box-shadow:0 8px 24px rgba(0,0,0,.45);max-width:340px;font-size:15px;line-height:1.45;cursor:pointer;animation:ainu .3s ease}
+.ai-nudge{position:fixed;right:20px;bottom:74px;z-index:1001;background:#f4f4f4;color:#161616;padding:7px 26px 7px 10px;border-radius:10px 10px 3px 10px;box-shadow:0 4px 12px rgba(0,0,0,.35);max-width:210px;font-size:12px;line-height:1.35;cursor:pointer;animation:ainu .3s ease}
 .ai-nudge[hidden]{display:none}
-.ai-nudge button{position:absolute;right:8px;top:8px;border:0;background:none;color:#525252;cursor:pointer;padding:2px}
+.ai-nudge button{position:absolute;right:4px;top:4px;font-size:11px;border:0;background:none;color:#525252;cursor:pointer;padding:2px}
 @keyframes ainu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .ai-foot{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:#a8a8a8;padding:0 14px 10px;line-height:1.4}.ai-foot a{color:#78a9ff}
 .ai-foot label{display:flex;gap:6px;align-items:center}
 .ai-foot select{background:#262626;color:#f4f4f4;border:1px solid #393939;border-radius:6px;padding:2px 6px;font-size:11.5px;max-width:240px}
-.ai-pop{position:fixed;right:24px;bottom:96px;z-index:1000;width:min(400px,calc(100vw - 32px));height:min(620px,calc(100vh - 120px));display:flex;flex-direction:column;background:#161616;color:#f4f4f4;border:1px solid #393939;border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,.6);overflow:hidden;animation:ainu .2s ease}
+.ai-pop{position:fixed;right:20px;bottom:76px;z-index:1000;width:min(400px,calc(100vw - 32px));height:min(620px,calc(100vh - 120px));display:flex;flex-direction:column;background:#161616;color:#f4f4f4;border:1px solid #393939;border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,.6);overflow:hidden;animation:ainu .2s ease}
 .ai-pop[hidden]{display:none}
 .ai-head{display:flex;align-items:center;gap:10px;padding:14px 12px 14px 16px;background:linear-gradient(135deg,#3d5fd6,#6a4fd8);color:#fff}
 .ai-av{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex:none}
@@ -2552,9 +2581,9 @@ function initChat() {
 .ai-hb:hover{background:rgba(255,255,255,.25)} .ai-hb svg{width:18px;height:18px}
 .ai-chips{display:flex;flex-wrap:wrap;gap:6px}
 @media (max-width:700px){
-  .ai-fab{right:16px;bottom:16px;width:56px;height:56px}
+  .ai-fab{right:14px;bottom:14px;width:44px;height:44px}
   body.ai-open .ai-fab{display:none}
-  .ai-nudge{right:16px;bottom:84px}
+  .ai-nudge{right:14px;bottom:66px}
   .ai-pop{right:0!important;left:0;bottom:0!important;width:auto!important;height:100vh!important;height:100dvh!important;border-radius:0;border:0}
 }
 .ai-hints button{background:#262626;color:#f4f4f4;border:1px solid #393939;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px}
