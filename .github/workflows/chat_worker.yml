@@ -55,6 +55,7 @@ jobs:
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "No Cloudflare token yet; skipping."; exit 0; fi
           npx --yes wrangler@4 deploy   # keeps the Worker's PUBLIC_API_SECRET and its KV binding
+      # Buffett live search Worker version 2 (bump this line to redeploy after changing buffett-dashboard/worker)
       - name: Get the Buffett dashboard's live search Worker
         uses: actions/checkout@v4
         with:
