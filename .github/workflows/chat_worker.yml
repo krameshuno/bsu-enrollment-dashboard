@@ -1,7 +1,8 @@
 name: Deploy the chat relay (Cloudflare Worker)
 
 # Publishes chat_worker/, gpu_worker/ (the NRP GPU dashboard's live list) and the stock index dashboard's
-# worker/ (from krameshuno/stock-indices-dashboard; start this by hand after changing it) to Cloudflare Workers (free plan) and sets its NRP token. Needs the
+# worker/ (from krameshuno/stock-indices-dashboard) and the Buffett dashboard's live search worker/ (from
+# krameshuno/buffett-dashboard; start this by hand after changing either) to Cloudflare Workers (free plan) and sets its NRP token. Needs the
 # repository secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and NRP_LLM_TOKEN.
 
 on:
@@ -54,3 +55,22 @@ jobs:
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "No Cloudflare token yet; skipping."; exit 0; fi
           npx --yes wrangler@4 deploy   # keeps the Worker's PUBLIC_API_SECRET and its KV binding
+      - name: Get the Buffett dashboard's live search Worker
+        uses: actions/checkout@v4
+        with:
+          repository: krameshuno/buffett-dashboard
+          path: buffett
+      - name: Deploy the Buffett live search Worker (buffett-live, for buffett-value-check.web.app)
+        working-directory: buffett/worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || vars.SEC_USER_AGENT }}
+          PUBLIC_API_SECRET: ${{ secrets.PUBLIC_API_SECRET_KEY }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "No Cloudflare token yet; skipping."; exit 0; fi
+          npx --yes wrangler@4 deploy | tee deploy.log
+          # Optional secrets: set them only when this repository has them (otherwise the Worker keeps its own).
+          if [ -n "$SEC_USER_AGENT" ]; then printf '%s' "$SEC_USER_AGENT" | npx --yes wrangler@4 secret put SEC_USER_AGENT; fi
+          if [ -n "$PUBLIC_API_SECRET" ]; then printf '%s' "$PUBLIC_API_SECRET" | npx --yes wrangler@4 secret put PUBLIC_API_SECRET; fi
+          grep -o 'https://[^ ]*workers.dev' deploy.log | head -1
