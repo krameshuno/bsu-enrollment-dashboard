@@ -2184,22 +2184,26 @@ init();
 initChat();
 function initChat() {
   const fab = DATA.chat_url ? "" : ` href="${DATA.app_url_chat}" target="_blank" rel="noopener"`;
-  document.body.insertAdjacentHTML("beforeend", `<a class="ai-fab" id="aiFab" title="Ask a question about enrollment"${fab}><span class="ai-fi">💬</span><span class="ai-ft">Ask AI</span></a>
-<div class="ai-nudge" id="aiNudge" hidden>Have a question about enrollment? <b>Ask AI</b> in plain words. <button id="aiNudgeX" aria-label="Dismiss">✕</button></div>
-<div class="ai-pop" id="aiPop" hidden>
-  <div class="ai-head"><div><b>Ask about AFISE or university enrollment</b><div class="ai-sub">Answers come from this page's data · Esc to close</div></div><button id="aiX" title="Close">✕</button></div>
-  <div class="ai-tools"><select id="aiModel"><option>checking which models work…</option></select><button id="aiNew">✎ New chat</button></div>
+  const ICON_CHAT = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.8 2 11.5c0 2.4 1.2 4.6 3.1 6.1L4.3 21l3.9-1.9c1.2.4 2.5.6 3.8.6 5.5 0 10-3.8 10-8.5S17.5 3 12 3zm-4 9.7a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4zm4 0a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4zm4 0a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4z"/></svg>';
+  const ICON_X = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M18.3 5.7L12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3z"/></svg>';
+  const ICON_SEND = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4l17.5-7.5c.8-.4.8-1.5 0-1.8L3.4 3.6c-.7-.3-1.4.3-1.3 1l1.3 6.3 9.1 1.1-9.1 1.1-1.3 6.3c-.1.7.6 1.3 1.3 1z"/></svg>';
+  document.body.insertAdjacentHTML("beforeend", `<a class="ai-fab" id="aiFab" role="button" aria-label="Chat: ask a question about enrollment" title="Ask AI about enrollment"${fab}><span class="ai-fi">${ICON_CHAT}</span><span class="ai-fx">${ICON_X}</span></a>
+<div class="ai-nudge" id="aiNudge" hidden><b>👋 Questions about enrollment?</b><br>Ask me in plain words, like "Which classes are almost full?" <button id="aiNudgeX" aria-label="Dismiss">✕</button></div>
+<div class="ai-pop" id="aiPop" hidden role="dialog" aria-label="Ask AI about enrollment">
+  <div class="ai-head">
+    <div class="ai-av" aria-hidden="true">${ICON_CHAT}</div>
+    <div class="ai-ht"><b>Ask AI about enrollment</b><div class="ai-sub"><span class="ai-on"></span>Bowie State class enrollment only · answers from this page's data</div></div>
+    <button id="aiNew" class="ai-hb" title="Start a new chat" aria-label="Start a new chat">↻</button>
+    <button id="aiX" class="ai-hb" title="Close (Esc)" aria-label="Close">${ICON_X}</button>
+  </div>
   <div class="ai-log" id="aiLog"></div>
-  <form class="ai-comp" id="aiForm"><textarea id="aiQ" rows="1" placeholder="Type your question…"></textarea><button id="aiSend" title="Send">➤</button></form>
-  <div class="ai-foot">AI models hosted free by the <a href="https://nationalresearchplatform.org/" target="_blank" rel="noopener">National Research Platform (NRP)</a>. Answers can be wrong; check important numbers on the page.</div>
+  <form class="ai-comp" id="aiForm"><textarea id="aiQ" rows="1" placeholder="Ask about enrollment…" aria-label="Your question"></textarea><button id="aiSend" title="Send" aria-label="Send">${ICON_SEND}</button></form>
+  <div class="ai-foot"><label>Model <select id="aiModel"><option>checking which models work…</option></select></label><span>Free AI from the <a href="https://nationalresearchplatform.org/" target="_blank" rel="noopener">National Research Platform</a>. Answers can be wrong; check key numbers on the page.</span></div>
 </div>`);
   if (!DATA.chat_url) return;
-  // A question box right under the summary, where people already look; it opens the chat with their question
-  document.getElementById("ukpis").insertAdjacentHTML("afterend", `<form class="ask-mini" id="askBox" title="Ask a question about enrollment in plain words">
-  <input id="askIn" type="text" autocomplete="off" placeholder="Ask about enrollment, e.g. How many students take Nursing?"><button type="submit">✨ Ask AI</button></form>`);
   const $ = id => document.getElementById(id), pop = $("aiPop"), log = $("aiLog"), q = $("aiQ");
-  const HINTS = ["How many students take Nursing?", "Which classes are almost full?", "Who teaches COSC 112?",
-    "What share of the university is AFISE?"];
+  const HINTS = ["Which classes are almost full?", "How is the College of Business doing?", "How many students take Nursing?",
+    "What share of the university is AFISE?", "Who teaches COSC 112?"];
   let chat = [], busy = false, models = null;
   const PREF = ["gemma4-12b", "qwen3-small", "gpt-oss"];
   const NAMES = {"gemma4-12b": "Gemma 4 12B (recommended)", "qwen3-small": "Qwen 3 (fastest)", "gpt-oss": "GPT-OSS"};
@@ -2224,11 +2228,11 @@ function initChat() {
     log.querySelectorAll(".ai-hints").forEach(e => e.remove());
     if (chat.length) return;
     const box = document.createElement("div"); box.className = "ai-hints";
-    box.innerHTML = '<div class="ai-hl">Try one:</div>' + HINTS.map(h => `<button type="button">${h}</button>`).join("");
+    box.innerHTML = '<div class="ai-hl">Try asking</div><div class="ai-chips">' + HINTS.map(h => `<button type="button">${h}</button>`).join("") + "</div>";
     box.querySelectorAll("button").forEach(b => b.onclick = () => ask(b.textContent));
     log.appendChild(box);
   }
-  function reset() { chat = []; log.innerHTML = ""; bubble("bot", `Hi! Ask me anything about **university enrollment at Bowie State** in any semester (now showing **${state.term}**): any subject, the AFISE programs, full classes, instructors, schedules or comparisons.\n\nJust type a question in everyday words, the way you would ask a colleague, or tap a suggestion below.`); hints(); }
+  function reset() { chat = []; log.innerHTML = ""; bubble("bot", `Hi! 👋 I answer questions about **class enrollment at Bowie State** (now showing **${state.term}**): any subject, AFISE, the College of Business, full classes, instructors, schedules or semester comparisons.\n\nType a question in everyday words, or tap one below.`); hints(); }
   let modelsReady = null;   // one shared check, so a question asked early waits for it
   function loadModels() {
     if (!modelsReady) modelsReady = (async () => {
@@ -2306,17 +2310,17 @@ function initChat() {
   let src = "tab";
   const hit = from => { src = from; fetch(DATA.chat_url + "/hit", { method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ ev: "open", src: from }) }).catch(() => {}); };
-  const open = v => { pop.hidden = !v; document.body.classList.toggle("ai-open", !!v); if (v) { loadModels(); if (!log.children.length) reset(); q.focus(); } };
-  $("aiFab").onclick = e => { e.preventDefault(); $("aiNudge").hidden = true; if (pop.hidden) hit("tab"); open(pop.hidden); };
-  const fromBox = t => { t = (t || "").trim(); $("aiNudge").hidden = true; if (pop.hidden) hit("box"); else src = "box";
-    open(true); if (t) { ask(t); $("askIn").value = ""; } };
-  if (matchMedia("(max-width:700px)").matches) $("askIn").placeholder = "Ask about enrollment…";
+  const open = v => { pop.hidden = !v; document.body.classList.toggle("ai-open", !!v); $("aiFab").setAttribute("aria-expanded", v ? "true" : "false");
+    if (v) { $("aiNudge").hidden = true; loadModels(); if (!log.children.length) reset(); q.focus(); } };
+  $("aiFab").onclick = e => { e.preventDefault(); if (pop.hidden) hit("tab"); open(pop.hidden); };
+  // A small greeting above the launcher, once per visitor, a few seconds after the page opens
+  try { if (!localStorage.getItem("aiNudged")) setTimeout(() => { if (pop.hidden) { $("aiNudge").hidden = false; localStorage.setItem("aiNudged", "1"); } }, 4000); } catch (e) {}
+  $("aiNudge").onclick = e => { if (e.target.id !== "aiNudgeX") { hit("tab"); open(true); } };
   // "Ask AI about this" buttons in the subject, instructor and department pop-ups
   window.askAI = t => { if (pop.hidden) hit("ctx"); else src = "ctx"; open(true); ask(t); };
   document.addEventListener("click", e => { const b = e.target.closest(".ask-ctx"); if (b) { e.preventDefault(); window.askAI(b.dataset.q); } });
-  $("askBox").onsubmit = e => { e.preventDefault(); fromBox($("askIn").value); };
 
-  $("aiNudgeX").onclick = () => { $("aiNudge").hidden = true; };
+  $("aiNudgeX").onclick = e => { e.stopPropagation(); $("aiNudge").hidden = true; };
   $("aiX").onclick = () => open(false);
   $("aiNew").onclick = reset;
   document.addEventListener("keydown", e => { if (e.key === "Escape") open(false); });
@@ -2327,55 +2331,37 @@ function initChat() {
 }
 </script>
 <style>
-.ai-fab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:1001;background:#0f62fe;color:#fff;padding:14px 9px;border-radius:12px 0 0 12px;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:-4px 4px 16px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px}
-.ai-fab:hover{background:#0043ce;padding-right:12px}
-.ask-box{margin:14px 0 4px;max-width:760px;position:relative;background:#161b26;border-radius:12px;padding:12px 14px;
-  border:1px solid transparent;background-clip:padding-box;box-shadow:0 0 0 1px #3b4a6b, 0 6px 24px rgba(15,98,254,.18)}
-.ask-box::before{content:"";position:absolute;inset:-2px;border-radius:14px;z-index:-1;
-  background:linear-gradient(120deg,#648FFF,#785EF0,#DC267F,#FE6100,#FFB000,#648FFF);background-size:300% 300%;animation:askglow 8s ease infinite}
-@keyframes askglow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-@media (prefers-reduced-motion:reduce){.ask-box::before{animation:none}}
-.ask-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
-.ask-badge{background:linear-gradient(90deg,#648FFF,#785EF0);color:#fff;font-weight:700;border-radius:999px;padding:3px 12px;font-size:13px}
-.ask-lead{color:#c6c6c6;font-size:13.5px}
-.ask-row{display:flex;gap:8px;align-items:center}
-.ask-row input{flex:1;min-width:0;background:#0f1522;border:1px solid #3b4a6b;color:#f4f4f4;border-radius:8px;padding:9px 12px;font-size:15px}
-.ask-row input:focus{outline:2px solid #0f62fe;border-color:#0f62fe}
-.ask-row button{background:#0f62fe;color:#fff;border:0;border-radius:8px;padding:9px 18px;font-weight:700;cursor:pointer;font-size:15px}
-.ask-row button:hover{background:#0043ce}
-.ask-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:13px}
-.ask-chip{background:#262f45;color:#d0e2ff;border:1px solid #3b4a6b;border-radius:999px;padding:4px 11px;cursor:pointer;font-size:12.5px}
-.ask-chip:hover{background:#0f62fe;color:#fff;border-color:#0f62fe}
-.ask-mini{display:flex;max-width:520px;margin:12px 0 2px;border-radius:999px;background:#161b26;box-shadow:0 0 0 1px #3b4a6b,0 4px 16px rgba(120,94,240,.25);overflow:hidden}
-.ask-mini input{flex:1;min-width:0;background:transparent;border:0;color:#f4f4f4;padding:9px 16px;font-size:14px}
-.ask-mini input:focus{outline:none} .ask-mini:focus-within{box-shadow:0 0 0 2px #785EF0,0 4px 16px rgba(120,94,240,.35)}
-.ask-mini button{background:linear-gradient(90deg,#648FFF,#785EF0);color:#fff;border:0;padding:8px 16px;font-weight:700;cursor:pointer;font-size:14px;white-space:nowrap}
-.ask-ctx{background:linear-gradient(90deg,#648FFF,#785EF0);color:#fff;border:0;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;font-size:13px;white-space:nowrap}
-.ask-ctx:hover{filter:brightness(1.12)}
+.ai-fab{position:fixed;right:24px;bottom:24px;z-index:1001;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#648FFF,#785EF0);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 4px rgba(100,143,255,.18);transition:transform .15s ease,box-shadow .15s ease}
+.ai-fab:hover{transform:scale(1.07);box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 0 6px rgba(100,143,255,.25)}
+.ai-fab:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ai-fx{display:none} body.ai-open .ai-fi{display:none} body.ai-open .ai-fx{display:flex}
+.ai-fi,.ai-fx{align-items:center;justify-content:center} .ai-fi{display:flex}
 .mh-r{display:flex;gap:10px;align-items:center}
-@media (max-width:700px){
-  .ai-fab{top:auto;bottom:18px;right:18px;transform:none;border-radius:999px;padding:14px;flex-direction:row}
-  .ai-fab:hover{padding-right:14px}
-  .ai-ft{display:none}
-  body.ai-open .ai-fab{display:none}
-  .ai-nudge{display:none!important}
-  .ai-pop{right:8px!important;left:8px;bottom:8px!important;width:auto!important;height:calc(100vh - 16px)!important}
-  .ask-row button{padding:11px 12px}
-}
-.ai-ft{writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.5px}
-.ai-nudge{position:fixed;right:52px;top:calc(50% - 30px);z-index:1001;background:#f4f4f4;color:#161616;padding:10px 32px 10px 14px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.4);max-width:240px;font-size:14px}
+.ai-nudge{position:fixed;right:24px;bottom:96px;z-index:1001;background:#f4f4f4;color:#161616;padding:12px 34px 12px 14px;border-radius:14px 14px 4px 14px;box-shadow:0 8px 24px rgba(0,0,0,.45);max-width:250px;font-size:14px;line-height:1.4;cursor:pointer;animation:ainu .3s ease}
 .ai-nudge[hidden]{display:none}
-.ai-nudge::after{content:"";position:absolute;right:-8px;top:22px;border:8px solid transparent;border-left-color:#f4f4f4;border-right:0}
-.ai-nudge button{position:absolute;right:6px;top:6px;border:0;background:none;color:#525252;cursor:pointer}
-.ai-foot{font-size:11.5px;color:#a8a8a8;padding:0 14px 10px;line-height:1.4}.ai-foot a{color:#78a9ff}
-.ai-pop{position:fixed;right:52px;bottom:24px;z-index:1000;width:min(460px,calc(100vw - 32px));height:min(680px,calc(100vh - 48px));display:flex;flex-direction:column;background:#161616;color:#f4f4f4;border:1px solid #393939;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.55);overflow:hidden;font-size:14.5px}
+.ai-nudge button{position:absolute;right:8px;top:8px;border:0;background:none;color:#525252;cursor:pointer;padding:2px}
+@keyframes ainu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ai-foot{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:#a8a8a8;padding:0 14px 10px;line-height:1.4}.ai-foot a{color:#78a9ff}
+.ai-foot label{display:flex;gap:6px;align-items:center}
+.ai-foot select{background:#262626;color:#f4f4f4;border:1px solid #393939;border-radius:6px;padding:2px 6px;font-size:11.5px;max-width:240px}
+.ai-pop{position:fixed;right:24px;bottom:96px;z-index:1000;width:min(400px,calc(100vw - 32px));height:min(620px,calc(100vh - 120px));display:flex;flex-direction:column;background:#161616;color:#f4f4f4;border:1px solid #393939;border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,.6);overflow:hidden;animation:ainu .2s ease}
 .ai-pop[hidden]{display:none}
-.ai-head{display:flex;justify-content:space-between;align-items:flex-start;padding:14px 16px 8px}
-.ai-sub{font-size:12px;color:#a8a8a8;margin-top:2px}
-.ai-head button{background:none;border:0;color:#c6c6c6;font-size:16px;cursor:pointer}
-.ai-tools{display:flex;gap:8px;padding:0 16px 10px;border-bottom:1px solid #2a2a2a}
-.ai-tools select{flex:1;background:#262626;color:#f4f4f4;border:1px solid #393939;border-radius:8px;padding:6px}
-.ai-tools button,.ai-hints button{background:#262626;color:#f4f4f4;border:1px solid #393939;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px}
+.ai-head{display:flex;align-items:center;gap:10px;padding:14px 12px 14px 16px;background:linear-gradient(135deg,#3d5fd6,#6a4fd8);color:#fff}
+.ai-av{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex:none}
+.ai-av svg{width:22px;height:22px}
+.ai-ht{flex:1;min-width:0} .ai-ht b{font-size:15.5px}
+.ai-sub{font-size:12px;color:#e0e6ff;margin-top:2px;display:flex;align-items:center;gap:6px}
+.ai-on{width:8px;height:8px;border-radius:50%;background:#42be65;flex:none;box-shadow:0 0 0 2px rgba(66,190,101,.3)}
+.ai-hb{background:rgba(255,255,255,.12);border:0;color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:17px;padding:0;flex:none}
+.ai-hb:hover{background:rgba(255,255,255,.25)} .ai-hb svg{width:18px;height:18px}
+.ai-chips{display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:700px){
+  .ai-fab{right:16px;bottom:16px;width:56px;height:56px}
+  body.ai-open .ai-fab{display:none}
+  .ai-nudge{right:16px;bottom:84px}
+  .ai-pop{right:0!important;left:0;bottom:0!important;width:auto!important;height:100vh!important;height:100dvh!important;border-radius:0;border:0}
+}
+.ai-hints button{background:#262626;color:#f4f4f4;border:1px solid #393939;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px}
 .ai-log{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:14px 14px 6px;display:flex;flex-direction:column;gap:8px}
 .ai-msg{max-width:84%;padding:9px 13px;border-radius:18px;line-height:1.45;overflow-wrap:anywhere;flex-shrink:0}
 .ai-msg.me{align-self:flex-end;background:#0f62fe;color:#fff;border-bottom-right-radius:5px;white-space:pre-wrap}
@@ -2383,14 +2369,15 @@ function initChat() {
 .ai-msg table{border-collapse:collapse;margin:6px 0;font-size:13px;display:block;overflow-x:auto}
 .ai-msg td{border:1px solid #444;padding:3px 7px}
 .ai-msg pre{white-space:pre-wrap;background:#1c1c1c;padding:6px;border-radius:6px}
-.ai-hints{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:2px}
+.ai-hints{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:4px}
 .ai-hl{font-size:12.5px;color:#a8a8a8}
 .ai-hints button{text-align:left;color:#d0e2ff;border-color:#3b4a6b;background:#1a2233}
 .ai-hints button:hover{background:#0f62fe;color:#fff;border-color:#0f62fe}
 .ai-comp{display:flex;gap:8px;align-items:flex-end;padding:10px 12px 12px;border-top:1px solid #2a2a2a}
-.ai-comp textarea{flex:1;resize:none;background:#262626;color:#f4f4f4;border:1px solid #393939;border-radius:18px;padding:9px 14px;font:inherit;line-height:20px;height:40px;max-height:120px;overflow-y:hidden;scrollbar-width:none}
+.ai-comp textarea:focus{outline:none;border-color:#648FFF;box-shadow:0 0 0 2px rgba(100,143,255,.3)}
+.ai-comp textarea{flex:1;resize:none;background:#262626;color:#f4f4f4;border:1px solid #393939;border-radius:20px;padding:9px 14px;font:inherit;line-height:20px;height:40px;max-height:120px;overflow-y:hidden;scrollbar-width:none}
 .ai-comp textarea::-webkit-scrollbar{display:none}
-.ai-comp button{background:#0f62fe;color:#fff;border:0;border-radius:50%;width:38px;height:38px;cursor:pointer}
+.ai-comp button{background:linear-gradient(135deg,#648FFF,#785EF0);color:#fff;border:0;border-radius:50%;width:40px;height:40px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex:none}
 .ai-comp button:disabled{opacity:.5}
 .ai-dots i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#a8a8a8;animation:aid 1s infinite}
 .ai-dots i:nth-child(2){animation-delay:.15s}.ai-dots i:nth-child(3){animation-delay:.3s}

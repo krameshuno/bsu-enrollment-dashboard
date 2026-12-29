@@ -21,7 +21,7 @@ NRP_BASE = "https://ellm.nrp-nautilus.io/v1"
 SYSTEM = (
     "You answer questions about Bowie State University's AFISE course enrollment dashboard "
     "(subjects ACCT, BUIS, ECON, FINA, INSS, DANL; PHIS and PHIT are tracked separately and are not part "
-    "of AFISE totals). Use only the data provided below. A registration is one seat taken in one "
+    "of AFISE totals; the College of Business is the AFISE subjects plus MGMT, MKTG, HURD and PUAD). Use only the data provided below. A registration is one seat taken in one "
     "section, so a student in three courses counts three times; the class search does not publish "
     "distinct student counts. Words people use: a 'class' or 'class section' means a section (one row in "
     "'Every section'), 'how many classes' means the section count in the AFISE totals line, a 'course' is a "
