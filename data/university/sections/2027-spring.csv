@@ -35,7 +35,7 @@ Spring 2027,ART,202,Ceramics (Wheel Throwing),1316,101,Studio,Mon Wed : 2:00 PM-
 Spring 2027,ART,250,Film Photography,1317,101,Studio,Mon Wed : 3:00 PM-4:50 PM,3.0,R Green,13,20,2026-12-29
 Spring 2027,ART,251,Digital Photography Approval Required,1318,1,Studio,Tue Thu : 12:00 PM-1:50 PM,3.0,A Vidrine IV,21,25,2026-12-29
 Spring 2027,ART,251,Digital Photography,1319,2,Studio,Mon Wed : 12:00 PM-1:50 PM,3.0,R Green,14,25,2026-12-29
-Spring 2027,ART,299,Art Survey,1320,555,Lecture,To Be Announced,3.0,R May,28,30,2026-12-29
+Spring 2027,ART,299,Art Survey,1320,555,Lecture,To Be Announced,3.0,R May,29,30,2026-12-29
 Spring 2027,ART,299,Art Survey,1321,556,Lecture,To Be Announced,3.0,S Queen,30,30,2026-12-29
 Spring 2027,ART,302,Art History II ( Renaissance through Romantic),1322,555,Lecture,To Be Announced,3.0,G Lewis,30,30,2026-12-29
 Spring 2027,ART,310,Portrait & Figure Sculpt,1323,101,Studio,Wed : 4:00 PM-7:20 PM,3.0,P Burris,16,20,2026-12-29
@@ -195,7 +195,7 @@ Spring 2027,COMM,240,Introduction to Mass Communications,1278,1,Lecture,Mon : 11
 Spring 2027,COMM,240,Introduction to Mass Communications,1204,555,Lecture,To Be Announced,3.0,T Dunn-Square,23,25,2026-12-29
 Spring 2027,COMM,248,Introduction to Broadcast News,1360,1,Studio,Wed : 11:00 AM-1:30 PM,3.0,O Thomas,25,25,2026-12-29
 Spring 2027,COMM,311,Health Communication,1244,555,Lecture,To Be Announced,3.0,U Onuzulike,19,25,2026-12-29
-Spring 2027,COMM,324,Public Relations,1205,555,Lecture,To Be Announced,3.0,T Dunn-Square,25,25,2026-12-29
+Spring 2027,COMM,324,Public Relations,1205,555,Lecture,To Be Announced,3.0,T Dunn-Square,24,25,2026-12-29
 Spring 2027,COMM,331,Digital Television Media Production,1354,1,Studio,Tue : 11:30 AM-2:00 PM,3.0,C Cole,22,25,2026-12-29
 Spring 2027,COMM,331,Digital Television Media Production Approval Required,2462,555,Studio,To Be Announced,3.0,C Cole,0,1,2026-12-29
 Spring 2027,COMM,334,Digital Publicity Techniques,1338,1,Lecture,Wed : 11:00 AM-1:30 PM,3.0,T Dunn-Square,7,25,2026-12-29
@@ -216,12 +216,12 @@ Spring 2027,COSC,107,Computational Thinking for Problem Solving,1156,2,Lecture,M
 Spring 2027,COSC,107,Computational Thinking for Problem Solving Approval Required,1157,400,Lecture,To Be Announced,3.0,P Addison,0,25,2026-12-29
 Spring 2027,COSC,110,Comp Literacy/Application,1158,1,Lecture/Lab,Mon Wed : 8:40 AM-9:55 AM,3.0,To Be Announced,16,25,2026-12-29
 Spring 2027,COSC,110,Comp Literacy/Application,1159,2,Lecture/Lab,Tue Thu : 8:40 AM-9:55 AM,3.0,To Be Announced,17,25,2026-12-29
-Spring 2027,COSC,110,Comp Literacy/Application,1160,3,Lecture/Lab,Mon Wed : 2:45 PM-4:00 PM,3.0,To Be Announced,21,25,2026-12-29
+Spring 2027,COSC,110,Comp Literacy/Application,1160,3,Lecture/Lab,Mon Wed : 2:45 PM-4:00 PM,3.0,To Be Announced,20,25,2026-12-29
 Spring 2027,COSC,110,Comp Literacy/Application,1161,4,Lecture/Lab,Tue Thu : 3:15 PM-4:30 PM,3.0,To Be Announced,25,25,2026-12-29
 Spring 2027,COSC,110,Comp Literacy/Application,1162,5,Lecture/Lab,Wed : 5:10 PM-7:40 PM,3.0,T Oladipo,24,25,2026-12-29
 Spring 2027,COSC,110,Comp Literacy/Application,1163,6,Lecture/Lab,Mon Wed : 8:40 AM-9:55 AM,3.0,To Be Announced,2,25,2026-12-29
 Spring 2027,COSC,110,Comp Literacy/Application,1164,7,Lecture/Lab,Tue Thu : 8:40 AM-9:55 AM,3.0,To Be Announced,2,25,2026-12-29
-Spring 2027,COSC,110,Comp Literacy/Application,1165,8,Lecture/Lab,Tue Thu : 3:15 PM-4:30 PM,3.0,To Be Announced,9,25,2026-12-29
+Spring 2027,COSC,110,Comp Literacy/Application,1165,8,Lecture/Lab,Tue Thu : 3:15 PM-4:30 PM,3.0,To Be Announced,10,25,2026-12-29
 Spring 2027,COSC,110,Comp Literacy/Application,1166,9,Lecture/Lab,Sat : 11:00 AM-1:30 PM,3.0,T Oladipo,25,25,2026-12-29
 Spring 2027,COSC,110,Comp Literacy/Application,1167,10,Lecture/Lab,Mon Wed : 2:45 PM-4:00 PM,3.0,To Be Announced,13,25,2026-12-29
 Spring 2027,COSC,110,Comp Literacy/Application,1168,11,Lecture/Lab,Mon Wed : 8:40 AM-9:55 AM,3.0,To Be Announced,3,25,2026-12-29
@@ -673,7 +673,7 @@ Spring 2027,ENGL,102,Argument and Research Approval Required,2316,591,Lecture,Mo
 Spring 2027,ENGL,102,Argument and Research Approval Required,2317,592,Lecture,Mon Tue Wed Thu Fri : 9:30 AM-10:20 AM,3.0,J Regis,0,1,2026-12-29
 Spring 2027,ENGL,210,Introduction to English Grammar,1759,1,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,L Zoulagh,15,25,2026-12-29
 Spring 2027,ENGL,211,Literatures of the World,1760,555,Lecture,To Be Announced,3.0,H Sierra,25,25,2026-12-29
-Spring 2027,ENGL,211,Literatures of the World,1761,556,Lecture,To Be Announced,3.0,H Sierra,25,25,2026-12-29
+Spring 2027,ENGL,211,Literatures of the World,1761,556,Lecture,To Be Announced,3.0,H Sierra,24,25,2026-12-29
 Spring 2027,ENGL,256,Introduction to Creative Writing,1763,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,S Johnson,11,25,2026-12-29
 Spring 2027,ENGL,260,Creative Writing II: Non-Fiction Prose,2092,1,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,M Love,1,25,2026-12-29
 Spring 2027,ENGL,302,British Literature II,1766,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,D Kaloustian,5,25,2026-12-29
