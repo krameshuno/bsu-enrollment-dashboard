@@ -578,7 +578,7 @@ Spring 2027,EDAD,925,Externship II,2202,400,Lecture,Wed : 6:00 PM-9:00 PM,3.0,W 
 Spring 2027,EDAD,925,Externship II,2213,401,Lecture,Sat : 9:00 AM-12:00 PM,3.0,J Webster,25,25,2026-12-28
 Spring 2027,EDAD,950,Dissertation II - Dissertation Ii,2182,400,Thesis Research,Mon : 6:00 PM-9:00 PM,3.0,M Self,4,18,2026-12-28
 Spring 2027,EDAD,950,Dissertation II - Dissertation Ii,2183,401,Thesis Research,Mon : 6:00 PM-9:00 PM,3.0,E Newsome,16,18,2026-12-28
-Spring 2027,EDAD,950,Dissertation II - Dissertation Ii,2184,402,Thesis Research,Mon : 6:00 PM-9:00 PM,3.0,A Hilliard,5,18,2026-12-28
+Spring 2027,EDAD,950,Dissertation II - Dissertation Ii,2184,402,Thesis Research,Mon : 6:00 PM-9:00 PM,3.0,A Hilliard,6,18,2026-12-28
 Spring 2027,EDAD,950,Dissertation II - Dissertation Ii,2205,404,Thesis Research,Thu : 4:30 PM-7:30 PM,3.0,R Foose,25,25,2026-12-28
 Spring 2027,EDAD,950,Dissertation II - Dissertation Ii,2206,405,Thesis Research,Thu : 7:30 PM-10:30 PM,3.0,R Foose,12,25,2026-12-28
 Spring 2027,EDAD,950,Dissertation II - Dissertation Ii,2207,555,Thesis Research,Sat : 9:00 AM-12:00 PM,3.0,A Hilliard,0,15,2026-12-28
@@ -757,7 +757,7 @@ Spring 2027,HEED,200,Fund Of Sex Education,2365,1,Lecture,Tue Thu : 9:30 AM-10:4
 Spring 2027,HIST,110,World Civilization To 1500,1988,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,D Graham,5,25,2026-12-28
 Spring 2027,HIST,111,World Civil Since 1500,1989,555,Lecture,To Be Announced,3.0,D Graham,24,25,2026-12-28
 Spring 2027,HIST,114,African American History to 1865,2001,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,G Reid,25,25,2026-12-28
-Spring 2027,HIST,114,African American History to 1865,2002,2,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,G Reid,25,25,2026-12-28
+Spring 2027,HIST,114,African American History to 1865,2002,2,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,G Reid,24,25,2026-12-28
 Spring 2027,HIST,114,African American History to 1865,2003,3,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,S Miller,25,25,2026-12-28
 Spring 2027,HIST,114,African American History to 1865,2004,4,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,F Cole,25,25,2026-12-28
 Spring 2027,HIST,114,African American History to 1865,2005,5,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,F Cole,25,25,2026-12-28
@@ -855,7 +855,7 @@ Spring 2027,MATH,90,Preparation for College Mathematics,1806,175,Lecture/Lab,Tue
 Spring 2027,MATH,90,Preparation for College Mathematics,1807,177,Lecture/Lab,To Be Announced; Mon Wed : 12:30 PM-1:50 PM,3.0,O Udeme,3,40,2026-12-28
 Spring 2027,MATH,90,Preparation for College Mathematics,1808,178,Lecture/Lab,Tue Thu : 5:00 PM-7:50 PM,3.0,M Pagharion,15,36,2026-12-28
 Spring 2027,MATH,90,Preparation for College Mathematics,1803,179,Lecture/Lab,Tue Thu : 3:30 PM-4:50 PM; To Be Announced,3.0,S Jackson,5,40,2026-12-28
-Spring 2027,MATH,90,Preparation for College Mathematics,1809,555,Lecture/Lab,To Be Announced,3.0,V Mosley,35,40,2026-12-28
+Spring 2027,MATH,90,Preparation for College Mathematics,1809,555,Lecture/Lab,To Be Announced,3.0,V Mosley,36,40,2026-12-28
 Spring 2027,MATH,90,Preparation for College Mathematics,2403,556,Lecture/Lab,To Be Announced,3.0,V Mosley,3,40,2026-12-28
 Spring 2027,MATH,125,College Algebra,2411,1,Lecture/Lab,Mon Wed : 8:00 AM-9:20 AM,3.0,C Burge,1,25,2026-12-28
 Spring 2027,MATH,125,College Algebra,1822,2,Lecture/Lab,Mon Wed : 9:30 AM-10:50 AM,3.0,C Burge,4,25,2026-12-28
@@ -922,7 +922,7 @@ Spring 2027,MGMT,101,Introduction to Business,1058,9,Lecture,Tue Thu : 12:30 PM-
 Spring 2027,MGMT,241,Principles of Management,1059,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,J Treadwell,31,30,2026-12-28
 Spring 2027,MGMT,241,Principles of Management,1060,101,Lecture,Mon Wed Fri : 5:00 PM-5:50 PM,3.0,C Thomas,12,30,2026-12-28
 Spring 2027,MGMT,241,Principles of Management,1061,102,Lecture,Mon Wed : 8:00 AM-10:50 AM,3.0,O Oyeleye,14,30,2026-12-28
-Spring 2027,MGMT,241,Principles of Management,1062,555,Lecture,To Be Announced,3.0,M Staff,30,30,2026-12-28
+Spring 2027,MGMT,241,Principles of Management,1062,555,Lecture,To Be Announced,3.0,M Staff,29,30,2026-12-28
 Spring 2027,MGMT,256,Professional Development & Ethics,1063,1,Lecture,Tue Thu : 5:00 PM-7:50 PM,3.0,A Dicks,17,30,2026-12-28
 Spring 2027,MGMT,256,Professional Development & Ethics,1064,2,Lecture,Mon Wed : 12:00 PM-2:50 PM,3.0,D Brown,27,30,2026-12-28
 Spring 2027,MGMT,256,Professional Development & Ethics Approval Required,2423,101,Lecture,To Be Announced,3.0,W Edmonds,1,1,2026-12-28
@@ -1044,12 +1044,12 @@ Spring 2027,MUSC,212,Computer Notations (Lab/Lecture),1422,1,Laboratory,Mon Wed 
 Spring 2027,MUSC,256,Contemporary Music Theory (Theory IV),1423,1,Lecture,Tue Thu : 12:00 PM-1:50 PM,3.0,M Simmons,3,17,2026-12-28
 Spring 2027,MUSC,302,Introduction To Music,1425,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,B Bennett,27,30,2026-12-28
 Spring 2027,MUSC,302,Introduction To Music,1424,101,Lecture,Tue Thu : 1:00 PM-2:15 PM,3.0,B Felder,24,35,2026-12-28
-Spring 2027,MUSC,312,Electronic Composition and Arranging II,1426,101,Lecture/Lab,Mon Wed : 5:00 PM-6:50 PM,3.0,W Smith,4,17,2026-12-28
+Spring 2027,MUSC,312,Electronic Composition and Arranging II,1426,101,Lecture/Lab,Mon Wed : 5:00 PM-6:50 PM,3.0,W Smith,5,17,2026-12-28
 Spring 2027,MUSC,345,Black American Music,1427,555,Lecture,Tue Thu : 3:00 PM-4:50 PM,3.0,B Felder,33,35,2026-12-28
 Spring 2027,MUSC,408,Business of Music,1428,101,Lecture,Tue : 2:00 PM-5:00 PM,3.0,W Smith,13,17,2026-12-28
 Spring 2027,MUSC,409,Black Contemporary Music,2577,101,Studio,Mon Wed : 3:00 PM-4:30 PM,3.0,W Smith,0,17,2026-12-28
 Spring 2027,MUSC,411,Multimedia Recording & Production II (Lab/Lecture),1429,101,Lecture/Lab,Mon Wed : 1:00 PM-2:50 PM,3.0,W Cannon,7,17,2026-12-28
-Spring 2027,MUSC,499,Independent Study,1430,181,Lecture,To Be Announced,3.0,W Smith,2,1,2026-12-28
+Spring 2027,MUSC,499,Independent Study,1430,181,Lecture,To Be Announced,3.0,W Smith,3,1,2026-12-28
 Spring 2027,NURS,202,Professional Nursing Perspectives Approval Required,1282,1,Lecture,Mon : 9:00 AM-11:30 AM,2.0,"J Payne-Borden, S Wilks",0,30,2026-12-28
 Spring 2027,NURS,202,Professional Nursing Perspectives Approval Required,1283,2,Lecture,Mon : 11:00 AM-1:30 PM,2.0,"J Payne-Borden, S Wilks",0,30,2026-12-28
 Spring 2027,NURS,202,Professional Nursing Perspectives Approval Required,1284,3,Lecture,Mon : 2:00 PM-4:30 PM,2.0,"J Payne-Borden, S Wilks",0,30,2026-12-28
