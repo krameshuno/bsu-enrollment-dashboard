@@ -121,7 +121,7 @@ E Osei,84,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 312"
 M Bumpus,74,4,3,1,MGMT,"MGMT 344, MGMT 442, MGMT 472, MGMT 571"
 H Alabsi,70,4,2,2,"BUIS, INSS, PHIS","BUIS 360, INSS 540, PHIS 361"
 A Mangle,70,8,5,3,"BUIS, INSS, PHIS","BUIS 463, INSS 573, INSS 778, PHIS 367"
-J Treadwell,69,4,1,3,"HURD, MGMT","HURD 774, MGMT 101, MGMT 241, MGMT 441"
+J Treadwell,68,4,1,3,"HURD, MGMT","HURD 774, MGMT 101, MGMT 241, MGMT 441"
 G Acikdilli,64,4,1,2,MKTG,"MKTG 231, MKTG 335, MKTG 431, MKTG 538"
 S Srinivasan,62,7,4,3,"BUIS, INSS, PHIS, PHIT","BUIS 305, BUIS 362, BUIS 400, INSS 785, PHIS 305, PHIT 485"
 I Brown,61,4,0,4,MGMT,"MGMT 344, MGMT 480"
@@ -361,7 +361,7 @@ Whole university (2026-12-29): 15093 registrations; AFISE share 7.4%. University
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
-Winter 2027: 112 AFISE registrations (latest)
+Winter 2027: 111 AFISE registrations (latest)
 
 Spring 2027 every section (registrations = enrolled; location is the room; waitlist is students waiting):
 subject,course,title,section,instructor,meetings,location,enrolled,capacity,waitlist,status,units,format
@@ -507,7 +507,7 @@ MGMT,MGMT 352,International Business,001,K Kapur,Tue Thu : 12:30 PM-1:45 PM,TBA,
 MGMT,MGMT 371,Labor Relations & Law,555,C Oyegoke,To Be Announced,TBA,29,30,,Open,3.0,Online
 MGMT,MGMT 440,Business Strategy & Policy,001,R Knight,Tue Thu : 12:30 PM-1:45 PM,TBA,32,32,,Closed,3.0,In person
 MGMT,MGMT 440,Business Strategy & Policy,555,R Knight,To Be Announced,TBA,32,32,,Closed,3.0,Online
-MGMT,MGMT 441,Entrepreneurship & New Enterprises,001,J Treadwell,Tue Thu : 12:30 PM-1:45 PM,TBA,8,30,,Open,3.0,In person
+MGMT,MGMT 441,Entrepreneurship & New Enterprises,001,J Treadwell,Tue Thu : 12:30 PM-1:45 PM,TBA,7,30,,Open,3.0,In person
 MGMT,MGMT 442,Small Business Operations and Management,101,M Bumpus,To Be Announced,TBA,30,30,,Closed,3.0,Online
 MGMT,MGMT 465,Managing the Venture Financing Process,001,R Lowery,Mon Wed Fri : 2:00 PM-2:50 PM,TBA,2,30,,Open,3.0,In person
 MGMT,MGMT 472,Conflict Mangement,001,M Bumpus,To Be Announced,TBA,30,30,,Closed,3.0,Online
