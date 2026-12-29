@@ -121,7 +121,10 @@ export default {
     if (url.pathname === "/chat" && request.method === "POST") {
       let body;
       try { body = await request.json(); } catch { return new Response("Bad request", { status: 400, headers: h }); }
-      count(env, ctx, origin, "ask", body.src);
+      // A warm-up (sent when someone opens or points at the chat) reads the page's data into the model's prompt
+      // cache, so the first real question is answered as fast as later ones. It is not counted as a question.
+      const warm = body.warm === true;
+      if (!warm) count(env, ctx, origin, "ask", body.src);
       if (!MODELS.includes(body.model)) body.model = MODELS[0];   // only the offered models, whatever the caller sends
       // The relay always adds its own scope rule, so a caller can't turn it into a general chatbot. It goes at the
       // end of the system message, after the dashboard data, and answers by default: refusing only what is clearly
@@ -140,6 +143,12 @@ export default {
       const size = JSON.stringify(messages).length;
       if (!body.model || !messages.length || size > 120000)
         return new Response("Bad request", { status: 400, headers: h });
+      if (warm) {
+        ctx.waitUntil(fetch(`${NRP}/chat/completions`, { method: "POST", headers: { ...auth, "Content-Type": "application/json" },
+          body: JSON.stringify({ model: String(body.model), messages, stream: false, temperature: 0, max_tokens: 1,
+            chat_template_kwargs: { enable_thinking: false, thinking: false }, reasoning_effort: "low" }) }).catch(() => {}));
+        return new Response(null, { status: 202, headers: h });
+      }
       const r = await fetch(`${NRP}/chat/completions`, {
         method: "POST",
         headers: { ...auth, "Content-Type": "application/json" },

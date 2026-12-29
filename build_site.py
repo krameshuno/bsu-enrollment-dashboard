@@ -2388,8 +2388,29 @@ function initChat() {
   let src = "tab";
   const hit = from => { src = from; fetch(DATA.chat_url + "/hit", { method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ ev: "open", src: from }) }).catch(() => {}); };
+  // The first answer used to be slow: the page fetched the model list and this semester's data only when the first
+  // question was sent, and the model then had to read all that data from scratch (later questions reuse it). So the
+  // list and the data are fetched once the page is idle, and the model reads the data as soon as someone opens the
+  // chat or points at its button, before the first question is typed.
+  let warmed = "";
+  async function warm() {
+    try {
+      await loadModels();
+      const m = $("aiModel").value, key = m + "|" + T().slug;
+      if (!models || !models.includes(m) || warmed === key || busy) return;
+      warmed = key;
+      const sys = DATA.system + "\n\nDATA\n" + await ctx();
+      fetch(DATA.chat_url + "/chat", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ warm: true, model: m, src, messages: [{ role: "system", content: sys }, { role: "user", content: "Hello" }] }) }).catch(() => {});
+      setTimeout(() => { if (warmed === key) warmed = ""; }, 4 * 60 * 1000);   // warm again after a few quiet minutes
+    } catch (e) {}
+  }
+  const prefetch = () => { loadModels(); ctx(); subjectDetail(""); };
+  (window.requestIdleCallback || (f => setTimeout(f, 1500)))(prefetch, {timeout: 4000});
+  ["mouseenter", "focus", "touchstart"].forEach(ev => $("aiFab").addEventListener(ev, warm, {passive: true}));
+  $("aiModel").addEventListener("change", warm);
   const open = v => { pop.hidden = !v; document.body.classList.toggle("ai-open", !!v); $("aiFab").setAttribute("aria-expanded", v ? "true" : "false");
-    if (v) { $("aiNudge").hidden = true; loadModels(); if (!log.children.length) reset(); q.focus(); } };
+    if (v) { $("aiNudge").hidden = true; loadModels(); warm(); if (!log.children.length) reset(); q.focus(); } };
   $("aiFab").onclick = e => { e.preventDefault(); if (pop.hidden) hit("tab"); open(pop.hidden); };
   // A small greeting above the launcher, once per visitor, a few seconds after the page opens
   try { if (!localStorage.getItem("aiNudged")) setTimeout(() => { if (pop.hidden) { $("aiNudge").hidden = false; localStorage.setItem("aiNudged", "1"); } }, 4000); } catch (e) {}
