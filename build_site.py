@@ -362,7 +362,16 @@ PAGE = r"""<!doctype html>
   .drow .sl { color: var(--muted); font-size: 0.85rem; margin-right: 2px; }
   .dbtn { background: #262626; color: #f4f4f4; border: 1px solid #525252; border-radius: 999px; padding: 5px 14px; cursor: pointer; font-weight: 600; }
   .dbtn.on { background: #FFB000; color: #161616; border-color: #FFB000; }
-  .deptbox { margin-top: 12px; } .deptbox .insight { margin-top: 10px; }
+  .deptbox, .colbox { margin-top: 8px; }
+  /* short tiles across the top of the AFISE and College pop-ups, so every tab shows its own information right under them */
+  .kpis.mini { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; }
+  .kpis.mini .kpi { padding: 6px 10px; } .kpis.mini .kpi .l { font-size: 12px; }
+  .kpis.mini .kpi .v { font-size: 20px; display: inline-block; margin-right: 6px; }
+  .kpis.mini .kpi .v + .d { display: inline; font-size: 12px; }
+  .kpis.mini .kpi .vs { font-size: 12px; margin-top: 2px; } .kpis.mini .kpi .vs + .d { display: none; }
+  @media (max-width: 760px) { .kpis.mini { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .cols .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .cols .kpi .v { font-size: 24px; }
+  .insight.sum { margin-top: 14px; }
   .dept-bg { position: fixed; inset: 0; background: rgba(0,0,0,.65); z-index: 40; display: flex; align-items: center; justify-content: center; padding: 14px; }
   .modal.dept-modal { width: min(1280px, 100%); max-height: none; height: calc(100vh - 28px); }
   .dept-modal .mx { white-space: nowrap; }
@@ -437,7 +446,6 @@ PAGE = r"""<!doctype html>
   .mtabs .tab { padding: 8px 14px; } .mtabs .tab:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
   .mpane { display: none; padding-top: 6px; } .mpane.on { display: block; }
   .subtabs { margin: 14px 0 2px; border-bottom: 1px solid var(--line); }
-  .colbox { margin-top: 12px; } .colbox .insight { margin-top: 10px; }
   .progs { display: flex; flex-wrap: wrap; gap: 6px; } .progs span { border: 1px solid var(--line); border-radius: 12px; padding: 1px 9px; font-size: 13px; color: #c6c6c6; }
   .pane { display:none; } .pane.on { display:block; }
   .cols { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; } .cols > div { min-width: 0; } @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
@@ -529,8 +537,8 @@ PAGE = r"""<!doctype html>
   </div>
   <div class="kpis" id="ukpis"></div>
   <div class="tabs" id="tabs"></div>
-  <div class="deptbox" id="deptbox"><div class="kpis" id="kpis"></div><div class="insight" id="insight"></div></div>
-  <div class="colbox" id="colbox"><div class="kpis" id="ckpis"></div><div class="insight" id="cinsight"></div></div>
+  <div class="deptbox" id="deptbox"><div class="kpis mini" id="kpis"></div></div><div class="insight" id="insight"></div>
+  <div class="colbox" id="colbox"><div class="kpis mini" id="ckpis"></div></div><div class="insight" id="cinsight"></div>
   <div id="panes"></div>
   <footer id="footer"></footer>
 </div>
@@ -1021,10 +1029,12 @@ function renderCollegeHeader(t) {
     const full = secs.filter(s => s.cap && s.e >= s.cap).length;
     if (full) parts.push(`${full} section${full === 1 ? " is" : "s are"} full.`);
   }
-  document.getElementById("cinsight").textContent = parts.join(" ");
+  CINSIGHT.textContent = parts.join(" ");
 }
 
 // ---------- header ----------
+const DEPTBOX = document.getElementById("deptbox"), COLBOX = document.getElementById("colbox"),
+  INSIGHT = document.getElementById("insight"), CINSIGHT = document.getElementById("cinsight");
 function renderHeader() {
   const t = T(), secs = afiseSections(t), tot = totals(secs);
   const prevSecs = Object.entries(t.prev_sections || {}).map(([n, v]) => ({n, e: v[0], cap: v[1], st: v[2], c: v[3], s: (v[3] || "").split(" ")[0]}))
@@ -1079,7 +1089,7 @@ function renderHeader() {
     const full = secs.filter(s => s.cap && s.e >= s.cap).length;
     if (full) parts.push(`${full} section${full === 1 ? " is" : "s are"} full.`);
   }
-  document.getElementById("insight").textContent = parts.join(" ");
+  INSIGHT.textContent = parts.join(" ");
   const info = t.info || {};
   document.getElementById("meta").innerHTML = [
     info.first_class_day ? `Classes run ${fmtDay(info.first_class_day)} to ${fmtDay(info.last_class_day)}.` : "",
@@ -1093,7 +1103,9 @@ function renderHeader() {
 const RENDER = {
   "Overview"(p) {
     const t = T(), secs = afiseSections(t), subj = bySubject(secs, Object.keys(DATA.subjects));
-    subTabs(p, "afise-overview", [["Share of the university", p => {
+    let trend = null;
+    subTabs(p, "afise-overview", [["In short", p => { INSIGHT.classList.add("sum"); p.appendChild(INSIGHT); }],
+    ["Share of the university", p => {
     add(p, "h2", "AFISE within the whole university");
     if (!t.uni) { add(p, "p", "University-wide registrations are collected every hour; they will appear here after the first collection for this semester.", "cap");
 }
@@ -1104,27 +1116,32 @@ const RENDER = {
       const ae = all6 ? u.afise : pick(u.e_by, u.afise), ach = all6 ? u.afise_ch : pick(u.ch_by, u.afise_ch);
       const sh = u.dates.map((_, i) => u.university[i] ? ae[i] / u.university[i] * 100 : null);
       const chs = u.uni_ch ? u.dates.map((_, i) => u.uni_ch[i] && ach[i] != null ? ach[i] / u.uni_ch[i] * 100 : null) : null;
-      const kp = add(p, "div", "", "kpis");
+      const [ca, cb] = cols2(p);
+      add(ca, "h3", "Registrations");
+      const kp = add(ca, "div", "", "kpis");
       kp.innerHTML = [["University registrations", fmt(u.university[k]), `${u.subjects} subjects, ${fmt(u.sections)} sections, ${u.dates[k]}`],
         [`${lab} registrations`, fmt(ae[k]), sel.join(", ") || "no AFISE subject selected"],
         [`${lab} share`, sh[k].toFixed(1) + "%", "of all registrations at Bowie State"]]
         .map(([l, v, d], i) => `<div class="kpi${i ? " hl" : ""}"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join("");
-      hbar(box(p), [lab, "Rest of the university"], [ae[k], u.university[k] - ae[k]], {colors: [C.gold, "#6f6f6f"], xLabel: "Registrations", rowHeight: 34});
+      hbar(box(ca), [lab, "Rest of the university"], [ae[k], u.university[k] - ae[k]], {colors: [C.gold, "#6f6f6f"], xLabel: "Registrations", rowHeight: 34});
       if (u.uni_ch && u.uni_ch[k] != null) {
-        const kc = add(p, "div", "", "kpis");
+        add(cb, "h3", "Credit hours");
+        const kc = add(cb, "div", "", "kpis");
         kc.innerHTML = [["University credit hours", fmt(u.uni_ch[k]), "seats taken x course units, all subjects"],
           [`${lab} credit hours`, fmt(ach[k]), sel.join(", ") || "no AFISE subject selected"],
           [`${lab} share of credit hours`, chs[k].toFixed(1) + "%", "of all credit hours at Bowie State"]]
           .map(([l, v, d], i) => `<div class="kpi${i ? " hl" : ""}"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join("");
-        hbar(box(p), [lab, "Rest of the university"], [ach[k], u.uni_ch[k] - ach[k]], {colors: [C.gold, "#6f6f6f"], xLabel: "Student credit hours", rowHeight: 34});
+        hbar(box(cb), [lab, "Rest of the university"], [ach[k], u.uni_ch[k] - ach[k]], {colors: [C.gold, "#6f6f6f"], xLabel: "Student credit hours", rowHeight: 34});
       }
-      if (u.dates.length >= 2) line(box(p), u.dates, [{label: "Share of registrations", color: C.gold, values: sh},
+      if (u.dates.length >= 2) trend = q => line(box(q), u.dates, [{label: "Share of registrations", color: C.gold, values: sh},
         ...(chs && chs.some(v => v != null) ? [{label: "Share of credit hours", color: C.magenta, values: chs}] : [])],
         {yLabel: `${lab} share of the university`, fmt: ".1f", suffix: "%", height: 260});
       if (!all6) add(p, "p", `Only the selected subjects (${sel.join(", ")}) count as AFISE above; the other AFISE subjects count toward the rest of the university. Choose subjects with the AFISE subject buttons above the tabs.`, "cap");
       add(p, "p", "University registrations count every seat taken in every section in the class search, the same measure as the AFISE numbers. They are collected separately and never added to AFISE totals; PHIS and PHIT count toward the university, not AFISE.", "cap");
     }
     }],
+    ["Share over time", p => { add(p, "h2", "AFISE share of the university over time");
+      if (trend) trend(p); else add(p, "p", "The share over time appears once the university has been collected on two days this semester.", "cap"); }],
     // Every selected AFISE subject in one table; click one for its classes
     ["Subjects at a glance", p => glanceTable(p, t, subj, "Every AFISE subject at a glance")],
     ["By subject", p => {
@@ -1869,29 +1886,36 @@ Object.assign(RENDER, {
     const t = T(), sel = cobSel(), lab = cobLabel(sel), secs = cobSections(t), subj = bySubject(secs, sel);
     const note = cobNote(t); if (note) add(p, "div", note, "note");
     const u = cobUni(t, sel), k = u ? u.dates.length - 1 : -1;
-    subTabs(p, "college-overview", [["Share of the university", p => {
+    let trend = null;
+    subTabs(p, "college-overview", [["In short", p => { CINSIGHT.classList.add("sum"); p.appendChild(CINSIGHT); }],
+    ["Share of the university", p => {
     add(p, "h2", "The College of Business within the whole university");
     if (k < 0) add(p, "p", "University-wide registrations appear here after the first all-subjects collection for this semester.", "cap");
     else {
       const sh = u.dates.map((_, i) => u.tot_e[i] ? u.e[i] / u.tot_e[i] * 100 : null);
       const chs = u.tot_ch ? u.dates.map((_, i) => u.tot_ch[i] ? u.ch[i] / u.tot_ch[i] * 100 : null) : null;
-      add(p, "div", "", "kpis").innerHTML = kpiHtml([["University registrations", fmt(u.tot_e[k]), `every subject, ${u.dates[k]}`],
+      const [ca, cb] = cols2(p);
+      add(ca, "h3", "Registrations");
+      add(ca, "div", "", "kpis").innerHTML = kpiHtml([["University registrations", fmt(u.tot_e[k]), `every subject, ${u.dates[k]}`],
         [`${lab} registrations`, fmt(u.e[k]), sel.join(", ")], [`${lab} share`, sh[k] == null ? "n/a" : sh[k].toFixed(1) + "%", "of all registrations at Bowie State"]], true);
-      hbar(box(p), [lab, "Rest of the university"], [u.e[k], u.tot_e[k] - u.e[k]], {colors: [C.gold, "#6f6f6f"], xLabel: "Registrations", rowHeight: 34});
+      hbar(box(ca), [lab, "Rest of the university"], [u.e[k], u.tot_e[k] - u.e[k]], {colors: [C.gold, "#6f6f6f"], xLabel: "Registrations", rowHeight: 34});
       if (chs && chs[k] != null) {
-        add(p, "div", "", "kpis").innerHTML = kpiHtml([["University credit hours", fmt(u.tot_ch[k]), "seats taken x course units, all subjects"],
+        add(cb, "h3", "Credit hours");
+        add(cb, "div", "", "kpis").innerHTML = kpiHtml([["University credit hours", fmt(u.tot_ch[k]), "seats taken x course units, all subjects"],
           [`${lab} credit hours`, fmt(u.ch[k]), sel.join(", ")], [`${lab} share of credit hours`, chs[k].toFixed(1) + "%", "of all credit hours at Bowie State"]], true);
-        hbar(box(p), [lab, "Rest of the university"], [u.ch[k], u.tot_ch[k] - u.ch[k]], {colors: [C.gold, "#6f6f6f"], xLabel: "Student credit hours", rowHeight: 34});
+        hbar(box(cb), [lab, "Rest of the university"], [u.ch[k], u.tot_ch[k] - u.ch[k]], {colors: [C.gold, "#6f6f6f"], xLabel: "Student credit hours", rowHeight: 34});
       }
-      if (u.dates.length >= 2) {
-        line(box(p), u.dates, [{label: "Share of registrations", color: C.gold, values: sh}, ...(chs && chs.some(v => v != null) ? [{label: "Share of credit hours", color: C.magenta, values: chs}] : [])],
+      if (u.dates.length >= 2) trend = q => {
+        line(box(q), u.dates, [{label: "Share of registrations", color: C.gold, values: sh}, ...(chs && chs.some(v => v != null) ? [{label: "Share of credit hours", color: C.magenta, values: chs}] : [])],
           {yLabel: `${lab} share of the university`, fmt: ".1f", suffix: "%", height: 260});
         const cp = cobCapped(u, sel);
-        if (cp.length) add(p, "p", `Collections before Dec 25, 2026 (${cp.join(", ")}) read only the first 50 results of each subject, so a jump on Dec 25 can be a fuller count rather than new registrations.`, "cap");
-      }
-      add(p, "p", "The share compares the college's programs with every subject at Bowie State on the same all-subjects collection, so both numbers come from one count. The headline above uses the newest section counts.", "cap");
+        if (cp.length) add(q, "p", `Collections before Dec 25, 2026 (${cp.join(", ")}) read only the first 50 results of each subject, so a jump on Dec 25 can be a fuller count rather than new registrations.`, "cap");
+      };
+      add(p, "p", "The share compares the college's programs with every subject at Bowie State on the same all-subjects collection, so both numbers come from one count. The tiles at the top use the newest section counts.", "cap");
     }
     }],
+    ["Share over time", p => { add(p, "h2", "College of Business share of the university over time");
+      if (trend) trend(p); else add(p, "p", "The share over time appears once the university has been collected on two days this semester.", "cap"); }],
     ["Programs at a glance", p => glanceTable(p, t, subj, "Every College of Business program at a glance",
       {uT: k >= 0 ? u.tot_e[k] : null, uC: k >= 0 && u.tot_ch ? u.tot_ch[k] : null, secsOf: cobSecs, noun: "program"})],
     ["AFISE and the other programs", p => {
@@ -2134,7 +2158,7 @@ const ASKQ = {   // the "Ask AI about this" question for each page
 };
 const groupLabel = name => deptOf(name) || colOf(name) || (groupOf(name) === "Combine programs" ? "Combine programs" : groupOf(name));
 function renderTabs() {
-  const tabs = document.getElementById("tabs"), panes = document.getElementById("panes"), deptbox = document.getElementById("deptbox"), colbox = document.getElementById("colbox");
+  const tabs = document.getElementById("tabs"), panes = document.getElementById("panes"), deptbox = DEPTBOX, colbox = COLBOX;
   tabs.innerHTML = ""; panes.innerHTML = "";
   document.querySelector(".dept-bg")?.remove();
   const gRow = h("div", {class: "grow"}), sRow = h("div", {class: "srow"});
@@ -2144,8 +2168,9 @@ function renderTabs() {
   pModal.innerHTML = `<div class="mtop"><div class="mh"><h2 id="dTitle"></h2><div class="dtools"><span id="dAsk"></span><label>Semester <select id="dTerm"></select></label><button type="button" class="themeicon" title="Switch between dark and light" aria-label="Switch between dark and light background"></button><button class="mx" id="dClose" aria-label="Close">✕ Close</button></div></div></div><div class="mbody" id="dBody"></div>`;
   pBg.appendChild(pModal); document.body.appendChild(pBg); pBg.style.display = "none";
   const pTop = pModal.querySelector(".mtop"), pBody = pModal.querySelector("#dBody"), pPanes = h("div");
-  pTop.append(subjRow, COBROW, sRow);
-  pBody.append(deptbox, colbox, pPanes);
+  pTop.append(subjRow, COBROW, deptbox, colbox, sRow);
+  pBody.append(pPanes);
+  [INSIGHT, CINSIGHT].forEach(x => x.remove());
   const pTerm = pModal.querySelector("#dTerm");
   pTerm.innerHTML = DATA.terms.map(t => `<option value="${esc(t.name)}">${esc(t.name + (t.name === DATA.newest ? " (newest)" : ""))}</option>`).join("");
   pTerm.value = state.term;
@@ -2219,7 +2244,7 @@ document.addEventListener("click", e => {
   if (e.target.closest(".themeicon")) setTheme(isLight() ? "dark" : "light");
 });
 function init() {
-  if (!DATA.terms.length) { document.getElementById("insight").textContent = "No enrollment collected yet."; return; }
+  if (!DATA.terms.length) { INSIGHT.textContent = "No enrollment collected yet."; return; }
   const sel = document.getElementById("term");
   DATA.terms.forEach(t => sel.appendChild(h("option", {value: t.name}, esc(t.name + (t.name === DATA.newest ? " (newest)" : "")))));
   sel.value = state.term; sel.onchange = () => { state.term = sel.value; renderAll(); };
