@@ -37,7 +37,21 @@ EXTRA_SUBJECTS = {
     "PHIS": "Public Health Informatics",
     "PHIT": "Public Health Informatics and Technology",
 }
-ALL_SUBJECTS = {**SUBJECTS, **EXTRA_SUBJECTS}
+# Collected too for the College of Business pages; never counted in AFISE or PHIS/PHIT totals.
+COLLEGE_EXTRA_SUBJECTS = {
+    "MGMT": "Management",
+    "MKTG": "Marketing",
+    "HURD": "Human Resource Development",
+    "PUAD": "Public Administration",
+}
+ALL_SUBJECTS = {**SUBJECTS, **EXTRA_SUBJECTS, **COLLEGE_EXTRA_SUBJECTS}
+
+# Colleges on the dashboard's Colleges tab: each lists its programs (subjects). The College of
+# Business is every AFISE subject plus Management, Marketing, Human Resource Development and
+# Public Administration.
+COLLEGES = {
+    "College of Business": {**SUBJECTS, **COLLEGE_EXTRA_SUBJECTS},
+}
 
 # The faculty member whose own classes get a dedicated view (matched on surname).
 FACULTY_NAME = "Sriram Srinivasan"

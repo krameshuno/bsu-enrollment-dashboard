@@ -14,7 +14,10 @@ with stlite and reads code and data from this repository on every visit; static 
 
 Every morning a GitHub Actions run reads Bowie State's public class search
 (pcs.bowiestate.edu) for Accounting (ACCT), Business Information Systems (BUIS),
-Economics (ECON), Finance (FINA), and Information Systems (INSS). It records each section's
+Economics (ECON), Finance (FINA), Information Systems (INSS) and Data Analytics (DANL), plus PHIS and
+PHIT (reported on their own) and, for the College of Business pages, Management (MGMT), Marketing (MKTG),
+Human Resource Development (HURD) and Public Administration (PUAD). None of those extra subjects count in
+AFISE totals. It records each section's
 status, meeting time, instructor, and Enrolled/Limit, saves the day's snapshot, and emails
 every change since the previous day.
 
@@ -47,6 +50,19 @@ largest courses), Trends (enrollment over time and a course-by-day heat map), Ch
 All sections (sortable table with day and week changes, CSV download), and Compare
 semesters (subject-by-semester heat map). Charts use D3 on a dark theme with the IBM
 colorblind-safe palette.
+
+## Colleges
+
+The Colleges tab (after Departments) has a College of Business tile. It opens the same pages as AFISE
+(overview with the college's share of university registrations and credit hours, growth, courses,
+schedule, rooms, changes, all sections, semester comparison and a faculty search) over every College of
+Business program: ACCT, BUIS, DANL, ECON, FINA, INSS, MGMT, MKTG, HURD and PUAD. Buttons at the top
+include or leave out a program. A program the hourly collection has not read yet for a semester comes
+from the all-subjects collection, with open or closed worked out from seats taken and no room yet.
+Colleges and their programs are set in `config.py` (`COLLEGES`).
+
+Every instructor pop-up (University faculty search, Combine programs, AFISE Faculty and College of
+Business faculty) shows its charts in tabs, so each part fits the window without scrolling.
 
 ## Schedule
 
