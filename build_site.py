@@ -2488,7 +2488,7 @@ function initChat() {
       await loadModels();
       if (!models || !models.includes($("aiModel").value)) throw new Error("the model list could not be loaded");
       const sys = DATA.system + "\n\nDATA\n" + await ctx() + await subjectDetail(text);
-      if (warming) await Promise.race([warming, new Promise(res => setTimeout(res, 20000))]);
+      if (warming) await Promise.race([warming, new Promise(res => setTimeout(res, 6000))]);
       const r = await fetch(DATA.chat_url + "/chat", { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ model: $("aiModel").value, src, messages: [{ role: "system", content: sys }, ...chat.slice(-8)] }) });
       if (!r.ok) throw new Error("the model service answered " + r.status);
@@ -2520,7 +2520,7 @@ function initChat() {
   // chat or points at its button, before the first question is typed.
   // The warm-up now runs as soon as the page has loaded (not only when someone points at the chat button), and the
   // relay answers it only once the model has read the data. A first question sent while it is still reading waits
-  // for it (at most 20 seconds) instead of making the model read the same data twice at once.
+  // for it (at most 6 seconds) instead of making the model read the same data twice at once.
   let warmed = "", warming = null;
   async function warm() {
     try {
