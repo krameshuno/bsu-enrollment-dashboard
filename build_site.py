@@ -2394,15 +2394,26 @@ function initChat() {
   <div class="ai-head">
     <div class="ai-av" aria-hidden="true">${ICON_CHAT}</div>
     <div class="ai-ht"><b>Ask AI about enrollment</b><div class="ai-sub"><span class="ai-on"></span>Bowie State class enrollment only · answers from this page's data</div></div>
+    <button id="aiBig" class="ai-hb" type="button" title="Bigger chat window" aria-label="Bigger chat window" aria-pressed="false">⤢</button>
     <button id="aiNew" class="ai-hb" title="Start a new chat" aria-label="Start a new chat">↻</button>
     <button id="aiX" class="ai-hb" title="Close (Esc)" aria-label="Close">${ICON_X}</button>
   </div>
   <div class="ai-log" id="aiLog"></div>
+  <button type="button" class="ai-down" id="aiDown" hidden>↓ Newest</button>
   <form class="ai-comp" id="aiForm"><textarea id="aiQ" rows="1" placeholder="Ask about enrollment…" aria-label="Your question"></textarea><button id="aiSend" title="Send" aria-label="Send">${ICON_SEND}</button></form>
   <div class="ai-foot"><label>Model <select id="aiModel"><option>checking which models work…</option></select></label><span class="ai-note">Gemma and GPT-OSS can take longer to answer, but they reason more carefully, which helps with comparisons and harder questions.</span><span>Free AI from the <a href="https://nationalresearchplatform.org/" target="_blank" rel="noopener">National Research Platform</a>. Answers can be wrong; check key numbers on the page.</span></div>
 </div>`);
   if (!DATA.chat_url) return;
   const $ = id => document.getElementById(id), pop = $("aiPop"), log = $("aiLog"), q = $("aiQ");
+  // Reading: a bigger window on request (remembered), and the log follows a new answer only while the reader is at the bottom
+  const near = () => log.scrollHeight - log.scrollTop - log.clientHeight < 90, down = $("aiDown");
+  const showDown = () => { down.style.bottom = (pop.clientHeight - log.offsetTop - log.clientHeight + 10) + "px"; down.hidden = false; };
+  log.addEventListener("scroll", () => { if (near()) down.hidden = true; }, {passive: true});
+  down.onclick = () => { log.scrollTo({top: log.scrollHeight, behavior: "smooth"}); down.hidden = true; };
+  const setBig = () => { const b = pop.classList.contains("big"); $("aiBig").setAttribute("aria-pressed", b); $("aiBig").title = b ? "Smaller chat window" : "Bigger chat window"; };
+  try { if (localStorage.getItem("aiBig") === "1") pop.classList.add("big"); } catch (e) {}
+  setBig();
+  $("aiBig").onclick = () => { pop.classList.toggle("big"); try { localStorage.setItem("aiBig", pop.classList.contains("big") ? "1" : "0"); } catch (e) {} setBig(); };
   const HINTS = ["Which classes are almost full?", "How is the College of Business doing?", "How many students take Nursing?",
     "What share of the university is AFISE?", "Who teaches COSC 112?"];
   let chat = [], busy = false, models = null;
@@ -2422,7 +2433,7 @@ function initChat() {
     const d = document.createElement("div");
     d.className = "ai-msg " + (role === "user" ? "me" : "bot");
     d.innerHTML = role === "user" ? esc(text) : md(text);
-    log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+    log.appendChild(d); log.scrollTop = log.scrollHeight; down.hidden = true; return d;
   }
   function hints() {
     // Suggestions sit in the conversation under the greeting and scroll with it, so the greeting is never squeezed
@@ -2500,15 +2511,15 @@ function initChat() {
         for (const l of lines) {
           if (!l.startsWith("data:")) continue;
           const p = l.slice(5).trim(); if (p === "[DONE]") continue;
-          try { const dl = JSON.parse(p).choices?.[0]?.delta?.content; if (dl) { if (!tFirst) tFirst = performance.now(); answer += dl; out.innerHTML = md(answer); log.scrollTop = log.scrollHeight; } } catch (e) {}
+          try { const dl = JSON.parse(p).choices?.[0]?.delta?.content; if (dl) { if (!tFirst) tFirst = performance.now(); answer += dl; const s = near(); out.innerHTML = md(answer); if (s) log.scrollTop = log.scrollHeight; else showDown(); } } catch (e) {}
         }
       }
       if (!answer) answer = "_The model returned no answer. Try another model._";
     } catch (e) { answer = "Sorry, I couldn't reach the model (" + e.message + "). Try again or pick another model."; }
-    out.innerHTML = md(answer); chat.push({ role: "assistant", content: answer });
+    const stick = near(); out.innerHTML = md(answer); chat.push({ role: "assistant", content: answer });
     // How long the answer took, shown when pointing at it (helps check that first answers are quick)
     if (tFirst) out.title = `Started after ${((tFirst - t0) / 1000).toFixed(1)} s, finished after ${((performance.now() - t0) / 1000).toFixed(1)} s`;
-    busy = false; $("aiSend").disabled = false; log.scrollTop = log.scrollHeight; q.focus();
+    busy = false; $("aiSend").disabled = false; if (stick) log.scrollTop = log.scrollHeight; else showDown(); q.focus();
   }
   // Where a chat started (question box, edge tab, a suggestion), counted by the relay with no personal data
   let src = "tab";
@@ -2580,7 +2591,7 @@ body.ai-open .ai-fab{opacity:1}
 .ai-foot label{display:flex;gap:6px;align-items:center}
 .ai-foot .ai-note{font-style:italic}
 .ai-foot select{background:#262626;color:#f4f4f4;border:1px solid #393939;border-radius:6px;padding:2px 6px;font-size:11.5px;max-width:240px}
-.ai-pop{position:fixed;right:20px;bottom:76px;z-index:1000;width:min(400px,calc(100vw - 32px));height:min(620px,calc(100vh - 120px));display:flex;flex-direction:column;background:#161616;color:#f4f4f4;border:1px solid #393939;border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,.6);overflow:hidden;animation:ainu .2s ease}
+.ai-pop{position:fixed;right:20px;bottom:76px;z-index:1000;width:min(540px,calc(100vw - 32px));height:min(780px,calc(100vh - 110px));font-size:15.5px;display:flex;flex-direction:column;background:#161616;color:#f4f4f4;border:1px solid #393939;border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,.6);overflow:hidden;animation:ainu .2s ease}
 .ai-pop[hidden]{display:none}
 .ai-head{display:flex;align-items:center;gap:10px;padding:14px 12px 14px 16px;background:linear-gradient(135deg,#3d5fd6,#6a4fd8);color:#fff}
 .ai-av{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex:none}
@@ -2597,12 +2608,18 @@ body.ai-open .ai-fab{opacity:1}
   .ai-nudge{right:14px;bottom:66px}
   .ai-pop{right:0!important;left:0;bottom:0!important;width:auto!important;height:100vh!important;height:100dvh!important;border-radius:0;border:0}
 }
-.ai-hints button{background:#262626;color:#f4f4f4;border:1px solid #393939;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px}
+.ai-hints button{background:#262626;color:#f4f4f4;border:1px solid #393939;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:14px}
 .ai-log{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:14px 14px 6px;display:flex;flex-direction:column;gap:8px}
-.ai-msg{max-width:84%;padding:9px 13px;border-radius:18px;line-height:1.45;overflow-wrap:anywhere;flex-shrink:0}
+.ai-msg{max-width:90%;padding:10px 14px;border-radius:18px;line-height:1.6;font-size:15.5px;overflow-wrap:anywhere;flex-shrink:0}
+.ai-pop.big{width:min(880px,calc(100vw - 48px));height:calc(100vh - 110px)}
+.ai-log{scrollbar-width:thin;scrollbar-color:#6f6f6f transparent}
+.ai-log::-webkit-scrollbar{width:8px}.ai-log::-webkit-scrollbar-thumb{background:#6f6f6f;border-radius:4px}
+.ai-down{position:absolute;left:50%;transform:translateX(-50%);z-index:2;background:#0f62fe;color:#fff;border:0;border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.ai-down[hidden]{display:none}
+@media (max-width:700px){.ai-pop.big{width:auto!important}#aiBig{display:none}}
 .ai-msg.me{align-self:flex-end;background:#0f62fe;color:#fff;border-bottom-right-radius:5px;white-space:pre-wrap}
 .ai-msg.bot{align-self:flex-start;background:#2a2a2a;border-bottom-left-radius:5px}
-.ai-msg table{border-collapse:collapse;margin:6px 0;font-size:13px;display:block;overflow-x:auto}
+.ai-msg table{border-collapse:collapse;margin:6px 0;font-size:14px;display:block;overflow-x:auto}
 .ai-msg td{border:1px solid #444;padding:3px 7px}
 .ai-msg pre{white-space:pre-wrap;background:#1c1c1c;padding:6px;border-radius:6px}
 .ai-hints{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:4px}
