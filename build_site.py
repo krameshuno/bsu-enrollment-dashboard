@@ -1103,8 +1103,8 @@ function renderHeader() {
 
 // A tile per subject, sized by its registrations or credit hours, darker blue when its seats are fuller; a click
 // opens the subject's classes. rows: [{s, e, ch, f (percent filled), sec, rs, cs (percent shares)}]
-function subjectMap(p, rows, shareOf, noun) {
-  add(p, "p", `Every ${noun} is a tile, sized by its share of ${shareOf} (the percent on each tile). Darker blue means a ${noun}'s seats are fuller. Hover a tile for its numbers; <b>click it to open its classes.</b>`, "cap");
+function subjectMap(p, rows, shareOf, noun, more = "") {
+  add(p, "p", `Every ${noun} is a tile, sized by its share of ${shareOf} (the percent on each tile). Darker blue means a ${noun}'s seats are fuller. Hover a tile for its numbers; <b>click it to open its classes.</b>${more}`, "cap");
   const tg = add(p, "div", "", "cap"); let tmKey = state.tmKey || "e";
   const tmBox = box(p);
   const drawTM = () => {
@@ -1113,7 +1113,7 @@ function subjectMap(p, rows, shareOf, noun) {
     tg.querySelectorAll("input").forEach(i => i.onchange = () => { tmKey = state.tmKey = i.value; drawTM(); });
     chart(tmBox, "treemap", {unit: tmKey === "e" ? "registrations" : "credit hours", fmt: ",.0f", shareOf,
       items: rows.map(r => ({label: r.s, key: r.s, value: r[tmKey], share: tmKey === "e" ? r.rs : r.cs, color: d3color(r.f),
-        note: `${r.sec} sections · ${r.f == null ? "–" : Math.round(r.f) + "%"} of seats filled`}))}, 430);
+        note: `${r.sec} sections · ${r.f == null ? "–" : Math.round(r.f) + "%"} of seats filled`}))}, 400);
   };
   drawTM();
   // every map holds subject codes, so one handler serves them all: the subject's classes from the all-subjects collection
@@ -1172,7 +1172,7 @@ const RENDER = {
     ["Share over time", p => { add(p, "h2", "AFISE share of the university over time");
       if (trend) trend(p); else add(p, "p", "The share over time appears once the university has been collected on two days this semester.", "cap"); }],
     // Every selected AFISE subject in one table; click one for its classes
-    ["Subject map", p => { add(p, "h2", "How AFISE's classes divide up, by subject"); subjectMap(p, mapRows(subj), "AFISE", "subject"); }],
+    ["Subject map", p => { subjectMap(p, mapRows(subj), "AFISE", "subject"); }],
     ["Subjects at a glance", p => glanceTable(p, t, subj, "Every AFISE subject at a glance")],
     ["By subject", p => {
     const [a, b] = cols2(p);
@@ -1332,9 +1332,7 @@ const RENDER = {
     const rows = u.rows.map(r => ({s: r[0], sec: r[1], e: r[2], cap: r[3], ch: Math.round(r[4]), f: r[5], rs: r[6], cs: r[7], af: !!r[8], ph: r[0] in (DATA.extra || {})}));
     subTabs(p, "uni-enrollment", [["Subject map", p => {
     // The whole university in one picture: a tile per subject, sized by its registrations or credit hours
-    add(p, "h2", "How the university's classes divide up, by subject");
-    add(p, "p", `For every subject's numbers in a sortable table, open <a class="lnk" data-go="Subjects at a glance">Subjects at a glance</a>.`, "cap");
-    subjectMap(p, rows, "the university", "subject");
+    subjectMap(p, rows, "the university", "subject", ` For every subject's numbers in a sortable table, open <a class="lnk" data-go="Subjects at a glance">Subjects at a glance</a>.`);
     }],
     ["In short", p => {
     add(p, "p", `The whole university: every subject with classes this semester, from the all-subjects collection on ${u.date}. For AFISE on its own, open Departments, then AFISE.`, "cap");
@@ -1931,7 +1929,7 @@ Object.assign(RENDER, {
     }],
     ["Share over time", p => { add(p, "h2", "College of Business share of the university over time");
       if (trend) trend(p); else add(p, "p", "The share over time appears once the university has been collected on two days this semester.", "cap"); }],
-    ["Program map", p => { add(p, "h2", "How the College of Business's classes divide up, by program");
+    ["Program map", p => {
       if (!subj.length) { add(p, "div", "No program is selected.", "note"); return; } subjectMap(p, mapRows(subj), "the college", "program"); }],
     ["Programs at a glance", p => glanceTable(p, t, subj, "Every College of Business program at a glance",
       {uT: k >= 0 ? u.tot_e[k] : null, uC: k >= 0 && u.tot_ch ? u.tot_ch[k] : null, secsOf: cobSecs, noun: "program"})],
