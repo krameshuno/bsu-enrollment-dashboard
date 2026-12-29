@@ -1987,19 +1987,16 @@ Object.assign(RENDER, {
       if (!subj.length) { add(p, "div", "No program is selected.", "note"); return; } subjectMap(p, mapRows(subj), "the college", "program"); }],
     ["Programs at a glance", p => glanceTable(p, t, subj, "Every College of Business program at a glance",
       {uT: k >= 0 ? u.tot_e[k] : null, uC: k >= 0 && u.tot_ch ? u.tot_ch[k] : null, secsOf: cobSecs, noun: "program"})],
-    ["AFISE and the other programs", p => {
+    ["Programs", p => {
     if (!subj.length) { add(p, "div", "No program is selected.", "note"); return; }
-    // AFISE as one department beside the college's other programs
-    const af = subj.filter(r => AFISE_CODES.includes(r.s)), rest = subj.filter(r => !AFISE_CODES.includes(r.s));
-    if (af.length && rest.length) {
-      const names = [`AFISE (${af.map(r => r.s).join(", ")})`, ...rest.map(r => r.s)];
-      const [a, b] = cols2(p);
-      add(a, "h2", "AFISE and the other programs: registrations");
-      hbar(box(a), names, [sum(af.map(r => r.enrolled)), ...rest.map(r => r.enrolled)], {colors: [C.gold, ...rest.map(r => SUBJ_COLORS[r.s])], xLabel: "Registrations", rowHeight: 30});
-      add(b, "h2", "AFISE and the other programs: credit hours");
-      hbar(box(b), names, [Math.round(sum(af.map(r => r.ch))), ...rest.map(r => Math.round(r.ch))], {colors: [C.gold, ...rest.map(r => SUBJ_COLORS[r.s])], xLabel: "Credit hours", rowHeight: 30});
-      add(p, "p", "AFISE is one department of the college (ACCT, BUIS, DANL, ECON, FINA and INSS together); the other programs are shown one by one.", "cap");
-    } else add(p, "div", "Select AFISE subjects and at least one other program to compare them.", "note");
+    // every program of the college on its own, largest first
+    const ps = subj.slice().sort((x, y) => y.enrolled - x.enrolled), names = ps.map(r => r.s), cols = ps.map(r => SUBJ_COLORS[r.s]);
+    const [a, b] = cols2(p);
+    add(a, "h2", "Registrations by program");
+    hbar(box(a), names, ps.map(r => r.enrolled), {colors: cols, xLabel: "Registrations", rowHeight: 30});
+    add(b, "h2", "Credit hours by program");
+    hbar(box(b), names, ps.map(r => Math.round(r.ch)), {colors: cols, xLabel: "Credit hours", rowHeight: 30});
+    add(p, "p", ps.map(r => `<b>${esc(r.s)}</b> ${esc(progName(r.s))}`).join(" · "), "cap");
     }],
     ["By program", p => {
     if (!subj.length) { add(p, "div", "No program is selected.", "note"); return; }
