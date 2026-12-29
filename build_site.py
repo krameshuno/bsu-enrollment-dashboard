@@ -961,14 +961,14 @@ function vsHtml(now, re, ref, refDate, what) {
 // A department's or college's share of the university against the previous fall or spring semester, in points
 function shareVs(t, shareOf) {
   const ref = prevMainTerm(t, x => shareOf(x) != null); if (!ref) return ["", ""];
-  const [pe, pc] = shareOf(ref);
-  return [pe, pc].map((pv, j) => (now => {
+  const prev = shareOf(ref), cur = shareOf(t) || [null, null];
+  return prev.map((pv, j) => { const now = cur[j];
     if (pv == null || now == null) return "";
     const d = now - pv, up = d > 0;
     if (Math.abs(d) < 0.05) return `<div class="vs same">= Same share as ${esc(ref.name)} (${pv.toFixed(1)}%)</div>`;
     return `<div class="vs ${up ? "up" : "down"}" title="${now.toFixed(1)}% now vs ${pv.toFixed(1)}% in ${esc(ref.name)} (its latest all-subjects count)">` +
       `${up ? "▲" : "▼"} ${Math.abs(d).toFixed(1)} points ${up ? "higher" : "lower"} than ${esc(ref.name)} (${pv.toFixed(1)}%)</div>`;
-  }));
+  });
 }
 // AFISE's share of university registrations and credit hours on a semester's latest all-subjects count
 function afiseShares(x, sel) {
