@@ -217,49 +217,49 @@ date,ACCT,BUIS,DANL,ECON,FINA,INSS
 2026-12-29,276,249,32,347,141,73
 
 
-UNIVERSITY ENROLLMENT (Spring 2027, all-subjects collection 2026-12-29; every subject at Bowie State, AFISE included): 15082 registrations, 33474 seats (45% filled), 1460 sections, 847 courses, 45885 credit hours, 67 subject areas.
+UNIVERSITY ENROLLMENT (Spring 2027, all-subjects collection 2026-12-29; every subject at Bowie State, AFISE included): 15125 registrations, 33525 seats (45% filled), 1463 sections, 849 courses, 46014 credit hours, 67 subject areas.
 
 UNIVERSITY ENROLLMENT BY SUBJECT (Spring 2027, 2026-12-29; rank = rank by registrations):
 rank,subject,registrations,seats,fill_pct,sections,courses,credit_hours,reg_share_pct,ch_share_pct
-1,ENGL,1189,2055,58.0,87,23,3567,7.88,7.77
-2,PSYC,1015,1781,57.0,75,42,3080,6.73,6.71
-3,COSC,894,3585,25.0,153,78,2774,5.93,6.05
-4,BIOL,880,1573,56.0,57,32,3228,5.83,7.03
-5,COMM,744,977,76.0,41,19,2232,4.93,4.86
-6,MGMT,702,1201,58.0,44,26,2106,4.65,4.59
-7,HIST,552,760,73.0,29,12,1656,3.66,3.61
-8,MATH,540,1849,29.0,67,18,1733,3.58,3.78
-9,NURS,530,1598,33.0,117,39,1394,3.51,3.04
-10,CRJU,472,1067,44.0,46,25,1416,3.13,3.09
-11,CTEC,440,1565,28.0,65,38,1370,2.92,2.99
-12,SOCI,406,680,60.0,29,18,1218,2.69,2.65
-13,VCDM,378,573,66.0,33,28,953,2.51,2.08
-14,EDAD,356,755,47.0,36,17,930,2.36,2.03
-15,ECON,347,700,50.0,28,12,1041,2.3,2.27
-16,ART,330,539,61.0,27,19,982,2.19,2.14
-17,CHEM,318,539,59.0,22,14,1253,2.11,2.73
-18,ACCT,276,500,55.0,20,13,828,1.83,1.8
-19,HEED,275,275,100.0,11,2,825,1.82,1.8
-20,COUN,266,408,65.0,22,18,765,1.76,1.67
-21,BUIS,249,325,77.0,13,8,747,1.65,1.63
-22,PHIL,231,280,82.0,11,4,693,1.53,1.51
-23,MKTG,228,380,60.0,13,11,684,1.51,1.49
-24,SPM,225,303,74.0,14,12,763,1.49,1.66
-25,SPED,209,425,49.0,17,10,693,1.39,1.51
-26,SOWK,208,307,68.0,17,10,676,1.38,1.47
-27,CAAS,203,375,54.0,15,12,609,1.35,1.33
-28,MUSC,192,321,60.0,16,15,568,1.27,1.24
+1,ENGL,1190,2055,58.0,87,23,3570,7.87,7.76
+2,PSYC,1015,1781,57.0,75,42,3080,6.71,6.69
+3,COSC,894,3585,25.0,153,78,2774,5.91,6.03
+4,BIOL,880,1573,56.0,57,32,3228,5.82,7.02
+5,COMM,745,977,76.0,41,19,2235,4.93,4.86
+6,MGMT,702,1201,58.0,44,26,2106,4.64,4.58
+7,HIST,553,760,73.0,29,12,1659,3.66,3.61
+8,MATH,541,1849,29.0,67,18,1736,3.58,3.77
+9,NURS,530,1598,33.0,117,39,1394,3.5,3.03
+10,CRJU,472,1067,44.0,46,25,1416,3.12,3.08
+11,CTEC,440,1565,28.0,65,38,1370,2.91,2.98
+12,SOCI,409,680,60.0,29,18,1227,2.7,2.67
+13,VCDM,378,573,66.0,33,28,953,2.5,2.07
+14,EDAD,356,755,47.0,36,17,930,2.35,2.02
+15,ECON,347,700,50.0,28,12,1041,2.29,2.26
+16,ART,330,539,61.0,27,19,982,2.18,2.13
+17,CHEM,318,539,59.0,22,14,1253,2.1,2.72
+18,ACCT,276,500,55.0,20,13,828,1.82,1.8
+19,HEED,275,275,100.0,11,2,825,1.82,1.79
+20,COUN,266,408,65.0,22,18,765,1.76,1.66
+21,BUIS,249,325,77.0,13,8,747,1.65,1.62
+22,SOWK,243,358,68.0,20,12,781,1.61,1.7
+23,PHIL,231,280,82.0,11,4,693,1.53,1.51
+24,MKTG,228,380,60.0,13,11,684,1.51,1.49
+25,SPM,225,303,74.0,14,12,763,1.49,1.66
+26,SPED,209,425,49.0,17,10,693,1.38,1.51
+27,CAAS,203,375,54.0,15,12,609,1.34,1.32
+28,MUSC,192,321,60.0,16,15,568,1.27,1.23
 29,PHSC,156,155,101.0,3,2,624,1.03,1.36
 30,EDUC,156,510,31.0,21,15,483,1.03,1.05
 31,MUSA,151,1033,15.0,44,40,119,1.0,0.26
 32,SPAN,147,300,49.0,12,4,441,0.97,0.96
 33,FINA,141,350,40.0,14,7,423,0.93,0.92
-34,MISC,129,210,61.0,8,8,227,0.86,0.49
+34,MISC,129,210,61.0,8,8,227,0.85,0.49
 35,THEA,127,305,42.0,18,18,378,0.84,0.82
 36,MHCO,119,201,59.0,11,11,336,0.79,0.73
 37,IDIS,118,200,59.0,10,3,354,0.78,0.77
-38,RLIT,111,225,49.0,9,9,333,0.74,0.73
-39,GOVT,110,300,37.0,12,11,330,0.73,0.72
+38,GOVT,111,300,37.0,12,11,333,0.73,0.72
+39,RLIT,111,225,49.0,9,9,333,0.73,0.72
 40,GEOG,76,155,49.0,6,3,228,0.5,0.5
 41,INSS,73,575,13.0,23,11,219,0.48,0.48
 42,HSAM,70,275,25.0,11,11,222,0.46,0.48
@@ -272,7 +272,7 @@ rank,subject,registrations,seats,fill_pct,sections,courses,credit_hours,reg_shar
 49,BUAD,44,77,57.0,5,2,132,0.29,0.29
 50,ECED,41,165,25.0,9,6,205,0.27,0.45
 51,PUAD,38,200,19.0,8,8,87,0.25,0.19
-52,PHED,34,55,62.0,2,2,34,0.23,0.07
+52,PHED,34,55,62.0,2,2,34,0.22,0.07
 53,DANL,32,75,43.0,3,3,96,0.21,0.21
 54,HURD,25,425,6.0,17,17,66,0.17,0.14
 55,ANTH,25,25,100.0,1,1,75,0.17,0.16
@@ -291,24 +291,24 @@ rank,subject,registrations,seats,fill_pct,sections,courses,credit_hours,reg_shar
 
 
 University rankings (Spring 2027, 2026-12-29):
-Most registrations: ENGL 1189, PSYC 1015, COSC 894, BIOL 880, COMM 744, MGMT 702, HIST 552, MATH 540, NURS 530, CRJU 472
-Most credit hours: ENGL 3567, BIOL 3228, PSYC 3080, COSC 2774, COMM 2232, MGMT 2106, MATH 1733, HIST 1656, CRJU 1416, NURS 1394
+Most registrations: ENGL 1190, PSYC 1015, COSC 894, BIOL 880, COMM 745, MGMT 702, HIST 553, MATH 541, NURS 530, CRJU 472
+Most credit hours: ENGL 3570, BIOL 3228, PSYC 3080, COSC 2774, COMM 2235, MGMT 2106, MATH 1736, HIST 1659, CRJU 1416, NURS 1394
 Most sections: COSC 153, NURS 117, ENGL 87, PSYC 75, MATH 67, CTEC 65, BIOL 57, CRJU 46, MGMT 44, MUSA 44
 Fullest (5+ sections, % of seats filled): HEED 100%, PHIL 82%, BUIS 77%, COMM 76%, SPM 74%, HIST 73%, SOWK 68%, VCDM 66%, COUN 65%, MISC 61%
 Emptiest (5+ sections): CRTL 5%, HURD 6%, INSS 13%, MUSA 15%, ORGC 18%, PUAD 19%, HSAM 25%, COSC 25%, ECED 25%, PHSS 27%
 
-University change from 2026-12-28 to 2026-12-29: total +30. Biggest gains: PSYC +9, SPM +4, COSC +3, FINA +2, NURS +2, MGMT +2, BUIS +1, ECON +1. Biggest drops: CHEM -2, COMM -1, ENGL -1.
+University change from 2026-12-28 to 2026-12-29: total +73. Biggest gains: SOWK +35, PSYC +9, SPM +4, COSC +3, SOCI +3, HIST +2, NURS +2, FINA +2. Biggest drops: CHEM -2.
 
-UNIVERSITY SCHEDULE TAB (Spring 2027, every subject at Bowie State, latest collection): 1460 sections in 67 subjects; 1075 have set meeting times, the rest are online or to be announced.
+UNIVERSITY SCHEDULE TAB (Spring 2027, every subject at Bowie State, latest collection): 1463 sections in 67 subjects; 1076 have set meeting times, the rest are online or to be announced.
 
-University sections meeting on each weekday (precomputed; a Mon/Wed class counts on both days): Mon 415, Tue 417, Wed 440, Thu 394, Fri 196, Sat 16. The busiest day is Wed.
+University sections meeting on each weekday (precomputed; a Mon/Wed class counts on both days): Mon 415, Tue 418, Wed 440, Thu 395, Fri 196, Sat 16. The busiest day is Wed.
 
 University sections in session by day and hour (precomputed):
 ,8 AM,9 AM,10 AM,11 AM,12 PM,1 PM,2 PM,3 PM,4 PM,5 PM,6 PM,7 PM,8 PM,9 PM
 Mon,19,44,65,82,79,78,53,42,48,94,100,108,46,32
-Tue,21,74,79,109,159,90,21,16,38,109,122,128,47,34
+Tue,21,74,79,109,160,91,21,16,38,109,122,128,47,34
 Wed,17,37,59,79,80,74,58,48,60,119,131,128,47,38
-Thu,16,69,76,103,151,88,19,14,37,98,108,116,46,35
+Thu,16,69,76,103,152,89,19,14,37,98,108,116,46,35
 Fri,9,19,34,44,37,41,28,15,12,16,19,17,4,2
 Sat,1,10,13,14,12,11,4,1,0,0,0,0,0,0
 
@@ -331,7 +331,7 @@ MUSA,18,4,12,4,8,0
 CRJU,12,7,13,7,11,2
 HIST,11,11,7,10,5,0
 COUN,5,5,4,7,0,1
-All other subjects,115,135,142,125,70,1
+All other subjects,115,136,142,126,70,1
 
 
 Sections in session by subject group and hour, all weekdays together (precomputed):
@@ -352,12 +352,12 @@ MUSA,0,0,0,1,2,3,0,3,0,8,32,29,5,0
 CRJU,0,7,9,9,16,10,3,3,6,5,5,5,0,0
 HIST,0,4,7,9,17,14,0,0,0,7,7,11,4,4
 COUN,0,1,1,1,1,1,0,0,16,16,16,21,6,6
-All other subjects,15,74,107,133,147,116,47,40,56,162,167,166,41,35
+All other subjects,15,74,107,133,149,118,47,40,56,162,167,166,41,35
 
 
 AFISE share of university sections in session, by hour (percent): 8 AM 13.3%, 9 AM 10.7%, 10 AM 10.1%, 11 AM 7.4%, 12 PM 4.6%, 1 PM 5.5%, 2 PM 4.4%, 3 PM 0.0%, 4 PM 0.0%, 5 PM 6.0%, 6 PM 5.4%, 7 PM 5.8%, 8 PM 1.6%, 9 PM 2.1%.
 
-Whole university (2026-12-29): 15082 registrations; AFISE share 7.4%. University credit hours 45885, AFISE 3354 (7.3%).
+Whole university (2026-12-29): 15125 registrations; AFISE share 7.4%. University credit hours 46014, AFISE 3354 (7.3%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
