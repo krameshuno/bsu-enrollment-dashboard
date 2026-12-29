@@ -958,6 +958,31 @@ function vsHtml(now, re, ref, refDate, what) {
     `<div class="d">${esc(ref.name)}'s ${fin} ${one ? one + " count" : "count"}: ${fmt(re)}</div>`;
 }
 
+// A department's or college's share of the university against the previous fall or spring semester, in points
+function shareVs(t, shareOf) {
+  const ref = prevMainTerm(t, x => shareOf(x) != null); if (!ref) return ["", ""];
+  const [pe, pc] = shareOf(ref);
+  return [pe, pc].map((pv, j) => (now => {
+    if (pv == null || now == null) return "";
+    const d = now - pv, up = d > 0;
+    if (Math.abs(d) < 0.05) return `<div class="vs same">= Same share as ${esc(ref.name)} (${pv.toFixed(1)}%)</div>`;
+    return `<div class="vs ${up ? "up" : "down"}" title="${now.toFixed(1)}% now vs ${pv.toFixed(1)}% in ${esc(ref.name)} (its latest all-subjects count)">` +
+      `${up ? "▲" : "▼"} ${Math.abs(d).toFixed(1)} points ${up ? "higher" : "lower"} than ${esc(ref.name)} (${pv.toFixed(1)}%)</div>`;
+  }));
+}
+// AFISE's share of university registrations and credit hours on a semester's latest all-subjects count
+function afiseShares(x, sel) {
+  const u = x.uni; if (!u || !u.dates.length) return null;
+  const k = u.dates.length - 1, all6 = sel.length === AFISE_CODES.length;
+  const one = (by, whole) => all6 || !by || !sel.every(s => by[s]) ? (whole || [])[k] : sum(sel.map(s => by[s][k] || 0));
+  const e = one(u.e_by, u.afise), ch = one(u.ch_by, u.afise_ch);
+  return [u.university[k] ? e / u.university[k] * 100 : null, u.uni_ch && u.uni_ch[k] && ch != null ? ch / u.uni_ch[k] * 100 : null];
+}
+function cobShares(x, sel) {
+  const u = cobUni(x, sel); if (!u) return null; const k = u.dates.length - 1;
+  return [u.tot_e[k] ? u.e[k] / u.tot_e[k] * 100 : null, u.tot_ch && u.tot_ch[k] ? u.ch[k] / u.tot_ch[k] * 100 : null];
+}
+
 // ---------- College of Business ----------
 // Its programs are every AFISE subject plus MGMT, MKTG, HURD and PUAD. A program the hourly collection reads
 // comes from it (status, rooms, format); the others come from the all-subjects collection until it reads them.
@@ -1145,21 +1170,21 @@ const RENDER = {
       const ae = all6 ? u.afise : pick(u.e_by, u.afise), ach = all6 ? u.afise_ch : pick(u.ch_by, u.afise_ch);
       const sh = u.dates.map((_, i) => u.university[i] ? ae[i] / u.university[i] * 100 : null);
       const chs = u.uni_ch ? u.dates.map((_, i) => u.uni_ch[i] && ach[i] != null ? ach[i] / u.uni_ch[i] * 100 : null) : null;
-      const [ca, cb] = cols2(p);
+      const [ca, cb] = cols2(p), [vsE, vsC] = shareVs(t, x => afiseShares(x, sel));
       add(ca, "h3", "Registrations");
       const kp = add(ca, "div", "", "kpis");
       kp.innerHTML = [["University registrations", fmt(u.university[k]), `${u.subjects} subjects, ${fmt(u.sections)} sections, ${u.dates[k]}`],
         [`${lab} registrations`, fmt(ae[k]), sel.join(", ") || "no AFISE subject selected"],
-        [`${lab} share`, sh[k].toFixed(1) + "%", "of all registrations at Bowie State"]]
-        .map(([l, v, d], i) => `<div class="kpi${i ? " hl" : ""}"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join("");
+        [`${lab} share`, sh[k].toFixed(1) + "%", "of all registrations at Bowie State", vsE]]
+        .map(([l, v, d, x], i) => `<div class="kpi${i ? " hl" : ""}"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${esc(d)}</div>${x || ""}</div>`).join("");
       hbar(box(ca), [lab, "Rest of the university"], [ae[k], u.university[k] - ae[k]], {colors: [C.gold, "#6f6f6f"], xLabel: "Registrations", rowHeight: 34});
       if (u.uni_ch && u.uni_ch[k] != null) {
         add(cb, "h3", "Credit hours");
         const kc = add(cb, "div", "", "kpis");
         kc.innerHTML = [["University credit hours", fmt(u.uni_ch[k]), "seats taken x course units, all subjects"],
           [`${lab} credit hours`, fmt(ach[k]), sel.join(", ") || "no AFISE subject selected"],
-          [`${lab} share of credit hours`, chs[k].toFixed(1) + "%", "of all credit hours at Bowie State"]]
-          .map(([l, v, d], i) => `<div class="kpi${i ? " hl" : ""}"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join("");
+          [`${lab} share of credit hours`, chs[k].toFixed(1) + "%", "of all credit hours at Bowie State", vsC]]
+          .map(([l, v, d, x], i) => `<div class="kpi${i ? " hl" : ""}"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${esc(d)}</div>${x || ""}</div>`).join("");
         hbar(box(cb), [lab, "Rest of the university"], [ach[k], u.uni_ch[k] - ach[k]], {colors: [C.gold, "#6f6f6f"], xLabel: "Student credit hours", rowHeight: 34});
       }
       if (u.dates.length >= 2) trend = q => line(box(q), u.dates, [{label: "Share of registrations", color: C.gold, values: sh},
@@ -1878,7 +1903,7 @@ const RENDER = {
 };
 
 // ---------- College pages ----------
-const kpiHtml = (rows, hl) => rows.map(([l, v, d], i) => `<div class="kpi${hl && i ? " hl" : ""}"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join("");
+const kpiHtml = (rows, hl) => rows.map(([l, v, d, extra], i) => `<div class="kpi${hl && i ? " hl" : ""}"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${esc(d)}</div>${extra || ""}</div>`).join("");
 Object.assign(RENDER, {
   "Colleges"(p) {
     const t = T();
@@ -1907,15 +1932,15 @@ Object.assign(RENDER, {
     else {
       const sh = u.dates.map((_, i) => u.tot_e[i] ? u.e[i] / u.tot_e[i] * 100 : null);
       const chs = u.tot_ch ? u.dates.map((_, i) => u.tot_ch[i] ? u.ch[i] / u.tot_ch[i] * 100 : null) : null;
-      const [ca, cb] = cols2(p);
+      const [ca, cb] = cols2(p), [vsE, vsC] = shareVs(t, x => cobShares(x, sel));
       add(ca, "h3", "Registrations");
       add(ca, "div", "", "kpis").innerHTML = kpiHtml([["University registrations", fmt(u.tot_e[k]), `every subject, ${u.dates[k]}`],
-        [`${lab} registrations`, fmt(u.e[k]), `${sel.length} program${sel.length === 1 ? "" : "s"}`], [`${lab} share`, sh[k] == null ? "n/a" : sh[k].toFixed(1) + "%", "of all registrations at Bowie State"]], true);
+        [`${lab} registrations`, fmt(u.e[k]), `${sel.length} program${sel.length === 1 ? "" : "s"}`], [`${lab} share`, sh[k] == null ? "n/a" : sh[k].toFixed(1) + "%", "of all registrations at Bowie State", vsE]], true);
       hbar(box(ca), [lab, "Rest of the university"], [u.e[k], u.tot_e[k] - u.e[k]], {colors: [C.gold, "#6f6f6f"], xLabel: "Registrations", rowHeight: 34});
       if (chs && chs[k] != null) {
         add(cb, "h3", "Credit hours");
         add(cb, "div", "", "kpis").innerHTML = kpiHtml([["University credit hours", fmt(u.tot_ch[k]), "seats taken x course units, all subjects"],
-          [`${lab} credit hours`, fmt(u.ch[k]), `${sel.length} program${sel.length === 1 ? "" : "s"}`], [`${lab} share of credit hours`, chs[k].toFixed(1) + "%", "of all credit hours at Bowie State"]], true);
+          [`${lab} credit hours`, fmt(u.ch[k]), `${sel.length} program${sel.length === 1 ? "" : "s"}`], [`${lab} share of credit hours`, chs[k].toFixed(1) + "%", "of all credit hours at Bowie State", vsC]], true);
         hbar(box(cb), [lab, "Rest of the university"], [u.ch[k], u.tot_ch[k] - u.ch[k]], {colors: [C.gold, "#6f6f6f"], xLabel: "Student credit hours", rowHeight: 34});
       }
       if (u.dates.length >= 2) trend = q => {
