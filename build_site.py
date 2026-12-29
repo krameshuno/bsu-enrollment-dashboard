@@ -951,13 +951,31 @@ const uniCourses = (t, keep) => Object.entries(t.uni_secs || {}).filter(([s]) =>
 function vsHtml(now, re, ref, refDate, what) {
   const dd = now - re, pc = re ? Math.abs(dd) / re * 100 : 0, up = dd >= 0;
   const rEnd = (ref.info || {}).last_class_day || "", fin = rEnd && String(refDate) >= rEnd ? "final" : "latest";
-  const one = {seats: "seat", sections: "section", courses: "course"}[what];   // registrations keep "ahead of" / "behind"
+  const one = {seats: "seat", sections: "section", courses: "course", "credit hours": "credit hour", "timed sections": "timed section"}[what];   // registrations keep "ahead of" / "behind"
   if (!dd) return `<div class="vs same">= Same as ${esc(ref.name)}</div><div class="d">${esc(ref.name)}'s ${fin} ${one ? one + " count" : "count"}: ${fmt(re)}</div>`;
   return `<div class="vs ${up ? "up" : "down"}" title="${fmt(now)} ${what} now vs ${fmt(re)} in ${esc(ref.name)} (its latest count, ${esc(refDate)})">` +
     `${up ? "▲" : "▼"} ${fmt(Math.abs(dd))} ${one ? `${up ? "more" : "fewer"} ${Math.abs(dd) === 1 ? one : what} than` : (up ? "ahead of" : "behind")} ${esc(ref.name)} (${pc.toFixed(1)}%)</div>` +
     `<div class="d">${esc(ref.name)}'s ${fin} ${one ? one + " count" : "count"}: ${fmt(re)}</div>`;
 }
 
+// Registrations and credit hours, for the university and a group, on a semester's latest all-subjects count
+function afiseVals(x, sel) {
+  const u = x.uni; if (!u || !u.dates.length) return null;
+  const k = u.dates.length - 1, all6 = sel.length === AFISE_CODES.length;
+  const one = (by, whole) => all6 || !by || !sel.every(s => by[s]) ? (whole || [])[k] : sum(sel.map(s => by[s][k] || 0));
+  return {date: u.dates[k], ue: u.university[k], ae: one(u.e_by, u.afise), uc: u.uni_ch ? u.uni_ch[k] : null, ac: one(u.ch_by, u.afise_ch)};
+}
+function cobVals(x, sel) {
+  const u = cobUni(x, sel); if (!u) return null; const k = u.dates.length - 1;
+  return {date: u.dates[k], ue: u.tot_e[k], ae: u.e[k], uc: u.tot_ch ? u.tot_ch[k] : null, ac: u.ch[k]};
+}
+// The ▲/▼ lines for the four number boxes of a Share of the university tab
+function valsVs(t, valsOf) {
+  const now = valsOf(t), ref = prevMainTerm(t, x => valsOf(x) != null);
+  if (!now || !ref) return {};
+  const r = valsOf(ref), v = (a, b, what) => a == null || b == null ? "" : vsHtml(Math.round(a), Math.round(b), ref, r.date, what);
+  return {ue: v(now.ue, r.ue, "registrations"), ae: v(now.ae, r.ae, "registrations"), uc: v(now.uc, r.uc, "credit hours"), ac: v(now.ac, r.ac, "credit hours")};
+}
 // A department's or college's share of the university against the previous fall or spring semester, in points
 function shareVs(t, shareOf) {
   const ref = prevMainTerm(t, x => shareOf(x) != null); if (!ref) return ["", ""];
@@ -1170,19 +1188,19 @@ const RENDER = {
       const ae = all6 ? u.afise : pick(u.e_by, u.afise), ach = all6 ? u.afise_ch : pick(u.ch_by, u.afise_ch);
       const sh = u.dates.map((_, i) => u.university[i] ? ae[i] / u.university[i] * 100 : null);
       const chs = u.uni_ch ? u.dates.map((_, i) => u.uni_ch[i] && ach[i] != null ? ach[i] / u.uni_ch[i] * 100 : null) : null;
-      const [ca, cb] = cols2(p), [vsE, vsC] = shareVs(t, x => afiseShares(x, sel));
+      const [ca, cb] = cols2(p), [vsE, vsC] = shareVs(t, x => afiseShares(x, sel)), vv = valsVs(t, x => afiseVals(x, sel));
       add(ca, "h3", "Registrations");
       const kp = add(ca, "div", "", "kpis");
-      kp.innerHTML = [["University registrations", fmt(u.university[k]), `${u.subjects} subjects, ${fmt(u.sections)} sections, ${u.dates[k]}`],
-        [`${lab} registrations`, fmt(ae[k]), sel.join(", ") || "no AFISE subject selected"],
+      kp.innerHTML = [["University registrations", fmt(u.university[k]), `${u.subjects} subjects, ${fmt(u.sections)} sections, ${u.dates[k]}`, vv.ue],
+        [`${lab} registrations`, fmt(ae[k]), sel.join(", ") || "no AFISE subject selected", vv.ae],
         [`${lab} share`, sh[k].toFixed(1) + "%", "of all registrations at Bowie State", vsE]]
         .map(([l, v, d, x], i) => `<div class="kpi${i ? " hl" : ""}"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${esc(d)}</div>${x || ""}</div>`).join("");
       hbar(box(ca), [lab, "Rest of the university"], [ae[k], u.university[k] - ae[k]], {colors: [C.gold, "#6f6f6f"], xLabel: "Registrations", rowHeight: 34});
       if (u.uni_ch && u.uni_ch[k] != null) {
         add(cb, "h3", "Credit hours");
         const kc = add(cb, "div", "", "kpis");
-        kc.innerHTML = [["University credit hours", fmt(u.uni_ch[k]), "seats taken x course units, all subjects"],
-          [`${lab} credit hours`, fmt(ach[k]), sel.join(", ") || "no AFISE subject selected"],
+        kc.innerHTML = [["University credit hours", fmt(u.uni_ch[k]), "seats taken x course units, all subjects", vv.uc],
+          [`${lab} credit hours`, fmt(ach[k]), sel.join(", ") || "no AFISE subject selected", vv.ac],
           [`${lab} share of credit hours`, chs[k].toFixed(1) + "%", "of all credit hours at Bowie State", vsC]]
           .map(([l, v, d, x], i) => `<div class="kpi${i ? " hl" : ""}"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${esc(d)}</div>${x || ""}</div>`).join("");
         hbar(box(cb), [lab, "Rest of the university"], [ach[k], u.uni_ch[k] - ach[k]], {colors: [C.gold, "#6f6f6f"], xLabel: "Student credit hours", rowHeight: 34});
@@ -1321,8 +1339,10 @@ const RENDER = {
     const rows = u.rows;
     const nTimed = rows.length, nAf = rows.filter(r => r[0] === lab).length;
     const k = add(p, "div", "", "kpis");
-    k.innerHTML = [["University sections", fmt(u.n_all), `${u.n_subjects} subjects`], ["With set meeting times", fmt(nTimed), `${fmt(u.n_all - nTimed)} online or to be announced`], [`${lab} share of timed sections`, (nAf / Math.max(nTimed, 1) * 100).toFixed(1) + "%", `${nAf} sections in ${sel.join(", ") || "no subject"}`]]
-      .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+    const sref = prevMainTerm(t, y => y.uni_sched && y.uni_sched.n_all), sd = sref && sref.uni_subj ? sref.uni_subj.date : (sref || {}).latest;
+    const sv = sref ? [vsHtml(u.n_all, sref.uni_sched.n_all, sref, sd, "sections"), vsHtml(nTimed, sref.uni_sched.rows.length, sref, sd, "timed sections")] : ["", ""];
+    k.innerHTML = [["University sections", fmt(u.n_all), `${u.n_subjects} subjects`, sv[0]], ["With set meeting times", fmt(nTimed), `${fmt(u.n_all - nTimed)} online or to be announced`, sv[1]], [`${lab} share of timed sections`, (nAf / Math.max(nTimed, 1) * 100).toFixed(1) + "%", `${nAf} sections in ${sel.join(", ") || "no subject"}`]]
+      .map(([l, v, d, e]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div>${e || ""}</div>`).join("");
     const grid = (keys, keyOf, day) => keys.map(key => DATA.hours.map(h => sum(rows.flatMap(x => x[1].filter(d => !day || d === day)
       .map(d => (keyOf(x, d) === key && x[2][0] < (h + 1) * 60 && x[2][1] > h * 60) ? 1 : 0)))));
     add(p, "h2", "When each subject has classes in session");
@@ -1465,11 +1485,16 @@ const RENDER = {
       const ge = S(g.map(r => r.e)), gc = S(g.map(r => r.ch)), gs = S(g.map(r => r.sec)), gcap = S(g.map(r => r.cap));
       
       const k = add(out, "div", "", "kpis");
-      k.innerHTML = [["Registrations", fmt(ge), `${(ge / Math.max(totE, 1) * 100).toFixed(1)}% of the university's ${fmt(totE)}`],
-        ["Credit hours", fmt(gc), `${(gc / Math.max(totC, 1) * 100).toFixed(1)}% of the university's ${fmt(totC)}`],
-        ["Sections", fmt(gs), `${(gs / Math.max(totSec, 1) * 100).toFixed(1)}% of ${fmt(totSec)} sections`],
-        ["Seats filled", gcap ? Math.round(ge / gcap * 100) + "%" : "–", `${fmt(ge)} of ${fmt(gcap)} seats`]]
-        .map(([l, v, d], i) => `<div class="kpi${i < 2 ? " hl" : ""}"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+      // against the previous fall or spring semester, over the same programs
+      const gref = prevMainTerm(t, x => x.uni_subj && x.uni_subj.rows.length), gv = {};
+      if (gref) { const rr = gref.uni_subj.rows.filter(r => state.grp.includes(r[0])), d = gref.uni_subj.date;
+        gv.e = vsHtml(ge, S(rr.map(r => r[2])), gref, d, "registrations"); gv.c = vsHtml(gc, Math.round(S(rr.map(r => r[4]))), gref, d, "credit hours");
+        gv.s = vsHtml(gs, S(rr.map(r => r[1])), gref, d, "sections"); gv.cap = vsHtml(gcap, S(rr.map(r => r[3])), gref, d, "seats"); }
+      k.innerHTML = [["Registrations", fmt(ge), `${(ge / Math.max(totE, 1) * 100).toFixed(1)}% of the university's ${fmt(totE)}`, gv.e],
+        ["Credit hours", fmt(gc), `${(gc / Math.max(totC, 1) * 100).toFixed(1)}% of the university's ${fmt(totC)}`, gv.c],
+        ["Sections", fmt(gs), `${(gs / Math.max(totSec, 1) * 100).toFixed(1)}% of ${fmt(totSec)} sections`, gv.s],
+        ["Seats filled", gcap ? Math.round(ge / gcap * 100) + "%" : "–", `${fmt(ge)} of ${fmt(gcap)} seats`, gv.cap]]
+        .map(([l, v, d, x], i) => `<div class="kpi${i < 2 ? " hl" : ""}"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div>${x || ""}</div>`).join("");
       add(out, "h3", "Share of the university");
       hbar(box(out), ["Your combination: registrations", "Rest of university: registrations", "Your combination: credit hours", "Rest of university: credit hours"],
         [ge / totE * 100, 100 - ge / totE * 100, gc / totC * 100, 100 - gc / totC * 100],
@@ -1796,8 +1821,12 @@ const RENDER = {
     if (!secs.length) { add(p, "div", `No PHIS or PHIT sections collected for ${t.name} yet.`, "note"); return; }
     const x = totals(secs), subj = bySubject(secs, Object.keys(DATA.extra));
     const k = add(p, "div", "", "kpis");
-    k.innerHTML = [["PHIS and PHIT registrations", fmt(x.enrolled), ""], ["Seats filled", pct(x.fill), `${fmt(x.capacity)} seats`], ["Sections", x.sections, `${x.open} open, ${x.closed} closed`]]
-      .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+    const pref = prevMainTerm(t, y => (y.sections || []).some(s => DATA.extra[s.s])), pv = {};
+    if (pref) { const rx = totals(pref.sections.filter(s => DATA.extra[s.s]));
+      pv.e = vsHtml(x.enrolled, rx.enrolled, pref, pref.latest, "registrations"); pv.cap = vsHtml(x.capacity, rx.capacity, pref, pref.latest, "seats");
+      pv.s = vsHtml(x.sections, rx.sections, pref, pref.latest, "sections"); }
+    k.innerHTML = [["PHIS and PHIT registrations", fmt(x.enrolled), "", pv.e], ["Seats filled", pct(x.fill), `${fmt(x.capacity)} seats`, pv.cap], ["Sections", x.sections, `${x.open} open, ${x.closed} closed`, pv.s]]
+      .map(([l, v, d, e]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div>${e || ""}</div>`).join("");
     const uk = t.uni ? t.uni.dates.length - 1 : -1;
     if (uk >= 0) { const k2 = add(p, "div", "", "kpis");
       const ch = sum(subj.map(r => r.ch)), uT = t.uni.university[uk], uC = t.uni.uni_ch ? t.uni.uni_ch[uk] : null;
@@ -1932,15 +1961,15 @@ Object.assign(RENDER, {
     else {
       const sh = u.dates.map((_, i) => u.tot_e[i] ? u.e[i] / u.tot_e[i] * 100 : null);
       const chs = u.tot_ch ? u.dates.map((_, i) => u.tot_ch[i] ? u.ch[i] / u.tot_ch[i] * 100 : null) : null;
-      const [ca, cb] = cols2(p), [vsE, vsC] = shareVs(t, x => cobShares(x, sel));
+      const [ca, cb] = cols2(p), [vsE, vsC] = shareVs(t, x => cobShares(x, sel)), vv = valsVs(t, x => cobVals(x, sel));
       add(ca, "h3", "Registrations");
-      add(ca, "div", "", "kpis").innerHTML = kpiHtml([["University registrations", fmt(u.tot_e[k]), `every subject, ${u.dates[k]}`],
-        [`${lab} registrations`, fmt(u.e[k]), `${sel.length} program${sel.length === 1 ? "" : "s"}`], [`${lab} share`, sh[k] == null ? "n/a" : sh[k].toFixed(1) + "%", "of all registrations at Bowie State", vsE]], true);
+      add(ca, "div", "", "kpis").innerHTML = kpiHtml([["University registrations", fmt(u.tot_e[k]), `every subject, ${u.dates[k]}`, vv.ue],
+        [`${lab} registrations`, fmt(u.e[k]), `${sel.length} program${sel.length === 1 ? "" : "s"}`, vv.ae], [`${lab} share`, sh[k] == null ? "n/a" : sh[k].toFixed(1) + "%", "of all registrations at Bowie State", vsE]], true);
       hbar(box(ca), [lab, "Rest of the university"], [u.e[k], u.tot_e[k] - u.e[k]], {colors: [C.gold, "#6f6f6f"], xLabel: "Registrations", rowHeight: 34});
       if (chs && chs[k] != null) {
         add(cb, "h3", "Credit hours");
-        add(cb, "div", "", "kpis").innerHTML = kpiHtml([["University credit hours", fmt(u.tot_ch[k]), "seats taken x course units, all subjects"],
-          [`${lab} credit hours`, fmt(u.ch[k]), `${sel.length} program${sel.length === 1 ? "" : "s"}`], [`${lab} share of credit hours`, chs[k].toFixed(1) + "%", "of all credit hours at Bowie State", vsC]], true);
+        add(cb, "div", "", "kpis").innerHTML = kpiHtml([["University credit hours", fmt(u.tot_ch[k]), "seats taken x course units, all subjects", vv.uc],
+          [`${lab} credit hours`, fmt(u.ch[k]), `${sel.length} program${sel.length === 1 ? "" : "s"}`, vv.ac], [`${lab} share of credit hours`, chs[k].toFixed(1) + "%", "of all credit hours at Bowie State", vsC]], true);
         hbar(box(cb), [lab, "Rest of the university"], [u.ch[k], u.tot_ch[k] - u.ch[k]], {colors: [C.gold, "#6f6f6f"], xLabel: "Student credit hours", rowHeight: 34});
       }
       if (u.dates.length >= 2) trend = q => {
