@@ -122,7 +122,7 @@ M Bumpus,74,4,3,1,MGMT,"MGMT 344, MGMT 442, MGMT 472, MGMT 571"
 A Mangle,71,8,5,3,"BUIS, INSS, PHIS","BUIS 463, INSS 573, INSS 778, PHIS 367"
 J Treadwell,70,4,1,3,"HURD, MGMT","HURD 774, MGMT 101, MGMT 241, MGMT 441"
 H Alabsi,70,4,2,2,"BUIS, INSS, PHIS","BUIS 360, INSS 540, PHIS 361"
-G Acikdilli,65,4,1,2,MKTG,"MKTG 231, MKTG 335, MKTG 431, MKTG 538"
+G Acikdilli,66,4,1,2,MKTG,"MKTG 231, MKTG 335, MKTG 431, MKTG 538"
 I Brown,62,4,0,4,MGMT,"MGMT 344, MGMT 480"
 S Srinivasan,62,7,4,3,"BUIS, INSS, PHIS, PHIT","BUIS 305, BUIS 362, BUIS 400, INSS 785, PHIS 305, PHIT 485"
 A Mishra,60,2,1,1,MKTG,"MKTG 231, MKTG 420"
@@ -156,8 +156,8 @@ B Toure,16,1,1,0,FINA,FINA 222
 C Thomas,12,1,0,1,MGMT,MGMT 241
 A Ntembe,11,2,1,1,ECON,"ECON 483, ECON 522"
 J Steinfeld,11,3,0,0,PUAD,"PUAD 502, PUAD 630, PUAD 704"
+Y Caldwell,11,1,0,1,MKTG,MKTG 337
 S Williams,10,1,0,1,ACCT,ACCT 413
-Y Caldwell,10,1,0,1,MKTG,MKTG 337
 M Jackson,10,4,1,3,HURD,"HURD 601, HURD 732, HURD 736, HURD 880"
 A Ayodeji-Ogundiran,10,7,2,5,HURD,"HURD 690, HURD 741, HURD 748, HURD 764, HURD 765, HURD 791, HURD 799"
 C Beckett,9,2,0,0,PUAD,"PUAD 524, PUAD 601"
@@ -531,8 +531,8 @@ MKTG,MKTG 231,Principles Of Marketing,101,A Mishra,Tue Thu : 12:30 PM-1:45 PM,TB
 MKTG,MKTG 231,Principles Of Marketing,102,G Acikdilli,Mon Wed Fri : 12:00 PM-12:50 PM,TBA,30,30,,Closed,3.0,In person
 MKTG,MKTG 231,Principles Of Marketing,103,A Reynolds,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,30,30,,Closed,3.0,In person
 MKTG,MKTG 334,Salesmanship,555,D Craig,To Be Announced,TBA,28,30,,Open,3.0,Online
-MKTG,MKTG 335,Retailing,555,G Acikdilli,To Be Announced,TBA,20,30,,Open,3.0,Online
-MKTG,MKTG 337,Advertising,101,Y Caldwell,Tue : 5:00 PM-7:30 PM,TBA,10,30,,Open,3.0,In person
+MKTG,MKTG 335,Retailing,555,G Acikdilli,To Be Announced,TBA,21,30,,Open,3.0,Online
+MKTG,MKTG 337,Advertising,101,Y Caldwell,Tue : 5:00 PM-7:30 PM,TBA,11,30,,Open,3.0,In person
 MKTG,MKTG 341,Entertainment Marketing,101,A Reynolds,Mon Wed Fri : 1:00 PM-3:50 PM,TBA,13,30,,Open,3.0,In person
 MKTG,MKTG 350,Fashion Marketing,101,E Carter,Tue Thu : 10:00 AM-12:50 PM,TBA,5,25,,Open,3.0,In person
 MKTG,MKTG 420,Social Media Marketing,101,A Mishra,To Be Announced,TBA,30,30,,Closed,3.0,Online
