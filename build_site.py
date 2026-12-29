@@ -2269,7 +2269,7 @@ function renderTabs() {
   const pTerm = pModal.querySelector("#dTerm");
   pTerm.innerHTML = DATA.terms.map(t => `<option value="${esc(t.name)}">${esc(t.name + (t.name === DATA.newest ? " (newest)" : ""))}</option>`).join("");
   pTerm.value = state.term;
-  pTerm.onchange = () => { state.term = pTerm.value; document.getElementById("term").value = state.term; renderAll(); };
+  pTerm.onchange = () => { state.term = pTerm.value; setTimeout(() => window.aiWarm && window.aiWarm(), 0); document.getElementById("term").value = state.term; renderAll(); };
   const paneOf = {};
   TABS.forEach(name => { const pane = h("div", {class: "pane"}); paneOf[name] = pane; (HUBS.includes(name) ? panes : pPanes).appendChild(pane); });
   let hub = HUBS.includes(state.lastHub) ? state.lastHub : "University";
@@ -2345,7 +2345,7 @@ function init() {
   if (!DATA.terms.length) { INSIGHT.textContent = "No enrollment collected yet."; return; }
   const sel = document.getElementById("term");
   DATA.terms.forEach(t => sel.appendChild(h("option", {value: t.name}, esc(t.name + (t.name === DATA.newest ? " (newest)" : "")))));
-  sel.value = state.term; sel.onchange = () => { state.term = sel.value; renderAll(); };
+  sel.value = state.term; sel.onchange = () => { state.term = sel.value; renderAll(); setTimeout(() => window.aiWarm && window.aiWarm(), 0); };
   const chips = SUBJROW.querySelector("#subjects");
   Object.entries(DATA.subjects).forEach(([code, name]) => { const c = h("span", {class: "chip on", title: name}, code);
     c.onclick = () => { const on = state.subjects.includes(code); if (on && state.subjects.length === 1) return;
@@ -2488,6 +2488,7 @@ function initChat() {
       await loadModels();
       if (!models || !models.includes($("aiModel").value)) throw new Error("the model list could not be loaded");
       const sys = DATA.system + "\n\nDATA\n" + await ctx() + await subjectDetail(text);
+      if (warming) await Promise.race([warming, new Promise(res => setTimeout(res, 20000))]);
       const r = await fetch(DATA.chat_url + "/chat", { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ model: $("aiModel").value, src, messages: [{ role: "system", content: sys }, ...chat.slice(-8)] }) });
       if (!r.ok) throw new Error("the model service answered " + r.status);
@@ -2515,7 +2516,10 @@ function initChat() {
   // question was sent, and the model then had to read all that data from scratch (later questions reuse it). So the
   // list and the data are fetched once the page is idle, and the model reads the data as soon as someone opens the
   // chat or points at its button, before the first question is typed.
-  let warmed = "";
+  // The warm-up now runs as soon as the page has loaded (not only when someone points at the chat button), and the
+  // relay answers it only once the model has read the data. A first question sent while it is still reading waits
+  // for it (at most 20 seconds) instead of making the model read the same data twice at once.
+  let warmed = "", warming = null;
   async function warm() {
     try {
       await loadModels();
@@ -2523,15 +2527,18 @@ function initChat() {
       if (!models || !models.includes(m) || warmed === key || busy) return;
       warmed = key;
       const sys = DATA.system + "\n\nDATA\n" + await ctx();
-      fetch(DATA.chat_url + "/chat", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ warm: true, model: m, src, messages: [{ role: "system", content: sys }, { role: "user", content: "Hello" }] }) }).catch(() => {});
+      const p = fetch(DATA.chat_url + "/chat", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ warm: true, model: m, src, messages: [{ role: "system", content: sys }, { role: "user", content: "Hello" }] }) })
+        .catch(() => {}).finally(() => { if (warming === p) warming = null; });
+      warming = p;
       setTimeout(() => { if (warmed === key) warmed = ""; }, 4 * 60 * 1000);   // warm again after a few quiet minutes
     } catch (e) {}
   }
-  const prefetch = () => { loadModels(); ctx(); subjectDetail(""); };
+  const prefetch = () => { loadModels(); ctx(); subjectDetail(""); warm(); };
   (window.requestIdleCallback || (f => setTimeout(f, 1500)))(prefetch, {timeout: 4000});
   ["mouseenter", "focus", "touchstart"].forEach(ev => $("aiFab").addEventListener(ev, warm, {passive: true}));
   $("aiModel").addEventListener("change", warm);
+  window.aiWarm = warm;
   const open = v => { pop.hidden = !v; document.body.classList.toggle("ai-open", !!v); $("aiFab").setAttribute("aria-expanded", v ? "true" : "false");
     if (v) { $("aiNudge").hidden = true; loadModels(); warm(); if (!log.children.length) reset(); q.focus(); } };
   $("aiFab").onclick = e => { e.preventDefault(); if (pop.hidden) hit("tab"); open(pop.hidden); };

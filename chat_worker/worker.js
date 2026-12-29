@@ -158,10 +158,12 @@ export default {
       if (!body.model || !messages.length || size > 120000)
         return new Response("Bad request", { status: 400, headers: h });
       if (warm) {
-        ctx.waitUntil(fetch(`${NRP}/chat/completions`, { method: "POST", headers: { ...auth, "Content-Type": "application/json" },
+        // Answer only once the model has read the data, so the page can hold a first question until then.
+        const w = await fetch(`${NRP}/chat/completions`, { method: "POST", headers: { ...auth, "Content-Type": "application/json" },
           body: JSON.stringify({ model: String(body.model), messages, stream: false, temperature: 0, max_tokens: 1,
-            chat_template_kwargs: { enable_thinking: false, thinking: false }, reasoning_effort: "low" }) }).catch(() => {}));
-        return new Response(null, { status: 202, headers: h });
+            chat_template_kwargs: { enable_thinking: false, thinking: false }, reasoning_effort: "low" }) }).catch(() => null);
+        if (w) await w.arrayBuffer().catch(() => {});
+        return new Response(null, { status: 204, headers: h });
       }
       const r = await fetch(`${NRP}/chat/completions`, {
         method: "POST",
