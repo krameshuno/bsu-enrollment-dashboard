@@ -1,13 +1,13 @@
 Semester: Winter 2027. Data as of Tue, Dec 29, 2026. Classes run 2027-01-04 to 2027-01-22.
 
-AFISE totals: 111 registrations, 119 seats, 7 sections, 7 courses.
+AFISE totals: 109 registrations, 119 seats, 7 sections, 7 courses.
 
-Open sections 3, closed (full) sections 4, seats still open 8, fill 93.3%, average registrations per section 15.9.
+Open sections 3, closed (full) sections 4, seats still open 10, fill 91.6%, average registrations per section 15.6.
 
 Winter 2027 by subject (precomputed; use these instead of adding up rows):
 subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
 BUIS,14,17,1,0,1,0,0,82.4,3
-ECON,80,85,5,3,5,0,0,94.1,5
+ECON,78,85,5,3,5,0,0,91.8,7
 FINA,17,17,1,1,1,0,0,100.0,0
 
 
@@ -15,7 +15,7 @@ Sections by format: Online 7. Sections with no instructor assigned (TBA, Staff o
 
 Winter 2027 undergraduate (course numbers below 500) and graduate (500 and above):
 level,registrations,sections
-Undergraduate,111,7
+Undergraduate,109,7
 
 
 Winter 2027 courses ranked by registrations (precomputed):
@@ -24,28 +24,28 @@ ECON 483,Quantitative Methods Dm,19,17,1
 ECON 351,Bus/Econ Stat I,18,17,1
 ECON 211,Principles of Macroeconomics,17,17,1
 FINA 320,Principles Of Finance,17,17,1
-ECON 212,Prin of Microeconomics,16,17,1
+ECON 212,Prin of Microeconomics,15,17,1
 BUIS 360,Infor Systems For Mgmt,14,17,1
-ECON 321,"Money, Banking and Financial Markets",10,17,1
+ECON 321,"Money, Banking and Financial Markets",9,17,1
 
 
 Winter 2027 AFISE instructors ranked by registrations (precomputed; TBA sections excluded):
 instructor,registrations,sections,online,courses
-T Badibanga,28,2,2,"ECON 321, ECON 351"
+T Badibanga,27,2,2,"ECON 321, ECON 351"
 A Ntembe,19,1,1,ECON 483
 S Sengupta,17,1,1,FINA 320
 L McNeil,17,1,1,ECON 211
-E Faux,16,1,1,ECON 212
+E Faux,15,1,1,ECON 212
 S Srinivasan,14,1,1,BUIS 360
 
 
 Winter 2027 AFISE Faculty tab: every instructor across AFISE, PHIS and PHIT (precomputed; use this for questions about one instructor's total load or all their classes):
 instructor,registrations,sections,online,in_person,subjects,courses
-T Badibanga,28,2,2,0,ECON,"ECON 321, ECON 351"
+T Badibanga,27,2,2,0,ECON,"ECON 321, ECON 351"
 A Ntembe,19,1,1,0,ECON,ECON 483
 S Sengupta,17,1,1,0,FINA,FINA 320
 L McNeil,17,1,1,0,ECON,ECON 211
-E Faux,16,1,1,0,ECON,ECON 212
+E Faux,15,1,1,0,ECON,ECON 212
 S Srinivasan,14,1,1,0,BUIS,BUIS 360
 R Lowery,13,1,1,0,MGMT,MGMT 347
 E Carter,8,1,1,0,MKTG,MKTG 231
@@ -68,7 +68,7 @@ AFISE registrations by collection day:
 2026-12-26: 114
 2026-12-27: 114
 2026-12-28: 113
-2026-12-29: 111
+2026-12-29: 109
 
 AFISE registrations by subject and collection day (last 15 days):
 date,BUIS,ECON,FINA
@@ -83,7 +83,7 @@ date,BUIS,ECON,FINA
 2026-12-26,14,83,17
 2026-12-27,14,83,17
 2026-12-28,14,82,17
-2026-12-29,14,80,17
+2026-12-29,14,78,17
 
 
 UNIVERSITY ENROLLMENT (Winter 2027, all-subjects collection 2026-12-29; every subject at Bowie State, AFISE included): 736 registrations, 1345 seats (55% filled), 59 sections, 54 courses, 2289 credit hours, 26 subject areas.
@@ -163,7 +163,7 @@ THEA,0,4,4,4,4,0,0,0,0,0
 
 AFISE share of university sections in session, by hour (percent): 9 AM 57.1%, 10 AM 36.4%, 11 AM 36.4%, 12 PM 36.4%, 1 PM 0.0%, 5 PM 0.0%, 6 PM 0.0%, 7 PM 0.0%, 8 PM 0.0%, 9 PM 0.0%.
 
-Whole university (2026-12-29): 736 registrations; AFISE share 15.1%. University credit hours 2289, AFISE 333 (14.5%).
+Whole university (2026-12-29): 736 registrations; AFISE share 14.8%. University credit hours 2289, AFISE 327 (14.3%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
@@ -173,8 +173,8 @@ Winter 2027 every section (registrations = enrolled; location is the room; waitl
 subject,course,title,section,instructor,meetings,location,enrolled,capacity,waitlist,status,units,format
 BUIS,BUIS 360,Infor Systems For Mgmt,555,S Srinivasan,To Be Announced,On-Line Course,14,17,,Open,3.0,Online
 ECON,ECON 211,Principles of Macroeconomics,555,L McNeil,To Be Announced,TBA,17,17,,Closed,3.0,Online
-ECON,ECON 212,Prin of Microeconomics,555,E Faux,Mon Tue Wed Thu : 9:00 AM-12:30 PM,TBA,16,17,,Open,3.0,Online
-ECON,ECON 321,"Money, Banking and Financial Markets",555,T Badibanga,To Be Announced,TBA,10,17,,Open,3.0,Online
+ECON,ECON 212,Prin of Microeconomics,555,E Faux,Mon Tue Wed Thu : 9:00 AM-12:30 PM,TBA,15,17,,Open,3.0,Online
+ECON,ECON 321,"Money, Banking and Financial Markets",555,T Badibanga,To Be Announced,TBA,9,17,,Open,3.0,Online
 ECON,ECON 351,Bus/Econ Stat I,555,T Badibanga,To Be Announced,TBA,18,17,,Closed,3.0,Online
 ECON,ECON 483,Quantitative Methods Dm,555,A Ntembe,To Be Announced,TBA,19,17,,Closed,3.0,Online
 FINA,FINA 320,Principles Of Finance,400,S Sengupta,To Be Announced,TBA,17,17,,Closed,3.0,Online
