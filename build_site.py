@@ -2399,7 +2399,7 @@ function initChat() {
   </div>
   <div class="ai-log" id="aiLog"></div>
   <form class="ai-comp" id="aiForm"><textarea id="aiQ" rows="1" placeholder="Ask about enrollment…" aria-label="Your question"></textarea><button id="aiSend" title="Send" aria-label="Send">${ICON_SEND}</button></form>
-  <div class="ai-foot"><label>Model <select id="aiModel"><option>checking which models work…</option></select></label><span>Free AI from the <a href="https://nationalresearchplatform.org/" target="_blank" rel="noopener">National Research Platform</a>. Answers can be wrong; check key numbers on the page.</span></div>
+  <div class="ai-foot"><label>Model <select id="aiModel"><option>checking which models work…</option></select></label><span class="ai-note">Gemma and GPT-OSS can take longer to answer, but they reason more carefully, which helps with comparisons and harder questions.</span><span>Free AI from the <a href="https://nationalresearchplatform.org/" target="_blank" rel="noopener">National Research Platform</a>. Answers can be wrong; check key numbers on the page.</span></div>
 </div>`);
   if (!DATA.chat_url) return;
   const $ = id => document.getElementById(id), pop = $("aiPop"), log = $("aiLog"), q = $("aiQ");
@@ -2578,6 +2578,7 @@ body.ai-open .ai-fab{opacity:1}
 @keyframes ainu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .ai-foot{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:#a8a8a8;padding:0 14px 10px;line-height:1.4}.ai-foot a{color:#78a9ff}
 .ai-foot label{display:flex;gap:6px;align-items:center}
+.ai-foot .ai-note{font-style:italic}
 .ai-foot select{background:#262626;color:#f4f4f4;border:1px solid #393939;border-radius:6px;padding:2px 6px;font-size:11.5px;max-width:240px}
 .ai-pop{position:fixed;right:20px;bottom:76px;z-index:1000;width:min(400px,calc(100vw - 32px));height:min(620px,calc(100vh - 120px));display:flex;flex-direction:column;background:#161616;color:#f4f4f4;border:1px solid #393939;border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,.6);overflow:hidden;animation:ainu .2s ease}
 .ai-pop[hidden]{display:none}
