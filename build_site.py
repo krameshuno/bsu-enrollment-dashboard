@@ -2538,7 +2538,8 @@ function initChat() {
   // A small greeting above the launcher, once per visitor, a few seconds after the page opens
   // The greeting by the chat button shows on every visit (once per tab), so people know what the button is;
   // it goes away when the chat opens or when someone closes it.
-  try { if (!sessionStorage.getItem("aiNudged")) setTimeout(() => { if (pop.hidden) { $("aiNudge").hidden = false; sessionStorage.setItem("aiNudged", "1"); setTimeout(() => { $("aiNudge").hidden = true; }, 7000); } }, 2500); } catch (e) {}
+  // Show the greeting on every page load, briefly, so people see what the chat button is for.
+  setTimeout(() => { if (pop.hidden) { $("aiNudge").hidden = false; setTimeout(() => { $("aiNudge").hidden = true; }, 10000); } }, 1000);
   $("aiNudge").onclick = e => { if (e.target.id !== "aiNudgeX") { hit("tab"); open(true); } };
   // "Ask AI about this" buttons in the subject, instructor and department pop-ups
   window.askAI = t => { if (pop.hidden) hit("ctx"); else src = "ctx"; open(true); ask(t); };
