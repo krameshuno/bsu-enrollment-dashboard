@@ -47,9 +47,12 @@ S Sengupta,17,1,1,0,FINA,FINA 320
 L McNeil,17,1,1,0,ECON,ECON 211
 E Faux,16,1,1,0,ECON,ECON 212
 S Srinivasan,14,1,1,0,BUIS,BUIS 360
+R Lowery,13,1,1,0,MGMT,MGMT 347
+E Carter,8,1,1,0,MKTG,MKTG 231
+A Ayodeji-Ogundiran,5,1,0,1,HURD,HURD 700
 
 
-Rooms by number of sections (precomputed): TBA 6, On-Line Course 1
+Rooms by number of sections (precomputed): TBA 9, On-Line Course 1
 
 Students on waitlists across all sections: 0.
 
@@ -173,3 +176,6 @@ ECON,ECON 321,"Money, Banking and Financial Markets",555,T Badibanga,To Be Annou
 ECON,ECON 351,Bus/Econ Stat I,555,T Badibanga,To Be Announced,TBA,18,17,,Closed,3.0,Online
 ECON,ECON 483,Quantitative Methods Dm,555,A Ntembe,To Be Announced,TBA,20,17,,Closed,3.0,Online
 FINA,FINA 320,Principles Of Finance,400,S Sengupta,To Be Announced,TBA,17,17,,Closed,3.0,Online
+HURD,HURD 700,Special Topics,191,A Ayodeji-Ogundiran,Wed : 5:00 PM-10:00 PM,TBA,5,25,,Open,3.0,In person
+MGMT,MGMT 347,Management Problems,001,R Lowery,To Be Announced,TBA,13,25,,Open,3.0,Online
+MKTG,MKTG 231,Principles Of Marketing,555,E Carter,To Be Announced,TBA,8,25,,Open,3.0,Online

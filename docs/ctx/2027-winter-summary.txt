@@ -47,9 +47,12 @@ S Sengupta,17,1,1,0,FINA,FINA 320
 L McNeil,17,1,1,0,ECON,ECON 211
 E Faux,16,1,1,0,ECON,ECON 212
 S Srinivasan,14,1,1,0,BUIS,BUIS 360
+R Lowery,13,1,1,0,MGMT,MGMT 347
+E Carter,8,1,1,0,MKTG,MKTG 231
+A Ayodeji-Ogundiran,5,1,0,1,HURD,HURD 700
 
 
-Rooms by number of sections (precomputed): TBA 6, On-Line Course 1
+Rooms by number of sections (precomputed): TBA 9, On-Line Course 1
 
 Students on waitlists across all sections: 0.
 

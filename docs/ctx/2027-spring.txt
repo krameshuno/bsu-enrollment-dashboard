@@ -116,34 +116,61 @@ R Duyile,3,1,0,FINA 222
 Spring 2027 AFISE Faculty tab: every instructor across AFISE, PHIS and PHIT (precomputed; use this for questions about one instructor's total load or all their classes):
 instructor,registrations,sections,online,in_person,subjects,courses
 H Haughton,90,4,0,4,BUIS,"BUIS 260, BUIS 360"
+R Knight,89,3,2,1,MGMT,"MGMT 344, MGMT 440"
 E Osei,84,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 312"
+M Bumpus,74,4,3,1,MGMT,"MGMT 344, MGMT 442, MGMT 472, MGMT 571"
 H Alabsi,70,4,2,2,"BUIS, INSS, PHIS","BUIS 360, INSS 540, PHIS 361"
 A Mangle,70,8,5,3,"BUIS, INSS, PHIS","BUIS 463, INSS 573, INSS 778, PHIS 367"
+J Treadwell,69,4,1,3,"HURD, MGMT","HURD 774, MGMT 101, MGMT 241, MGMT 441"
+G Acikdilli,64,4,1,2,MKTG,"MKTG 231, MKTG 335, MKTG 431, MKTG 538"
 S Srinivasan,62,7,4,3,"BUIS, INSS, PHIS, PHIT","BUIS 305, BUIS 362, BUIS 400, INSS 785, PHIS 305, PHIT 485"
+I Brown,61,4,0,4,MGMT,"MGMT 344, MGMT 480"
+A Mishra,60,2,1,1,MKTG,"MKTG 231, MKTG 420"
 L McNeil,58,4,0,4,ECON,"ECON 211, ECON 341, ECON 351, ECON 422"
 T Badibanga,57,4,0,4,ECON,"ECON 211, ECON 321, ECON 351, ECON 483"
+D Craig,57,2,2,0,"MGMT, MKTG","MGMT 256, MKTG 334"
+A Dicks,55,3,0,3,MGMT,"MGMT 101, MGMT 256, MGMT 649"
+A Reynolds,50,3,0,3,"MGMT, MKTG","MGMT 541, MKTG 231, MKTG 341"
 E Faux,50,4,0,4,ECON,"ECON 212, ECON 321, ECON 351, ECON 483"
 B Mcneal,50,4,0,4,ACCT,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
 S Manyara,49,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 411"
+R Lowery,45,3,0,3,MGMT,"MGMT 345, MGMT 347, MGMT 465"
+O Oyeleye,44,2,0,2,MGMT,"MGMT 101, MGMT 241"
 J Mulusa,43,2,0,2,ECON,"ECON 211, ECON 212"
+T Thomas,41,7,0,4,"MGMT, PUAD","MGMT 544, MGMT 584, MGMT 640, MGMT 677, PUAD 605, PUAD 710"
 T Assefa,40,3,1,2,FINA,"FINA 320, FINA 323, FINA 424"
 S Sengupta,37,4,1,2,FINA,"FINA 320, FINA 422, FINA 520"
 T Haque Simu,34,4,0,2,FINA,"FINA 222, FINA 320, FINA 421"
 M Yomi,32,2,1,1,ACCT,"ACCT 211, ACCT 611"
 R Obeidat,32,3,0,1,"BUIS, DANL, INSS","BUIS 462, DANL 280, INSS 662"
-K Lare-Lantone,25,2,0,2,ECON,"ECON 211, ECON 321"
+G Gurily,30,1,0,1,MGMT,MGMT 101
+C Oyegoke,29,1,1,0,MGMT,MGMT 371
+D Brown,27,1,0,1,MGMT,MGMT 256
 S Paylor,25,1,0,1,ACCT,ACCT 211
+K Lare-Lantone,25,2,0,2,ECON,"ECON 211, ECON 321"
+K Kapur,23,4,0,3,"MGMT, PUAD","MGMT 352, MGMT 652, MGMT 741, PUAD 799"
 M Sullivan,21,2,0,2,"BUIS, INSS","BUIS 475, INSS 675"
 A Zenebe,20,3,1,2,"INSS, PHIS","INSS 788, PHIS 362"
+E Carter,17,2,1,1,MKTG,"MKTG 350, MKTG 430"
 B Toure,15,1,1,0,FINA,FINA 222
+C Thomas,12,1,0,1,MGMT,MGMT 241
+J Steinfeld,11,3,0,0,PUAD,"PUAD 502, PUAD 630, PUAD 704"
+Y Caldwell,10,1,0,1,MKTG,MKTG 337
 S Williams,10,1,0,1,ACCT,ACCT 413
 A Ntembe,10,2,1,1,ECON,"ECON 483, ECON 522"
+M Jackson,9,4,1,3,HURD,"HURD 601, HURD 732, HURD 736, HURD 880"
+C Beckett,9,2,0,0,PUAD,"PUAD 524, PUAD 601"
+A Ayodeji-Ogundiran,9,7,2,5,HURD,"HURD 690, HURD 741, HURD 748, HURD 764, HURD 765, HURD 791, HURD 799"
 D Anyiwo,9,4,2,2,INSS,"INSS 515, INSS 725, INSS 780"
 S Afolabi,8,1,0,1,ACCT,ACCT 418
 F Knight,7,1,0,1,ACCT,ACCT 315
 F Douglas,6,1,0,1,ACCT,ACCT 311
+W Edmonds,6,3,1,2,"HURD, MGMT","HURD 806, MGMT 256, MGMT 344"
 S Akinyele,5,1,1,0,ACCT,ACCT 417
+J Hyman,4,2,0,0,MGMT,"MGMT 501, MGMT 511"
 R Duyile,3,1,0,1,FINA,FINA 222
+N Zebere,2,2,1,1,HURD,"HURD 783, HURD 789"
+C Session,0,2,2,0,HURD,"HURD 785, HURD 787"
 
 
 PHIS and PHIT (not in AFISE totals):
@@ -152,7 +179,7 @@ PHIS,49,180,7
 PHIT,12,75,3
 
 
-Rooms by number of sections (precomputed): TBA 108, On-Line Course 2
+Rooms by number of sections (precomputed): TBA 189, On-Line Course 2
 
 Students on waitlists across all sections: 0.
 
@@ -414,6 +441,23 @@ FINA,FINA 421,Corp Finance,001,T Haque Simu,Thu : 5:00 PM-7:30 PM,TBA,4,25,,Open
 FINA,FINA 422,Investments,101,S Sengupta,Wed : 5:00 PM-7:30 PM,TBA,5,25,,Open,3.0,Hybrid
 FINA,FINA 424,Commercial Banking,101,T Assefa,Tue : 5:00 PM-7:30 PM,TBA,7,25,,Open,3.0,In person
 FINA,FINA 520,Financial Management,555,S Sengupta,Thu : 7:30 PM-10:00 PM,TBA,6,25,,Open,3.0,Online
+HURD,HURD 601,Human Resource Dev,191,M Jackson,Tue : 5:00 PM-10:00 PM,TBA,5,25,,Open,3.0,In person
+HURD,HURD 690,Fund Of Adult Learning,191,A Ayodeji-Ogundiran,Mon : 5:00 PM-10:00 PM,TBA,3,25,,Open,3.0,In person
+HURD,HURD 732,Org Beh Mod & Sm Grp Dyn,192,M Jackson,Thu : 5:00 PM-10:00 PM,TBA,2,25,,Open,3.0,In person
+HURD,HURD 736,HRD Practicum I,191,M Jackson,Wed : 5:00 PM-10:00 PM,TBA,2,25,,Open,3.0,In person
+HURD,HURD 741,Organization Dev,192,A Ayodeji-Ogundiran,Tue : 5:00 PM-10:00 PM,TBA,0,25,,Open,3.0,In person
+HURD,HURD 748,Leadership Development,192,A Ayodeji-Ogundiran,Wed : 5:00 PM-10:00 PM,TBA,2,25,,Open,3.0,Online
+HURD,HURD 764,Train Process & Practice,191,A Ayodeji-Ogundiran,Wed : 5:00 PM-10:00 PM,TBA,1,25,,Open,3.0,In person
+HURD,HURD 765,Training II,192,A Ayodeji-Ogundiran,Thu : 5:00 PM-10:00 PM,TBA,0,25,,Open,3.0,In person
+HURD,HURD 774,Strategic Planning,191,J Treadwell,To Be Announced,TBA,1,25,,Open,3.0,Online
+HURD,HURD 783,Fundamentals of Project Management,191,N Zebere,Mon : 5:00 PM-10:00 PM,TBA,1,25,,Open,3.0,In person
+HURD,HURD 785,Leading Projects: The Human Resource Development Side of Project,192,C Session,To Be Announced,TBA,0,25,,Open,3.0,Online
+HURD,HURD 787,Strategic Viewpoints on Project Management,192,C Session,Wed : 5:00 PM-10:00 PM,TBA,0,25,,Open,3.0,Online
+HURD,HURD 789,Advanced Project Management in HRD,191,N Zebere,Wed : 5:00 PM-10:00 PM,TBA,1,25,,Open,3.0,Online
+HURD,HURD 791,Project Planning & Control Concepts,191,A Ayodeji-Ogundiran,To Be Announced,TBA,0,25,,Open,3.0,Online
+HURD,HURD 799,Comp Exam-Hurd,191,A Ayodeji-Ogundiran,To Be Announced,TBA,3,25,,Open,0.0,In person
+HURD,HURD 806,Research And Rept Writ,191,W Edmonds,Tue : 5:00 PM-10:00 PM,TBA,4,25,,Open,3.0,Online
+HURD,HURD 880,Integ Sem Adv Iss In HRD,192,M Jackson,Tue : 5:00 PM-10:00 PM,TBA,0,25,,Open,3.0,Online
 INSS,INSS 400,Introduction to Information Systems,400,B Staff,To Be Announced,TBA,1,25,,Open,3.0,Online
 INSS,INSS 400,Introduction to Information Systems,555,B Staff,To Be Announced,TBA,0,25,,Open,3.0,Online
 INSS,INSS 515,Principles and Practices of Information Systems Development,191,D Anyiwo,Wed : 5:00 PM-7:30 PM,TBA,3,25,,Open,3.0,In person
@@ -437,6 +481,63 @@ INSS,INSS 785,Special Topics,400,S Srinivasan,To Be Announced,TBA,1,25,,Open,3.0
 INSS,INSS 785,Special Topics,555,S Srinivasan,To Be Announced,TBA,0,25,,Open,3.0,Online
 INSS,INSS 788,Information Systems Practicum II,191,A Zenebe,Tue : 5:00 PM-7:30 PM,TBA,2,25,,Open,3.0,In person
 INSS,INSS 788,Information Systems Practicum II,400,A Zenebe,To Be Announced,TBA,6,25,,Open,3.0,Online
+MGMT,MGMT 101,Introduction to Business,002,O Oyeleye,Mon Wed : 8:00 AM-10:50 AM,TBA,30,30,,Closed,3.0,In person
+MGMT,MGMT 101,Introduction to Business,003,J Treadwell,Tue Thu : 9:30 AM-10:45 AM,TBA,29,30,,Open,3.0,In person
+MGMT,MGMT 101,Introduction to Business,005,A Dicks,Tue Thu : 11:00 AM-12:00 PM,TBA,30,30,,Closed,3.0,In person
+MGMT,MGMT 101,Introduction to Business,008,G Gurily,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,30,30,,Closed,3.0,In person
+MGMT,MGMT 101,Introduction to Business,009,M Staff,Tue Thu : 12:30 PM-1:45 PM,TBA,11,30,,Open,3.0,Online
+MGMT,MGMT 241,Principles of Management,001,J Treadwell,Tue Thu : 11:00 AM-12:15 PM,TBA,31,30,,Closed,3.0,In person
+MGMT,MGMT 241,Principles of Management,101,C Thomas,Mon Wed Fri : 5:00 PM-5:50 PM,TBA,12,30,,Open,3.0,In person
+MGMT,MGMT 241,Principles of Management,102,O Oyeleye,Mon Wed : 8:00 AM-10:50 AM,TBA,14,30,,Open,3.0,In person
+MGMT,MGMT 241,Principles of Management,555,M Staff,To Be Announced,TBA,29,30,,Open,3.0,Online
+MGMT,MGMT 256,Professional Development & Ethics,001,A Dicks,Tue Thu : 5:00 PM-7:50 PM,TBA,17,30,,Open,3.0,In person
+MGMT,MGMT 256,Professional Development & Ethics,002,D Brown,Mon Wed : 12:00 PM-2:50 PM,TBA,27,30,,Open,3.0,In person
+MGMT,MGMT 256,Professional Development & Ethics Approval Required,101,W Edmonds,To Be Announced,TBA,1,1,,Closed,3.0,In person
+MGMT,MGMT 256,Professional Development & Ethics,555,D Craig,To Be Announced,TBA,30,30,,Closed,3.0,Online
+MGMT,MGMT 344,Organizational Behavior,001,I Brown,Mon Wed Fri : 12:00 PM-12:50 PM,TBA,15,30,,Open,3.0,In person
+MGMT,MGMT 344,Organizational Behavior,002,M Bumpus,Tue Thu : 11:00 AM-12:15 PM,TBA,5,30,,Open,3.0,In person
+MGMT,MGMT 344,Organizational Behavior Approval Required,101,W Edmonds,To Be Announced,TBA,1,1,,Closed,3.0,In person
+MGMT,MGMT 344,Organizational Behavior,102,I Brown,Mon Wed : 11:00 AM-11:50 AM,TBA,9,30,,Open,3.0,In person
+MGMT,MGMT 344,Organizational Behavior,555,R Knight,To Be Announced,TBA,25,30,,Open,3.0,Online
+MGMT,MGMT 345,Prin Of Super & Leadshp,001,R Lowery,Tue Thu : 11:00 AM-12:15 PM,TBA,30,30,,Closed,3.0,In person
+MGMT,MGMT 347,Management Problems,001,R Lowery,Mon Wed Fri : 5:00 PM-5:50 PM,TBA,13,30,,Open,3.0,In person
+MGMT,MGMT 352,International Business,001,K Kapur,Tue Thu : 12:30 PM-1:45 PM,TBA,4,30,,Open,3.0,In person
+MGMT,MGMT 371,Labor Relations & Law,555,C Oyegoke,To Be Announced,TBA,29,30,,Open,3.0,Online
+MGMT,MGMT 440,Business Strategy & Policy,001,R Knight,Tue Thu : 12:30 PM-1:45 PM,TBA,32,32,,Closed,3.0,In person
+MGMT,MGMT 440,Business Strategy & Policy,555,R Knight,To Be Announced,TBA,32,32,,Closed,3.0,Online
+MGMT,MGMT 441,Entrepreneurship & New Enterprises,001,J Treadwell,Tue Thu : 12:30 PM-1:45 PM,TBA,8,30,,Open,3.0,In person
+MGMT,MGMT 442,Small Business Operations and Management,101,M Bumpus,To Be Announced,TBA,30,30,,Closed,3.0,Online
+MGMT,MGMT 465,Managing the Venture Financing Process,001,R Lowery,Mon Wed Fri : 2:00 PM-2:50 PM,TBA,2,30,,Open,3.0,In person
+MGMT,MGMT 472,Conflict Mangement,001,M Bumpus,To Be Announced,TBA,30,30,,Closed,3.0,Online
+MGMT,MGMT 480,Production And Oper Mgmt,001,I Brown,Mon Wed Fri : 2:00 PM-2:50 PM,TBA,11,30,,Open,3.0,In person
+MGMT,MGMT 480,Production And Oper Mgmt,002,I Brown,Tue Thu : 11:00 AM-12:15 PM,TBA,26,30,,Open,3.0,In person
+MGMT,MGMT 480,Production And Oper Mgmt,555,M Staff,To Be Announced,TBA,30,30,,Closed,3.0,In person
+MGMT,MGMT 501,Managing Pub & Priv Org,101,J Hyman,Tue : 5:30 PM-8:00 PM,TBA,2,25,,Open,3.0,Hybrid
+MGMT,MGMT 511,Organ Behavior,101,J Hyman,Wed : 5:30 PM-8:00 PM,TBA,2,25,,Open,3.0,Hybrid
+MGMT,MGMT 541,Entrepreneurship,191,A Reynolds,To Be Announced,TBA,7,25,,Open,3.0,In person
+MGMT,MGMT 544,Org Theory And Behavior,101,T Thomas,Tue : 5:00 PM-7:30 PM,TBA,3,25,,Open,3.0,In person
+MGMT,MGMT 544,Org Theory And Behavior,102,T Thomas,Tue : 5:00 PM-10:00 PM,TBA,4,25,,Open,3.0,In person
+MGMT,MGMT 571,Human Resource Mgmt,101,M Bumpus,To Be Announced,TBA,9,25,,Open,3.0,Online
+MGMT,MGMT 584,Management Statistics,101,T Thomas,Mon : 5:30 PM-8:00 PM,TBA,10,25,,Open,3.0,Hybrid
+MGMT,MGMT 585,Quant Meth/Decsis Making,191,M Staff,Thu : 5:00 PM-10:00 PM,TBA,7,25,,Open,3.0,In person
+MGMT,MGMT 640,Bus Strategy Policy,191,T Thomas,Fri : 5:00 PM-10:00 PM,TBA,10,25,,Open,3.0,In person
+MGMT,MGMT 649,Seminar In Management,192,A Dicks,Fri : 5:00 PM-10:00 PM,TBA,8,25,,Open,3.0,In person
+MGMT,MGMT 652,International Business,192,K Kapur,Tue Thu : 5:00 PM-7:30 PM,TBA,7,25,,Open,3.0,In person
+MGMT,MGMT 677,Labor Mgmt Relations,101,T Thomas,Wed : 5:30 PM-8:00 PM,TBA,5,25,,Open,3.0,Hybrid
+MGMT,MGMT 741,Organ Development,001,K Kapur,Thu : 5:30 PM-8:00 PM,TBA,3,25,,Open,3.0,Hybrid
+MKTG,MKTG 231,Principles Of Marketing,101,A Mishra,Tue Thu : 12:30 PM-1:45 PM,TBA,30,30,,Closed,3.0,In person
+MKTG,MKTG 231,Principles Of Marketing,102,G Acikdilli,Mon Wed Fri : 12:00 PM-12:50 PM,TBA,30,30,,Closed,3.0,In person
+MKTG,MKTG 231,Principles Of Marketing,103,A Reynolds,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,30,30,,Closed,3.0,In person
+MKTG,MKTG 334,Salesmanship,555,D Craig,To Be Announced,TBA,27,30,,Open,3.0,Online
+MKTG,MKTG 335,Retailing,555,G Acikdilli,To Be Announced,TBA,19,30,,Open,3.0,Online
+MKTG,MKTG 337,Advertising,101,Y Caldwell,Tue : 5:00 PM-7:30 PM,TBA,10,30,,Open,3.0,In person
+MKTG,MKTG 341,Entertainment Marketing,101,A Reynolds,Mon Wed Fri : 1:00 PM-3:50 PM,TBA,13,30,,Open,3.0,In person
+MKTG,MKTG 350,Fashion Marketing,101,E Carter,Tue Thu : 10:00 AM-12:50 PM,TBA,5,25,,Open,3.0,In person
+MKTG,MKTG 420,Social Media Marketing,101,A Mishra,To Be Announced,TBA,30,30,,Closed,3.0,Online
+MKTG,MKTG 430,Marketing Research,555,E Carter,To Be Announced,TBA,12,30,,Open,3.0,Online
+MKTG,MKTG 431,International Marketing,101,G Acikdilli,Mon Wed Fri : 1:00 PM-1:50 PM,TBA,7,30,,Open,3.0,In person
+MKTG,MKTG 438,Marketing Strategy,555,To Be Announced,To Be Announced,,6,30,,Open,3.0,Hybrid
+MKTG,MKTG 538,Marketing Management,192,G Acikdilli,Wed : 5:00 PM-10:00 PM,TBA,8,25,,Open,3.0,Hybrid
 PHIS,PHIS 305,Programming for Healthcare,001,S Srinivasan,Tue Thu : 1:00 PM-2:15 PM,TBA,8,30,,Open,3.0,In person
 PHIS,PHIS 361,Public Health Information Systems Analysis & Design,101,H Alabsi,Thu : 5:00 PM-7:30 PM,TBA,5,25,,Open,3.0,In person
 PHIS,PHIS 362,Public Health Data Management,001,A Zenebe,Tue Thu : 11:00 AM-12:15 PM,TBA,12,25,,Open,3.0,In person
@@ -447,3 +548,11 @@ PHIS,PHIS 656,Adv Public Health Informatics,400,B Staff,To Be Announced,On-Line 
 PHIT,PHIT 285,Intro to Public Health Informatics and Technology,180,B Staff,Mon Wed Fri : 9:00 AM-9:50 AM,TBA,10,25,,Open,3.0,In person
 PHIT,PHIT 480,Big Data and Analytics Public Health,001,B Staff,Tue Thu : 12:30 PM-1:45 PM,TBA,0,25,,Open,3.0,In person
 PHIT,PHIT 485,Special Topics in PHIT,555,S Srinivasan,To Be Announced,On-Line Course,2,25,,Open,3.0,Online
+PUAD,PUAD 502,Qualitative Research Mth,101,J Steinfeld,Tue : 5:30 PM-8:00 PM,TBA,3,25,,Open,3.0,Hybrid
+PUAD,PUAD 524,Public Budgeting,101,C Beckett,Wed : 5:30 PM-8:00 PM,TBA,7,25,,Open,3.0,Hybrid
+PUAD,PUAD 601,Concepts of Public Admin,101,C Beckett,Thu : 5:30 PM-8:00 PM,TBA,2,25,,Open,3.0,Hybrid
+PUAD,PUAD 605,Manager In Tech Society,192,T Thomas,Tue : 5:00 PM-10:00 PM,TBA,5,25,,Open,3.0,In person
+PUAD,PUAD 630,Public Policy Analysis,101,J Steinfeld,Mon : 5:30 PM-8:00 PM,TBA,5,25,,Open,3.0,Hybrid
+PUAD,PUAD 704,Evaluation Research,191,J Steinfeld,Wed : 5:30 PM-8:00 PM,TBA,3,25,,Open,3.0,Hybrid
+PUAD,PUAD 710,Intergov'T Relations Sem,101,T Thomas,Thu : 5:30 PM-8:00 PM,TBA,4,25,,Open,3.0,Hybrid
+PUAD,PUAD 799,Comp Exam-Puad,191,K Kapur,To Be Announced,TBA,9,25,,Open,0.0,In person
