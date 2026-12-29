@@ -304,7 +304,19 @@ def build() -> str:
                 .replace("__D3_URLS__", json.dumps(d3charts.D3_URLS))
                 .replace("__D3_INLINE__", (d3charts._inline_d3() or "").replace("</script", "<\\/script"))
                 .replace("__BG__", d3charts.THEME["bg"]).replace("__TEXT__", d3charts.THEME["text"]))
+    # The same chart code on a white background, for the page's light theme
+    light = {**d3charts.THEME, "bg": "#ffffff", "text": "#161616", "muted": "#525252", "grid": "#e0e0e0",
+             "axis": "#8d8d8d", "neutral": "#e0e0e0"}
+    template_light = (d3charts._TEMPLATE.replace("__THEME__", json.dumps(light))
+                      .replace("__D3_URLS__", json.dumps(d3charts.D3_URLS))
+                      .replace("__D3_INLINE__", (d3charts._inline_d3() or "").replace("</script", "<\\/script"))
+                      .replace("__BG__", light["bg"]).replace("__TEXT__", light["text"])
+                      .replace("background: #262626; border: 1px solid #525252;", "background: #ffffff; border: 1px solid #c6c6c6;")
+                      .replace("#tip .k { color: #A8A8A8; }", "#tip .k { color: #525252; }")
+                      .replace("box-shadow: 0 2px 8px rgba(0,0,0,.5);", "box-shadow: 0 2px 8px rgba(0,0,0,.15);")
+                      .replace(".err { color: #A8A8A8;", ".err { color: #525252;"))
     page = (PAGE.replace("__DATA__", json.dumps(data, separators=(",", ":")).replace("</", "<\\/"))
+            .replace("__TEMPLATE_LIGHT__", json.dumps(template_light).replace("</", "<\\/"))
             .replace("__TEMPLATE__", json.dumps(template).replace("</", "<\\/"))
             .replace("__COLORS__", json.dumps({"blue": d3charts.BLUE, "magenta": d3charts.MAGENTA,
                                                "gold": d3charts.GOLD, "purple": d3charts.PURPLE,
@@ -319,6 +331,7 @@ PAGE = r"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enrollment Dashboard</title>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") === "light" ? "light" : "dark"; } catch (e) { document.documentElement.dataset.theme = "dark"; }</script>
 <style>
   :root { --bg:#161616; --panel:#262626; --line:#393939; --text:#F4F4F4; --muted:#A8A8A8; --blue:#648FFF; }
   * { box-sizing: border-box; }
@@ -368,6 +381,50 @@ PAGE = r"""<!doctype html>
   .tbl-compact thead th { position: sticky; top: 0; background: var(--panel); z-index: 1; }
   a.lnk { color: #78a9ff; cursor: pointer; text-decoration: underline; }
   .kpi .vs { font-weight: 700; font-size: 0.85rem; margin-top: 4px; }
+  .vs.up { color: #42be65; } .vs.down { color: #fa4d56; } .vs.same { color: #a8a8a8; }
+  .themewrap { margin-left: auto; } .themewrap label { display:block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  .themesw { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--bg); }
+  .themesw button { border: 0; background: transparent; color: var(--muted); border-radius: 999px; padding: 5px 12px; font-size: 13px; }
+  .themesw button.on { background: var(--blue); color: #fff; }
+  .themeicon { border-radius: 999px; padding: 4px 12px; font-size: 13px; white-space: nowrap; }
+  /* Light background: the same layout on white, with darker accents so text keeps its contrast */
+  html[data-theme="light"] { --bg:#f4f4f4; --panel:#ffffff; --line:#e0e0e0; --text:#161616; --muted:#525252; --blue:#0f62fe; color-scheme: light; }
+  html[data-theme="dark"] { color-scheme: dark; }
+  html[data-theme="light"] .kpi, html[data-theme="light"] .controls { box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  html[data-theme="light"] select, html[data-theme="light"] input[type=search], html[data-theme="light"] .dtools select, html[data-theme="light"] .fq { background:#fff; color:#161616; border-color:#c6c6c6; }
+  html[data-theme="light"] a, html[data-theme="light"] a.lnk, html[data-theme="light"] a.subj { color:#0043ce; }
+  html[data-theme="light"] .faccard { background:#fff; border-color:#e0e0e0; } html[data-theme="light"] .faccard span { color:#525252; }
+  html[data-theme="light"] .faccard span.mod { color:#0043ce; } html[data-theme="light"] .faccard.on { background:#edf5ff; border-color:#0f62fe; }
+  html[data-theme="light"] .faccard .two { color:#da1e28; }
+  html[data-theme="light"] .insight { background:#edf5ff; color:#001d6c; }
+  html[data-theme="light"] .dbtn, html[data-theme="light"] .fchip { background:#fff; color:#161616; border-color:#c6c6c6; } html[data-theme="light"] .fchip small { color:#525252; }
+  html[data-theme="light"] .fchip.on { background:#0f62fe; color:#fff; } html[data-theme="light"] .fchip.on small { color:#d0e2ff; }
+  html[data-theme="light"] .dept-bg { background: rgba(22,22,22,.35); } html[data-theme="light"] .modal-bg { background: rgba(22,22,22,.3); }
+  html[data-theme="light"] .modal { box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+  html[data-theme="light"] .deptcard { background:#fff; color:#161616; border-color:#b28600; } html[data-theme="light"] .deptcard b { color:#8e6a00; }
+  html[data-theme="light"] .deptcard:hover { background:#f4f4f4; } html[data-theme="light"] .deptcard .go { color:#0043ce; }
+  html[data-theme="light"] .hubcard { border-color:#0f62fe; } html[data-theme="light"] .hubcard b { color:#0043ce; }
+  html[data-theme="light"] .progs span { color:#393939; }
+  html[data-theme="light"] .warn { background:#fcf4d6; color:#483700; } html[data-theme="light"] .ok { background:#defbe6; color:#044317; }
+  html[data-theme="light"] .warn-red { background:#fff1f1; color:#750e13; }
+  html[data-theme="light"] .bar { background:#e0e0e0; }
+  html[data-theme="light"] .ut tbody tr:hover, html[data-theme="light"] tbody.cg tr.crs:hover td { background:#f4f4f4; }
+  html[data-theme="light"] tr.crs td { border-top-color:#c6c6c6; }
+  html[data-theme="light"] .kpi.hl { border-color:#b28600; } html[data-theme="light"] .kpi.hl .v { color:#8e6a00; }
+  html[data-theme="light"] .vs.up { color:#198038; } html[data-theme="light"] .vs.down { color:#da1e28; } html[data-theme="light"] .vs.same { color:#6f6f6f; }
+  html[data-theme="light"] tr.afrow td, html[data-theme="light"] .cpclear:hover, html[data-theme="light"] .pk.on { background:#fcf4d6; }
+  html[data-theme="light"] .cphow, html[data-theme="light"] .cpzone.over { background:#edf5ff; border-color:#a6c8ff; }
+  html[data-theme="light"] .cpzone.mine, html[data-theme="light"] .gchip.af { background:#fcf4d6; }
+  html[data-theme="light"] .cpclear, html[data-theme="light"] .cpsum { color:#8e6a00; }
+  html[data-theme="light"] .cpcard, html[data-theme="light"] .gchip { background:#fff; } html[data-theme="light"] .gchip.ph { background:#f6f2ff; }
+  html[data-theme="light"] .cpx:hover, html[data-theme="light"] .gchip button:hover { color:#000; }
+  html[data-theme="light"] .sug { background:#fff; box-shadow: 0 8px 24px rgba(0,0,0,.15); } html[data-theme="light"] .sg.hi, html[data-theme="light"] .sg:hover { background:#edf5ff; }
+  html[data-theme="light"] .ai-pop { background:#fff; color:#161616; border-color:#e0e0e0; box-shadow: 0 18px 48px rgba(0,0,0,.25); }
+  html[data-theme="light"] .ai-msg.bot { background:#f4f4f4; } html[data-theme="light"] .ai-msg td { border-color:#c6c6c6; } html[data-theme="light"] .ai-msg pre { background:#f4f4f4; }
+  html[data-theme="light"] .ai-hints button { background:#edf5ff; color:#0043ce; border-color:#a6c8ff; } html[data-theme="light"] .ai-hl { color:#525252; }
+  html[data-theme="light"] .ai-comp { border-top-color:#e0e0e0; } html[data-theme="light"] .ai-comp textarea { background:#f4f4f4; color:#161616; border-color:#c6c6c6; }
+  html[data-theme="light"] .ai-foot { color:#525252; } html[data-theme="light"] .ai-foot a { color:#0043ce; } html[data-theme="light"] .ai-foot select { background:#fff; color:#161616; border-color:#c6c6c6; }
+  html[data-theme="light"] .ai-nudge { background:#161616; color:#f4f4f4; } html[data-theme="light"] .ai-nudge button { color:#c6c6c6; }
   .hubcards { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); } .srow { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 6px; }
   .subjrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
   .subjrow .sl { font-size: 13px; color: var(--muted); font-weight: 600; }
@@ -468,6 +525,7 @@ PAGE = r"""<!doctype html>
     <div><label for="term">Semester</label><select id="term"></select></div>
 
     <div class="cap" id="meta"></div>
+    <div class="themewrap"><label>Theme</label><div class="themesw" role="group" aria-label="Color theme"><button type="button" data-t="dark" title="Dark background">🌙 Dark</button><button type="button" data-t="light" title="Light background">☀️ Light</button></div></div>
   </div>
   <div class="kpis" id="ukpis"></div>
   <div class="tabs" id="tabs"></div>
@@ -479,7 +537,8 @@ PAGE = r"""<!doctype html>
 <script id="data" type="application/json">__DATA__</script>
 <script>
 const DATA = JSON.parse(document.getElementById("data").textContent);
-const TEMPLATE = __TEMPLATE__;
+const TEMPLATE = __TEMPLATE__, TEMPLATE_LIGHT = __TEMPLATE_LIGHT__;
+const isLight = () => document.documentElement.dataset.theme === "light";
 const C = __COLORS__;
 const SUBJ_COLORS = {ACCT: C.blue, BUIS: C.magenta, ECON: C.gold, FINA: C.purple, INSS: C.orange, DANL: "#009D9A", PHIS: C.gold, PHIT: C.purple,
                      MGMT: "#A6C8FF", MKTG: "#FF7EB6", HURD: "#08BDBA", PUAD: "#D4BBFF"};
@@ -508,7 +567,7 @@ const sum = a => a.reduce((x, y) => x + (y || 0), 0);
 function chart(el, kind, spec, height) {
   const f = document.createElement("iframe"); f.className = "chart"; f.loading = "lazy";
   f.style.height = (height + 8) + "px";
-  f.srcdoc = TEMPLATE.replace("__SPEC__", JSON.stringify({...spec, height}).replace(/<\//g, "<\\/")).replace("__KIND__", kind);
+  f.srcdoc = (isLight() ? TEMPLATE_LIGHT : TEMPLATE).replace("__SPEC__", JSON.stringify({...spec, height}).replace(/<\//g, "<\\/")).replace("__KIND__", kind);
   el.appendChild(f);
 }
 function hbar(el, labels, values, o = {}) {
@@ -880,11 +939,11 @@ function prevMainTerm(t, has) {
 }
 const uniCourses = (t, keep) => Object.entries(t.uni_secs || {}).filter(([s]) => !keep || keep(s)).reduce((n, [, list]) => n + new Set(list.map(x => x[0])).size, 0);
 function vsHtml(now, re, ref, refDate, what) {
-  const dd = now - re, pc = re ? Math.abs(dd) / re * 100 : 0, up = dd >= 0, col = up ? "#42be65" : "#fa4d56";
+  const dd = now - re, pc = re ? Math.abs(dd) / re * 100 : 0, up = dd >= 0;
   const rEnd = (ref.info || {}).last_class_day || "", fin = rEnd && String(refDate) >= rEnd ? "final" : "latest";
   const one = {seats: "seat", sections: "section", courses: "course"}[what];   // registrations keep "ahead of" / "behind"
-  if (!dd) return `<div class="vs" style="color:#a8a8a8">= Same as ${esc(ref.name)}</div><div class="d">${esc(ref.name)}'s ${fin} ${one ? one + " count" : "count"}: ${fmt(re)}</div>`;
-  return `<div class="vs" style="color:${col}" title="${fmt(now)} ${what} now vs ${fmt(re)} in ${esc(ref.name)} (its latest count, ${esc(refDate)})">` +
+  if (!dd) return `<div class="vs same">= Same as ${esc(ref.name)}</div><div class="d">${esc(ref.name)}'s ${fin} ${one ? one + " count" : "count"}: ${fmt(re)}</div>`;
+  return `<div class="vs ${up ? "up" : "down"}" title="${fmt(now)} ${what} now vs ${fmt(re)} in ${esc(ref.name)} (its latest count, ${esc(refDate)})">` +
     `${up ? "▲" : "▼"} ${fmt(Math.abs(dd))} ${one ? `${up ? "more" : "fewer"} ${Math.abs(dd) === 1 ? one : what} than` : (up ? "ahead of" : "behind")} ${esc(ref.name)} (${pc.toFixed(1)}%)</div>` +
     `<div class="d">${esc(ref.name)}'s ${fin} ${one ? one + " count" : "count"}: ${fmt(re)}</div>`;
 }
@@ -2041,8 +2100,8 @@ const COLLEGES = [
 ];
 const GROUPS = [
   ["University", ["University", "University enrollment", "Subjects at a glance", "University schedule", "University changes", "University semesters", "Faculty search"]],
-  ["Departments", ["Departments", ...DEPTS.flatMap(([, , ts]) => ts)]],
   ["Colleges", ["Colleges", ...COLLEGES.flatMap(([, , ts]) => ts)]],
+  ["Departments", ["Departments", ...DEPTS.flatMap(([, , ts]) => ts)]],
   ["Data health", ["Data health"]],
   // Pick any subjects (programs) and see their combined registrations and credit hours
   ["Combine programs", ["Subject group"]],
@@ -2082,7 +2141,7 @@ function renderTabs() {
   const subjRow = SUBJROW;
   tabs.append(gRow);
   const pBg = h("div", {class: "dept-bg"}), pModal = h("div", {class: "modal dept-modal", role: "dialog", "aria-modal": "true"});
-  pModal.innerHTML = `<div class="mtop"><div class="mh"><h2 id="dTitle"></h2><div class="dtools"><span id="dAsk"></span><label>Semester <select id="dTerm"></select></label><button class="mx" id="dClose" aria-label="Close">✕ Close</button></div></div></div><div class="mbody" id="dBody"></div>`;
+  pModal.innerHTML = `<div class="mtop"><div class="mh"><h2 id="dTitle"></h2><div class="dtools"><span id="dAsk"></span><label>Semester <select id="dTerm"></select></label><button type="button" class="themeicon" title="Switch between dark and light" aria-label="Switch between dark and light background"></button><button class="mx" id="dClose" aria-label="Close">✕ Close</button></div></div></div><div class="mbody" id="dBody"></div>`;
   pBg.appendChild(pModal); document.body.appendChild(pBg); pBg.style.display = "none";
   const pTop = pModal.querySelector(".mtop"), pBody = pModal.querySelector("#dBody"), pPanes = h("div");
   pTop.append(subjRow, COBROW, sRow);
@@ -2139,7 +2198,26 @@ function renderTabs() {
 document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("page-open") && !document.querySelector(".modal-bg")) SHOW && SHOW(state.lastHub || "University"); });
 let SHOW = null;
 document.addEventListener("click", e => { const a = e.target.closest("a.lnk[data-go]"); if (a && SHOW) { e.preventDefault(); SHOW(a.dataset.go); } });
-function renderAll() { renderHeader(); renderTabs(); }
+function renderAll() { renderHeader(); renderTabs(); syncTheme(); }
+// Dark (the default) or light background, remembered in this browser; switching redraws the charts
+function syncTheme() {
+  const t = isLight() ? "light" : "dark";
+  document.querySelectorAll(".themesw button").forEach(b => { b.classList.toggle("on", b.dataset.t === t); b.setAttribute("aria-pressed", b.dataset.t === t ? "true" : "false"); });
+  document.querySelectorAll(".themeicon").forEach(b => { b.textContent = t === "light" ? "🌙 Dark" : "☀️ Light"; });
+}
+function setTheme(t) {
+  if ((isLight() ? "light" : "dark") === t) return;
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem("theme", t); } catch (e) {}
+  const pane = document.querySelector(".dept-bg .mbody"), y = pane ? pane.scrollTop : 0;
+  document.querySelector(".modal-bg")?.remove();   // an open instructor or class pop-up would keep the old colors
+  renderAll();
+  const p2 = document.querySelector(".dept-bg .mbody"); if (p2) p2.scrollTop = y;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".themesw button"); if (b) { setTheme(b.dataset.t); return; }
+  if (e.target.closest(".themeicon")) setTheme(isLight() ? "dark" : "light");
+});
 function init() {
   if (!DATA.terms.length) { document.getElementById("insight").textContent = "No enrollment collected yet."; return; }
   const sel = document.getElementById("term");
