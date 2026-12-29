@@ -145,7 +145,7 @@ M Yomi,32,2,1,1,ACCT,"ACCT 211, ACCT 611"
 R Obeidat,32,3,0,1,"BUIS, DANL, INSS","BUIS 462, DANL 280, INSS 662"
 G Gurily,30,1,0,1,MGMT,MGMT 101
 C Oyegoke,29,1,1,0,MGMT,MGMT 371
-D Brown,27,1,0,1,MGMT,MGMT 256
+D Brown,28,1,0,1,MGMT,MGMT 256
 S Paylor,25,1,0,1,ACCT,ACCT 211
 K Lare-Lantone,25,2,0,2,ECON,"ECON 211, ECON 321"
 K Kapur,24,4,0,3,"MGMT, PUAD","MGMT 352, MGMT 652, MGMT 741, PUAD 799"
@@ -493,7 +493,7 @@ MGMT,MGMT 241,Principles of Management,101,C Thomas,Mon Wed Fri : 5:00 PM-5:50 P
 MGMT,MGMT 241,Principles of Management,102,O Oyeleye,Mon Wed : 8:00 AM-10:50 AM,TBA,14,30,,Open,3.0,In person
 MGMT,MGMT 241,Principles of Management,555,M Staff,To Be Announced,TBA,29,30,,Open,3.0,Online
 MGMT,MGMT 256,Professional Development & Ethics,001,A Dicks,Tue Thu : 5:00 PM-7:50 PM,TBA,17,30,,Open,3.0,In person
-MGMT,MGMT 256,Professional Development & Ethics,002,D Brown,Mon Wed : 12:00 PM-2:50 PM,TBA,27,30,,Open,3.0,In person
+MGMT,MGMT 256,Professional Development & Ethics,002,D Brown,Mon Wed : 12:00 PM-2:50 PM,TBA,28,30,,Open,3.0,In person
 MGMT,MGMT 256,Professional Development & Ethics Approval Required,101,W Edmonds,To Be Announced,TBA,1,1,,Closed,3.0,In person
 MGMT,MGMT 256,Professional Development & Ethics,555,D Craig,To Be Announced,TBA,30,30,,Closed,3.0,Online
 MGMT,MGMT 344,Organizational Behavior,001,I Brown,Mon Wed Fri : 12:00 PM-12:50 PM,TBA,15,30,,Open,3.0,In person
