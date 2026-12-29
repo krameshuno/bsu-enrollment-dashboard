@@ -372,6 +372,8 @@ PAGE = r"""<!doctype html>
   @media (max-width: 760px) { .kpis.mini { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .cols .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .cols .kpi .v { font-size: 24px; }
   .insight.sum { margin-top: 14px; }
+  .ask-ctx { white-space: nowrap; }
+  .cols .kpi { padding: 8px 12px; } .cols h3 { margin: 6px 0 0; } .cols .kpis { margin: 8px 0; }
   .dept-bg { position: fixed; inset: 0; background: rgba(0,0,0,.65); z-index: 40; display: flex; align-items: center; justify-content: center; padding: 14px; }
   .modal.dept-modal { width: min(1280px, 100%); max-height: none; height: calc(100vh - 28px); }
   .dept-modal .mx { white-space: nowrap; }
@@ -1897,12 +1899,12 @@ Object.assign(RENDER, {
       const [ca, cb] = cols2(p);
       add(ca, "h3", "Registrations");
       add(ca, "div", "", "kpis").innerHTML = kpiHtml([["University registrations", fmt(u.tot_e[k]), `every subject, ${u.dates[k]}`],
-        [`${lab} registrations`, fmt(u.e[k]), sel.join(", ")], [`${lab} share`, sh[k] == null ? "n/a" : sh[k].toFixed(1) + "%", "of all registrations at Bowie State"]], true);
+        [`${lab} registrations`, fmt(u.e[k]), `${sel.length} program${sel.length === 1 ? "" : "s"}`], [`${lab} share`, sh[k] == null ? "n/a" : sh[k].toFixed(1) + "%", "of all registrations at Bowie State"]], true);
       hbar(box(ca), [lab, "Rest of the university"], [u.e[k], u.tot_e[k] - u.e[k]], {colors: [C.gold, "#6f6f6f"], xLabel: "Registrations", rowHeight: 34});
       if (chs && chs[k] != null) {
         add(cb, "h3", "Credit hours");
         add(cb, "div", "", "kpis").innerHTML = kpiHtml([["University credit hours", fmt(u.tot_ch[k]), "seats taken x course units, all subjects"],
-          [`${lab} credit hours`, fmt(u.ch[k]), sel.join(", ")], [`${lab} share of credit hours`, chs[k].toFixed(1) + "%", "of all credit hours at Bowie State"]], true);
+          [`${lab} credit hours`, fmt(u.ch[k]), `${sel.length} program${sel.length === 1 ? "" : "s"}`], [`${lab} share of credit hours`, chs[k].toFixed(1) + "%", "of all credit hours at Bowie State"]], true);
         hbar(box(cb), [lab, "Rest of the university"], [u.ch[k], u.tot_ch[k] - u.ch[k]], {colors: [C.gold, "#6f6f6f"], xLabel: "Student credit hours", rowHeight: 34});
       }
       if (u.dates.length >= 2) trend = q => {
@@ -2190,7 +2192,7 @@ function renderTabs() {
     pBg.style.display = inPop ? "" : "none";
     document.body.classList.toggle("page-open", inPop);
     if (inPop) {
-      const label = groupLabel(name), full = dept ? DEPTS.find(([k]) => k === dept)[1] : col ? COLLEGES.find(([k]) => k === col)[1] : "";
+      const label = groupLabel(name), full = dept ? DEPTS.find(([k]) => k === dept)[1] : "";   // a college names its programs on the chips below
       pModal.querySelector("#dTitle").innerHTML = `${esc(label)}${full ? ` <small>${esc(full)}</small>` : ""}`;
       const q = dept ? `How is ${dept} doing in ${state.term}? Registrations by subject, the fullest sections and the share of the university.`
               : col ? `How is the ${col} doing in ${state.term}? Registrations by program (${COB_CODES.join(", ")}), the fullest sections and its share of the university.`
