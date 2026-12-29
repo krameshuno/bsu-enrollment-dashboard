@@ -379,6 +379,7 @@ PAGE = r"""<!doctype html>
   .modal.tabbed { height: 88vh; } .mtabs { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 6px; }
   .mtabs .tab { padding: 8px 14px; } .mtabs .tab:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
   .mpane { display: none; padding-top: 6px; } .mpane.on { display: block; }
+  .subtabs { margin: 14px 0 2px; border-bottom: 1px solid var(--line); }
   .colbox { margin-top: 12px; } .colbox .insight { margin-top: 10px; }
   .progs { display: flex; flex-wrap: wrap; gap: 6px; } .progs span { border: 1px solid var(--line); border-radius: 12px; padding: 1px 9px; font-size: 13px; color: #c6c6c6; }
   .pane { display:none; } .pane.on { display:block; }
@@ -849,6 +850,25 @@ function seriesFor(t, subjects, key = "e") {
   return subjects.filter(s => t.subj[s]).map(s => ({s, v: t.subj[s][key]}));
 }
 
+// Sub-tabs inside a page, so a long page shows one part at a time. tabs: [[label, fill(pane)], ...]; a part is
+// drawn the first time it opens, and the page remembers the open part (key) when it is redrawn.
+const SUBTAB = {};
+function subTabs(p, key, tabs) {
+  const bar = add(p, "div", "", "mtabs subtabs"); bar.setAttribute("role", "tablist");
+  const panes = tabs.map(() => { const d = h("div", {class: "mpane", role: "tabpanel"}); p.appendChild(d); return d; });
+  const btns = tabs.map(([label], i) => { const b = h("div", {class: "tab", role: "tab", tabindex: "0"}, esc(label));
+    b.onclick = () => show(i); b.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(i); }
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const j = (i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length; show(j); btns[j].focus(); } };
+    bar.appendChild(b); return b; });
+  const show = i => {
+    SUBTAB[key] = i;
+    panes.forEach((pn, j) => pn.classList.toggle("on", i === j));
+    btns.forEach((b, j) => { b.classList.toggle("on", i === j); b.setAttribute("aria-selected", i === j ? "true" : "false"); });
+    if (!panes[i].dataset.done) { tabs[i][1](panes[i]); panes[i].dataset.done = 1; }
+  };
+  show(Math.min(SUBTAB[key] || 0, tabs.length - 1));
+}
+
 // ---------- College of Business ----------
 // Its programs are every AFISE subject plus MGMT, MKTG, HURD and PUAD. A program the hourly collection reads
 // comes from it (status, rooms, format); the others come from the all-subjects collection until it reads them.
@@ -988,9 +1008,10 @@ function renderHeader() {
 const RENDER = {
   "Overview"(p) {
     const t = T(), secs = afiseSections(t), subj = bySubject(secs, Object.keys(DATA.subjects));
+    subTabs(p, "afise-overview", [["Share of the university", p => {
     add(p, "h2", "AFISE within the whole university");
     if (!t.uni) { add(p, "p", "University-wide registrations are collected every hour; they will appear here after the first collection for this semester.", "cap");
-      glanceTable(p, t, subj, "Every AFISE subject at a glance"); }
+}
     else {
       const u = t.uni, k = u.dates.length - 1, sel = selAfise(), lab = afiseLabel(sel), all6 = sel.length === AFISE_CODES.length;
       // AFISE totals follow the subject selection: only the selected subjects count as AFISE here
@@ -1012,14 +1033,16 @@ const RENDER = {
           .map(([l, v, d], i) => `<div class="kpi${i ? " hl" : ""}"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join("");
         hbar(box(p), [lab, "Rest of the university"], [ach[k], u.uni_ch[k] - ach[k]], {colors: [C.gold, "#6f6f6f"], xLabel: "Student credit hours", rowHeight: 34});
       }
-      // Every selected AFISE subject in one table, right after the share and credit hours; click one for its classes
-      glanceTable(p, t, subj, "Every AFISE subject at a glance");
       if (u.dates.length >= 2) line(box(p), u.dates, [{label: "Share of registrations", color: C.gold, values: sh},
         ...(chs && chs.some(v => v != null) ? [{label: "Share of credit hours", color: C.magenta, values: chs}] : [])],
         {yLabel: `${lab} share of the university`, fmt: ".1f", suffix: "%", height: 260});
       if (!all6) add(p, "p", `Only the selected subjects (${sel.join(", ")}) count as AFISE above; the other AFISE subjects count toward the rest of the university. Choose subjects with the AFISE subject buttons above the tabs.`, "cap");
       add(p, "p", "University registrations count every seat taken in every section in the class search, the same measure as the AFISE numbers. They are collected separately and never added to AFISE totals; PHIS and PHIT count toward the university, not AFISE.", "cap");
     }
+    }],
+    // Every selected AFISE subject in one table; click one for its classes
+    ["Subjects at a glance", p => glanceTable(p, t, subj, "Every AFISE subject at a glance")],
+    ["By subject", p => {
     const [a, b] = cols2(p);
     add(a, "h2", "Registrations by subject"); hbar(box(a), subj.map(r => r.s), subj.map(r => r.enrolled), {colors: subj.map(r => SUBJ_COLORS[r.s]), xLabel: "Registrations"});
     add(b, "h2", "Share of seats filled by subject"); hbar(box(b), subj.map(r => r.s), subj.map(r => r.fill == null ? null : r.fill * 100), {suffix: "%", fmt: ".0f", colors: subj.map(r => SUBJ_COLORS[r.s]), xLabel: "Seats filled"});
@@ -1029,6 +1052,8 @@ const RENDER = {
     add(d, "h2", "Sections by status");
     const sts = ["Open", "Wait List", "Closed"].filter(st => secs.some(s => s.st === st));
     heat(box(d), subj.map(r => r.s), sts, subj.map(r => sts.map(st => secs.filter(s => s.s === r.s && s.st === st).length)), {fmt: ".0f", legend: "Sections", color: C.purple, rowHeight: 34});
+    }],
+    ]);
   },
   "Growth"(p) {
     const t = T(), subs = state.subjects.filter(s => t.subj[s]);
@@ -1758,8 +1783,9 @@ Object.assign(RENDER, {
   "College overview"(p) {
     const t = T(), sel = cobSel(), lab = cobLabel(sel), secs = cobSections(t), subj = bySubject(secs, sel);
     const note = cobNote(t); if (note) add(p, "div", note, "note");
-    add(p, "h2", "The College of Business within the whole university");
     const u = cobUni(t, sel), k = u ? u.dates.length - 1 : -1;
+    subTabs(p, "college-overview", [["Share of the university", p => {
+    add(p, "h2", "The College of Business within the whole university");
     if (k < 0) add(p, "p", "University-wide registrations appear here after the first all-subjects collection for this semester.", "cap");
     else {
       const sh = u.dates.map((_, i) => u.tot_e[i] ? u.e[i] / u.tot_e[i] * 100 : null);
@@ -1772,7 +1798,6 @@ Object.assign(RENDER, {
           [`${lab} credit hours`, fmt(u.ch[k]), sel.join(", ")], [`${lab} share of credit hours`, chs[k].toFixed(1) + "%", "of all credit hours at Bowie State"]], true);
         hbar(box(p), [lab, "Rest of the university"], [u.ch[k], u.tot_ch[k] - u.ch[k]], {colors: [C.gold, "#6f6f6f"], xLabel: "Student credit hours", rowHeight: 34});
       }
-      glanceTable(p, t, subj, "Every College of Business program at a glance", {uT: u.tot_e[k], uC: u.tot_ch ? u.tot_ch[k] : null, secsOf: cobSecs, noun: "program"});
       if (u.dates.length >= 2) {
         line(box(p), u.dates, [{label: "Share of registrations", color: C.gold, values: sh}, ...(chs && chs.some(v => v != null) ? [{label: "Share of credit hours", color: C.magenta, values: chs}] : [])],
           {yLabel: `${lab} share of the university`, fmt: ".1f", suffix: "%", height: 260});
@@ -1781,7 +1806,11 @@ Object.assign(RENDER, {
       }
       add(p, "p", "The share compares the college's programs with every subject at Bowie State on the same all-subjects collection, so both numbers come from one count. The headline above uses the newest section counts.", "cap");
     }
-    if (!subj.length) return;
+    }],
+    ["Programs at a glance", p => glanceTable(p, t, subj, "Every College of Business program at a glance",
+      {uT: k >= 0 ? u.tot_e[k] : null, uC: k >= 0 && u.tot_ch ? u.tot_ch[k] : null, secsOf: cobSecs, noun: "program"})],
+    ["AFISE and the other programs", p => {
+    if (!subj.length) { add(p, "div", "No program is selected.", "note"); return; }
     // AFISE as one department beside the college's other programs
     const af = subj.filter(r => AFISE_CODES.includes(r.s)), rest = subj.filter(r => !AFISE_CODES.includes(r.s));
     if (af.length && rest.length) {
@@ -1791,7 +1820,11 @@ Object.assign(RENDER, {
       hbar(box(a), names, [sum(af.map(r => r.enrolled)), ...rest.map(r => r.enrolled)], {colors: [C.gold, ...rest.map(r => SUBJ_COLORS[r.s])], xLabel: "Registrations", rowHeight: 30});
       add(b, "h2", "AFISE and the other programs: credit hours");
       hbar(box(b), names, [Math.round(sum(af.map(r => r.ch))), ...rest.map(r => Math.round(r.ch))], {colors: [C.gold, ...rest.map(r => SUBJ_COLORS[r.s])], xLabel: "Credit hours", rowHeight: 30});
-    }
+      add(p, "p", "AFISE is one department of the college (ACCT, BUIS, DANL, ECON, FINA and INSS together); the other programs are shown one by one.", "cap");
+    } else add(p, "div", "Select AFISE subjects and at least one other program to compare them.", "note");
+    }],
+    ["By program", p => {
+    if (!subj.length) { add(p, "div", "No program is selected.", "note"); return; }
     const [a, b] = cols2(p);
     add(a, "h2", "Registrations by program"); hbar(box(a), subj.map(r => r.s), subj.map(r => r.enrolled), {colors: subj.map(r => SUBJ_COLORS[r.s]), xLabel: "Registrations"});
     add(b, "h2", "Share of seats filled by program"); hbar(box(b), subj.map(r => r.s), subj.map(r => r.fill == null ? null : r.fill * 100), {suffix: "%", fmt: ".0f", colors: subj.map(r => SUBJ_COLORS[r.s]), xLabel: "Seats filled"});
@@ -1801,6 +1834,8 @@ Object.assign(RENDER, {
     add(d, "h2", "Sections by status");
     const sts = ["Open", "Wait List", "Closed"].filter(st => secs.some(s => s.st === st));
     heat(box(d), subj.map(r => r.s), sts, subj.map(r => sts.map(st => secs.filter(s => s.s === r.s && s.st === st).length)), {fmt: ".0f", legend: "Sections", color: C.purple, rowHeight: 34});
+    }],
+    ]);
   },
   "College growth"(p) {
     const t = T(), uh = t.uni_hist, sel = cobSel().filter(s => uh && uh.e[s]);
