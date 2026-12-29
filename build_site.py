@@ -362,7 +362,7 @@ PAGE = r"""<!doctype html>
   .drow .sl { color: var(--muted); font-size: 0.85rem; margin-right: 2px; }
   .dbtn { background: #262626; color: #f4f4f4; border: 1px solid #525252; border-radius: 999px; padding: 5px 14px; cursor: pointer; font-weight: 600; }
   .dbtn.on { background: #FFB000; color: #161616; border-color: #FFB000; }
-  .deptbox, .colbox { margin-top: 8px; }
+  .deptbox, .colbox, .unibox { margin-top: 8px; }
   /* short tiles across the top of the AFISE and College pop-ups, so every tab shows its own information right under them */
   .kpis.mini { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; }
   .kpis.mini .kpi { padding: 6px 10px; } .kpis.mini .kpi .l { font-size: 12px; }
@@ -1101,6 +1101,33 @@ function renderHeader() {
   renderCollegeHeader(t);
 }
 
+// A tile per subject, sized by its registrations or credit hours, darker blue when its seats are fuller; a click
+// opens the subject's classes. rows: [{s, e, ch, f (percent filled), sec, rs, cs (percent shares)}]
+function subjectMap(p, rows, shareOf, noun) {
+  add(p, "p", `Every ${noun} is a tile, sized by its share of ${shareOf} (the percent on each tile). Darker blue means a ${noun}'s seats are fuller. Hover a tile for its numbers; <b>click it to open its classes.</b>`, "cap");
+  const tg = add(p, "div", "", "cap"); let tmKey = state.tmKey || "e";
+  const tmBox = box(p);
+  const drawTM = () => {
+    tmBox.innerHTML = "";
+    tg.innerHTML = "Size tiles by " + [["e", "Registrations"], ["ch", "Credit hours"]].map(([k, l]) => `<label style="margin-right:12px"><input type="radio" name="tmk${noun}" value="${k}" ${tmKey === k ? "checked" : ""}> ${l}</label>`).join("");
+    tg.querySelectorAll("input").forEach(i => i.onchange = () => { tmKey = state.tmKey = i.value; drawTM(); });
+    chart(tmBox, "treemap", {unit: tmKey === "e" ? "registrations" : "credit hours", fmt: ",.0f", shareOf,
+      items: rows.map(r => ({label: r.s, key: r.s, value: r[tmKey], share: tmKey === "e" ? r.rs : r.cs, color: d3color(r.f),
+        note: `${r.sec} sections · ${r.f == null ? "–" : Math.round(r.f) + "%"} of seats filled`}))}, 430);
+  };
+  drawTM();
+  // every map holds subject codes, so one handler serves them all: the subject's classes from the all-subjects collection
+  PICK = key => { const t = T(), u = t.uni_subj, r = u && u.rows.find(x => x[0] === key);
+    const one = r ? {s: r[0], sec: r[1], e: r[2], cap: r[3], ch: Math.round(r[4]), f: r[5], rs: r[6], cs: r[7]} : rows.find(x => x.s === key);
+    if (one) subjectModal(t, key, one, null); };
+}
+// AFISE or college subjects as map rows, with shares of their own total
+function mapRows(subj) {
+  const te = sum(subj.map(r => r.enrolled)) || 1, tc = sum(subj.map(r => r.ch)) || 1;
+  return subj.map(r => ({s: r.s, e: r.enrolled, ch: Math.round(r.ch), f: r.fill == null ? null : r.fill * 100, sec: r.sections,
+    rs: r.enrolled / te * 100, cs: r.ch / tc * 100}));
+}
+
 // ---------- tabs ----------
 const RENDER = {
   "Overview"(p) {
@@ -1145,6 +1172,7 @@ const RENDER = {
     ["Share over time", p => { add(p, "h2", "AFISE share of the university over time");
       if (trend) trend(p); else add(p, "p", "The share over time appears once the university has been collected on two days this semester.", "cap"); }],
     // Every selected AFISE subject in one table; click one for its classes
+    ["Subject map", p => { add(p, "h2", "How AFISE's classes divide up, by subject"); subjectMap(p, mapRows(subj), "AFISE", "subject"); }],
     ["Subjects at a glance", p => glanceTable(p, t, subj, "Every AFISE subject at a glance")],
     ["By subject", p => {
     const [a, b] = cols2(p);
@@ -1302,37 +1330,22 @@ const RENDER = {
     if (!u) { add(p, "div", `University enrollment by subject for ${t.name} fills in after the next all-subjects collection.`, "note"); return; }
     const S = a => a.reduce((x, y) => x + (y || 0), 0);
     const rows = u.rows.map(r => ({s: r[0], sec: r[1], e: r[2], cap: r[3], ch: Math.round(r[4]), f: r[5], rs: r[6], cs: r[7], af: !!r[8], ph: r[0] in (DATA.extra || {})}));
+    subTabs(p, "uni-enrollment", [["Subject map", p => {
+    // The whole university in one picture: a tile per subject, sized by its registrations or credit hours
+    add(p, "h2", "How the university's classes divide up, by subject");
+    add(p, "p", `For every subject's numbers in a sortable table, open <a class="lnk" data-go="Subjects at a glance">Subjects at a glance</a>.`, "cap");
+    subjectMap(p, rows, "the university", "subject");
+    }],
+    ["In short", p => {
     add(p, "p", `The whole university: every subject with classes this semester, from the all-subjects collection on ${u.date}. For AFISE on its own, open Departments, then AFISE.`, "cap");
     const reg = S(rows.map(r => r.e)), cap = S(rows.map(r => r.cap));
-    const k = add(p, "div", "", "kpis");
-    k.innerHTML = [["Subject areas offered", rows.length, "course prefixes (BIOL, COSC, ...) with classes this semester"],
-      ["Total registrations", fmt(reg), "seats taken in every section"],
-      ["Total credit hours", fmt(S(rows.map(r => r.ch))), "seats taken x course units"],
-      ["Total seats filled", Math.round(reg / Math.max(cap, 1) * 100) + "%", `${fmt(reg)} of ${fmt(cap)} seats in ${fmt(S(rows.map(r => r.sec)))} sections`]]
-      .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
     const byE = rows.slice().sort((a, b) => b.e - a.e), top5 = byE.slice(0, 5), top5Share = S(top5.map(r => r.e)) / Math.max(reg, 1) * 100;
     const full = rows.filter(r => r.sec >= 5 && r.f != null).sort((a, b) => b.f - a.f);
     const n50 = (() => { let c = 0, n = 0; for (const r of byE) { c += r.e; n++; if (c >= reg / 2) break; } return n; })();
     const ins = add(p, "div", "", "insight");
     ins.innerHTML = `<b>Largest:</b> ${top5.map(r => `${esc(r.s)} (${fmt(r.e)})`).join(", ")}; these five hold ${top5Share.toFixed(0)}% of all registrations, and ${n50} of ${rows.length} subjects hold half.` +
       (full.length ? `<br><b>Fullest</b> (5+ sections): ${full.slice(0, 3).map(r => `${esc(r.s)} ${Math.round(r.f)}%`).join(", ")}. <b>Most empty seats:</b> ${full.slice(-3).reverse().map(r => `${esc(r.s)} ${Math.round(r.f)}%`).join(", ")}.` : "");
-    // The whole university in one picture: a tile per subject, sized by its registrations or credit hours
-    add(p, "h2", "How the university's classes divide up, by subject");
-    add(p, "p", `For every subject's numbers in a sortable table, open <a class="lnk" data-go="Subjects at a glance">Subjects at a glance</a>.`, "cap");
-    add(p, "p", `Every subject is a tile, sized by its share of the university (the percent on each tile). Darker blue means a subject's seats are fuller. Hover a tile for its numbers; <b>click it to open its classes.</b>`, "cap");
-    const tg = add(p, "div", "", "cap"); let tmKey = state.tmKey || "e";
-    const tmBox = box(p);
-    const blue = f => d3color(f);
-    const drawTM = () => {
-      tmBox.innerHTML = "";
-      tg.innerHTML = "Size tiles by " + [["e", "Registrations"], ["ch", "Credit hours"]].map(([k, l]) => `<label style="margin-right:12px"><input type="radio" name="tmk" value="${k}" ${tmKey === k ? "checked" : ""}> ${l}</label>`).join("");
-      tg.querySelectorAll("input").forEach(i => i.onchange = () => { tmKey = state.tmKey = i.value; drawTM(); });
-      chart(tmBox, "treemap", {unit: tmKey === "e" ? "registrations" : "credit hours", fmt: ",.0f", shareOf: "the university",
-        items: rows.map(r => ({label: r.s, key: r.s, value: r[tmKey], share: tmKey === "e" ? r.rs : r.cs, color: blue(r.f),
-          note: `${r.sec} sections · ${r.f == null ? "–" : Math.round(r.f) + "%"} of seats filled`}))}, 470);
-    };
-    drawTM();
-    PICK = key => { const r = rows.find(x => x.s === key); if (r) subjectModal(t, r.s, r, null); };
+    }]]);
   },
   "Subjects at a glance"(p) {
     const t = T(), u = t.uni_subj;
@@ -1918,6 +1931,8 @@ Object.assign(RENDER, {
     }],
     ["Share over time", p => { add(p, "h2", "College of Business share of the university over time");
       if (trend) trend(p); else add(p, "p", "The share over time appears once the university has been collected on two days this semester.", "cap"); }],
+    ["Program map", p => { add(p, "h2", "How the College of Business's classes divide up, by program");
+      if (!subj.length) { add(p, "div", "No program is selected.", "note"); return; } subjectMap(p, mapRows(subj), "the college", "program"); }],
     ["Programs at a glance", p => glanceTable(p, t, subj, "Every College of Business program at a glance",
       {uT: k >= 0 ? u.tot_e[k] : null, uC: k >= 0 && u.tot_ch ? u.tot_ch[k] : null, secsOf: cobSecs, noun: "program"})],
     ["AFISE and the other programs", p => {
@@ -2170,7 +2185,8 @@ function renderTabs() {
   pModal.innerHTML = `<div class="mtop"><div class="mh"><h2 id="dTitle"></h2><div class="dtools"><span id="dAsk"></span><label>Semester <select id="dTerm"></select></label><button type="button" class="themeicon" title="Switch between dark and light" aria-label="Switch between dark and light background"></button><button class="mx" id="dClose" aria-label="Close">✕ Close</button></div></div></div><div class="mbody" id="dBody"></div>`;
   pBg.appendChild(pModal); document.body.appendChild(pBg); pBg.style.display = "none";
   const pTop = pModal.querySelector(".mtop"), pBody = pModal.querySelector("#dBody"), pPanes = h("div");
-  pTop.append(subjRow, COBROW, deptbox, colbox, sRow);
+  const unibox = h("div", {class: "unibox"});
+  pTop.append(subjRow, COBROW, deptbox, colbox, unibox, sRow);
   pBody.append(pPanes);
   [INSIGHT, CINSIGHT].forEach(x => x.remove());
   const pTerm = pModal.querySelector("#dTerm");
@@ -2202,6 +2218,9 @@ function renderTabs() {
       subjRow.style.display = dept === "AFISE" ? "" : "none";
       colbox.style.display = col === COB ? "" : "none";
       COBROW.style.display = col === COB ? "" : "none";
+      const uk = document.getElementById("ukpis");
+      unibox.innerHTML = g === "University" && uk && uk.innerHTML ? `<div class="kpis mini">${uk.innerHTML}</div>` : "";
+      unibox.style.display = unibox.innerHTML ? "" : "none";
       const list = dept ? DEPTS.find(([k]) => k === dept)[2] : col ? COLLEGES.find(([k]) => k === col)[2] : GROUPS.find(([k]) => k === g)[1].filter(n => !HUBS.includes(n));
       sRow.innerHTML = "";
       list.forEach(n => { const tb = h("div", {class: "tab" + (n === name ? " on" : "")}, esc(LABEL[n] || n)); tb.onclick = () => show(n); sRow.appendChild(tb); });
