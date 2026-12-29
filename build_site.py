@@ -1197,7 +1197,7 @@ const RENDER = {
     ["Share over time", p => { add(p, "h2", "AFISE share of the university over time");
       if (trend) trend(p); else add(p, "p", "The share over time appears once the university has been collected on two days this semester.", "cap"); }],
     // Every selected AFISE subject in one table; click one for its classes
-    ["Subject map", p => { subjectMap(p, mapRows(subj), "AFISE", "subject"); }],
+    ["Program map", p => { subjectMap(p, mapRows(subj), "AFISE", "program"); }],
     ["Subjects at a glance", p => glanceTable(p, t, subj, "Every AFISE subject at a glance")],
     ["By subject", p => {
     const [a, b] = cols2(p);
