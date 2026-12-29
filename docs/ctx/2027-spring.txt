@@ -1,13 +1,13 @@
 Semester: Spring 2027. Data as of Tue, Dec 29, 2026. Classes run 2027-01-25 to 2027-05-10.
 
-AFISE totals: 1120 registrations, 2525 seats, 101 sections, 54 courses.
+AFISE totals: 1121 registrations, 2525 seats, 101 sections, 54 courses.
 
-Open sections 83, closed (full) sections 18, seats still open 1405, fill 44.4%, average registrations per section 11.1.
+Open sections 83, closed (full) sections 18, seats still open 1404, fill 44.4%, average registrations per section 11.1.
 
 Spring 2027 by subject (precomputed; use these instead of adding up rows):
 subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
 ACCT,278,500,20,7,2,18,0,55.6,222
-BUIS,249,325,13,5,3,9,0,76.6,76
+BUIS,250,325,13,5,3,9,0,76.9,75
 DANL,32,75,3,0,0,2,2,42.7,43
 ECON,347,700,28,6,5,23,10,49.6,353
 FINA,141,350,14,0,3,8,1,40.3,209
@@ -19,7 +19,7 @@ Sections by format: In person 65, Online 29, Hybrid 7. Sections with no instruct
 Spring 2027 undergraduate (course numbers below 500) and graduate (500 and above):
 level,registrations,sections
 Graduate,86,24
-Undergraduate,1034,77
+Undergraduate,1035,77
 
 
 Spring 2027 courses ranked by registrations (precomputed):
@@ -29,7 +29,7 @@ ACCT 212,Princ Of Accounting II,100,100,4
 ACCT 211,Princ Of Accounting I,91,125,5
 ECON 212,Prin of Microeconomics,77,75,3
 BUIS 360,Infor Systems For Mgmt,72,75,3
-BUIS 260,Computer App In Business,65,75,3
+BUIS 260,Computer App In Business,66,75,3
 FINA 320,Principles Of Finance,54,125,5
 ECON 483,Quantitative Methods Dm,44,100,4
 FINA 222,Personal Finance,42,100,4
@@ -82,7 +82,7 @@ INSS 785,Special Topics,1,50,2
 
 Spring 2027 AFISE instructors ranked by registrations (precomputed; TBA sections excluded):
 instructor,registrations,sections,online,courses
-H Haughton,90,4,0,"BUIS 260, BUIS 360"
+H Haughton,91,4,0,"BUIS 260, BUIS 360"
 E Osei,84,4,0,"ACCT 211, ACCT 212, ACCT 312"
 H Alabsi,65,3,2,"BUIS 360, INSS 540"
 A Mangle,60,7,5,"BUIS 463, INSS 573, INSS 778"
@@ -115,7 +115,7 @@ R Duyile,3,1,0,FINA 222
 
 Spring 2027 AFISE Faculty tab: every instructor across AFISE, PHIS and PHIT (precomputed; use this for questions about one instructor's total load or all their classes):
 instructor,registrations,sections,online,in_person,subjects,courses
-H Haughton,90,4,0,4,BUIS,"BUIS 260, BUIS 360"
+H Haughton,91,4,0,4,BUIS,"BUIS 260, BUIS 360"
 R Knight,89,3,2,1,MGMT,"MGMT 344, MGMT 440"
 E Osei,84,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 312"
 M Bumpus,74,4,3,1,MGMT,"MGMT 344, MGMT 442, MGMT 472, MGMT 571"
@@ -197,7 +197,7 @@ AFISE registrations by collection day:
 2026-12-26: 1091
 2026-12-27: 1094
 2026-12-28: 1114
-2026-12-29: 1120
+2026-12-29: 1121
 
 AFISE registrations by subject and collection day (last 15 days):
 date,ACCT,BUIS,DANL,ECON,FINA,INSS
@@ -214,7 +214,7 @@ date,ACCT,BUIS,DANL,ECON,FINA,INSS
 2026-12-26,273,244,32,338,135,69
 2026-12-27,273,245,32,338,136,70
 2026-12-28,276,248,32,346,139,73
-2026-12-29,278,249,32,347,141,73
+2026-12-29,278,250,32,347,141,73
 
 
 UNIVERSITY ENROLLMENT (Spring 2027, all-subjects collection 2026-12-29; every subject at Bowie State, AFISE included): 15149 registrations, 33525 seats (45% filled), 1463 sections, 849 courses, 46080 credit hours, 67 subject areas.
@@ -357,11 +357,11 @@ All other subjects,15,74,107,133,149,118,47,40,56,162,167,166,41,35
 
 AFISE share of university sections in session, by hour (percent): 8 AM 13.3%, 9 AM 10.7%, 10 AM 10.1%, 11 AM 7.4%, 12 PM 4.6%, 1 PM 5.5%, 2 PM 4.4%, 3 PM 0.0%, 4 PM 0.0%, 5 PM 6.0%, 6 PM 5.4%, 7 PM 5.8%, 8 PM 1.6%, 9 PM 2.1%.
 
-Whole university (2026-12-29): 15149 registrations; AFISE share 7.4%. University credit hours 46080, AFISE 3360 (7.3%).
+Whole university (2026-12-29): 15149 registrations; AFISE share 7.4%. University credit hours 46080, AFISE 3363 (7.3%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
-Winter 2027: 109 AFISE registrations (latest)
+Winter 2027: 108 AFISE registrations (latest)
 
 Spring 2027 every section (registrations = enrolled; location is the room; waitlist is students waiting):
 subject,course,title,section,instructor,meetings,location,enrolled,capacity,waitlist,status,units,format
@@ -385,7 +385,7 @@ ACCT,ACCT 416,Managerial Accounting,001,B Mcneal,Mon Wed Fri : 2:00 PM-2:50 PM,T
 ACCT,ACCT 417,Accounting Systems,555,S Akinyele,Mon : 7:30 PM-10:00 PM,TBA,6,25,,Open,3.0,Online
 ACCT,ACCT 418,Auditing,001,S Afolabi,Mon Wed Fri : 9:00 AM-9:50 AM,TBA,8,25,,Open,3.0,In person
 ACCT,ACCT 611,Accounting for Decision Making,555,M Yomi,Mon : 7:30 PM-10:00 PM,TBA,7,25,,Open,3.0,Online
-BUIS,BUIS 260,Computer App In Business,001,H Haughton,Mon Wed Fri : 9:00 AM-9:50 AM,TBA,17,25,,Open,3.0,In person
+BUIS,BUIS 260,Computer App In Business,001,H Haughton,Mon Wed Fri : 9:00 AM-9:50 AM,TBA,18,25,,Open,3.0,In person
 BUIS,BUIS 260,Computer App In Business,002,H Haughton,Mon Wed Fri : 10:00 AM-10:50 AM,TBA,25,25,,Closed,3.0,In person
 BUIS,BUIS 260,Computer App In Business,121,H Haughton,Mon : 5:00 PM-7:30 PM,TBA,23,25,,Open,3.0,In person
 BUIS,BUIS 305,Fundamentals of Programming and Application Development for Business,001,S Srinivasan,Tue Thu : 1:00 PM-2:15 PM,TBA,6,25,,Open,3.0,In person
