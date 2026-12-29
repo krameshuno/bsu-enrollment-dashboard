@@ -2483,7 +2483,7 @@ function initChat() {
     busy = true; $("aiSend").disabled = true; q.value = ""; q.style.height = "";
     chat.push({ role: "user", content: text }); bubble("user", text); hints();
     const out = bubble("bot", ""); out.innerHTML = '<span class="ai-dots"><i></i><i></i><i></i></span>';
-    let answer = "";
+    let answer = "", t0 = performance.now(), tFirst = 0;
     try {
       await loadModels();
       if (!models || !models.includes($("aiModel").value)) throw new Error("the model list could not be loaded");
@@ -2500,12 +2500,14 @@ function initChat() {
         for (const l of lines) {
           if (!l.startsWith("data:")) continue;
           const p = l.slice(5).trim(); if (p === "[DONE]") continue;
-          try { const dl = JSON.parse(p).choices?.[0]?.delta?.content; if (dl) { answer += dl; out.innerHTML = md(answer); log.scrollTop = log.scrollHeight; } } catch (e) {}
+          try { const dl = JSON.parse(p).choices?.[0]?.delta?.content; if (dl) { if (!tFirst) tFirst = performance.now(); answer += dl; out.innerHTML = md(answer); log.scrollTop = log.scrollHeight; } } catch (e) {}
         }
       }
       if (!answer) answer = "_The model returned no answer. Try another model._";
     } catch (e) { answer = "Sorry, I couldn't reach the model (" + e.message + "). Try again or pick another model."; }
     out.innerHTML = md(answer); chat.push({ role: "assistant", content: answer });
+    // How long the answer took, shown when pointing at it (helps check that first answers are quick)
+    if (tFirst) out.title = `Started after ${((tFirst - t0) / 1000).toFixed(1)} s, finished after ${((performance.now() - t0) / 1000).toFixed(1)} s`;
     busy = false; $("aiSend").disabled = false; log.scrollTop = log.scrollHeight; q.focus();
   }
   // Where a chat started (question box, edge tab, a suggestion), counted by the relay with no personal data
