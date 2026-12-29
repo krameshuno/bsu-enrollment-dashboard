@@ -878,13 +878,15 @@ function prevMainTerm(t, has) {
   return DATA.terms.filter(x => x.name !== t.name && /Spring|Fall/.test(x.name) && termKey(x.name) < termKey(t.name) && has(x))
     .sort((a, b) => termKey(b.name) - termKey(a.name))[0] || null;
 }
+const uniCourses = (t, keep) => Object.entries(t.uni_secs || {}).filter(([s]) => !keep || keep(s)).reduce((n, [, list]) => n + new Set(list.map(x => x[0])).size, 0);
 function vsHtml(now, re, ref, refDate, what) {
   const dd = now - re, pc = re ? Math.abs(dd) / re * 100 : 0, up = dd >= 0, col = up ? "#42be65" : "#fa4d56";
   const rEnd = (ref.info || {}).last_class_day || "", fin = rEnd && String(refDate) >= rEnd ? "final" : "latest";
-  const seats = what === "seats";
+  const one = {seats: "seat", sections: "section", courses: "course"}[what];   // registrations keep "ahead of" / "behind"
+  if (!dd) return `<div class="vs" style="color:#a8a8a8">= Same as ${esc(ref.name)}</div><div class="d">${esc(ref.name)}'s ${fin} ${one ? one + " count" : "count"}: ${fmt(re)}</div>`;
   return `<div class="vs" style="color:${col}" title="${fmt(now)} ${what} now vs ${fmt(re)} in ${esc(ref.name)} (its latest count, ${esc(refDate)})">` +
-    `${up ? "▲" : "▼"} ${fmt(Math.abs(dd))} ${seats ? (up ? "more seats than" : "fewer seats than") : (up ? "ahead of" : "behind")} ${esc(ref.name)} (${pc.toFixed(1)}%)</div>` +
-    `<div class="d">${esc(ref.name)}'s ${fin} ${seats ? "seat count" : "count"}: ${fmt(re)}</div>`;
+    `${up ? "▲" : "▼"} ${fmt(Math.abs(dd))} ${one ? `${up ? "more" : "fewer"} ${Math.abs(dd) === 1 ? one : what} than` : (up ? "ahead of" : "behind")} ${esc(ref.name)} (${pc.toFixed(1)}%)</div>` +
+    `<div class="d">${esc(ref.name)}'s ${fin} ${one ? one + " count" : "count"}: ${fmt(re)}</div>`;
 }
 
 // ---------- College of Business ----------
@@ -929,19 +931,24 @@ function renderCollegeHeader(t) {
   const u = cobUni(t, sel), k = u ? u.dates.length - 1 : -1;
   const sh = k >= 0 && u.tot_e[k] ? u.e[k] / u.tot_e[k] * 100 : null;
   // Up or down against the previous fall or spring semester, as on the university cards (all-subjects counts)
-  let vs = "", vsSeats = "";
+  let vs = "", vsSeats = "", vsSecs = "", vsCourses = "";
   const ref = k < 0 ? null : prevMainTerm(t, x => x.uni_hist && x.uni_hist.dates.length);
   if (ref) {
     const ru = cobUni(ref, sel), rk = ru.dates.length - 1;
     vs = vsHtml(u.e[k], ru.e[rk], ref, ru.dates[rk], "registrations");
     const capOf = x => sum(((x.uni_subj || {}).rows || []).filter(r => sel.includes(r[0])).map(r => r[3]));
-    if (t.uni_subj && ref.uni_subj) vsSeats = vsHtml(capOf(t), capOf(ref), ref, ref.uni_subj.date, "seats");
+    if (t.uni_subj && ref.uni_subj) {
+      const secOf = x => sum(((x.uni_subj || {}).rows || []).filter(r => sel.includes(r[0])).map(r => r[1]));
+      vsSeats = vsHtml(capOf(t), capOf(ref), ref, ref.uni_subj.date, "seats");
+      vsSecs = vsHtml(secOf(t), secOf(ref), ref, ref.uni_subj.date, "sections");
+    }
+    if (t.uni_secs && ref.uni_secs) vsCourses = vsHtml(uniCourses(t, s => sel.includes(s)), uniCourses(ref, s => sel.includes(s)), ref, ref.uni_secs_date || (ref.uni_subj || {}).date || "", "courses");
   }
   document.getElementById("ckpis").innerHTML = [
     [`${lab} registrations`, fmt(tot.enrolled), prevRows.length ? `${signed(tot.enrolled - pe)} since the last check` : "First collection", vs],
     ["Seats filled", pct(tot.fill), `${fmt(tot.capacity)} seats in total`, vsSeats],
-    ["Sections", tot.sections, `${tot.open} open, ${tot.closed} closed, ${tot.waitlist} wait list`],
-    ["Courses", tot.courses, `${bySubject(secs).length} programs` + (sh == null ? "" : ` · ${sh.toFixed(1)}% of university registrations`)],
+    ["Sections", tot.sections, `${tot.open} open, ${tot.closed} closed, ${tot.waitlist} wait list`, vsSecs],
+    ["Courses", tot.courses, `${bySubject(secs).length} programs` + (sh == null ? "" : ` · ${sh.toFixed(1)}% of university registrations`), vsCourses],
   ].map(([l, v, d, extra]) => `<div class="kpi hl"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${esc(d)}</div>${extra || ""}</div>`).join("");
   const subj = bySubject(secs, sel).sort((a, b) => b.enrolled - a.enrolled);
   const parts = [`As of ${fmtDay(t.latest)}, ${fmt(tot.enrolled)} seats are taken in the ${lab} in ${t.name} across ${tot.sections} sections, filling ${pct(tot.fill)} of ${fmt(tot.capacity)} seats.`];
@@ -966,17 +973,19 @@ function renderHeader() {
   const pt = t.prev ? totals(prevSecs) : null;
   // Up or down against the previous fall or spring semester's latest hourly collection, selected subjects only
   const aref = prevMainTerm(t, x => (x.sections || []).some(s => state.subjects.includes(s.s)));
-  let avs = "", avsSeats = "";
+  let avs = "", avsSeats = "", avsSecs = "", avsCourses = "";
   if (aref) {
     const rt = totals(aref.sections.filter(s => state.subjects.includes(s.s)));
     avs = vsHtml(tot.enrolled, rt.enrolled, aref, aref.latest, "registrations");
     avsSeats = vsHtml(tot.capacity, rt.capacity, aref, aref.latest, "seats");
+    avsSecs = vsHtml(tot.sections, rt.sections, aref, aref.latest, "sections");
+    avsCourses = vsHtml(tot.courses, rt.courses, aref, aref.latest, "courses");
   }
   document.getElementById("kpis").innerHTML = [
     ["AFISE registrations", fmt(tot.enrolled), pt ? `${signed(tot.enrolled - pt.enrolled)} since ${fmtDay(t.prev)}` : "First collection", avs],
     ["AFISE seats filled", pct(tot.fill), `${fmt(tot.capacity)} seats in total`, avsSeats],
-    ["AFISE sections", tot.sections, `${tot.open} open, ${tot.closed} closed, ${tot.waitlist} wait list`],
-    ["AFISE courses", tot.courses, `${bySubject(secs).length} subjects`],
+    ["AFISE sections", tot.sections, `${tot.open} open, ${tot.closed} closed, ${tot.waitlist} wait list`, avsSecs],
+    ["AFISE courses", tot.courses, `${bySubject(secs).length} subjects`, avsCourses],
   ].map(([l, v, d, extra]) => `<div class="kpi hl"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${esc(d)}</div>${extra || ""}</div>`).join("");
   // The second row: the whole university, from the latest all-subjects collection
   const uk = document.getElementById("ukpis"), us = t.uni_subj;
@@ -985,16 +994,18 @@ function renderHeader() {
     const ucourses = Object.values(t.uni_secs || {}).reduce((n, list) => n + new Set(list.map(x => x[0])).size, 0);
     // Compared with the previous fall or spring semester (its latest, usually final, count): registrations and seats
     const ref = prevMainTerm(t, x => x.uni_subj && x.uni_subj.rows.length);
-    let vs = "", vsSeats = "";
+    let vs = "", vsSeats = "", vsSecs = "", vsCourses = "";
     if (ref) {
       vs = vsHtml(ue, sum(ref.uni_subj.rows.map(r => r[2])), ref, ref.uni_subj.date, "registrations");
       vsSeats = vsHtml(ucap, sum(ref.uni_subj.rows.map(r => r[3])), ref, ref.uni_subj.date, "seats");
+      vsSecs = vsHtml(usec, sum(ref.uni_subj.rows.map(r => r[1])), ref, ref.uni_subj.date, "sections");
+      if (ucourses && ref.uni_secs) vsCourses = vsHtml(ucourses, uniCourses(ref), ref, ref.uni_secs_date || ref.uni_subj.date, "courses");
     }
     uk.innerHTML = [
       ["University registrations", fmt(ue), uniChange(t) + ` · AFISE is ${(tot.enrolled / Math.max(ue, 1) * 100).toFixed(1)}%`, vs],
       ["University seats filled", pct(ue / Math.max(ucap, 1)), `${fmt(ucap)} seats in total`, vsSeats],
-      ["University sections", fmt(usec), `${fmt(Math.round(sum(ur.map(r => r[4]))))} credit hours`],
-      ["University courses", ucourses ? fmt(ucourses) : "–", `${ur.length} subject areas`],
+      ["University sections", fmt(usec), `${fmt(Math.round(sum(ur.map(r => r[4]))))} credit hours`, vsSecs],
+      ["University courses", ucourses ? fmt(ucourses) : "–", `${ur.length} subject areas`, vsCourses],
     ].map(([l, v, d, extra]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${esc(d)}</div>${extra || ""}</div>`).join("");
     uk.style.display = "";
   } else uk.style.display = "none";
