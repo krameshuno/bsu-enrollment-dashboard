@@ -313,6 +313,7 @@ def build() -> str:
              "axis": "#8d8d8d", "neutral": "#e0e0e0"}
     template_light = (d3charts._TEMPLATE
                       .replace("<html><head><meta charset=\"utf-8\">", '<html style="color-scheme:light"><head><meta charset="utf-8"><meta name="color-scheme" content="light">')
+                      .replace("html, body { margin: 0; padding: 0; background: __BG__;", "html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: light;")
                       .replace("__THEME__", json.dumps(light))
                       .replace("__D3_URLS__", json.dumps(d3charts.D3_URLS))
                       .replace("__D3_INLINE__", (d3charts._inline_d3() or "").replace("</script", "<\\/script"))
@@ -337,7 +338,7 @@ PAGE = r"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enrollment</title>
-<script>try { var _t = localStorage.getItem("theme"); document.documentElement.dataset.theme = ["glass","charcoal","random","dark","light"].indexOf(_t) >= 0 ? _t : "glass"; } catch (e) { document.documentElement.dataset.theme = "glass"; }</script>
+<script>try { var _t = localStorage.getItem("theme"); document.documentElement.dataset.theme = ["glass","charcoal","random","frost","dark","light"].indexOf(_t) >= 0 ? _t : "glass"; } catch (e) { document.documentElement.dataset.theme = "glass"; }</script>
 <style>
   :root {
     --bg: #070a12;
@@ -464,6 +465,47 @@ PAGE = r"""<!doctype html>
     --faint: #6b7280;
     color-scheme: dark;
   }
+  html[data-theme="frost"] {
+    --bg: #eef2f8;
+    --surface: rgba(255, 255, 255, 0.62);
+    --surface-2: rgba(255, 255, 255, 0.48);
+    --surface-hover: rgba(255, 255, 255, 0.80);
+    --sidebar-bg: rgba(248, 250, 254, 0.64);
+    --topbar-bg: rgba(248, 250, 254, 0.60);
+    --glass-blur: blur(30px) saturate(195%);
+    --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 0 0 0.5px rgba(255, 255, 255, 0.55);
+    --modal-bg: rgba(250, 252, 255, 0.78);
+    --line: rgba(15, 23, 42, 0.08);
+    --line-strong: rgba(15, 23, 42, 0.14);
+    --text: #1d1d1f;
+    --muted: #58585e;
+    --faint: #86868b;
+    --blue: #007aff;
+    --blue-soft: rgba(0, 122, 255, 0.12);
+    --blue-text: #0062cc;
+    --gold: #c68600;
+    --gold-soft: rgba(255, 196, 0, 0.18);
+    --gold-text: #8f5c00;
+    --purple: #8944ab;
+    --purple-soft: rgba(175, 82, 222, 0.13);
+    --purple-text: #723094;
+    --green: #28cd41;
+    --green-soft: rgba(52, 199, 89, 0.16);
+    --green-text: #147a2e;
+    --red: #ff3b30;
+    --red-soft: rgba(255, 59, 48, 0.12);
+    --red-text: #c2271e;
+    --amber: #ff9500;
+    --amber-soft: rgba(255, 149, 0, 0.14);
+    --amber-text: #9e5a00;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.10);
+    --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.18);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    color-scheme: light;
+  }
   html[data-theme="light"] {
     --bg: #f4f6fa;
     --surface: #ffffff;
@@ -513,6 +555,15 @@ PAGE = r"""<!doctype html>
     font: 14.5px/1.55 var(--font);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+  html[data-theme="frost"] body {
+    background-color: #edf1f8;
+    background-image:
+      radial-gradient(ellipse 75% 58% at 12% 10%, rgba(125, 185, 255, 0.34), transparent 62%),
+      radial-gradient(ellipse 68% 52% at 88% 12%, rgba(205, 175, 255, 0.30), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 74% 88%, rgba(140, 228, 210, 0.28), transparent 60%),
+      radial-gradient(ellipse 60% 48% at 18% 85%, rgba(255, 200, 175, 0.24), transparent 60%);
+    background-attachment: fixed;
   }
   html[data-theme="glass"] body {
     background-color: #070a12;
@@ -1144,7 +1195,7 @@ PAGE = r"""<!doctype html>
   }
   .cols > div .chart-card { background: transparent; border: 0; padding: 0; margin: 6px 0 0; box-shadow: none; }
   iframe.chart { width: 100%; border: 0; display: block; border-radius: 8px; background: transparent; color-scheme: dark; }
-  html[data-theme="light"] iframe.chart { color-scheme: light; }
+  html[data-theme="light"] iframe.chart, html[data-theme="frost"] iframe.chart { color-scheme: light; }
 
   /* Home / Executive Dashboard */
   .home-hero-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0 22px; }
@@ -1384,7 +1435,7 @@ PAGE = r"""<!doctype html>
     box-shadow: var(--shadow-lg), var(--glass-edge);
     animation: fadeIn 0.16s ease;
   }
-  html[data-theme="light"] .modal { background: var(--surface); }
+  html[data-theme="light"] .modal, html[data-theme="frost"] .modal { background: var(--modal-bg); }
   .modal.tabbed { height: 88vh; }
   .mtop {
     padding: 14px 18px 10px;
@@ -1437,7 +1488,7 @@ PAGE = r"""<!doctype html>
     display: flex; flex-direction: column;
     max-height: 76vh;
   }
-  html[data-theme="light"] .cmdk { background: var(--surface); }
+  html[data-theme="light"] .cmdk, html[data-theme="frost"] .cmdk { background: var(--modal-bg); }
   .cmdk-in-wrap { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
   .cmdk-in-wrap svg { width: 18px; height: 18px; color: var(--muted); flex: none; }
   .cmdk-in { flex: 1; border: 0; background: transparent; font-size: 15px; color: var(--text); outline: none; box-shadow: none !important; padding: 2px 0; }
@@ -1510,7 +1561,8 @@ PAGE = r"""<!doctype html>
       <div class="themesw" role="group" aria-label="Color theme">
         <button type="button" data-t="glass" title="Translucent obsidian glass theme">✦ Glass</button>
         <button type="button" data-t="charcoal" title="Translucent neutral charcoal glass theme">▪ Charcoal</button>
-        <button type="button" data-t="random" title="Crisp vibrant frosted system theme">◈ Random</button>
+        <button type="button" data-t="random" title="Crisp dark vibrant frosted theme">◈ Random</button>
+        <button type="button" data-t="frost" title="Bright translucent frosted glass theme">○ Frost</button>
         <button type="button" data-t="dark" title="Classic solid dark theme">🌙 Dark</button>
         <button type="button" data-t="light" title="Crisp light theme">☀️ Light</button>
       </div>
@@ -1543,6 +1595,7 @@ PAGE = r"""<!doctype html>
           <option value="glass">✦ Glass</option>
           <option value="charcoal">▪ Charcoal</option>
           <option value="random">◈ Random</option>
+          <option value="frost">○ Frost</option>
           <option value="dark">🌙 Dark</option>
           <option value="light">☀️ Light</option>
         </select>
@@ -1590,7 +1643,7 @@ PAGE = r"""<!doctype html>
 <script>
 const DATA = JSON.parse(document.getElementById("data").textContent);
 const TEMPLATE = __TEMPLATE__, TEMPLATE_LIGHT = __TEMPLATE_LIGHT__;
-const isLight = () => document.documentElement.dataset.theme === "light";
+const isLight = () => document.documentElement.dataset.theme === "light" || document.documentElement.dataset.theme === "frost";
 const C = __COLORS__;
 const SUBJ_COLORS = {ACCT: C.blue, BUIS: C.magenta, ECON: C.gold, FINA: C.purple, INSS: C.orange, DANL: "#009D9A", PHIS: C.gold, PHIT: C.purple,
                      MGMT: "#A6C8FF", MKTG: "#FF7EB6", HURD: "#08BDBA", PUAD: "#D4BBFF"};
@@ -4053,7 +4106,7 @@ document.getElementById("menuBtn").onclick = openNav;
 document.getElementById("sbClose").onclick = closeNav;
 document.getElementById("sbBackdrop").onclick = closeNav;
 
-const VALID_THEMES = ["glass", "charcoal", "random", "dark", "light"];
+const VALID_THEMES = ["glass", "charcoal", "random", "frost", "dark", "light"];
 const curTheme = () => { const t = document.documentElement.dataset.theme; return VALID_THEMES.includes(t) ? t : "glass"; };
 function renderAll() { renderHeader(); renderTabs(); syncTheme(); }
 function syncTheme() {
