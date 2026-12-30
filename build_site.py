@@ -4251,18 +4251,71 @@ function initChat() {
     <button id="aiNew" class="ai-hb" title="Start a new chat" aria-label="Start a new chat">↻</button>
     <button id="aiX" class="ai-hb" title="Close (Esc)" aria-label="Close">${ICON_X}</button>
   </div>
+  <nav class="ai-nav" id="aiNav" hidden aria-label="Jump to question"></nav>
   <div class="ai-log" id="aiLog"></div>
-  <button type="button" class="ai-down" id="aiDown" hidden>↓ Newest</button>
+  <button type="button" class="ai-down" id="aiDown" hidden>↓ More below</button>
   <form class="ai-comp" id="aiForm"><textarea id="aiQ" rows="1" placeholder="Ask about enrollment…" aria-label="Your question"></textarea><button id="aiSend" title="Send" aria-label="Send">${ICON_SEND}</button></form>
   <div class="ai-foot"><label>Model <select id="aiModel"><option>checking which models work…</option></select></label><span class="ai-note">Gemma and GPT-OSS can take longer to answer, but they reason more carefully, which helps with comparisons and harder questions.</span><span>Free AI from the <a href="https://nationalresearchplatform.org/" target="_blank" rel="noopener">National Research Platform</a>. Answers can be wrong; check key numbers on the page.</span></div>
 </div>`);
   if (!DATA.chat_url) return;
   const $ = id => document.getElementById(id), pop = $("aiPop"), log = $("aiLog"), q = $("aiQ");
-  // Reading: a bigger window on request (remembered), and the log follows a new answer only while the reader is at the bottom
-  const near = () => log.scrollHeight - log.scrollTop - log.clientHeight < 90, down = $("aiDown");
-  const showDown = () => { down.style.bottom = (pop.clientHeight - log.offsetTop - log.clientHeight + 10) + "px"; down.hidden = false; };
-  log.addEventListener("scroll", () => { if (near()) down.hidden = true; }, {passive: true});
+  // Reading UX: anchor each new turn's question at the TOP of the viewport so long streaming answers
+  // NEVER yank the reader past the opening line! Show "↓ More below" only if the answer overflows.
+  const down = $("aiDown"), nav = $("aiNav");
+  const hasMoreBelow = () => log.scrollHeight - log.scrollTop - log.clientHeight > 60;
+  const syncDown = () => {
+    if (hasMoreBelow()) { down.style.bottom = (pop.clientHeight - log.offsetTop - log.clientHeight + 10) + "px"; down.hidden = false; }
+    else down.hidden = true;
+  };
+  log.addEventListener("scroll", syncDown, {passive: true});
   down.onclick = () => { log.scrollTo({top: log.scrollHeight, behavior: "smooth"}); down.hidden = true; };
+  let turnCount = 0;
+  function addJumpChip(turnEl, qText) {
+    turnCount++;
+    turnEl.id = "aiTurn" + turnCount;
+    const short = qText.length > 26 ? qText.slice(0, 26).replace(/\s+\S*$/, "") + "…" : qText;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "ai-npill"; b.title = qText;
+    b.innerHTML = `<b>Q${turnCount}</b> ${esc(short)}`;
+    b.onclick = () => {
+      nav.querySelectorAll(".ai-npill").forEach(x => x.classList.toggle("on", x === b));
+      log.scrollTo({top: Math.max(0, turnEl.offsetTop - 10), behavior: "smooth"});
+    };
+    nav.appendChild(b);
+    nav.querySelectorAll(".ai-npill").forEach(x => x.classList.toggle("on", x === b));
+    nav.hidden = turnCount < 2;
+    nav.scrollLeft = nav.scrollWidth;
+  }
+  function makeCollapsible(el) {
+    el.querySelectorAll("h4").forEach(hd => {
+      if (hd.dataset.colWired) return;
+      hd.dataset.colWired = "1";
+      hd.classList.add("ai-hcol");
+      hd.title = "Click to collapse or expand this section";
+      hd.onclick = () => {
+        const shut = hd.classList.toggle("shut");
+        let n = hd.nextElementSibling;
+        while (n && n.tagName !== "H4" && !n.classList.contains("ai-meta")) {
+          n.style.display = shut ? "none" : "";
+          n = n.nextElementSibling;
+        }
+      };
+    });
+  }
+  function followUps(question, answer) {
+    const low = (question + " " + answer).toLowerCase();
+    const out = [];
+    if (/teach|instructor|faculty|professor|srinivasan/.test(low)) {
+      out.push("Which of those sections are full or almost full?", "Compare online vs in-person counts", "What total credit hours is that?");
+    } else if (/full|closed|wait/.test(low)) {
+      out.push("Which subjects have the most open seats?", "Show the largest courses", "Compare with Fall 2026");
+    } else if (/compare|fall|spring|winter|semester/.test(low)) {
+      out.push("Which subjects grew the most?", "Which subjects dropped the most?", "Show the current fill rates");
+    } else {
+      out.push("Show this as a concise summary table", "Which sections are closed or nearly full?", "Compare with Fall 2026");
+    }
+    return out.slice(0, 3);
+  }
   const setBig = () => { const b = pop.classList.contains("big"); $("aiBig").setAttribute("aria-pressed", b); $("aiBig").title = b ? "Smaller chat window" : "Bigger chat window"; };
   try { if (localStorage.getItem("aiBig") === "1") pop.classList.add("big"); } catch (e) {}
   setBig();
@@ -4360,8 +4413,9 @@ function initChat() {
     }
     return out.join("");
   }
-  function addActions(el, rawText, elapsedTxt) {
+  function addActions(el, rawText, elapsedTxt, turnEl, qText) {
     el.querySelector(".ai-meta")?.remove();
+    el.querySelector(".ai-fu")?.remove();
     const bar = document.createElement("div"); bar.className = "ai-meta";
     const cp = document.createElement("button"); cp.type = "button"; cp.className = "ai-cp"; cp.textContent = "Copy";
     cp.onclick = () => {
@@ -4369,9 +4423,20 @@ function initChat() {
         cp.textContent = "✓ Copied"; setTimeout(() => { cp.textContent = "Copy"; }, 1600);
       }).catch(() => {});
     };
-    bar.appendChild(cp);
+    const topBtn = document.createElement("button"); topBtn.type = "button"; topBtn.className = "ai-cp"; topBtn.textContent = "↑ Top";
+    topBtn.title = "Scroll to the top of this answer";
+    topBtn.onclick = () => { if (turnEl) log.scrollTo({top: Math.max(0, turnEl.offsetTop - 10), behavior: "smooth"}); };
+    bar.append(cp, topBtn);
     if (elapsedTxt) { const sp = document.createElement("span"); sp.textContent = elapsedTxt; bar.appendChild(sp); }
     el.appendChild(bar);
+    // Contextual follow-up pills to keep the conversation flowing in 1 click
+    const fus = followUps(qText || "", rawText);
+    if (fus.length) {
+      const fu = document.createElement("div"); fu.className = "ai-fu";
+      fu.innerHTML = `<span class="ai-hl">Follow up</span>` + fus.map(t => `<button type="button">${esc(t)}</button>`).join("");
+      fu.querySelectorAll("button").forEach(b => b.onclick = () => ask(b.textContent));
+      el.appendChild(fu);
+    }
   }
   function bubble(role, text) {
     const d = document.createElement("div");
@@ -4389,7 +4454,12 @@ function initChat() {
     box.querySelectorAll("button").forEach(b => b.onclick = () => ask(b.textContent));
     log.appendChild(box);
   }
-  function reset() { chat = []; log.innerHTML = ""; bubble("bot", `Hi! 👋 I answer questions about **class enrollment at Bowie State** (now showing **${state.term}**): any subject, AFISE, the College of Business, full classes, instructors, schedules or semester comparisons.\n\nType a question in everyday words, or tap one below.`); hints(); }
+  function reset() {
+    chat = []; turnCount = 0; log.innerHTML = "";
+    nav.innerHTML = ""; nav.hidden = true; down.hidden = true;
+    bubble("bot", `Hi! 👋 I answer questions about **class enrollment at Bowie State** (now showing **${state.term}**): any subject, AFISE, the College of Business, full classes, instructors, schedules or semester comparisons.\n\nType a question in everyday words, or tap one below.`);
+    hints();
+  }
   let modelsReady = null;   // one shared check, so a question asked early waits for it
   function loadModels() {
     if (!modelsReady) modelsReady = (async () => {
@@ -4471,8 +4541,16 @@ function initChat() {
     text = (text || "").trim();
     if (!text || busy) return;
     busy = true; $("aiSend").disabled = true; q.value = ""; q.style.height = "";
-    chat.push({ role: "user", content: text }); bubble("user", text); hints();
-    const out = bubble("bot", ""); out.innerHTML = '<span class="ai-dots"><i></i><i></i><i></i></span>';
+    chat.push({ role: "user", content: text }); hints();
+    // Wrap question + answer in one turn anchored at the TOP of the viewport so reading starts from line 1!
+    const turn = document.createElement("div"); turn.className = "ai-turn";
+    const uEl = document.createElement("div"); uEl.className = "ai-msg me"; uEl.textContent = text;
+    const out = document.createElement("div"); out.className = "ai-msg bot";
+    out.innerHTML = '<span class="ai-dots"><i></i><i></i><i></i></span>';
+    turn.append(uEl, out); log.appendChild(turn);
+    addJumpChip(turn, text);
+    // Scroll the question right to the top and KEEP IT THERE while streaming downward
+    requestAnimationFrame(() => { log.scrollTo({top: Math.max(0, turn.offsetTop - 10), behavior: "smooth"}); syncDown(); });
     let answer = "", t0 = performance.now(), tFirst = 0;
     try {
       await loadModels();
@@ -4485,9 +4563,8 @@ function initChat() {
       let rafId = 0;
       const paint = () => {
         rafId = 0;
-        const s = near();
         out.innerHTML = md(answer) + '<span class="ai-cur" aria-hidden="true"></span>';
-        if (s) log.scrollTop = log.scrollHeight; else showDown();
+        syncDown();
       };
       const rd = r.body.getReader(), dec = new TextDecoder(); let buf = "";
       for (;;) {
@@ -4506,11 +4583,12 @@ function initChat() {
       if (rafId) cancelAnimationFrame(rafId);
       if (!answer) answer = "The model returned no answer. Try another model.";
     } catch (e) { answer = "Sorry, I couldn't reach the model (" + e.message + "). Try again or pick another model."; }
-    const stick = near();
     out.innerHTML = md(answer);
-    addActions(out, answer, tFirst ? `${((performance.now() - t0) / 1000).toFixed(1)}s · first word ${((tFirst - t0) / 1000).toFixed(1)}s` : "");
+    makeCollapsible(out);
+    addActions(out, answer, tFirst ? `${((performance.now() - t0) / 1000).toFixed(1)}s · first word ${((tFirst - t0) / 1000).toFixed(1)}s` : "", turn, text);
     chat.push({ role: "assistant", content: answer });
-    busy = false; $("aiSend").disabled = false; if (stick) log.scrollTop = log.scrollHeight; else showDown(); q.focus();
+    syncDown();
+    busy = false; $("aiSend").disabled = false; q.focus();
   }
   // Where a chat started (question box, edge tab, a suggestion), counted by the relay with no personal data
   let src = "tab";
@@ -4600,7 +4678,22 @@ body.ai-open .ai-fab{opacity:1}
   .ai-nudge{right:14px;bottom:66px}
   .ai-pop{right:0!important;left:0;bottom:0!important;width:auto!important;height:100vh!important;height:100dvh!important;border-radius:0;border:0}
 }
-.ai-log{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:16px 18px 12px;display:flex;flex-direction:column;gap:14px}
+.ai-nav{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:7px 14px;background:var(--topbar-bg);border-bottom:1px solid var(--line);scrollbar-width:none;flex:none}
+.ai-nav::-webkit-scrollbar{display:none}
+.ai-nav[hidden]{display:none}
+.ai-npill{flex:none;background:var(--surface);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:3px 10px;font-size:11.5px;white-space:nowrap;cursor:pointer;transition:all .14s ease}
+.ai-npill b{color:var(--blue-text);margin-right:3px;font-weight:700}
+.ai-npill:hover,.ai-npill.on{border-color:var(--blue);background:var(--blue-soft);color:var(--text)}
+.ai-turn{display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+.ai-turn:last-child{min-height:calc(100% - 12px)}
+.ai-hcol{cursor:pointer;user-select:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ai-hcol::after{content:"▾";font-size:12px;color:var(--faint);transition:transform .15s ease}
+.ai-hcol.shut::after{transform:rotate(-90deg)}
+.ai-hcol:hover{color:var(--blue-text)}
+.ai-fu{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.ai-fu button{background:var(--surface-2);border:1px solid var(--line-strong);color:var(--text);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:500;cursor:pointer;transition:all .14s ease}
+.ai-fu button:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.ai-log{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:16px 18px 18px;display:flex;flex-direction:column;gap:16px}
 .ai-msg{max-width:92%;padding:12px 15px;border-radius:14px;line-height:1.62;font-size:14.5px;overflow-wrap:anywhere;flex-shrink:0;letter-spacing:0.004em}
 .ai-pop.big{width:min(960px,calc(100vw - 48px));height:calc(100vh - 96px)}
 .ai-log{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,0.24) transparent}
