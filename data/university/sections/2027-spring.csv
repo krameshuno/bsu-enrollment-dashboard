@@ -178,7 +178,7 @@ Spring 2027,COMM,101,Oral Communications,1270,5,Lecture,Mon Wed Fri : 11:00 AM-1
 Spring 2027,COMM,101,Oral Communications,1271,6,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,V Cabralis-King,25.0,25.0,2026-12-30
 Spring 2027,COMM,101,Oral Communications,1272,7,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,S Agogbuo,25.0,25.0,2026-12-30
 Spring 2027,COMM,101,Oral Communications,1273,8,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,S Agogbuo,25.0,25.0,2026-12-30
-Spring 2027,COMM,101,Oral Communications,1274,9,Lecture,Mon Wed Fri : 3:00 PM-3:50 PM,3.0,S Agogbuo,24.0,25.0,2026-12-30
+Spring 2027,COMM,101,Oral Communications,1274,9,Lecture,Mon Wed Fri : 3:00 PM-3:50 PM,3.0,S Agogbuo,25.0,25.0,2026-12-30
 Spring 2027,COMM,101,Oral Communications,1352,10,Lecture,Mon Wed : 12:00 PM-1:20 PM,3.0,C Staff,25.0,25.0,2026-12-30
 Spring 2027,COMM,101,Oral Communications,1518,12,Lecture,Tue Thu : 10:00 AM-11:20 AM,3.0,S Briscoe,25.0,25.0,2026-12-30
 Spring 2027,COMM,101,Oral Communications,1539,101,Lecture,Mon Tue Thu : 5:00 PM-5:50 PM,3.0,M Ogan,21.0,25.0,2026-12-30
@@ -344,7 +344,7 @@ Spring 2027,COSC,665,Software Engineering II,2393,101,Lecture,Mon : 7:35 PM-10:0
 Spring 2027,COSC,665,Software Engineering II Approval Required,2453,400,Lecture,To Be Announced,3.0,To Be Announced,0.0,25.0,2026-12-30
 Spring 2027,COSC,673,Artifical Intell II,2359,101,Lecture,Thu : 7:35 PM-10:05 PM,3.0,S Choi,5.0,25.0,2026-12-30
 Spring 2027,COSC,673,Artifical Intell II Approval Required,2360,400,Lecture,To Be Announced,3.0,S Choi,0.0,25.0,2026-12-30
-Spring 2027,COSC,674,Applied Machine Learning,2348,101,Lecture/Lab,Mon : 5:00 PM-7:30 PM,3.0,To Be Announced,4.0,25.0,2026-12-30
+Spring 2027,COSC,674,Applied Machine Learning,2348,101,Lecture/Lab,Mon : 5:00 PM-7:30 PM,3.0,To Be Announced,5.0,25.0,2026-12-30
 Spring 2027,COSC,698,Applied Research In COSC,2384,101,Lecture,Mon : 7:35 PM-10:05 PM,3.0,To Be Announced,2.0,25.0,2026-12-30
 Spring 2027,COSC,698,Applied Research In COSC Approval Required,2385,400,Lecture,To Be Announced,3.0,To Be Announced,0.0,25.0,2026-12-30
 Spring 2027,COSC,719,Image Processing I,2474,1,Lecture,Mon : 5:00 PM-7:30 PM,3.0,V Shandilya,1.0,25.0,2026-12-30
@@ -440,7 +440,7 @@ Spring 2027,CRTL,550,"Culturally Responsive Curriculum, Instruction, and Assessm
 Spring 2027,CRTL,650,Using Data and Research to Improve Practice,1681,184,Lecture,Mon Wed : 5:00 PM-7:30 PM,3.0,K Hairston,0.0,25.0,2026-12-30
 Spring 2027,CRTL,650,Using Data and Research to Improve Practice,2501,191,Lecture,Mon Wed : 5:00 PM-7:30 PM,3.0,K Hairston,4.0,25.0,2026-12-30
 Spring 2027,CRTL,680,Instructional Coaching and Mentoring for Student Learning,1682,184,Lecture,Mon Wed : 5:00 PM-7:30 PM,3.0,T Staff,0.0,25.0,2026-12-30
-Spring 2027,CRTL,680,Instructional Coaching and Mentoring for Student Learning,2498,191,Lecture,Mon Wed : 5:00 PM-7:30 PM,3.0,Y Crawford,3.0,25.0,2026-12-30
+Spring 2027,CRTL,680,Instructional Coaching and Mentoring for Student Learning,2498,191,Lecture,Mon Wed : 5:00 PM-7:30 PM,3.0,Y Crawford,2.0,25.0,2026-12-30
 Spring 2027,CRTL,690,Seminar in School Administration (Capstone Project),1699,400,Lecture,To Be Announced,3.0,Y Crawford,0.0,25.0,2026-12-30
 Spring 2027,CRTL,690,Seminar in School Administration (Capstone Project),2502,400,Lecture,To Be Announced,3.0,Y Crawford,3.0,25.0,2026-12-30
 Spring 2027,CTEC,111,Cybersecurity for All,1199,170,Lecture,Tue Thu : 9:00 AM-11:30 AM,3.0,U Ndolo,19.0,25.0,2026-12-30
@@ -617,7 +617,7 @@ Spring 2027,ELED,401,Directed Teaching and Seminar/Elementary Education Approval
 Spring 2027,ELED,401,Directed Teaching and Seminar/Elementary Education Approval Required,1690,400,Lecture,Wed : 5:00 PM-7:30 PM,12.0,N Wall,2.0,25.0,2026-12-30
 Spring 2027,ENGL,101,Expository Writing,1706,1,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,H Glover,25.0,25.0,2026-12-30
 Spring 2027,ENGL,101,Expository Writing,1707,2,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,H Glover,24.0,25.0,2026-12-30
-Spring 2027,ENGL,101,Expository Writing,1735,3,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,S Shariff,23.0,25.0,2026-12-30
+Spring 2027,ENGL,101,Expository Writing,1735,3,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,S Shariff,24.0,25.0,2026-12-30
 Spring 2027,ENGL,101,Expository Writing,1736,4,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,K Ngagbe,3.0,25.0,2026-12-30
 Spring 2027,ENGL,101,Expository Writing,1737,5,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,J Chase,11.0,25.0,2026-12-30
 Spring 2027,ENGL,101,Expository Writing,1738,6,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,K Ngagbe,2.0,25.0,2026-12-30
@@ -625,7 +625,7 @@ Spring 2027,ENGL,101,Expository Writing,1739,7,Lecture,Mon Wed Fri : 3:00 PM-3:5
 Spring 2027,ENGL,101,Expository Writing,1740,8,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,K Drummond,21.0,25.0,2026-12-30
 Spring 2027,ENGL,101,Expository Writing,1741,9,Lecture,Mon Wed Fri : 11:00 AM-12:50 PM,3.0,M Cox,1.0,25.0,2026-12-30
 Spring 2027,ENGL,101,Expository Writing,1746,10,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,C Murray,4.0,25.0,2026-12-30
-Spring 2027,ENGL,101,Expository Writing,1227,555,Lecture,To Be Announced,3.0,T Dunn-Square,24.0,25.0,2026-12-30
+Spring 2027,ENGL,101,Expository Writing,1227,555,Lecture,To Be Announced,3.0,T Dunn-Square,23.0,25.0,2026-12-30
 Spring 2027,ENGL,101,Expository Writing,1751,556,Lecture,To Be Announced,3.0,T McKoy,3.0,25.0,2026-12-30
 Spring 2027,ENGL,101,Expository Writing,1757,557,Lecture,To Be Announced,3.0,M Collins-Robinson,4.0,25.0,2026-12-30
 Spring 2027,ENGL,101,Expository Writing,1747,560,Lecture,To Be Announced,3.0,N Jacks,8.0,25.0,2026-12-30
@@ -661,7 +661,7 @@ Spring 2027,ENGL,102,Argument and Research,1734,102,Lecture,Tue Thu : 5:00 PM-6:
 Spring 2027,ENGL,102,Argument and Research,2489,103,Lecture,Sat : 12:00 PM-2:30 PM,3.0,M Gatling,5.0,25.0,2026-12-30
 Spring 2027,ENGL,102,Argument and Research,1742,555,Lecture,To Be Announced,3.0,T McKoy,25.0,25.0,2026-12-30
 Spring 2027,ENGL,102,Argument and Research,1743,575,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,I Langmia,20.0,25.0,2026-12-30
-Spring 2027,ENGL,102,Argument and Research,1744,576,Lecture,Mon Wed Fri : 3:00 PM-3:50 PM,3.0,C Murray,17.0,25.0,2026-12-30
+Spring 2027,ENGL,102,Argument and Research,1744,576,Lecture,Mon Wed Fri : 3:00 PM-3:50 PM,3.0,C Murray,18.0,25.0,2026-12-30
 Spring 2027,ENGL,102,Argument and Research,1745,577,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,S Uddin,20.0,25.0,2026-12-30
 Spring 2027,ENGL,102,Argument and Research,1748,578,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,P Thomas,23.0,25.0,2026-12-30
 Spring 2027,ENGL,102,Argument and Research,1749,579,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,K Jones,17.0,25.0,2026-12-30
@@ -943,7 +943,7 @@ Spring 2027,MGMT,442,Small Business Operations and Management,1078,101,Lecture,T
 Spring 2027,MGMT,465,Managing the Venture Financing Process,1079,1,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,R Lowery,2.0,30.0,2026-12-30
 Spring 2027,MGMT,472,Conflict Mangement,1080,1,Lecture,To Be Announced,3.0,M Bumpus,30.0,30.0,2026-12-30
 Spring 2027,MGMT,480,Production And Oper Mgmt,1081,1,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,I Brown,12.0,30.0,2026-12-30
-Spring 2027,MGMT,480,Production And Oper Mgmt,1082,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,I Brown,27.0,30.0,2026-12-30
+Spring 2027,MGMT,480,Production And Oper Mgmt,1082,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,I Brown,28.0,30.0,2026-12-30
 Spring 2027,MGMT,480,Production And Oper Mgmt,1083,555,Lecture,To Be Announced,3.0,M Staff,30.0,30.0,2026-12-30
 Spring 2027,MGMT,501,Managing Pub & Priv Org,1111,101,Lecture,Tue : 5:30 PM-8:00 PM,3.0,J Hyman,1.0,25.0,2026-12-30
 Spring 2027,MGMT,511,Organ Behavior,1112,101,Lecture,Wed : 5:30 PM-8:00 PM,3.0,J Hyman,2.0,25.0,2026-12-30
@@ -1017,7 +1017,7 @@ Spring 2027,MUSA,302,Applied Piano,1696,101,Studio,Wed Fri : 6:00 PM-7:20 PM,1.0
 Spring 2027,MUSA,302,Applied Piano Approval Required,2559,555,Studio,To Be Announced,1.0,B Felder,0.0,1.0,2026-12-30
 Spring 2027,MUSA,306,University Choir,1564,101,Laboratory,Mon Wed : 5:00 PM-6:25 PM,1.0,B Felder,1.0,12.0,2026-12-30
 Spring 2027,MUSA,306,University Choir Approval Required,2563,555,Laboratory,To Be Announced,1.0,B Felder,1.0,1.0,2026-12-30
-Spring 2027,MUSA,308,Concert Band,1565,101,Laboratory,Tue Wed Thu Fri : 6:00 PM-8:00 PM,1.0,"B Bennett, M Simmons",2.0,80.0,2026-12-30
+Spring 2027,MUSA,308,Concert Band,1565,101,Laboratory,Tue Wed Thu Fri : 6:00 PM-8:00 PM,1.0,"B Bennett, M Simmons",3.0,80.0,2026-12-30
 Spring 2027,MUSA,308,Concert Band Approval Required,2560,555,Laboratory,To Be Announced,1.0,"B Bennett, M Simmons",1.0,1.0,2026-12-30
 Spring 2027,MUSA,310,Seminar Approval Required,2477,555,Laboratory,To Be Announced,0.0,W Smith,3.0,1.0,2026-12-30
 Spring 2027,MUSA,326,Applied Voice,1700,101,Studio,To Be Announced,1.0,B Johnson,4.0,15.0,2026-12-30
@@ -1222,7 +1222,7 @@ Spring 2027,PHYS,353,Physics for Bioinformatics,2060,1,Lecture/Lab,Tue Thu : 11:
 Spring 2027,PPEC,160,"Foundations of Philosophy, Politics, and Economics",1940,555,Lecture,To Be Announced,3.0,W Allen,20.0,25.0,2026-12-30
 Spring 2027,PSYC,101,General Psychology,1026,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,D Ford,30.0,30.0,2026-12-30
 Spring 2027,PSYC,101,General Psychology,1027,2,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,D Ford,30.0,30.0,2026-12-30
-Spring 2027,PSYC,101,General Psychology,1028,3,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,D Ford,21.0,30.0,2026-12-30
+Spring 2027,PSYC,101,General Psychology,1028,3,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,D Ford,22.0,30.0,2026-12-30
 Spring 2027,PSYC,101,General Psychology,1043,4,Lecture,Tue Thu : 8:00 AM-9:15 AM,3.0,M McGee,29.0,30.0,2026-12-30
 Spring 2027,PSYC,101,General Psychology,1044,5,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,M McGee,30.0,30.0,2026-12-30
 Spring 2027,PSYC,101,General Psychology,1483,6,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,M McGee,30.0,30.0,2026-12-30
@@ -1354,6 +1354,9 @@ Spring 2027,SOWK,302,Social Work Research Approval Required,1013,100,Lecture,Tue
 Spring 2027,SOWK,303,Poverty: Myths and Realities Approval Required,2470,555,Lecture,To Be Announced,3.0,M Green,8.0,15.0,2026-12-30
 Spring 2027,SOWK,306,Social Work With Black Families,1014,555,Lecture,To Be Announced,3.0,M Green,19.0,17.0,2026-12-30
 Spring 2027,SOWK,309,Social Work And Addictions,1015,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,E Perkins,3.0,17.0,2026-12-30
+Spring 2027,SOWK,309,Social Work And Addictions,1016,555,Lecture,To Be Announced,3.0,E Perkins,17.0,17.0,2026-12-30
+Spring 2027,SOWK,312,"Religion,Spirituality and Helping Professions",1017,555,Lecture,To Be Announced,3.0,M Sermon,18.0,17.0,2026-12-30
+Spring 2027,SOWK,316,Social Work and HIV/AIDS,1018,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,E Perkins,0.0,17.0,2026-12-30
 Spring 2027,SOWK,400,Social Work Methods I Approval Required,1019,1,Lecture/Lab,Tue Thu : 12:30 PM-1:45 PM,3.0,M Sermon,16.0,17.0,2026-12-30
 Spring 2027,SOWK,400,Social Work Methods I Approval Required,1020,100,Lecture/Lab,Thu : 5:00 PM-7:30 PM,3.0,M Sermon,11.0,17.0,2026-12-30
 Spring 2027,SOWK,403,Field Instruction II & Seminar Approval Required,1021,100,Lecture/Lab,Thu : 5:30 PM-7:00 PM,5.0,D Gwynn,13.0,15.0,2026-12-30
