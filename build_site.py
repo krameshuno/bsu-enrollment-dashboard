@@ -1906,9 +1906,10 @@ function formatOf(meet, known) {
 }
 function facultyOf(t, subjects) {
   const rows = [], known = {};
-  (t.sections || []).forEach(x => { if (x.mod) known[`${x.s} ${x.cat}-${x.sec}`] = x.mod; });
+  const nk = x => { const s = String(x || "").trim(); return /^\d+$/.test(s) ? (s.replace(/^0+/, "") || "0") : s; };
+  (t.sections || []).forEach(x => { if (x.mod) known[`${x.s} ${nk(x.cat)}-${nk(x.sec)}`] = x.mod; });
   subjects.forEach(sj => (((t.uni_secs || {})[sj]) || afiseSecs(t, sj)).forEach(([cat, title, sec, comp, meet, e, cap, ins]) =>
-    rows.push({s: sj, cat, title, sec, comp, meet, mod: formatOf(meet, known[`${sj} ${cat}-${sec}`]),
+    rows.push({s: sj, cat, title, sec, comp, meet, mod: formatOf(meet, known[`${sj} ${nk(cat)}-${nk(sec)}`]),
                e: e || 0, cap: cap || 0, ins: !(ins || "").trim() || FAC_TBA_RE.test(ins) ? FAC_TBA : ins.trim()})));
   return groupFaculty(rows);
 }
@@ -1943,26 +1944,29 @@ function formatCharts(p, rows) {
   add(p, "p", "In person means the class has set meeting days and times; online means it has none. AFISE classes use the class search's own format, which also shows hybrid classes.", "cap");
 }
 
-// Index of every named instructor's sections across the entire university (hourly data preferred, deduplicated)
+// Index of every named instructor's sections across the entire university (hourly data preferred, deduplicated).
+// Normalizes leading zeros in cat/sec ("001" == "1") and deduplicates uni_secs ONLY against t.sections so distinct
+// cross-listed/duplicate class numbers within uni_secs remain intact and match University Faculty Search exactly.
 function buildUniFacIndex(t) {
-  const byIns = {}, seen = new Set();
-  const known = {};
-  (t.sections || []).forEach(x => { if (x.mod) known[`${x.s} ${x.cat}-${x.sec}`] = x.mod; });
-  const push = r => {
+  const byIns = {}, secSeen = new Set(), known = {};
+  const nk = x => { const s = String(x || "").trim(); return /^\d+$/.test(s) ? (s.replace(/^0+/, "") || "0") : s; };
+  const keyOf = r => `${r.ins}|${r.s} ${nk(r.cat)}-${nk(r.sec)}`;
+  const addRow = (r, fromSec) => {
     if (!r.ins || FAC_TBA_RE.test(r.ins)) return;
-    const key = `${r.ins}|${r.s} ${r.cat}-${r.sec}`;
-    if (seen.has(key)) return;
-    seen.add(key);
+    const key = keyOf(r);
+    if (fromSec) secSeen.add(key);
+    else if (secSeen.has(key)) return;
     (byIns[r.ins] = byIns[r.ins] || []).push(r);
   };
-  (t.sections || []).forEach(x => push({
+  (t.sections || []).forEach(x => { if (x.mod) known[`${x.s} ${nk(x.cat)}-${nk(x.sec)}`] = x.mod; });
+  (t.sections || []).forEach(x => addRow({
     s: x.s, cat: x.cat, title: x.t, sec: x.sec, comp: x.st || "", meet: x.m,
     mod: x.mod || formatOf(x.m), e: x.e || 0, cap: x.cap || 0, ins: (x.ins || "").trim()
-  }));
-  Object.entries(t.uni_secs || {}).forEach(([sj, list]) => list.forEach(([cat, title, sec, comp, meet, e, cap, ins]) => push({
-    s: sj, cat, title, sec, comp, meet, mod: formatOf(meet, known[`${sj} ${cat}-${sec}`]),
+  }, true));
+  Object.entries(t.uni_secs || {}).forEach(([sj, list]) => list.forEach(([cat, title, sec, comp, meet, e, cap, ins]) => addRow({
+    s: sj, cat, title, sec, comp, meet, mod: formatOf(meet, known[`${sj} ${nk(cat)}-${nk(sec)}`]),
     e: e || 0, cap: cap || 0, ins: (ins || "").trim()
-  })));
+  }, false)));
   return byIns;
 }
 
