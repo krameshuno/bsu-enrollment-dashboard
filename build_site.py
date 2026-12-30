@@ -1393,6 +1393,9 @@ PAGE = r"""<!doctype html>
   .faccard b { font-size: 14.5px; display: block; color: var(--text); }
   .faccard span { color: var(--muted); font-size: 12.5px; display: block; line-height: 1.4; }
   .faccard span.mod { color: var(--blue-text); font-weight: 600; font-size: 12px; }
+  .faccard span.fac-uni { color: var(--text); font-size: 12.5px; margin-top: 2px; }
+  .faccard span.fac-same { color: var(--faint); font-size: 12px; }
+  .faccard em.fac-out { font-style: normal; font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--purple-soft); color: var(--purple-text); margin-left: 4px; white-space: nowrap; }
   .faccard .two { color: var(--red-text); font-weight: 600; font-size: 11.5px; margin-top: 2px; }
   .same-name { margin: 8px 0 10px; font-size: 12.5px; }
 
@@ -1938,6 +1941,79 @@ function formatCharts(p, rows) {
   hbar(box(a), kinds, secs, {xLabel: "Classes (sections)", rowHeight: 26, colors: kinds.map(k => col[k])});
   hbar(box(b), kinds, regs, {xLabel: "Registrations", rowHeight: 26, colors: kinds.map(k => col[k])});
   add(p, "p", "In person means the class has set meeting days and times; online means it has none. AFISE classes use the class search's own format, which also shows hybrid classes.", "cap");
+}
+
+// Index of every named instructor's sections across the entire university (hourly data preferred, deduplicated)
+function buildUniFacIndex(t) {
+  const byIns = {}, seen = new Set();
+  const known = {};
+  (t.sections || []).forEach(x => { if (x.mod) known[`${x.s} ${x.cat}-${x.sec}`] = x.mod; });
+  const push = r => {
+    if (!r.ins || FAC_TBA_RE.test(r.ins)) return;
+    const key = `${r.ins}|${r.s} ${r.cat}-${r.sec}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    (byIns[r.ins] = byIns[r.ins] || []).push(r);
+  };
+  (t.sections || []).forEach(x => push({
+    s: x.s, cat: x.cat, title: x.t, sec: x.sec, comp: x.st || "", meet: x.m,
+    mod: x.mod || formatOf(x.m), e: x.e || 0, cap: x.cap || 0, ins: (x.ins || "").trim()
+  }));
+  Object.entries(t.uni_secs || {}).forEach(([sj, list]) => list.forEach(([cat, title, sec, comp, meet, e, cap, ins]) => push({
+    s: sj, cat, title, sec, comp, meet, mod: formatOf(meet, known[`${sj} ${cat}-${sec}`]),
+    e: e || 0, cap: cap || 0, ins: (ins || "").trim()
+  })));
+  return byIns;
+}
+
+// Pop-up modal for AFISE / College of Business faculty: keeps program counts strictly separate while showing
+// ALL classes the instructor teaches across the entire university (matching University Faculty Search totals!).
+function scopedFacultyModal(t, d, scopeLabel, scopeTotal, uniTotal, over) {
+  const S = a => a.reduce((x, y) => x + (y || 0), 0), grad = x => parseInt(x.cat, 10) >= 500;
+  const all = [...d.allRows].sort((a, b) => b.e - a.e);
+  const hasOut = d.outRows.length > 0;
+  const outE = S(d.outRows.map(r => r.e)), outCap = S(d.outRows.map(r => r.cap));
+  const sumHtml = `<span><b>In ${esc(scopeLabel)}:</b> ${fmt(d.xIn.e)} reg (${d.xIn.n} secs)</span>` +
+    (hasOut ? `<span><b>Outside:</b> ${fmt(outE)} reg (${d.outRows.length} secs)</span>` : "") +
+    `<span><b>All classes total:</b> ${fmt(d.xAll.e)} reg · ${d.xAll.n} secs · ${pctTxt(d.xAll.e, d.xAll.cap)} filled</span>` +
+    `<span>${d.subj.join(", ")}</span>`;
+  const tabs = [
+    ["Summary", pn => {
+      twoPeopleNote(pn, d.clash);
+      const k = add(pn, "div", "", hasOut ? "kpis k3" : "kpis k2");
+      const cards = [
+        [`In ${scopeLabel}`, fmt(d.xIn.e), `${d.xIn.n} section${d.xIn.n === 1 ? "" : "s"} · ${scopeTotal ? (d.xIn.e / scopeTotal * 100).toFixed(1) + "% of " + scopeLabel : pctTxt(d.xIn.e, d.xIn.cap) + " filled"}`, "hl"],
+        ...(hasOut ? [[`Outside ${scopeLabel}`, fmt(outE), `${d.outRows.length} section${d.outRows.length === 1 ? "" : "s"} (${[...new Set(d.outRows.map(r => r.s))].sort().join(", ")})`, "ph"]] : []),
+        ["All classes (university total)", fmt(d.xAll.e), `${d.xAll.n} section${d.xAll.n === 1 ? "" : "s"} · ${pctTxt(d.xAll.e, d.xAll.cap)} of ${fmt(d.xAll.cap)} seats` + (uniTotal ? ` · ${(d.xAll.e / uniTotal * 100).toFixed(1)}% of university` : ""), ""],
+      ];
+      k.innerHTML = cards.map(([l, v, desc, cls]) => `<div class="kpi${cls ? " " + cls : ""}"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${esc(desc)}</div></div>`).join("");
+      const [pa, pb] = cols2(pn);
+      const ps = [...d.subj].sort((a, b) => S(all.filter(x => x.s === b).map(x => x.e)) - S(all.filter(x => x.s === a).map(x => x.e)));
+      add(pa, "h2", "Registrations by subject (all classes)");
+      hbar(box(pa), ps, ps.map(sj => S(all.filter(x => x.s === sj).map(x => x.e))), {xLabel: "Registrations", rowHeight: 26, colors: ps.map(sj => d.inRows.some(r => r.s === sj) ? C.gold : C.purple)});
+      const ug = S(all.filter(x => !grad(x)).map(x => x.e)), gr = S(all.filter(grad).map(x => x.e));
+      add(pb, "h2", "Undergraduate and graduate");
+      hbar(box(pb), ["Undergraduate", "Graduate"], [ug, gr], {xLabel: "Registrations", rowHeight: 26, colors: [C.blue, C.purple]});
+      add(pn, "p", `Gold bars are inside ${scopeLabel}; purple bars are outside ${scopeLabel}. Graduate means course numbers 500 and above.`, "cap");
+    }],
+    ["Online and in person", pn => {
+      formatCharts(pn, all);
+      if (!pn.children.length) add(pn, "div", "No format is listed for these classes.", "note");
+    }],
+    [`Each class (${all.length})`, pn => {
+      add(pn, "h2", "Registrations in every class taught");
+      hbar(box(pn), all.map(x => `${x.s} ${x.cat}-${x.sec}${x.scope === scopeLabel ? "" : " *"} (${fmt(x.e)}/${fmt(x.cap)})`), all.map(x => x.e),
+        {xLabel: "Registrations", rowHeight: 22, colors: all.map(x => x.scope === scopeLabel ? (x.cap && x.e >= x.cap ? C.magenta : C.blue) : C.purple)});
+      if (hasOut) add(pn, "p", `* Outside ${scopeLabel} (shown in purple so you can see the instructor's complete university load).`, "cap");
+    }],
+    ["Class list", pn => {
+      table(pn, all.map(x => ({sc: x.scope, c: `${x.s} ${x.cat}`, t: x.title || "", sec: x.sec, comp: x.comp || "", fm: x.mod, m: x.meet || "", e: x.e, cap: x.cap, f: pctTxt(x.e, x.cap)})),
+        [{k: "sc", label: "Group"}, {k: "c", label: "Course"}, {k: "t", label: "Title"}, {k: "sec", label: "Sec"}, {k: "comp", label: "Type"}, {k: "fm", label: "Format"}, {k: "m", label: "Meets"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Seats", num: true}, {k: "f", label: "Filled"}]);
+    }],
+  ];
+  if (over && over.values && over.dates.length >= 2 && over.values.some(v => v))
+    tabs.push(["Over time", pn => { add(pn, "h2", `Registrations over time (hourly tracked)`); line(box(pn), over.dates, [{label: "Registrations", color: C.blue, values: over.values}], {yLabel: "Registrations"}); }]);
+  tabModal(`${d.n} · ${t.name}`, sumHtml, tabs, `What classes does ${d.n} teach in ${t.name}, including classes outside ${scopeLabel}?`);
 }
 
 // One instructor's charts in a pop-up, in tabs so each part fits the window without scrolling.
@@ -3092,62 +3168,46 @@ const RENDER = {
     table(p, secs, [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "t", label: "Title"}, {k: "ins2", label: "Instructor"}, {k: "st", label: "Status"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Limit", num: true}, {k: "m", label: "Meets"}, {k: "loc", label: "Room"}]);
   },
   "AFISE Faculty"(p) {
-    const t = T(), allSel = Object.keys(DATA.subjects).every(x => state.subjects.includes(x));
-    // Only the subjects picked above; PHIS and PHIT are included while every AFISE subject is picked.
-    const inSel = s => state.subjects.includes(s.s) || (allSel && DATA.extra[s.s]);
-    add(p, "p", `Every instructor the class search lists for AFISE, PHIS and PHIT sections in ${t.name}. Sections listed with no named instructor ("Staff", "To Be Announced" or blank) are grouped in the TBA card. <b>Click a card</b> to open that instructor's charts in a pop-up window.`, "cap");
+    const t = T(), sel = state.subjects.slice();
+    const inSel = s => sel.includes(s.s);
+    const TBA_RE = /staff|to be announced|\btba\b/i, isTba = ins => !(ins || "").trim() || TBA_RE.test(ins);
+    // Build complete university-wide section index per named instructor (deduplicated; hourly data preferred)
+    const uniAll = buildUniFacIndex(t);
+    const inSecsOf = n => t.sections.filter(s => inSel(s) && (n === t.tba ? isTba(s.ins) : (s.ins || "").trim() === n));
+    const names = [...new Set(t.sections.filter(inSel).map(s => isTba(s.ins) ? t.tba : (s.ins || "").trim()))]
+      .sort((a, b) => (a === t.tba) - (b === t.tba) || sum(inSecsOf(b).map(x => x.e)) - sum(inSecsOf(a).map(x => x.e)));
+    const uniTotal = Object.values(uniAll).reduce((acc, arr) => acc + sum(arr.map(x => x.e)), 0);
+    const afiseTotal = sum(t.sections.filter(inSel).map(x => x.e));
+    add(p, "p", `Every instructor teaching in the selected AFISE subjects (${sel.join(", ")}) in ${t.name}. <b>AFISE totals stay strictly scoped to AFISE</b>; each tile also shows the instructor's <b>all-classes university total</b> (matching University Faculty Search) when they teach outside AFISE. <b>Click any card</b> to view all classes they teach.`, "cap");
     add(p, "div", SAME_NAME_NOTE + " Names marked in red teach two classes at overlapping times, a sign that they are two people.", "note same-name");
-    const clashOf = n => n === t.tba ? null : maybeTwoPeople(ofFac(n).map(x => ({s: x.s, cat: x.cat, sec: x.sec, meet: x.m})));
-    const TBA_RE = /staff|to be announced|\btba\b/i, isTba = s => !(s.ins || "").trim() || TBA_RE.test(s.ins);
-    const ofFac = n => t.sections.filter(s => inSel(s) && (n === t.tba ? isTba(s) : (s.ins || "").trim() === n));
-    const names = (t.fac_names || []).filter(n => ofFac(n).length);
-    const re = new RegExp(DATA.faculty_match, "i");
-    if (!names.includes(state.fac)) state.fac = null;     // no card is picked until someone clicks one
     const grid = add(p, "div", "", "faccards");
     const modTxt = ss => ["In person", "Online", "Hybrid"].map(m => [m, ss.filter(s => s.mod === m).length]).filter(([, n]) => n).map(([m, n]) => `${n} ${m.toLowerCase()}`).join(" · ");
-    grid.innerHTML = names.map(n => { const ss = ofFac(n), x = totals(ss);
-      return `<button class="faccard${n === state.fac ? " on" : ""}" data-n="${esc(n)}"><b>${esc(n)}</b><span>${fmt(x.enrolled)} registrations · ${x.sections} section${x.sections === 1 ? "" : "s"} · ${pct(x.fill)} filled</span><span class="mod">${modTxt(ss)}</span>${clashOf(n) ? '<span class="two">⚠ May be two people with this name</span>' : ""}</button>`; }).join("");
-    grid.querySelectorAll(".faccard").forEach(b => b.onclick = () => { state.fac = b.dataset.n;
-      grid.querySelectorAll(".faccard").forEach(c => c.classList.toggle("on", c === b)); facModal(b.dataset.n); });
-    const facModal = name => {
-      const secs = ofFac(name), x = totals(secs);
-      const sumHtml = `<span><b>${fmt(x.enrolled)}</b> registrations</span><span><b>${x.sections}</b> section${x.sections === 1 ? "" : "s"}</span><span><b>${pct(x.fill)}</b> of seats filled</span><span>${modTxt(secs) || ""}</span>`;
-      const question = `What does ${name} teach in ${t.name}, and how full are those classes?`;
-      if (!secs.length) { panelModal(`${name} · ${t.name}`, sumHtml, p => add(p, "div", `No sections listed for this instructor in ${t.name}.`, "note"), question); return; }
-      const kind = s => (s.lv || "").startsWith("Graduate") ? "Graduate" : "Undergraduate", kinds = ["Undergraduate", "Graduate"];
-      const ms = [...secs].sort((a, b) => (b.e || 0) - (a.e || 0));
-      // The same charts as before, in tabs so each part fits the window without scrolling
-      const tabs = [
-        ["Summary", p => {
-          twoPeopleNote(p, clashOf(name));
-          add(p, "p", `<b>Sections by format:</b> ${modTxt(secs) || "none"}. ` + "Online means an online room or no set meeting times; in person means set meeting times (the class search's instruction mode is used once it is read).", "cap");
-          if (name === t.tba) { const c = {}; secs.forEach(s => { const k = (s.ins || "").trim() || "(blank)"; c[k] = (c[k] || 0) + 1; });
-            add(p, "p", `<b>${secs.length} sections</b> have no instructor assigned yet: ${Object.entries(c).map(([k, v]) => `${esc(k)} (${v})`).join(", ")}.`); }
-          const k = add(p, "div", "", "kpis k3");
-          k.innerHTML = [["Registrations", fmt(x.enrolled), "seats taken across these sections"], ["Seats still open", fmt(Math.max(x.capacity - x.enrolled, 0)), "seats left before sections fill"], ["Seats filled", pct(x.fill), `${fmt(x.capacity)} seats`]]
-            .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
-          add(p, "p", "Cross-listed sections are listed separately in the class search, so the section count can be higher than the number of classes taught. Registrations add up correctly either way: each registration is one seat in one section.", "cap");
-        }],
-        ["Undergraduate and graduate", p => {
-          const kv = kinds.map(k => sum(secs.filter(s => kind(s) === k).map(s => s.e))), kt = Math.max(sum(kv), 1);
-          add(p, "h2", "Undergraduate and graduate registrations");
-          add(p, "p", kinds.map((k, i) => `<b>${k}:</b> ${fmt(kv[i])} registrations (${Math.round(kv[i] / kt * 100)}%)`).join(" · "));
-          const [ka, kb] = cols2(p);
-          hbar(box(ka), kinds, kv, {colors: [C.blue, C.purple], xLabel: "Registrations"});
-          const ksub = [...Object.keys(DATA.subjects), ...Object.keys(DATA.extra)].filter(s => secs.some(x => x.s === s));
-          heat(box(kb), ksub, kinds, ksub.map(s => kinds.map(k => sum(secs.filter(x => x.s === s && kind(x) === k).map(x => x.e)))), {legend: "Registrations", rowHeight: 34});
-          add(p, "p", "Graduate means course numbers 500 and above. Rows are subjects (BUIS, INSS, PHIS, PHIT and any other subject taught).", "cap");
-        }],
-        ["Online and in person", p => formatCharts(p, secs.map(x => ({mod: x.mod || formatOf(x.m), e: x.e || 0})))],
-        [`Each class (${ms.length})`, p => {
-          add(p, "h2", "Registrations in each class");
-          hbar(box(p), ms.map(x => `${x.c}-${x.sec} (${fmt(x.e || 0)}/${fmt(x.cap || 0)})`), ms.map(x => x.e || 0), {colors: ms.map(x => SUBJ_COLORS[x.s] || C.blue), xLabel: "Registrations"});
-          add(p, "p", "Each bar is one section, with registrations / seat limit. Cross-listed sections appear as separate bars.", "cap");
-        }],
-      ];
-      if (t.dates.length >= 2) tabs.push(["Over time", p => { add(p, "h2", "Registrations over time"); line(box(p), t.dates, [{label: "Registrations", color: C.blue, values: t.fac_daily[name]}], {yLabel: "Registrations"}); }]);
-      tabModal(`${name} · ${t.name}`, sumHtml, tabs, question);
-    };
+    const tileData = names.map(n => {
+      const inRows = inSecsOf(n).map(x => ({s: x.s, cat: x.cat, title: x.t, sec: x.sec, comp: x.st || "", meet: x.m, mod: x.mod || formatOf(x.m), e: x.e || 0, cap: x.cap || 0, ins: n, scope: "AFISE"}));
+      const allRows = n === t.tba ? inRows : (uniAll[n] || inRows).map(r => ({...r, scope: sel.includes(r.s) ? "AFISE" : "Outside AFISE"}));
+      const outRows = allRows.filter(r => r.scope !== "AFISE");
+      const xIn = {e: sum(inRows.map(r => r.e)), cap: sum(inRows.map(r => r.cap)), n: inRows.length};
+      const xAll = {e: sum(allRows.map(r => r.e)), cap: sum(allRows.map(r => r.cap)), n: allRows.length};
+      const clash = n === t.tba ? null : maybeTwoPeople(allRows.map(r => ({s: r.s, cat: r.cat, sec: r.sec, meet: r.meet})));
+      return {n, inRows, allRows, outRows, xIn, xAll, clash, subj: [...new Set(allRows.map(r => r.s))].sort()};
+    });
+    if (!names.includes(state.fac)) state.fac = null;
+    grid.innerHTML = tileData.map((d, i) => {
+      const hasOut = d.outRows.length > 0;
+      const outSubj = [...new Set(d.outRows.map(r => r.s))].sort().join(", ");
+      return `<button type="button" class="faccard${d.n === state.fac ? " on" : ""}" data-i="${i}">` +
+        `<b>${esc(d.n)}</b>` +
+        `<span><b>In AFISE:</b> ${fmt(d.xIn.e)} reg · ${d.xIn.n} sec${d.xIn.n === 1 ? "" : "s"} · ${pctTxt(d.xIn.e, d.xIn.cap)} filled</span>` +
+        (hasOut ? `<span class="fac-uni"><b>All classes:</b> ${fmt(d.xAll.e)} reg · ${d.xAll.n} secs <em class="fac-out">+${d.outRows.length} ${esc(outSubj)}</em></span>` : `<span class="fac-same">All classes: ${d.subj.join(", ")}</span>`) +
+        `<span class="mod">${modTxt(d.allRows)}</span>` +
+        `${d.clash ? '<span class="two">⚠ May be two people with this name</span>' : ""}</button>`;
+    }).join("");
+    grid.querySelectorAll(".faccard").forEach(b => b.onclick = () => {
+      const d = tileData[+b.dataset.i];
+      state.fac = d.n;
+      grid.querySelectorAll(".faccard").forEach(c => c.classList.toggle("on", c === b));
+      scopedFacultyModal(t, d, "AFISE", afiseTotal, uniTotal, t.dates.length >= 2 && t.fac_daily[d.n] ? {dates: t.dates, values: t.fac_daily[d.n]} : null);
+    });
   },
   "Data health"(p) {
     add(p, "h2", "Collection status"); add(p, "p", "Classes are read from Bowie State's class search every morning and night; a failed collection keeps the last good data and is retried two hours later.", "cap");
@@ -3395,31 +3455,44 @@ Object.assign(RENDER, {
     }
   },
   "College faculty"(p) {
-    const t = T(), src = (t.college || {}).src || {}, secs = cobSections(t);
+    const t = T(), src = (t.college || {}).src || {}, sel = cobSel(), secs = cobSections(t);
+    const uniAll = buildUniFacIndex(t);
     const rows = secs.map(x => ({s: x.s, cat: x.cat, title: x.t, sec: x.sec, comp: x.st || "", meet: x.m, mod: x.mod || formatOf(x.m), e: x.e || 0, cap: x.cap || 0,
       ins: !(x.ins || "").trim() || FAC_TBA_RE.test(x.ins) ? FAC_TBA : x.ins.trim()}));
-    const {fl} = groupFaculty(rows), named = fl.filter(f => f.n !== FAC_TBA), total = rows.reduce((x, r) => x + r.e, 0);
+    const {fl} = groupFaculty(rows), named = fl.filter(f => f.n !== FAC_TBA);
+    const cobTotal = sum(rows.map(r => r.e));
+    const uniTotal = Object.values(uniAll).reduce((acc, arr) => acc + sum(arr.map(x => x.e)), 0);
     add(p, "h2", `College of Business faculty · ${t.name}`);
     if (!rows.length) { add(p, "div", "No College of Business sections are listed for this semester yet.", "note"); return; }
-    add(p, "p", `Every instructor the class search lists for the selected College of Business programs (${cobSel().join(", ")}): ${fmt(named.length)} instructors. Type part of a name to narrow the cards. <b>Click a card</b> to open that instructor's charts in a pop-up window with tabs. Sections with no named instructor share one card.`, "cap");
+    add(p, "p", `Every instructor teaching in the selected College of Business programs (${sel.join(", ")}): <b>${fmt(named.length)}</b> instructors. <b>College of Business totals stay strictly scoped to those programs</b>; each tile also shows the instructor's <b>all-classes university total</b> (matching University Faculty Search) when they teach outside the college. <b>Click any card</b> to view all classes they teach.`, "cap");
     add(p, "div", SAME_NAME_NOTE + " Names marked in red teach two classes at overlapping times, a sign that they are two people.", "note same-name");
-    const bar = add(p, "div", "", "fbar");
-    const q = add(bar, "input", "", "fq fq-big"); q.type = "search"; q.placeholder = "Type an instructor's name";
-    const count = add(bar, "span", "", "fcount");
+    const modTxt = ss => ["In person", "Online", "Hybrid"].map(m => [m, ss.filter(s => s.mod === m).length]).filter(([, n]) => n).map(([m, n]) => `${n} ${m.toLowerCase()}`).join(" · ");
+    const tileData = fl.map(f => {
+      const inRows = f.rows.map(r => ({...r, scope: "College of Business"}));
+      const allRows = f.n === FAC_TBA ? inRows : (uniAll[f.n] || inRows).map(r => ({...r, scope: sel.includes(r.s) ? "College of Business" : "Outside CoB"}));
+      const outRows = allRows.filter(r => r.scope !== "College of Business");
+      const xIn = {e: sum(inRows.map(r => r.e)), cap: sum(inRows.map(r => r.cap)), n: inRows.length};
+      const xAll = {e: sum(allRows.map(r => r.e)), cap: sum(allRows.map(r => r.cap)), n: allRows.length};
+      const clash = f.n === FAC_TBA ? null : maybeTwoPeople(allRows.map(r => ({s: r.s, cat: r.cat, sec: r.sec, meet: r.meet})));
+      return {n: f.n, inRows, allRows, outRows, xIn, xAll, clash, subj: [...new Set(allRows.map(r => r.s))].sort(), hourly: [...f.subj].every(s => src[s] !== "university")};
+    });
     const grid = add(p, "div", "", "faccards");
-    const draw = () => {
-      const v = q.value.trim().toLowerCase();
-      const hits = fl.map((f, i) => [f, i]).filter(([f]) => !v || f.n.toLowerCase().includes(v));
-      grid.innerHTML = hits.map(([f, i]) => facCardsHtml([f]).replace('data-i="0"', `data-i="${i}"`)).join("");
-      count.textContent = v ? `${hits.length} match${hits.length === 1 ? "" : "es"}` : `${fmt(named.length)} instructors, most registrations first`;
-      if (v && !hits.length) grid.innerHTML = `<div class="note">No College of Business instructor this semester matches "${esc(q.value.trim())}". Try part of the last name.</div>`;
-      grid.querySelectorAll(".faccard").forEach(c => c.onclick = () => {
-        grid.querySelectorAll(".faccard").forEach(o => o.classList.toggle("on", o === c));
-        const f = fl[c.dataset.i], hourly = [...f.subj].every(s => src[s] !== "university");
-        facultyModal(t, f, {total, label: "the College of Business's"}, hourly && f.n !== FAC_TBA ? {dates: t.dates, values: ((t.college || {}).fac_daily || {})[f.n]} : null);
-      });
-    };
-    q.oninput = draw; draw();
+    grid.innerHTML = tileData.map((d, i) => {
+      const hasOut = d.outRows.length > 0;
+      const outSubj = [...new Set(d.outRows.map(r => r.s))].sort().join(", ");
+      return `<button type="button" class="faccard" data-i="${i}">` +
+        `<b>${esc(d.n)}</b>` +
+        `<span><b>In CoB:</b> ${fmt(d.xIn.e)} reg · ${d.xIn.n} sec${d.xIn.n === 1 ? "" : "s"} · ${pctTxt(d.xIn.e, d.xIn.cap)} filled</span>` +
+        (hasOut ? `<span class="fac-uni"><b>All classes:</b> ${fmt(d.xAll.e)} reg · ${d.xAll.n} secs <em class="fac-out">+${d.outRows.length} ${esc(outSubj)}</em></span>` : `<span class="fac-same">All classes: ${d.subj.join(", ")}</span>`) +
+        `<span class="mod">${modTxt(d.allRows)}</span>` +
+        `${d.clash ? '<span class="two">⚠ May be two people with this name</span>' : ""}</button>`;
+    }).join("");
+    grid.querySelectorAll(".faccard").forEach(c => c.onclick = () => {
+      grid.querySelectorAll(".faccard").forEach(o => o.classList.toggle("on", o === c));
+      const d = tileData[+c.dataset.i];
+      scopedFacultyModal(t, d, "College of Business", cobTotal, uniTotal,
+        d.hourly && d.n !== FAC_TBA && ((t.college || {}).fac_daily || {})[d.n] ? {dates: t.dates, values: t.college.fac_daily[d.n]} : null);
+    });
   },
 });
 
@@ -3465,10 +3538,10 @@ const LABEL = {
   "College changes": "Changes",
   "College sections": "All Sections",
   "College semesters": "Compare Semesters",
-  "College faculty": "Faculty Search",
+  "College faculty": "Faculty",
   "All sections": "All Sections",
   "Compare semesters": "Compare Semesters",
-  "AFISE Faculty": "Faculty Search",
+  "AFISE Faculty": "Faculty",
   "Data health": "Data Health",
 };
 const PAGE_DESC = {
@@ -3487,7 +3560,7 @@ const PAGE_DESC = {
   "College changes": "Sections that changed enrollment, capacity, or status since the last check.",
   "College sections": "Filterable, searchable, downloadable table of every College of Business section.",
   "College semesters": "Compare College of Business programs across Fall, Spring, and optional Winter/Summer terms.",
-  "College faculty": "Instructors teaching selected College of Business programs with detailed per-instructor pop-ups.",
+  "College faculty": "Every instructor teaching in selected College of Business programs — showing both College of Business counts and total university-wide load.",
   "Overview": "AFISE headline metrics, share of the university, program map, and breakdown by subject.",
   "Growth": "Daily registration growth, drops, seat fill rates, and biggest moving courses in AFISE.",
   "Courses": "Course pipeline by level, fill heat map for every course, largest courses, class sizes, and full/small sections.",
@@ -3496,7 +3569,7 @@ const PAGE_DESC = {
   "Changes": "AFISE sections whose enrollment, capacity, or status changed since the last check.",
   "All sections": "Filterable, searchable, downloadable table of every AFISE section.",
   "Compare semesters": "Compare AFISE subjects across semesters with dumbbell diffs and final historical counts.",
-  "AFISE Faculty": "Every instructor teaching AFISE, PHIS, and PHIT sections with interactive breakdown pop-ups.",
+  "AFISE Faculty": "Every instructor teaching in selected AFISE subjects — showing both AFISE counts and total university-wide load.",
   "PHIS & PHIT": "Public Health Informatics (PHIS) and PHIT — reported separately and never counted in AFISE totals.",
   "Subject group": "Combine any set of Bowie State subjects to inspect their joint registrations, credit hours, trends, and faculty.",
   "Data health": "Live collection status per semester, last run details, and anonymous Ask AI usage counts.",
