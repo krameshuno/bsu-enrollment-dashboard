@@ -297,6 +297,9 @@ def build() -> str:
         "generated": datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d %H:%M"),
         "subjects": config.SUBJECTS, "extra": config.EXTRA_SUBJECTS,
         "college_names": {**config.SUBJECTS, **config.COLLEGE_EXTRA_SUBJECTS}, "colleges": {k: list(v) for k, v in config.COLLEGES.items()},
+        "departments": {k: {"full_name": v["full_name"], "college": v.get("college", ""), "subjects": list(v["subjects"].keys()),
+                            "separate": {gk: list(gv.keys()) for gk, gv in v.get("separate_groups", {}).items()}}
+                        for k, v in getattr(config, "DEPARTMENTS", {}).items()},
         "faculty": config.FACULTY_NAME, "faculty_match": config.FACULTY_MATCH,
         "newest": en.default_term(terms),
         "waiting": sorted([t for t, i in terms.items() if en.tracked(t) and not i.get("available")], key=en.term_key),
@@ -771,6 +774,47 @@ PAGE = r"""<!doctype html>
     font-size: 11px; color: var(--faint); font-variant-numeric: tabular-nums;
   }
   .nav-item.on .ni-cnt { color: var(--blue-text); opacity: 0.85; }
+  /* Dynamic scoped navigation (Colleges & Departments show pages ONLY when selected) */
+  .sb-scope { display: flex; flex-direction: column; gap: 4px; margin-top: 2px; }
+  .sb-back {
+    display: inline-flex; align-items: center; gap: 5px;
+    border: 0; background: transparent; color: var(--muted);
+    font-size: 11.5px; font-weight: 600; padding: 3px 10px;
+    border-radius: 6px; text-align: left; width: fit-content;
+  }
+  .sb-back:hover { color: var(--text); background: var(--surface-hover); }
+  .sb-scope-card {
+    margin: 2px 2px 4px; padding: 9px 10px;
+    border: 1px solid var(--gold); border-radius: var(--radius-sm);
+    background: var(--gold-soft);
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .sb-scope-card.col { border-color: var(--blue); background: var(--blue-soft); }
+  .sb-scope-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .sb-scope-name { font-size: 12.5px; font-weight: 700; color: var(--text); line-height: 1.25; }
+  .sb-scope-sel {
+    width: 100%; border: 1px solid var(--line); border-radius: 6px;
+    background: var(--surface-2); color: var(--text);
+    font-size: 12.5px; font-weight: 700; padding: 4px 6px; cursor: pointer;
+  }
+  .sb-scope-meta { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .sb-pick {
+    width: 100%; display: flex; align-items: center; gap: 8px;
+    padding: 6.5px 10px; border: 1px solid transparent; border-radius: 8px;
+    background: transparent; color: var(--text); font-size: 13px; font-weight: 500; text-align: left;
+  }
+  .sb-pick:hover { background: var(--surface-hover); border-color: var(--line); }
+  .sb-pick .sp-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); flex: none; }
+  .sb-pick.col .sp-dot { background: var(--blue); }
+  .sb-pick .sp-lbl { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sb-pick .sp-cnt { font-size: 11px; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .sb-pick .sp-arr { font-size: 13px; color: var(--faint); line-height: 1; }
+  .dir-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 12px; }
+  .dir-toolbar .fq { flex: 1; min-width: 220px; max-width: 340px; }
+  .dir-pill {
+    font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: var(--radius-pill);
+    background: var(--blue-soft); color: var(--blue-text); display: inline-block; width: fit-content;
+  }
 
   .sb-foot {
     border-top: 1px solid var(--line);
@@ -1030,6 +1074,38 @@ PAGE = r"""<!doctype html>
     line-height: 1.15; color: var(--text);
   }
   .kpi.hl .v { color: var(--gold-text); }
+
+  /* Compact KPI mode for sub-pages (Overview & Home keep full 4-card KPI grid) */
+  #kpiSlot { position: relative; }
+  #kpiSlot.compact .kpis {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
+    margin: 0 0 10px; padding-right: 92px;
+  }
+  #kpiSlot.compact .kpi {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 11px; border-radius: var(--radius-pill);
+    box-shadow: none; flex: 0 1 auto; min-width: 0;
+  }
+  #kpiSlot.compact .kpi::before { display: none; }
+  #kpiSlot.compact .kpi .l { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); white-space: nowrap; }
+  #kpiSlot.compact .kpi .v { font-size: 14px; font-weight: 700; margin: 0; line-height: 1.2; white-space: nowrap; }
+  #kpiSlot.compact .kpi .d, #kpiSlot.compact .kpi .chgline { display: none; }
+  .kpi-toggle {
+    position: absolute; top: 4px; right: 0;
+    border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--muted);
+    border-radius: var(--radius-pill); padding: 4px 10px;
+    font-size: 11.5px; font-weight: 600; cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .kpi-toggle:hover { color: var(--text); border-color: var(--blue); background: var(--surface-hover); }
+  #kpiSlot:not(.compact) .kpi-toggle { position: static; margin: -8px 0 12px auto; display: inline-flex; }
+  #kpiSlot.compact-wrap { display: flex; flex-direction: column; }
+  .sub-compact .filter-bar { padding: 7px 12px; margin-bottom: 8px; }
+  .sub-compact .page-head { margin-bottom: 10px; }
+  @media (max-width: 640px) {
+    #kpiSlot.compact .kpis { padding-right: 0; }
+    .kpi-toggle { position: static; align-self: flex-start; margin: 0 0 8px; }
+  }
   .kpi.ph .v { color: var(--purple-text); }
   .kpi .d { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
   .kpi .vs {
@@ -1646,6 +1722,7 @@ PAGE = r"""<!doctype html>
         <div class="kpis" id="ukpis"></div>
         <div class="deptbox" id="deptbox"><div class="kpis" id="kpis"></div></div>
         <div class="colbox" id="colbox"><div class="kpis" id="ckpis"></div></div>
+        <button type="button" class="kpi-toggle" id="kpiToggle" hidden aria-expanded="false">Details ▾</button>
       </div>
       <div id="insightSlot">
         <div class="insight" id="insight"></div>
@@ -2958,21 +3035,50 @@ const RENDER = {
   "Departments"(p) {
     const t = T(), us = (t.uni_subj || {}).rows || [], uTot = us.reduce((x, r) => x + r[2], 0);
     add(p, "h2", `Departments · ${t.name}`);
-    add(p, "p", "Pick a department to see its own pages: overview, growth, courses, schedule, rooms, changes, all sections, semester comparisons and faculty. More departments will be added here.", "cap");
+    add(p, "p", "Select a department to open its workspace in the sidebar — overview, growth, courses, schedule, rooms, changes, all sections, semester comparisons, and faculty. Add future departments in one config entry.", "cap");
+    const colleges = [...new Set(DEPTS.map(d => d[3]).filter(Boolean))];
+    let q = "", cFilt = "All";
+    let bar = null;
+    if (DEPTS.length > 1 || colleges.length > 1) {
+      bar = add(p, "div", "", "dir-toolbar");
+      const inp = add(bar, "input", "", "fq"); inp.type = "search"; inp.placeholder = "Filter departments or subjects…";
+      inp.oninput = () => { q = inp.value.trim().toLowerCase(); draw(); };
+      if (colleges.length > 1) {
+        ["All", ...colleges].forEach(c => {
+          const b = h("button", {type: "button", class: "chip" + (c === "All" ? " on" : "")}, esc(c));
+          b.onclick = () => { cFilt = c; bar.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b)); draw(); };
+          bar.appendChild(b);
+        });
+      }
+    }
     const grid = add(p, "div", "", "deptcards");
-    grid.innerHTML = DEPTS.map(([d, full]) => {
-      const x = d === "AFISE" ? totals(t.sections.filter(s => s.s in DATA.subjects)) : null;
-      const share = x && uTot ? ` · ${(x.enrolled / uTot * 100).toFixed(1)}% of the university` : "";
-      let chg = "";
-      if (x) { const ref = prevMainTerm(t, y => (y.sections || []).some(s => s.s in DATA.subjects));
-        if (ref) { const rx = totals(ref.sections.filter(s => s.s in DATA.subjects)), sn = afiseShares(t, AFISE_CODES), sp = afiseShares(ref, AFISE_CODES);
-          chg = chgLine(ref, [chgChip(x.enrolled, rx.enrolled, "registrations", "registration"), chgChip(x.sections, rx.sections, "sections", "section", false),
-            chgChip(x.capacity, rx.capacity, "seats", "seat"), sn && sp ? shareChip(sn[0], sp[0]) : ""]); } }
-      return `<button type="button" class="deptcard" data-d="${d}"><b>${esc(d)}</b><span class="full">${esc(full)}</span>` +
-        (x ? `<span>${fmt(x.enrolled)} registrations · ${x.sections} sections · ${pct(x.fill)} filled${share}</span>${dayChg(t, AFISE_CODES)}${chg}` : "") + `<span class="go">Open ${esc(d)} →</span></button>`;
-    }).join("");
-    grid.querySelectorAll(".deptcard").forEach(b => b.onclick = () => { const d = DEPTS.find(([k]) => k === b.dataset.d); SHOW(lastIn["dept:" + d[0]] || d[2][0]); });
-    add(p, "p", "Each department opens in a pop-up window with its own pages. Close it (or press Esc) to come back here.", "cap");
+    const draw = () => {
+      const shown = DEPTS.filter(([d, full, , parent]) =>
+        (cFilt === "All" || parent === cFilt) &&
+        (!q || (d + " " + full + " " + (parent || "")).toLowerCase().includes(q)));
+      grid.innerHTML = shown.map(([d, full, , parent]) => {
+        const meta = (DATA.departments || {})[d] || {};
+        const codes = meta.subjects || (d === "AFISE" ? Object.keys(DATA.subjects) : []);
+        const x = d === "AFISE" ? totals(t.sections.filter(s => s.s in DATA.subjects)) : null;
+        const share = x && uTot ? ` · ${(x.enrolled / uTot * 100).toFixed(1)}% of the university` : "";
+        let chg = "";
+        if (x) { const ref = prevMainTerm(t, y => (y.sections || []).some(s => s.s in DATA.subjects));
+          if (ref) { const rx = totals(ref.sections.filter(s => s.s in DATA.subjects)), sn = afiseShares(t, AFISE_CODES), sp = afiseShares(ref, AFISE_CODES);
+            chg = chgLine(ref, [chgChip(x.enrolled, rx.enrolled, "registrations", "registration"), chgChip(x.sections, rx.sections, "sections", "section", false),
+              chgChip(x.capacity, rx.capacity, "seats", "seat"), sn && sp ? shareChip(sn[0], sp[0]) : ""]); } }
+        return `<button type="button" class="deptcard" data-d="${esc(d)}">` +
+          `${parent ? `<span class="dir-pill">${esc(parent)}</span>` : ""}` +
+          `<b>${esc(d)}</b><span class="full">${esc(full)}</span>` +
+          `${codes.length ? `<span class="progs">${codes.map(s => `<span title="${esc(DATA.subjects[s] || progName(s))}">${esc(s)}</span>`).join("")}</span>` : ""}` +
+          (x ? `<span>${fmt(x.enrolled)} registrations · ${x.sections} sections · ${pct(x.fill)} filled${share}</span>${dayChg(t, AFISE_CODES)}${chg}` : "") +
+          `<span class="go">Open ${esc(d)} →</span></button>`;
+      }).join("") || `<div class="note">No departments match your filter.</div>`;
+      grid.querySelectorAll(".deptcard").forEach(b => b.onclick = () => {
+        const d = DEPTS.find(([k]) => k === b.dataset.d);
+        if (d) SHOW(lastIn["dept:" + d[0]] || d[2][0]);
+      });
+    };
+    draw();
   },
   "Faculty search"(p) {
     const t = T();
@@ -3339,17 +3445,29 @@ Object.assign(RENDER, {
   "Colleges"(p) {
     const t = T();
     add(p, "h2", `Colleges · ${t.name}`);
-    add(p, "p", "Pick a college to see its own pages: overview, growth, courses, schedule, rooms, changes, all sections, semester comparisons and faculty, over all of its programs. More colleges can be added here.", "cap");
+    add(p, "p", "Select a college to open its workspace in the sidebar — overview, growth, courses, schedule, rooms, changes, all sections, semester comparisons, and faculty across all of its programs. Add future colleges in one config entry.", "cap");
+    let q = "";
+    if (COLLEGES.length > 1) {
+      const bar = add(p, "div", "", "dir-toolbar");
+      const inp = add(bar, "input", "", "fq"); inp.type = "search"; inp.placeholder = "Filter colleges or programs…";
+      inp.oninput = () => { q = inp.value.trim().toLowerCase(); draw(); };
+    }
     const grid = add(p, "div", "", "deptcards");
-    grid.innerHTML = COLLEGES.map(([c, full]) => {
-      const codes = (DATA.colleges || {})[c] || [], x = totals(cobAll(t).filter(s => codes.includes(s.s))), u = cobUni(t, codes), k = u ? u.dates.length - 1 : -1;
-      const share = k >= 0 && u.tot_e[k] ? ` · ${(u.e[k] / u.tot_e[k] * 100).toFixed(1)}% of the university` : "";
-      return `<button type="button" class="deptcard" data-c="${esc(c)}"><b>${esc(c)}</b><span class="full">${codes.length} programs</span>` +
-        `<span class="progs">${codes.map(s => `<span title="${esc(progName(s))}">${esc(s)}</span>`).join("")}</span>` +
-        `<span>${fmt(x.enrolled)} registrations · ${x.sections} sections · ${pct(x.fill)} filled${share}</span>${dayChg(t, codes)}${colChg(t, codes)}<span class="go">Open ${esc(c)} →</span></button>`;
-    }).join("");
-    grid.querySelectorAll(".deptcard").forEach(b => b.onclick = () => { const c = COLLEGES.find(([k]) => k === b.dataset.c); SHOW(lastIn["col:" + c[0]] || c[2][0]); });
-    add(p, "p", "Each college opens in a pop-up window with its own pages. Close it (or press Esc) to come back here.", "cap");
+    const draw = () => {
+      const shown = COLLEGES.filter(([c, full]) => !q || (c + " " + full + " " + ((DATA.colleges || {})[c] || []).join(" ")).toLowerCase().includes(q));
+      grid.innerHTML = shown.map(([c]) => {
+        const codes = (DATA.colleges || {})[c] || [], x = totals(cobAll(t).filter(s => codes.includes(s.s))), u = cobUni(t, codes), k = u ? u.dates.length - 1 : -1;
+        const share = k >= 0 && u.tot_e[k] ? ` · ${(u.e[k] / u.tot_e[k] * 100).toFixed(1)}% of the university` : "";
+        return `<button type="button" class="deptcard" data-c="${esc(c)}"><span class="dir-pill">${codes.length} programs</span><b>${esc(c)}</b>` +
+          `<span class="progs">${codes.map(s => `<span title="${esc(progName(s))}">${esc(s)}</span>`).join("")}</span>` +
+          `<span>${fmt(x.enrolled)} registrations · ${x.sections} sections · ${pct(x.fill)} filled${share}</span>${dayChg(t, codes)}${colChg(t, codes)}<span class="go">Open ${esc(c)} →</span></button>`;
+      }).join("") || `<div class="note">No colleges match your filter.</div>`;
+      grid.querySelectorAll(".deptcard").forEach(b => b.onclick = () => {
+        const c = COLLEGES.find(([k]) => k === b.dataset.c);
+        if (c) SHOW(lastIn["col:" + c[0]] || c[2][0]);
+      });
+    };
+    draw();
   },
   "College overview"(p) {
     const t = T(), sel = cobSel(), lab = cobLabel(sel), secs = cobSections(t), subj = bySubject(secs, sel);
@@ -3591,9 +3709,12 @@ Object.assign(RENDER, {
 });
 
 // ---------- navigation, routing, Home dashboard & quick jump ----------
+const lastIn = {}; // remembers last page visited inside each college/department
+const DEPT_META = DATA.departments || {};
 const DEPTS = [
-  ["AFISE", "Accounting, Business Information Systems, Data Analytics, Economics, Finance and Information Systems",
-   ["Overview", "Growth", "Courses", "Schedule", "Rooms", "Changes", "All sections", "Compare semesters", "AFISE Faculty", "PHIS & PHIT"]],
+  ["AFISE", (DEPT_META["AFISE"] || {}).full_name || "Accounting, Business Information Systems, Data Analytics, Economics, Finance and Information Systems",
+   ["Overview", "Growth", "Courses", "Schedule", "Rooms", "Changes", "All sections", "Compare semesters", "AFISE Faculty", "PHIS & PHIT"],
+   (DEPT_META["AFISE"] || {}).college || COB],
 ];
 const COLLEGES = [
   [COB, COB_CODES.map(progName).join(", "),
@@ -3624,6 +3745,8 @@ const LABEL = {
   "University semesters": "Compare Semesters",
   "Faculty search": "Faculty Search",
   "Subject group": "Combine Programs",
+  "Colleges": "All Colleges",
+  "Departments": "All Departments",
   "College overview": "Overview",
   "College growth": "Growth",
   "College courses": "Courses",
@@ -4071,7 +4194,86 @@ function buildSidebar() {
     "All sections": afiseSections(t).length || "",
     "College sections": cobSections(t).length || "",
   };
+  const activeCol = colOf(state.tab);
+  const activeDept = deptOf(state.tab);
+
+  const renderItem = (tab, icon, tag) => {
+    const btn = h("button", {type: "button", class: "nav-item" + (state.tab === tab ? " on" : ""), "data-tab": tab},
+      `${ICONS[icon] || ""}<span class="ni-lbl">${esc(LABEL[tab] || tab)}</span>${tag ? `<span class="ni-tag">${esc(tag)}</span>` : counts[tab] ? `<span class="ni-cnt">${esc(counts[tab])}</span>` : ""}`);
+    if (state.tab === tab) btn.setAttribute("aria-current", "page");
+    btn.onclick = () => { SHOW(tab); closeNav(); };
+    return btn;
+  };
+
+  const renderScopedGroup = (gid, title, dirTab, dirLabel, orgs, activeKey, items, isCollege) => {
+    const grp = h("div", {class: "nav-group" + (closedGroups[gid] ? " closed" : ""), "data-gid": gid});
+    const gb = h("button", {type: "button", class: "nav-gbtn", "aria-expanded": closedGroups[gid] ? "false" : "true"},
+      `<span>${esc(title)}</span><span class="ng-car" aria-hidden="true">▾</span>`);
+    gb.onclick = () => {
+      closedGroups[gid] = !closedGroups[gid];
+      grp.classList.toggle("closed", !!closedGroups[gid]);
+      gb.setAttribute("aria-expanded", closedGroups[gid] ? "false" : "true");
+    };
+    grp.appendChild(gb);
+
+    const wrap = h("div", {class: "nav-items sb-scope"});
+    if (activeKey) {
+      // A specific college/department IS selected -> show ONLY that org's pages!
+      const back = h("button", {type: "button", class: "sb-back"}, `← ${esc(dirLabel)}`);
+      back.onclick = () => { SHOW(dirTab); closeNav(); };
+      wrap.appendChild(back);
+
+      const card = h("div", {class: "sb-scope-card" + (isCollege ? " col" : "")});
+      if (orgs.length > 1) {
+        const sel = h("select", {class: "sb-scope-sel", "aria-label": `Switch ${isCollege ? "college" : "department"}`});
+        orgs.forEach(o => {
+          const opt = h("option", {value: o[0]}, esc(o[0]));
+          if (o[0] === activeKey) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        sel.onchange = () => {
+          const target = orgs.find(o => o[0] === sel.value);
+          if (target) { SHOW(lastIn[(isCollege ? "col:" : "dept:") + target[0]] || target[2][0]); closeNav(); }
+        };
+        card.appendChild(sel);
+      } else {
+        card.appendChild(h("div", {class: "sb-scope-name"}, esc(activeKey)));
+      }
+      const reg = isCollege
+        ? totals(cobAll(t).filter(s => ((DATA.colleges || {})[activeKey] || []).includes(s.s))).enrolled
+        : (activeKey === "AFISE" ? totals(t.sections.filter(s => s.s in DATA.subjects)).enrolled : 0);
+      const nSubj = isCollege ? ((DATA.colleges || {})[activeKey] || []).length : ((DEPT_META[activeKey] || {}).subjects || Object.keys(DATA.subjects)).length;
+      card.appendChild(h("div", {class: "sb-scope-meta"}, `${nSubj} ${isCollege ? "programs" : "subjects"} · ${fmt(reg)} reg`));
+      wrap.appendChild(card);
+
+      items.forEach(([tab, icon, tag]) => wrap.appendChild(renderItem(tab, icon, tag)));
+    } else {
+      // Nothing selected yet -> keep sidebar compact: directory link + selectable org list ONLY (no subpages!)
+      wrap.appendChild(renderItem(dirTab, isCollege ? "layers" : "pie"));
+      orgs.forEach(o => {
+        const key = o[0];
+        const reg = isCollege
+          ? totals(cobAll(t).filter(s => ((DATA.colleges || {})[key] || []).includes(s.s))).enrolled
+          : (key === "AFISE" ? totals(t.sections.filter(s => s.s in DATA.subjects)).enrolled : 0);
+        const pick = h("button", {type: "button", class: "sb-pick" + (isCollege ? " col" : ""), title: `Open ${key}`},
+          `<span class="sp-dot" aria-hidden="true"></span><span class="sp-lbl">${esc(key)}</span><span class="sp-cnt">${fmt(reg)}</span><span class="sp-arr" aria-hidden="true">›</span>`);
+        pick.onclick = () => { SHOW(lastIn[(isCollege ? "col:" : "dept:") + key] || o[2][0]); closeNav(); };
+        wrap.appendChild(pick);
+      });
+    }
+    grp.appendChild(wrap);
+    nav.appendChild(grp);
+  };
+
   NAV_GROUPS.forEach(g => {
+    if (g.id === "cob") {
+      renderScopedGroup("cob", "Colleges", "Colleges", "All Colleges", COLLEGES, activeCol, g.items, true);
+      return;
+    }
+    if (g.id === "afise") {
+      renderScopedGroup("afise", "Departments", "Departments", "All Departments", DEPTS, activeDept, g.items, false);
+      return;
+    }
     const grp = h("div", {class: "nav-group" + (g.collapsible && closedGroups[g.id] ? " closed" : ""), "data-gid": g.id});
     if (g.id !== "start") {
       const gb = h("button", {type: "button", class: "nav-gbtn", "aria-expanded": closedGroups[g.id] ? "false" : "true"},
@@ -4084,13 +4286,7 @@ function buildSidebar() {
       grp.appendChild(gb);
     }
     const items = h("div", {class: "nav-items"});
-    g.items.forEach(([tab, icon, tag]) => {
-      const btn = h("button", {type: "button", class: "nav-item" + (state.tab === tab ? " on" : ""), "data-tab": tab},
-        `${ICONS[icon] || ""}<span class="ni-lbl">${esc(LABEL[tab] || tab)}</span>${tag ? `<span class="ni-tag">${esc(tag)}</span>` : counts[tab] ? `<span class="ni-cnt">${esc(counts[tab])}</span>` : ""}`);
-      if (state.tab === tab) btn.setAttribute("aria-current", "page");
-      btn.onclick = () => { SHOW(tab); closeNav(); };
-      items.appendChild(btn);
-    });
+    g.items.forEach(([tab, icon, tag]) => items.appendChild(renderItem(tab, icon, tag)));
     grp.appendChild(items);
     nav.appendChild(grp);
   });
@@ -4127,14 +4323,26 @@ function renderTabs() {
       try { history.pushState(null, "", "#" + route); } catch (e) { window.location.hash = route; }
     }
 
+    // Remember last visited page inside this college or department
+    if (col) lastIn["col:" + col] = name;
+    if (dept) lastIn["dept:" + dept] = name;
+
     // Sidebar active state (auto-expand the group containing the current tab)
-    const activeGrp = NAV_GROUPS.find(g => g.items.some(([tb]) => tb === name));
-    if (activeGrp && closedGroups[activeGrp.id]) closedGroups[activeGrp.id] = false;
+    if (name === "Colleges") closedGroups["cob"] = false;
+    else if (name === "Departments") closedGroups["afise"] = false;
+    else {
+      const activeGrp = NAV_GROUPS.find(g => g.items.some(([tb]) => tb === name));
+      if (activeGrp && closedGroups[activeGrp.id]) closedGroups[activeGrp.id] = false;
+    }
     buildSidebar();
 
-    // Breadcrumb
+    // Breadcrumb (clickable Colleges / Departments directory links!)
     const bc = document.getElementById("breadcrumb");
     if (isHome) bc.innerHTML = `<b>Dashboard Home</b>`;
+    else if (name === "Colleges") bc.innerHTML = `<a data-go="Home">Home</a><span class="sep">›</span><b>Colleges</b>`;
+    else if (name === "Departments") bc.innerHTML = `<a data-go="Home">Home</a><span class="sep">›</span><b>Departments</b>`;
+    else if (col) bc.innerHTML = `<a data-go="Home">Home</a><span class="sep">›</span><a data-go="Colleges">Colleges</a><span class="sep">›</span><span>${esc(col)}</span><span class="sep">›</span><b>${esc(LABEL[name] || name)}</b>`;
+    else if (dept) bc.innerHTML = `<a data-go="Home">Home</a><span class="sep">›</span><a data-go="Departments">Departments</a><span class="sep">›</span><span>${esc(dept)}</span><span class="sep">›</span><b>${esc(LABEL[name] || name)}</b>`;
     else bc.innerHTML = `<a data-go="Home">Home</a><span class="sep">›</span><span>${esc(gname)}</span><span class="sep">›</span><b>${esc(LABEL[name] || name)}</b>`;
     bc.querySelectorAll("[data-go]").forEach(a => a.onclick = () => show(a.dataset.go));
 
@@ -4156,11 +4364,44 @@ function renderTabs() {
     if (dept === "AFISE" && !isPhis) filterSlot.appendChild(SUBJROW);
     else if (col === COB) filterSlot.appendChild(COBROW);
 
-    // Scoped KPI strip: show the RIGHT KPIs for the current view — never stack competing KPI bars!
+    // Scoped KPI strip: full 4-card grid on Home & Overview pages; compact 1-line strip on all other sub-pages!
+    const FULL_KPI_TABS = new Set(["Home", "University enrollment", "Overview", "College overview"]);
+    const isFullKpi = FULL_KPI_TABS.has(name);
     const hasUni = uk.innerHTML.trim().length > 0;
-    uk.style.display = (isHome || isUni) && hasUni && name !== "University changes" && name !== "University schedule" ? "" : "none";
-    deptbox.style.display = dept === "AFISE" && !isPhis ? "" : "none";
-    colbox.style.display = col === COB ? "" : "none";
+    const showUk = (isHome || isUni) && hasUni && name !== "University changes" && name !== "University schedule";
+    const showDept = dept === "AFISE" && !isPhis;
+    const showCol = col === COB;
+    const anyKpi = showUk || showCol || showDept;
+    uk.style.display = showUk ? "" : "none";
+    deptbox.style.display = showDept ? "" : "none";
+    colbox.style.display = showCol ? "" : "none";
+
+    const kpiSlot = document.getElementById("kpiSlot");
+    const kpiToggle = document.getElementById("kpiToggle");
+    const mainEl = document.querySelector("main");
+    if (isFullKpi || !anyKpi) {
+      kpiSlot.classList.remove("compact", "compact-wrap");
+      if (mainEl) mainEl.classList.remove("sub-compact");
+      kpiToggle.hidden = true;
+    } else {
+      const expanded = !!state.kpiExpanded;
+      kpiSlot.classList.toggle("compact", !expanded);
+      kpiSlot.classList.toggle("compact-wrap", expanded);
+      if (mainEl) mainEl.classList.toggle("sub-compact", !expanded);
+      kpiToggle.hidden = false;
+      kpiToggle.textContent = expanded ? "Compact ▴" : "Details ▾";
+      kpiToggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+      kpiToggle.title = expanded ? "Minimize summary strip back to one line" : "Expand full summary cards with deltas and fill bars";
+      kpiToggle.onclick = () => {
+        state.kpiExpanded = !state.kpiExpanded;
+        const exp = !!state.kpiExpanded;
+        kpiSlot.classList.toggle("compact", !exp);
+        kpiSlot.classList.toggle("compact-wrap", exp);
+        if (mainEl) mainEl.classList.toggle("sub-compact", !exp);
+        kpiToggle.textContent = exp ? "Compact ▴" : "Details ▾";
+        kpiToggle.setAttribute("aria-expanded", exp ? "true" : "false");
+      };
+    }
 
     // Insight banners stay inside their own Overview Summary sub-tabs (never duplicated above every page)
     INSIGHT.style.display = "none";
@@ -4198,8 +4439,9 @@ function initCmdK() {
     const t = T();
     const hits = [];
     // Pages
-    ALL_NAV_TABS.filter(tab => !["University", "Colleges", "Departments"].includes(tab)).forEach(tab => {
-      const lbl = LABEL[tab] || tab, grp = groupNameOf(tab);
+    ALL_NAV_TABS.filter(tab => tab !== "University").forEach(tab => {
+      const lbl = tab === "Colleges" ? "All Colleges" : tab === "Departments" ? "All Departments" : (LABEL[tab] || tab);
+      const grp = tab === "Colleges" ? "Colleges" : tab === "Departments" ? "Departments" : groupNameOf(tab);
       if (!qq || (lbl + " " + grp + " " + (PAGE_DESC[tab] || "")).toLowerCase().includes(qq)) {
         hits.push({cat: "Pages", title: lbl, sub: grp, tag: "Page", act: () => { close(); SHOW(tab); }});
       }

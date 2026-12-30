@@ -53,6 +53,19 @@ COLLEGES = {
     "College of Business": {**SUBJECTS, **COLLEGE_EXTRA_SUBJECTS},
 }
 
+# Departments on the dashboard's Departments directory (single source of truth for adding more).
+# Separate groups are reported on their own tabs and never counted in the department's headline totals.
+DEPARTMENTS = {
+    "AFISE": {
+        "full_name": "Accounting, Business Information Systems, Data Analytics, Economics, Finance and Information Systems",
+        "college": "College of Business",
+        "subjects": dict(SUBJECTS),
+        "separate_groups": {
+            "PHIS & PHIT": dict(EXTRA_SUBJECTS),
+        },
+    },
+}
+
 # The faculty member whose own classes get a dedicated view (matched on surname).
 FACULTY_NAME = "Sriram Srinivasan"
 FACULTY_MATCH = "Srinivasan"
