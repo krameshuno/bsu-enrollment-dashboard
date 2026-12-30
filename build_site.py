@@ -864,7 +864,7 @@ PAGE = r"""<!doctype html>
   .menu-btn svg { width: 18px; height: 18px; }
   .breadcrumb {
     display: flex; align-items: center; gap: 6px;
-    min-width: 0; flex: 1 1 auto;
+    min-width: 0; flex: 0 1 auto;
     font-size: 13.5px; color: var(--muted);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
@@ -872,6 +872,18 @@ PAGE = r"""<!doctype html>
   .breadcrumb a:hover { color: var(--text); text-decoration: none; }
   .breadcrumb .sep { opacity: 0.45; }
   .breadcrumb b { color: var(--text); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+  .top-live {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 10px; border-radius: var(--radius-pill);
+    background: var(--surface); border: 1px solid var(--line);
+    font-size: 11.5px; font-weight: 600; color: var(--muted);
+    white-space: nowrap; flex: none; margin: 0 auto 0 6px;
+  }
+  .top-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--faint); flex: none; }
+  .top-live.on { color: var(--green-text); border-color: rgba(34, 197, 94, 0.30); background: var(--green-soft); }
+  .top-live.on::before { background: var(--green); box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22); }
+  .top-live.off::before { background: var(--amber); }
+  @media (max-width: 820px) { .top-live { display: none; } .breadcrumb { flex: 1 1 auto; } }
   .top-right { display: flex; align-items: center; gap: 8px; flex: none; }
   .term-pick { display: flex; align-items: center; gap: 6px; }
   .term-pick label { font-size: 12px; color: var(--muted); font-weight: 600; display: none; }
@@ -1588,6 +1600,7 @@ PAGE = r"""<!doctype html>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
       <div class="breadcrumb" id="breadcrumb"></div>
+      <span class="top-live" id="top-live" role="status" hidden></span>
       <div class="top-right">
         <button type="button" class="icon-btn top-cmdk" id="topCmdk" aria-label="Quick search">🔍</button>
         <span id="topAsk"></span>
@@ -4197,6 +4210,13 @@ init();
     el.textContent = `Checked ${t} · next ~${nt} (hourly)`;
     el.className = "live " + (ok ? "on" : "off");
     el.title = ok ? "Checked within the last two hours" : "No successful check in the last two hours";
+    const tl = document.getElementById("top-live");
+    if (tl) {
+      tl.hidden = false;
+      tl.textContent = `Checked ${t}`;
+      tl.className = "top-live " + (ok ? "on" : "off");
+      tl.title = `Latest check ${t} · next about ${nt} (every hour)`;
+    }
   };
   try {
     const r = await fetch("https://api.github.com/repos/krameshuno/bsu-enrollment-dashboard/actions/workflows/update_enrollment.yml/runs?per_page=1&status=success");
