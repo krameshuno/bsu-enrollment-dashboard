@@ -1078,31 +1078,41 @@ PAGE = r"""<!doctype html>
   /* Compact KPI mode for sub-pages (Overview & Home keep full 4-card KPI grid) */
   #kpiSlot { position: relative; }
   #kpiSlot.compact .kpis {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
-    margin: 0 0 10px; padding-right: 92px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    margin: 0 0 8px; padding-right: 90px;
   }
   #kpiSlot.compact .kpi {
-    display: inline-flex; align-items: center; gap: 7px;
-    padding: 5px 11px; border-radius: var(--radius-pill);
-    box-shadow: none; flex: 0 1 auto; min-width: 0;
+    display: inline-flex; flex-direction: row; align-items: baseline; gap: 6px;
+    padding: 4px 10px; border-radius: 8px;
+    box-shadow: none; flex: 0 0 auto; min-width: 0;
   }
   #kpiSlot.compact .kpi::before { display: none; }
-  #kpiSlot.compact .kpi .l { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); white-space: nowrap; }
-  #kpiSlot.compact .kpi .v { font-size: 14px; font-weight: 700; margin: 0; line-height: 1.2; white-space: nowrap; }
-  #kpiSlot.compact .kpi .d, #kpiSlot.compact .kpi .chgline { display: none; }
+  #kpiSlot.compact .kpi .l { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); white-space: nowrap; margin: 0; }
+  #kpiSlot.compact .kpi .v { font-size: 13.5px; font-weight: 700; margin: 0; line-height: 1.2; white-space: nowrap; }
+  #kpiSlot.compact .kpi > :not(.l):not(.v) { display: none !important; }
   .kpi-toggle {
-    position: absolute; top: 4px; right: 0;
+    position: absolute; top: 2px; right: 0;
     border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--muted);
     border-radius: var(--radius-pill); padding: 4px 10px;
     font-size: 11.5px; font-weight: 600; cursor: pointer;
-    transition: all 0.14s ease;
+    transition: all 0.14s ease; white-space: nowrap;
   }
   .kpi-toggle:hover { color: var(--text); border-color: var(--blue); background: var(--surface-hover); }
-  #kpiSlot:not(.compact) .kpi-toggle { position: static; margin: -8px 0 12px auto; display: inline-flex; }
+  #kpiSlot:not(.compact) .kpi-toggle { position: static; margin: -8px 0 10px auto; display: inline-flex; }
   #kpiSlot.compact-wrap { display: flex; flex-direction: column; }
-  .sub-compact .filter-bar { padding: 7px 12px; margin-bottom: 8px; }
-  .sub-compact .page-head { margin-bottom: 10px; }
-  @media (max-width: 640px) {
+  .sub-compact .filter-bar {
+    flex-wrap: nowrap; align-items: center; gap: 6px 8px;
+    padding: 5px 10px; margin-bottom: 6px; overflow-x: auto;
+  }
+  .sub-compact .filter-bar .sl { font-size: 10.5px; white-space: nowrap; flex: none; }
+  .sub-compact .filter-bar .chips { flex-wrap: nowrap; gap: 4px; }
+  .sub-compact .filter-bar .chip { padding: 2px 8px; font-size: 11.5px; white-space: nowrap; }
+  .sub-compact .filter-bar .chip-reset { font-size: 11.5px; white-space: nowrap; flex: none; margin-left: auto; }
+  .sub-compact .page-head { margin-bottom: 8px; }
+  .sub-compact .page-sub { display: none; }
+  @media (max-width: 720px) {
+    .sub-compact .filter-bar { flex-wrap: wrap; }
+    .sub-compact .filter-bar .chips { flex-wrap: wrap; }
     #kpiSlot.compact .kpis { padding-right: 0; }
     .kpi-toggle { position: static; align-self: flex-start; margin: 0 0 8px; }
   }
