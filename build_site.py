@@ -2561,7 +2561,7 @@ function renderHeader() {
     }
     const cobTotE = totals(cobAll(t)).enrolled;
     const phSecs = t.sections.filter(s => DATA.extra && DATA.extra[s.s]), phE = sum(phSecs.map(s => s.e));
-    const cobShareTxt = ` · College of Business is ${(cobTotE / Math.max(ue, 1) * 100).toFixed(1)}%`;
+    const cobShareTxt = ` · College of Business: ${(cobTotE / Math.max(ue, 1) * 100).toFixed(1)}% (${fmt(cobTotE)} reg)`;
     uk.innerHTML = [
       ["University registrations", fmt(ue), uniChangeH(t, cobShareTxt), vs],
       ["University seats filled", pct(ue / Math.max(ucap, 1)), `${fmt(ucap)} seats in total`, vsSeats],
