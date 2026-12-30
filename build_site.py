@@ -666,6 +666,12 @@ function glanceTable(p, t, subj, title, o = {}) {
 const FULL_COUNT_DAY = "2026-12-25";
 // How the university's registrations moved since the previous all-subjects collection day.
 // Days before Dec 25, 2026 read only the first 50 results of a subject, so a jump from such a day is flagged.
+function uniChangeH(t, tail) {
+  const uh = t.uni_hist; if (!uh) return "first collection" + tail;
+  const k = uh.dates.length - 1;
+  if (k < 1 || uh.dates[k - 1] < FULL_COUNT_DAY) return `change tracking starts ${FULL_COUNT_DAY}` + tail;
+  return sinceH(uh.tot_e[k] - uh.tot_e[k - 1], `since ${uh.dates[k - 1]}${tail}`);
+}
 function uniChange(t) {
   const uh = t.uni_hist; if (!uh) return "first collection";
   const k = uh.dates.length - 1;
@@ -1014,6 +1020,19 @@ function shareChip(now, was) {
   const d = now - was, cls = Math.abs(d) < 0.05 ? "same" : d > 0 ? "up" : "down";
   return `<span class="vs ${cls}">${cls === "same" ? "= same share" : `${d > 0 ? "▲" : "▼"} ${Math.abs(d).toFixed(1)} points of share`}</span>`;
 }
+// A colored change since the previous all-subjects collection day, like the University registrations tile has
+function dayChg(t, codes) {
+  const uh = t.uni_hist; if (!uh) return "";
+  const k = uh.dates.length - 1;
+  if (k < 1 || uh.dates[k - 1] < FULL_COUNT_DAY) return "";
+  const S = (by, i) => sum(codes.map(c => ((by[c] || [])[i]) || 0));
+  return `<span class="chg">Since ${esc(fmtDay(uh.dates[k - 1]))}: ${chgChip(S(uh.e, k), S(uh.e, k - 1), "registrations", "registration", false)} · ${chgChip(S(uh.sec || {}, k), S(uh.sec || {}, k - 1), "sections", "section", false)}</span>`;
+}
+// A count's change since the last check as a colored arrow, for a tile's small line
+function sinceH(d, rest) {
+  const cls = d > 0 ? "up" : d < 0 ? "down" : "same";
+  return {h: `<span class="vs ${cls}">${d > 0 ? "▲" : d < 0 ? "▼" : "="} ${d ? fmt(Math.abs(Math.round(d))) : "no change"}</span> ${esc(rest)}`};
+}
 const chgLine = (ref, chips) => ref && chips.some(Boolean) ? `<span class="chg">vs ${esc(ref.name)}: ${chips.filter(Boolean).join(" · ")}</span>` : "";
 
 function colChg(t, codes) {
@@ -1080,11 +1099,11 @@ function renderCollegeHeader(t) {
     if (t.uni_secs && ref.uni_secs) vsCourses = vsHtml(uniCourses(t, s => sel.includes(s)), uniCourses(ref, s => sel.includes(s)), ref, ref.uni_secs_date || (ref.uni_subj || {}).date || "", "courses");
   }
   document.getElementById("ckpis").innerHTML = [
-    [`${lab} registrations`, fmt(tot.enrolled), prevRows.length ? `${signed(tot.enrolled - pe)} since the last check` : "First collection", vs],
+    [`${lab} registrations`, fmt(tot.enrolled), prevRows.length ? sinceH(tot.enrolled - pe, "since the last check") : "First collection", vs],
     ["Seats filled", pct(tot.fill), `${fmt(tot.capacity)} seats in total`, vsSeats],
     ["Sections", tot.sections, `${tot.open} open, ${tot.closed} closed, ${tot.waitlist} wait list`, vsSecs],
     ["Courses", tot.courses, `${bySubject(secs).length} programs` + (sh == null ? "" : ` · ${sh.toFixed(1)}% of university registrations`), vsCourses],
-  ].map(([l, v, d, extra]) => `<div class="kpi hl"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${esc(d)}</div>${extra || ""}</div>`).join("");
+  ].map(([l, v, d, extra]) => `<div class="kpi hl"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${d && d.h ? d.h : esc(d)}</div>${extra || ""}</div>`).join("");
   const subj = bySubject(secs, sel).sort((a, b) => b.enrolled - a.enrolled);
   const parts = [`As of ${fmtDay(t.latest)}, ${fmt(tot.enrolled)} seats are taken in the ${lab} in ${t.name} across ${tot.sections} sections, filling ${pct(tot.fill)} of ${fmt(tot.capacity)} seats.`];
   if (sh != null) parts.push(`On the ${u.dates[k]} all-subjects collection the college has ${sh.toFixed(1)}% of the university's registrations` + (u.tot_ch && u.tot_ch[k] ? ` and ${(u.ch[k] / u.tot_ch[k] * 100).toFixed(1)}% of its credit hours.` : "."));
@@ -1119,11 +1138,11 @@ function renderHeader() {
     avsCourses = vsHtml(tot.courses, rt.courses, aref, aref.latest, "courses");
   }
   document.getElementById("kpis").innerHTML = [
-    ["AFISE registrations", fmt(tot.enrolled), pt ? `${signed(tot.enrolled - pt.enrolled)} since ${fmtDay(t.prev)}` : "First collection", avs],
+    ["AFISE registrations", fmt(tot.enrolled), pt ? sinceH(tot.enrolled - pt.enrolled, `since ${fmtDay(t.prev)}`) : "First collection", avs],
     ["AFISE seats filled", pct(tot.fill), `${fmt(tot.capacity)} seats in total`, avsSeats],
     ["AFISE sections", tot.sections, `${tot.open} open, ${tot.closed} closed, ${tot.waitlist} wait list`, avsSecs],
     ["AFISE courses", tot.courses, `${bySubject(secs).length} subjects`, avsCourses],
-  ].map(([l, v, d, extra]) => `<div class="kpi hl"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${esc(d)}</div>${extra || ""}</div>`).join("");
+  ].map(([l, v, d, extra]) => `<div class="kpi hl"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d && d.h ? d.h : esc(d)}</div>${extra || ""}</div>`).join("");
   // The second row: the whole university, from the latest all-subjects collection
   const uk = document.getElementById("ukpis"), us = t.uni_subj;
   if (us && us.rows.length) {
@@ -1139,11 +1158,11 @@ function renderHeader() {
       if (ucourses && ref.uni_secs) vsCourses = vsHtml(ucourses, uniCourses(ref), ref, ref.uni_secs_date || ref.uni_subj.date, "courses");
     }
     uk.innerHTML = [
-      ["University registrations", fmt(ue), uniChange(t) + ` · AFISE is ${(tot.enrolled / Math.max(ue, 1) * 100).toFixed(1)}%`, vs],
+      ["University registrations", fmt(ue), uniChangeH(t, ` · AFISE is ${(tot.enrolled / Math.max(ue, 1) * 100).toFixed(1)}%`), vs],
       ["University seats filled", pct(ue / Math.max(ucap, 1)), `${fmt(ucap)} seats in total`, vsSeats],
       ["University sections", fmt(usec), `${fmt(Math.round(sum(ur.map(r => r[4]))))} credit hours`, vsSecs],
       ["University courses", ucourses ? fmt(ucourses) : "–", `${ur.length} subject areas`, vsCourses],
-    ].map(([l, v, d, extra]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${esc(d)}</div>${extra || ""}</div>`).join("");
+    ].map(([l, v, d, extra]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d && d.h ? d.h : esc(d)}</div>${extra || ""}</div>`).join("");
     uk.style.display = "";
   } else uk.style.display = "none";
   const subj = bySubject(secs, Object.keys(DATA.subjects)).sort((a, b) => b.enrolled - a.enrolled);
@@ -1217,7 +1236,7 @@ const RENDER = {
       kp.innerHTML = [["University registrations", fmt(u.university[k]), `${u.subjects} subjects, ${fmt(u.sections)} sections, ${u.dates[k]}`, vv.ue],
         [`${lab} registrations`, fmt(ae[k]), sel.join(", ") || "no AFISE subject selected", vv.ae],
         [`${lab} share`, sh[k].toFixed(1) + "%", "of all registrations at Bowie State", vsE]]
-        .map(([l, v, d, x], i) => `<div class="kpi${i ? " hl" : ""}"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${esc(d)}</div>${x || ""}</div>`).join("");
+        .map(([l, v, d, x], i) => `<div class="kpi${i ? " hl" : ""}"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${d && d.h ? d.h : esc(d)}</div>${x || ""}</div>`).join("");
       hbar(box(ca), [lab, "Rest of the university"], [ae[k], u.university[k] - ae[k]], {colors: [C.gold, "#6f6f6f"], xLabel: "Registrations", rowHeight: 34});
       if (u.uni_ch && u.uni_ch[k] != null) {
         add(cb, "h3", "Credit hours");
@@ -1225,7 +1244,7 @@ const RENDER = {
         kc.innerHTML = [["University credit hours", fmt(u.uni_ch[k]), "seats taken x course units, all subjects", vv.uc],
           [`${lab} credit hours`, fmt(ach[k]), sel.join(", ") || "no AFISE subject selected", vv.ac],
           [`${lab} share of credit hours`, chs[k].toFixed(1) + "%", "of all credit hours at Bowie State", vsC]]
-          .map(([l, v, d, x], i) => `<div class="kpi${i ? " hl" : ""}"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${esc(d)}</div>${x || ""}</div>`).join("");
+          .map(([l, v, d, x], i) => `<div class="kpi${i ? " hl" : ""}"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${d && d.h ? d.h : esc(d)}</div>${x || ""}</div>`).join("");
         hbar(box(cb), [lab, "Rest of the university"], [ach[k], u.uni_ch[k] - ach[k]], {colors: [C.gold, "#6f6f6f"], xLabel: "Student credit hours", rowHeight: 34});
       }
       if (u.dates.length >= 2) trend = q => line(box(q), u.dates, [{label: "Share of registrations", color: C.gold, values: sh},
@@ -1610,7 +1629,7 @@ const RENDER = {
           chg = chgLine(ref, [chgChip(x.enrolled, rx.enrolled, "registrations", "registration"), chgChip(x.sections, rx.sections, "sections", "section", false),
             chgChip(x.capacity, rx.capacity, "seats", "seat"), sn && sp ? shareChip(sn[0], sp[0]) : ""]); } }
       return `<button type="button" class="deptcard" data-d="${d}"><b>${esc(d)}</b><span class="full">${esc(full)}</span>` +
-        (x ? `<span>${fmt(x.enrolled)} registrations · ${x.sections} sections · ${pct(x.fill)} filled${share}</span>${chg}` : "") + `<span class="go">Open ${esc(d)} →</span></button>`;
+        (x ? `<span>${fmt(x.enrolled)} registrations · ${x.sections} sections · ${pct(x.fill)} filled${share}</span>${dayChg(t, AFISE_CODES)}${chg}` : "") + `<span class="go">Open ${esc(d)} →</span></button>`;
     }).join("");
     grid.querySelectorAll(".deptcard").forEach(b => b.onclick = () => { const d = DEPTS.find(([k]) => k === b.dataset.d); SHOW(lastIn["dept:" + d[0]] || d[2][0]); });
     add(p, "p", "Each department opens in a pop-up window with its own pages. Close it (or press Esc) to come back here.", "cap");
@@ -1656,7 +1675,7 @@ const RENDER = {
     const kp = add(p, "div", "", "kpis");
     kp.innerHTML = [["Total registrations", fmt(uh.tot_e[k]), `${signed(dT)} since ${pd}`], ["Total credit hours", fmt(Math.round(uh.tot_ch[k])), `${signed(dC)} since ${pd}`],
       ["Subjects that gained", subs.filter(r => r.d > 0).length, "registrations up"], ["Subjects that lost", subs.filter(r => r.d < 0).length, "registrations down"]]
-      .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join("");
+      .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d && d.h ? d.h : esc(d)}</div></div>`).join("");
     // Section by section, grouped by subject, when the previous day's sections were kept
     const up = t.uni_prev, bySubj = {};
     const grp = sj => bySubj[sj] || (bySubj[sj] = {changed: [], added: [], removed: []});
@@ -1960,7 +1979,7 @@ const RENDER = {
 };
 
 // ---------- College pages ----------
-const kpiHtml = (rows, hl) => rows.map(([l, v, d, extra], i) => `<div class="kpi${hl && i ? " hl" : ""}"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${esc(d)}</div>${extra || ""}</div>`).join("");
+const kpiHtml = (rows, hl) => rows.map(([l, v, d, extra], i) => `<div class="kpi${hl && i ? " hl" : ""}"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${d && d.h ? d.h : esc(d)}</div>${extra || ""}</div>`).join("");
 Object.assign(RENDER, {
   "Colleges"(p) {
     const t = T();
@@ -1972,7 +1991,7 @@ Object.assign(RENDER, {
       const share = k >= 0 && u.tot_e[k] ? ` · ${(u.e[k] / u.tot_e[k] * 100).toFixed(1)}% of the university` : "";
       return `<button type="button" class="deptcard" data-c="${esc(c)}"><b>${esc(c)}</b><span class="full">${codes.length} programs</span>` +
         `<span class="progs">${codes.map(s => `<span title="${esc(progName(s))}">${esc(s)}</span>`).join("")}</span>` +
-        `<span>${fmt(x.enrolled)} registrations · ${x.sections} sections · ${pct(x.fill)} filled${share}</span>${colChg(t, codes)}<span class="go">Open ${esc(c)} →</span></button>`;
+        `<span>${fmt(x.enrolled)} registrations · ${x.sections} sections · ${pct(x.fill)} filled${share}</span>${dayChg(t, codes)}${colChg(t, codes)}<span class="go">Open ${esc(c)} →</span></button>`;
     }).join("");
     grid.querySelectorAll(".deptcard").forEach(b => b.onclick = () => { const c = COLLEGES.find(([k]) => k === b.dataset.c); SHOW(lastIn["col:" + c[0]] || c[2][0]); });
     add(p, "p", "Each college opens in a pop-up window with its own pages. Close it (or press Esc) to come back here.", "cap");
