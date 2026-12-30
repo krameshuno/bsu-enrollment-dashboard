@@ -5,7 +5,7 @@ Spring 2027,ACCT,211,Princ Of Accounting I,1827,3,Lecture,Mon Wed Fri : 11:00 AM
 Spring 2027,ACCT,211,Princ Of Accounting I,1866,4,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,S Manyara,10,25,2026-12-30
 Spring 2027,ACCT,211,Princ Of Accounting I,1867,5,Lecture,Tue : 8:00 AM-10:30 AM,3.0,S Manyara,6,25,2026-12-30
 Spring 2027,ACCT,212,Princ Of Accounting II,1868,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,S Manyara,25,25,2026-12-30
-Spring 2027,ACCT,212,Princ Of Accounting II,1877,2,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,E Osei,25,25,2026-12-30
+Spring 2027,ACCT,212,Princ Of Accounting II,1877,2,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,E Osei,24,25,2026-12-30
 Spring 2027,ACCT,212,Princ Of Accounting II,1883,3,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,E Osei,25,25,2026-12-30
 Spring 2027,ACCT,212,Princ Of Accounting II,1884,4,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,B Mcneal,25,25,2026-12-30
 Spring 2027,ACCT,311,Inter Accounting I,2028,100,Lecture,Tue : 5:00 PM-7:30 PM,3.0,F Douglas,6,25,2026-12-30
@@ -35,7 +35,7 @@ Spring 2027,ART,202,Ceramics (Wheel Throwing),1316,101,Studio,Mon Wed : 2:00 PM-
 Spring 2027,ART,250,Film Photography,1317,101,Studio,Mon Wed : 3:00 PM-4:50 PM,3.0,R Green,13,20,2026-12-30
 Spring 2027,ART,251,Digital Photography Approval Required,1318,1,Studio,Tue Thu : 12:00 PM-1:50 PM,3.0,A Vidrine IV,21,25,2026-12-30
 Spring 2027,ART,251,Digital Photography,1319,2,Studio,Mon Wed : 12:00 PM-1:50 PM,3.0,R Green,15,25,2026-12-30
-Spring 2027,ART,299,Art Survey,1320,555,Lecture,To Be Announced,3.0,R May,29,30,2026-12-30
+Spring 2027,ART,299,Art Survey,1320,555,Lecture,To Be Announced,3.0,R May,30,30,2026-12-30
 Spring 2027,ART,299,Art Survey,1321,556,Lecture,To Be Announced,3.0,S Queen,30,30,2026-12-30
 Spring 2027,ART,302,Art History II ( Renaissance through Romantic),1322,555,Lecture,To Be Announced,3.0,G Lewis,30,30,2026-12-30
 Spring 2027,ART,310,Portrait & Figure Sculpt,1323,101,Studio,Wed : 4:00 PM-7:20 PM,3.0,P Burris,16,20,2026-12-30
@@ -172,7 +172,7 @@ Spring 2027,COES,880,Internship in Counselor Education and Supervision II Approv
 Spring 2027,COES,885,Dissertation II Approval Required,2262,191,Lecture,Tue : 7:35 PM-10:05 PM,3.0,O Williams,4,20,2026-12-30
 Spring 2027,COMM,101,Oral Communications,1266,1,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,K Haynes,25,25,2026-12-30
 Spring 2027,COMM,101,Oral Communications,1267,2,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,K Haynes,25,25,2026-12-30
-Spring 2027,COMM,101,Oral Communications,1268,3,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,K Haynes,24,25,2026-12-30
+Spring 2027,COMM,101,Oral Communications,1268,3,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,K Haynes,25,25,2026-12-30
 Spring 2027,COMM,101,Oral Communications,1269,4,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,V Cabralis-King,23,25,2026-12-30
 Spring 2027,COMM,101,Oral Communications,1270,5,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,V Cabralis-King,25,25,2026-12-30
 Spring 2027,COMM,101,Oral Communications,1271,6,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,V Cabralis-King,25,25,2026-12-30
@@ -192,9 +192,9 @@ Spring 2027,COMM,103,Public Speaking,1542,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,
 Spring 2027,COMM,103,Public Speaking,2308,555,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,A Krishnasamy,25,25,2026-12-30
 Spring 2027,COMM,205,Media Literacy for Diverse Audiences,1703,1,Lecture,Mon : 2:00 PM-4:30 PM,3.0,J Cubbage,14,25,2026-12-30
 Spring 2027,COMM,240,Introduction to Mass Communications,1278,1,Lecture,Mon : 11:00 AM-1:30 PM,3.0,D Ellis,8,25,2026-12-30
-Spring 2027,COMM,240,Introduction to Mass Communications,1204,555,Lecture,To Be Announced,3.0,T Dunn-Square,23,25,2026-12-30
+Spring 2027,COMM,240,Introduction to Mass Communications,1204,555,Lecture,To Be Announced,3.0,T Dunn-Square,24,25,2026-12-30
 Spring 2027,COMM,248,Introduction to Broadcast News,1360,1,Studio,Wed : 11:00 AM-1:30 PM,3.0,O Thomas,25,25,2026-12-30
-Spring 2027,COMM,311,Health Communication,1244,555,Lecture,To Be Announced,3.0,U Onuzulike,19,25,2026-12-30
+Spring 2027,COMM,311,Health Communication,1244,555,Lecture,To Be Announced,3.0,U Onuzulike,20,25,2026-12-30
 Spring 2027,COMM,324,Public Relations,1205,555,Lecture,To Be Announced,3.0,T Dunn-Square,24,25,2026-12-30
 Spring 2027,COMM,331,Digital Television Media Production,1354,1,Studio,Tue : 11:30 AM-2:00 PM,3.0,C Cole,22,25,2026-12-30
 Spring 2027,COMM,331,Digital Television Media Production Approval Required,2462,555,Studio,To Be Announced,3.0,C Cole,0,1,2026-12-30
@@ -532,7 +532,7 @@ Spring 2027,ECON,212,Prin of Microeconomics,2123,100,Lecture,Wed : 5:00 PM-7:30 
 Spring 2027,ECON,311,Intermediate Macroeconomics,2124,555,Lecture,To Be Announced,3.0,A Staff,6,25,2026-12-30
 Spring 2027,ECON,312,Intermediate Microeconomics,2125,555,Lecture,To Be Announced,3.0,A Staff,7,25,2026-12-30
 Spring 2027,ECON,321,"Money, Banking and Financial Markets",2126,1,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,E Faux,10,25,2026-12-30
-Spring 2027,ECON,321,"Money, Banking and Financial Markets",2127,2,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,T Badibanga,11,25,2026-12-30
+Spring 2027,ECON,321,"Money, Banking and Financial Markets",2127,2,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,T Badibanga,12,25,2026-12-30
 Spring 2027,ECON,321,"Money, Banking and Financial Markets",2128,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,K Lare-Lantone,1,25,2026-12-30
 Spring 2027,ECON,321,"Money, Banking and Financial Markets",2366,102,Lecture,Mon : 5:00 PM-7:30 PM,3.0,A Staff,0,25,2026-12-30
 Spring 2027,ECON,321,"Money, Banking and Financial Markets",2129,555,Lecture,To Be Announced,3.0,A Staff,20,25,2026-12-30
@@ -622,7 +622,7 @@ Spring 2027,ENGL,101,Expository Writing,1736,4,Lecture,Mon Wed Fri : 11:00 AM-11
 Spring 2027,ENGL,101,Expository Writing,1737,5,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,J Chase,11,25,2026-12-30
 Spring 2027,ENGL,101,Expository Writing,1738,6,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,K Ngagbe,2,25,2026-12-30
 Spring 2027,ENGL,101,Expository Writing,1739,7,Lecture,Mon Wed Fri : 3:00 PM-3:50 PM,3.0,K Ngagbe,5,25,2026-12-30
-Spring 2027,ENGL,101,Expository Writing,1740,8,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,K Drummond,20,25,2026-12-30
+Spring 2027,ENGL,101,Expository Writing,1740,8,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,K Drummond,21,25,2026-12-30
 Spring 2027,ENGL,101,Expository Writing,1741,9,Lecture,Mon Wed Fri : 11:00 AM-12:50 PM,3.0,M Cox,1,25,2026-12-30
 Spring 2027,ENGL,101,Expository Writing,1746,10,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,C Murray,4,25,2026-12-30
 Spring 2027,ENGL,101,Expository Writing,1227,555,Lecture,To Be Announced,3.0,T Dunn-Square,24,25,2026-12-30
@@ -783,7 +783,7 @@ Spring 2027,HIST,331,French Rev And Napoleon,2024,1,Lecture,Mon Wed Fri : 1:00 P
 Spring 2027,HIST,461,Imperialism In Africa,2025,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,F Cole,6,25,2026-12-30
 Spring 2027,HIST,497,Senior Seminar I Approval Required,2026,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,D Reed,2,25,2026-12-30
 Spring 2027,HIST,498,Senior Seminar II Approval Required,2027,575,Lecture,Mon : 5:00 PM-7:30 PM,3.0,K Cook-Bell,3,25,2026-12-30
-Spring 2027,HSAM,200,U.S Health Systems,1488,1,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,N Igboeli,6,25,2026-12-30
+Spring 2027,HSAM,200,U.S Health Systems,1488,1,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,N Igboeli,7,25,2026-12-30
 Spring 2027,HSAM,202,Health Care Management I,1489,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,N Igboeli,6,25,2026-12-30
 Spring 2027,HSAM,300,Quality Assessment for Health Care,1490,555,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,N Igboeli,8,25,2026-12-30
 Spring 2027,HSAM,302,Health Care Management II,1491,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,N Igboeli,9,25,2026-12-30
@@ -817,7 +817,7 @@ Spring 2027,IDIS,215,Nutrition In Health & Disease,1457,557,Lecture,To Be Announ
 Spring 2027,IDIS,215,Nutrition In Health & Disease,1458,558,Lecture,To Be Announced,3.0,R Collington,1,20,2026-12-30
 Spring 2027,IDIS,240,Medical Terminology,1459,555,Lecture,To Be Announced,3.0,G Natal,20,20,2026-12-30
 Spring 2027,IDIS,240,Medical Terminology,1460,556,Lecture,To Be Announced,3.0,G Natal,20,20,2026-12-30
-Spring 2027,IDIS,240,Medical Terminology,1461,557,Lecture,To Be Announced,3.0,G Natal,7,20,2026-12-30
+Spring 2027,IDIS,240,Medical Terminology,1461,557,Lecture,To Be Announced,3.0,G Natal,8,20,2026-12-30
 Spring 2027,IDIS,240,Medical Terminology,1462,558,Lecture,To Be Announced,3.0,C Obizoba,20,20,2026-12-30
 Spring 2027,IDIS,460,Transcult Hlth+Wellness,1463,555,Lecture,To Be Announced,3.0,B Archie,9,20,2026-12-30
 Spring 2027,IDIS,460,Transcult Hlth+Wellness,1464,556,Lecture,To Be Announced,3.0,G Natal,11,20,2026-12-30
@@ -854,7 +854,7 @@ Spring 2027,MATH,90,Preparation for College Mathematics,1805,174,Lecture/Lab,To 
 Spring 2027,MATH,90,Preparation for College Mathematics,1806,175,Lecture/Lab,Tue Thu : 11:00 AM-12:20 PM; To Be Announced,3.0,S Jackson,9,40,2026-12-30
 Spring 2027,MATH,90,Preparation for College Mathematics,1807,177,Lecture/Lab,To Be Announced; Mon Wed : 12:30 PM-1:50 PM,3.0,O Udeme,3,40,2026-12-30
 Spring 2027,MATH,90,Preparation for College Mathematics,1808,178,Lecture/Lab,Tue Thu : 5:00 PM-7:50 PM,3.0,M Pagharion,15,36,2026-12-30
-Spring 2027,MATH,90,Preparation for College Mathematics,1803,179,Lecture/Lab,Tue Thu : 3:30 PM-4:50 PM; To Be Announced,3.0,S Jackson,4,40,2026-12-30
+Spring 2027,MATH,90,Preparation for College Mathematics,1803,179,Lecture/Lab,Tue Thu : 3:30 PM-4:50 PM; To Be Announced,3.0,S Jackson,5,40,2026-12-30
 Spring 2027,MATH,90,Preparation for College Mathematics,1809,555,Lecture/Lab,To Be Announced,3.0,V Mosley,37,40,2026-12-30
 Spring 2027,MATH,90,Preparation for College Mathematics,2403,556,Lecture/Lab,To Be Announced,3.0,V Mosley,5,40,2026-12-30
 Spring 2027,MATH,125,College Algebra,2411,1,Lecture/Lab,Mon Wed : 8:00 AM-9:20 AM,3.0,C Burge,1,25,2026-12-30
@@ -918,7 +918,7 @@ Spring 2027,MGMT,101,Introduction to Business,1002,2,Lecture,Mon Wed : 8:00 AM-1
 Spring 2027,MGMT,101,Introduction to Business,1054,3,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,J Treadwell,30,30,2026-12-30
 Spring 2027,MGMT,101,Introduction to Business,1055,5,Lecture,Tue Thu : 11:00 AM-12:00 PM,3.0,A Dicks,30,30,2026-12-30
 Spring 2027,MGMT,101,Introduction to Business,1057,8,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,G Gurily,30,30,2026-12-30
-Spring 2027,MGMT,101,Introduction to Business,1058,9,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,M Staff,11,30,2026-12-30
+Spring 2027,MGMT,101,Introduction to Business,1058,9,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,M Staff,12,30,2026-12-30
 Spring 2027,MGMT,241,Principles of Management,1059,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,J Treadwell,31,30,2026-12-30
 Spring 2027,MGMT,241,Principles of Management,1060,101,Lecture,Mon Wed Fri : 5:00 PM-5:50 PM,3.0,C Thomas,12,30,2026-12-30
 Spring 2027,MGMT,241,Principles of Management,1061,102,Lecture,Mon Wed : 8:00 AM-10:50 AM,3.0,O Oyeleye,14,30,2026-12-30
@@ -981,7 +981,7 @@ Spring 2027,MKTG,231,Principles Of Marketing,1085,101,Lecture,Tue Thu : 12:30 PM
 Spring 2027,MKTG,231,Principles Of Marketing,1995,102,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,G Acikdilli,30,30,2026-12-30
 Spring 2027,MKTG,231,Principles Of Marketing,1086,103,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,A Reynolds,30,30,2026-12-30
 Spring 2027,MKTG,334,Salesmanship,1996,555,Lecture,To Be Announced,3.0,D Craig,28,30,2026-12-30
-Spring 2027,MKTG,335,Retailing,1090,555,Lecture,To Be Announced,3.0,G Acikdilli,21,30,2026-12-30
+Spring 2027,MKTG,335,Retailing,1090,555,Lecture,To Be Announced,3.0,G Acikdilli,22,30,2026-12-30
 Spring 2027,MKTG,337,Advertising,1091,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,Y Caldwell,11,30,2026-12-30
 Spring 2027,MKTG,341,Entertainment Marketing,1997,101,Lecture,Mon Wed Fri : 1:00 PM-3:50 PM,3.0,A Reynolds,13,30,2026-12-30
 Spring 2027,MKTG,350,Fashion Marketing,1998,101,Lecture,Tue Thu : 10:00 AM-12:50 PM,3.0,E Carter,5,25,2026-12-30
@@ -1219,11 +1219,11 @@ Spring 2027,PHYS,252,Prin Physics II,2058,101,Lecture,Mon Wed : 2:20 PM-4:20 PM,
 Spring 2027,PHYS,271,General Physics I,2059,1,Lecture,Tue Thu : 9:00 AM-11:10 AM,4.0,D Hailu,16,25,2026-12-30
 Spring 2027,PHYS,272,General Physics II,2062,1,Lecture,To Be Announced,4.0,N Staff,4,25,2026-12-30
 Spring 2027,PHYS,353,Physics for Bioinformatics,2060,1,Lecture/Lab,Tue Thu : 11:20 AM-1:30 PM,4.0,D Hailu,4,25,2026-12-30
-Spring 2027,PPEC,160,"Foundations of Philosophy, Politics, and Economics",1940,555,Lecture,To Be Announced,3.0,W Allen,19,25,2026-12-30
+Spring 2027,PPEC,160,"Foundations of Philosophy, Politics, and Economics",1940,555,Lecture,To Be Announced,3.0,W Allen,20,25,2026-12-30
 Spring 2027,PSYC,101,General Psychology,1026,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,D Ford,30,30,2026-12-30
 Spring 2027,PSYC,101,General Psychology,1027,2,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,D Ford,30,30,2026-12-30
-Spring 2027,PSYC,101,General Psychology,1028,3,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,D Ford,20,30,2026-12-30
-Spring 2027,PSYC,101,General Psychology,1043,4,Lecture,Tue Thu : 8:00 AM-9:15 AM,3.0,M McGee,30,30,2026-12-30
+Spring 2027,PSYC,101,General Psychology,1028,3,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,D Ford,21,30,2026-12-30
+Spring 2027,PSYC,101,General Psychology,1043,4,Lecture,Tue Thu : 8:00 AM-9:15 AM,3.0,M McGee,29,30,2026-12-30
 Spring 2027,PSYC,101,General Psychology,1044,5,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,M McGee,30,30,2026-12-30
 Spring 2027,PSYC,101,General Psychology,1483,6,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,M McGee,30,30,2026-12-30
 Spring 2027,PSYC,101,General Psychology,1484,101,Lecture,Thu : 5:00 PM-7:30 PM,3.0,F Ilori,18,30,2026-12-30
@@ -1354,9 +1354,6 @@ Spring 2027,SOWK,302,Social Work Research Approval Required,1013,100,Lecture,Tue
 Spring 2027,SOWK,303,Poverty: Myths and Realities Approval Required,2470,555,Lecture,To Be Announced,3.0,M Green,8,15,2026-12-30
 Spring 2027,SOWK,306,Social Work With Black Families,1014,555,Lecture,To Be Announced,3.0,M Green,19,17,2026-12-30
 Spring 2027,SOWK,309,Social Work And Addictions,1015,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,E Perkins,3,17,2026-12-30
-Spring 2027,SOWK,309,Social Work And Addictions,1016,555,Lecture,To Be Announced,3.0,E Perkins,17,17,2026-12-30
-Spring 2027,SOWK,312,"Religion,Spirituality and Helping Professions",1017,555,Lecture,To Be Announced,3.0,M Sermon,18,17,2026-12-30
-Spring 2027,SOWK,316,Social Work and HIV/AIDS,1018,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,E Perkins,0,17,2026-12-30
 Spring 2027,SOWK,400,Social Work Methods I Approval Required,1019,1,Lecture/Lab,Tue Thu : 12:30 PM-1:45 PM,3.0,M Sermon,16,17,2026-12-30
 Spring 2027,SOWK,400,Social Work Methods I Approval Required,1020,100,Lecture/Lab,Thu : 5:00 PM-7:30 PM,3.0,M Sermon,11,17,2026-12-30
 Spring 2027,SOWK,403,Field Instruction II & Seminar Approval Required,1021,100,Lecture/Lab,Thu : 5:30 PM-7:00 PM,5.0,D Gwynn,13,15,2026-12-30
@@ -1403,7 +1400,7 @@ Spring 2027,SPM,310,Governance in Sport,1183,1,Lecture,Mon Wed Fri : 12:00 PM-12
 Spring 2027,SPM,313,Independent Research/Study in Sport Management,1150,1,Independent Study,Tue Thu : 11:00 AM-12:15 PM,2.0,A Anderson,20,20,2026-12-30
 Spring 2027,SPM,315,Legal Aspect of Sports,1187,1,Lecture,Wed : 11:00 AM-1:30 PM,3.0,J Spears,14,25,2026-12-30
 Spring 2027,SPM,325,Finance and Economics of Sport,1185,1,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,J Spears,16,25,2026-12-30
-Spring 2027,SPM,405,Organization and Administration of Sports,1151,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,E Fulmore,22,25,2026-12-30
+Spring 2027,SPM,405,Organization and Administration of Sports,1151,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,E Fulmore,23,25,2026-12-30
 Spring 2027,SPM,410,Diversity in Sport Management,1184,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,A Kaya,21,25,2026-12-30
 Spring 2027,SPM,451,Internship in Sport Management Approval Required,1149,555,Field Studies,Sun Mon Tue Wed Thu Fri Sat : -,12.0,A Anderson,12,17,2026-12-30
 Spring 2027,SPSY,608,Practicum II,2306,191,Practicum,Thu : 4:55 PM-7:25 PM,3.0,M Sevon,6,20,2026-12-30
