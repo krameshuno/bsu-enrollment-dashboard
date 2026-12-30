@@ -240,13 +240,13 @@ Spring 2027,COSC,113,Computer Science II Approval Required,2320,3,Lecture/Lab,Tu
 Spring 2027,COSC,113,Computer Science II Approval Required,1181,400,Lecture/Lab,To Be Announced,4.0,R Agada,3,25,2026-12-29
 Spring 2027,COSC,173,Artificial Intelligence Concepts and Applications,2327,1,Lecture/Lab,Mon Wed : 11:00 AM-12:15 PM,4.0,To Be Announced,3,25,2026-12-29
 Spring 2027,COSC,173,Artificial Intelligence Concepts and Applications Approval Required,2328,400,Lecture/Lab,To Be Announced,4.0,To Be Announced,1,25,2026-12-29
-Spring 2027,COSC,208,Discrete Structures,1189,1,Lecture,Mon Wed : 12:30 PM-1:45 PM,3.0,A EdouKou,13,25,2026-12-29
+Spring 2027,COSC,208,Discrete Structures,1189,1,Lecture,Mon Wed : 12:30 PM-1:45 PM,3.0,A EdouKou,14,25,2026-12-29
 Spring 2027,COSC,208,Discrete Structures,1190,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,S Olivers,18,25,2026-12-29
 Spring 2027,COSC,208,Discrete Structures Approval Required,2436,400,Lecture,To Be Announced,3.0,A EdouKou,1,25,2026-12-29
 Spring 2027,COSC,209,Gaming II,1194,1,Lecture,Mon Wed : 11:00 AM-12:15 PM,3.0,T Akinlaja,20,25,2026-12-29
 Spring 2027,COSC,211,Programming for Data Science,1193,1,Lecture,Mon Wed : 1:00 PM-2:15 PM,3.0,S Bengesi,11,25,2026-12-29
 Spring 2027,COSC,214,Data Struct & Algorithms,1332,1,Lecture/Lab,Mon Wed : 1:00 PM-3:05 PM,4.0,A Chakma,12,25,2026-12-29
-Spring 2027,COSC,214,Data Struct & Algorithms,1333,2,Lecture/Lab,Mon Wed : 9:30 AM-11:35 AM,4.0,M Sarker,14,25,2026-12-29
+Spring 2027,COSC,214,Data Struct & Algorithms,1333,2,Lecture/Lab,Mon Wed : 9:30 AM-11:35 AM,4.0,M Sarker,15,25,2026-12-29
 Spring 2027,COSC,214,Data Struct & Algorithms Approval Required,1334,400,Lecture/Lab,To Be Announced,4.0,M Sarker,0,25,2026-12-29
 Spring 2027,COSC,215,Introduction to Programmable Logic,1575,1,Lecture/Lab,Mon Wed : 8:40 AM-9:55 AM,3.0,M Conn,10,25,2026-12-29
 Spring 2027,COSC,245,Cybersecurity Fundamentals,1578,1,Lecture,Tue Thu : 12:45 PM-2:00 PM,3.0,L Dali,26,25,2026-12-29
@@ -708,7 +708,7 @@ Spring 2027,ESOL,546,Writing Instruction & Assessment for English Learners,1345,
 Spring 2027,ESOL,641,Methods and Materials for Teaching English Language Learners,1347,400,Lecture,Thu : 5:00 PM-7:30 PM,3.0,P Parker,6,25,2026-12-29
 Spring 2027,FINA,222,Personal Finance,2097,1,Lecture,Mon Wed Fri : 8:00 AM-8:50 AM,3.0,R Duyile,3,25,2026-12-29
 Spring 2027,FINA,222,Personal Finance,2098,2,Lecture,Tue Thu : 8:00 AM-9:15 AM,3.0,T Haque Simu,6,25,2026-12-29
-Spring 2027,FINA,222,Personal Finance,2100,3,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,T Haque Simu,17,25,2026-12-29
+Spring 2027,FINA,222,Personal Finance,2100,3,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,T Haque Simu,18,25,2026-12-29
 Spring 2027,FINA,222,Personal Finance,2099,555,Lecture,Fri : 5:00 PM-7:30 PM,3.0,B Toure,16,25,2026-12-29
 Spring 2027,FINA,320,Principles Of Finance,2104,2,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,S Sengupta,14,25,2026-12-29
 Spring 2027,FINA,320,Principles Of Finance,2101,3,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,T Assefa,11,25,2026-12-29
@@ -811,7 +811,7 @@ Spring 2027,HURD,791,Project Planning & Control Concepts,1107,191,Lecture,To Be 
 Spring 2027,HURD,799,Comp Exam-Hurd,1108,191,Examination,To Be Announced,0.0,A Ayodeji-Ogundiran,4,25,2026-12-29
 Spring 2027,HURD,806,Research And Rept Writ,1109,191,Lecture/Lab,Tue : 5:00 PM-10:00 PM,3.0,W Edmonds,5,25,2026-12-29
 Spring 2027,HURD,880,Integ Sem Adv Iss In HRD,1110,192,Lecture,Tue : 5:00 PM-10:00 PM,3.0,M Jackson,0,25,2026-12-29
-Spring 2027,IDIS,215,Nutrition In Health & Disease,1455,555,Lecture,To Be Announced,3.0,R Collington,10,20,2026-12-29
+Spring 2027,IDIS,215,Nutrition In Health & Disease,1455,555,Lecture,To Be Announced,3.0,R Collington,11,20,2026-12-29
 Spring 2027,IDIS,215,Nutrition In Health & Disease,1456,556,Lecture,To Be Announced,3.0,R Collington,1,20,2026-12-29
 Spring 2027,IDIS,215,Nutrition In Health & Disease,1457,557,Lecture,To Be Announced,3.0,R Collington,19,20,2026-12-29
 Spring 2027,IDIS,215,Nutrition In Health & Disease,1458,558,Lecture,To Be Announced,3.0,R Collington,1,20,2026-12-29
@@ -906,7 +906,7 @@ Spring 2027,MATH,225,Calculus I,2414,181,Lecture,To Be Announced; Mon Wed : -,4.
 Spring 2027,MATH,225,Calculus I,1887,555,Lecture,To Be Announced,4.0,E Klimova,19,20,2026-12-29
 Spring 2027,MATH,226,Calculus II,1888,1,Lecture,Mon Wed : 9:00 AM-10:40 AM,4.0,S LaLonde,12,25,2026-12-29
 Spring 2027,MATH,226,Calculus II,1889,181,Lecture,To Be Announced,4.0,S LaLonde,18,18,2026-12-29
-Spring 2027,MATH,226,Calculus II,2408,555,Lecture,To Be Announced,4.0,S LaLonde,16,25,2026-12-29
+Spring 2027,MATH,226,Calculus II,2408,555,Lecture,To Be Announced,4.0,S LaLonde,17,25,2026-12-29
 Spring 2027,MATH,228,Linear Algebra,1890,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,C Liu,4,25,2026-12-29
 Spring 2027,MATH,228,Linear Algebra,1891,555,Lecture,To Be Announced,3.0,C Liu,25,25,2026-12-29
 Spring 2027,MATH,355,Basics of Quantum Computation,2406,1,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,C Liu,2,25,2026-12-29
@@ -1182,7 +1182,7 @@ Spring 2027,ORGC,810,Practicum in Organizational Culture,1242,171,Practicum,To B
 Spring 2027,ORGC,815,Thesis,1704,191,Thesis Research,Tue : 5:00 PM-7:30 PM,3.0,J Cubbage,2,25,2026-12-29
 Spring 2027,PHED,103,Cond & Physical Fitness,1663,101,Lecture,Fri : 5:00 PM-6:00 PM,1.0,A Kaya,4,25,2026-12-29
 Spring 2027,PHED,190,Elementary Activities,2094,101,Lecture,Fri : 5:00 PM-6:00 PM,1.0,A Kaya,30,30,2026-12-29
-Spring 2027,PHIL,101,Intro To Philosophy,1925,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,W Allen,19,25,2026-12-29
+Spring 2027,PHIL,101,Intro To Philosophy,1925,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,W Allen,20,25,2026-12-29
 Spring 2027,PHIL,101,Intro To Philosophy,1926,2,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,W Allen,10,25,2026-12-29
 Spring 2027,PHIL,101,Intro To Philosophy,1927,3,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,R Birt,19,25,2026-12-29
 Spring 2027,PHIL,101,Intro To Philosophy,1928,4,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,J Shook,23,25,2026-12-29
@@ -1249,7 +1249,7 @@ Spring 2027,PSYC,311,Cross-Cultural Psychology,1037,180,Lecture,Mon Wed : 11:00 
 Spring 2027,PSYC,311,Cross-Cultural Psychology Approval Required,1050,555,Lecture,To Be Announced,3.0,A Lynch,22,25,2026-12-29
 Spring 2027,PSYC,312,Sports Psychology,1191,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,J Spears,22,22,2026-12-29
 Spring 2027,PSYC,340,Statistics II,1039,1,Laboratory,Tue Thu : 9:30 AM-10:50 AM,3.0,K Kardiasmenos,27,30,2026-12-29
-Spring 2027,PSYC,340,Statistics II,1051,101,Laboratory,Thu : 5:00 PM-7:30 PM,3.0,K Johnson-Styles,15,30,2026-12-29
+Spring 2027,PSYC,340,Statistics II,1051,101,Laboratory,Thu : 5:00 PM-7:30 PM,3.0,K Johnson-Styles,16,30,2026-12-29
 Spring 2027,PSYC,360,Fundamentals of Neuroscience,1133,1,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,K Kardiasmenos,19,30,2026-12-29
 Spring 2027,PSYC,370,Psychology of Black Womanhood Approval Required,1147,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,A Lynch,4,30,2026-12-29
 Spring 2027,PSYC,398,Coop-Psyc Approval Required,2486,555,Field Studies,To Be Announced,6.0,To Be Announced,1,25,2026-12-29
