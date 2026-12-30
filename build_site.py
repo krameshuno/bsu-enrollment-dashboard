@@ -337,7 +337,7 @@ PAGE = r"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enrollment</title>
-<script>try { var _t = localStorage.getItem("theme"); document.documentElement.dataset.theme = ["glass","charcoal","dark","light"].indexOf(_t) >= 0 ? _t : "glass"; } catch (e) { document.documentElement.dataset.theme = "glass"; }</script>
+<script>try { var _t = localStorage.getItem("theme"); document.documentElement.dataset.theme = ["glass","charcoal","random","dark","light"].indexOf(_t) >= 0 ? _t : "glass"; } catch (e) { document.documentElement.dataset.theme = "glass"; }</script>
 <style>
   :root {
     --bg: #070a12;
@@ -384,29 +384,67 @@ PAGE = r"""<!doctype html>
     color-scheme: dark;
   }
   html[data-theme="charcoal"] {
-    --bg: #0f0f0f;
-    --surface: rgba(24, 24, 24, 0.82);
-    --surface-2: rgba(34, 34, 34, 0.76);
-    --surface-hover: rgba(48, 48, 48, 0.78);
-    --sidebar-bg: rgba(17, 17, 17, 0.88);
-    --topbar-bg: rgba(16, 16, 16, 0.84);
-    --glass-blur: blur(18px) saturate(110%);
-    --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    --modal-bg: rgba(22, 22, 22, 0.94);
-    --line: rgba(255, 255, 255, 0.085);
-    --line-strong: rgba(255, 255, 255, 0.15);
-    --text: #f2f2f2;
-    --muted: #9a9a9a;
-    --faint: #6e6e6e;
+    --bg: #0c0c0d;
+    --surface: rgba(24, 24, 26, 0.54);
+    --surface-2: rgba(36, 36, 39, 0.46);
+    --surface-hover: rgba(54, 54, 58, 0.52);
+    --sidebar-bg: rgba(16, 16, 18, 0.58);
+    --topbar-bg: rgba(15, 15, 17, 0.56);
+    --glass-blur: blur(26px) saturate(118%);
+    --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.10), inset 0 -1px 0 rgba(255, 255, 255, 0.02);
+    --modal-bg: rgba(20, 20, 22, 0.72);
+    --line: rgba(255, 255, 255, 0.11);
+    --line-strong: rgba(255, 255, 255, 0.18);
+    --text: #f3f3f3;
+    --muted: #a3a3a3;
+    --faint: #737373;
     --blue: #5b8def;
-    --blue-soft: rgba(91, 141, 239, 0.14);
+    --blue-soft: rgba(91, 141, 239, 0.15);
     --blue-text: #a6c4ff;
     --gold: #d4a72c;
-    --gold-soft: rgba(212, 167, 44, 0.14);
+    --gold-soft: rgba(212, 167, 44, 0.15);
     --gold-text: #f0c954;
     --green: #4ade80;
     --green-soft: rgba(34, 94, 20, 0.55);
     --green-text: #86efac;
+    color-scheme: dark;
+  }
+  html[data-theme="random"] {
+    --bg: #121215;
+    --surface: rgba(36, 36, 40, 0.54);
+    --surface-2: rgba(50, 50, 56, 0.44);
+    --surface-hover: rgba(72, 72, 80, 0.48);
+    --sidebar-bg: rgba(28, 28, 32, 0.62);
+    --topbar-bg: rgba(28, 28, 32, 0.58);
+    --glass-blur: blur(30px) saturate(190%);
+    --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+    --modal-bg: rgba(30, 30, 34, 0.72);
+    --line: rgba(255, 255, 255, 0.13);
+    --line-strong: rgba(255, 255, 255, 0.22);
+    --text: #f5f5f7;
+    --muted: #aeaeb2;
+    --faint: #8e8e93;
+    --blue: #0a84ff;
+    --blue-soft: rgba(10, 132, 255, 0.20);
+    --blue-text: #64d2ff;
+    --gold: #ffd60a;
+    --gold-soft: rgba(255, 214, 10, 0.16);
+    --gold-text: #ffd60a;
+    --purple: #bf5af2;
+    --purple-soft: rgba(191, 90, 242, 0.18);
+    --purple-text: #da8fff;
+    --green: #30d158;
+    --green-soft: rgba(48, 209, 88, 0.18);
+    --green-text: #30d158;
+    --red: #ff453a;
+    --red-soft: rgba(255, 69, 58, 0.18);
+    --red-text: #ff6961;
+    --amber: #ff9f0a;
+    --amber-soft: rgba(255, 159, 10, 0.18);
+    --amber-text: #ffb340;
+    --radius: 14px;
+    --radius-sm: 9px;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
     color-scheme: dark;
   }
   html[data-theme="dark"] {
@@ -486,10 +524,20 @@ PAGE = r"""<!doctype html>
     background-attachment: fixed;
   }
   html[data-theme="charcoal"] body {
-    background-color: #0f0f0f;
+    background-color: #0c0c0d;
     background-image:
-      radial-gradient(ellipse 90% 45% at 50% 0%, rgba(255, 255, 255, 0.045), transparent 70%),
-      radial-gradient(ellipse 70% 40% at 85% 100%, rgba(255, 255, 255, 0.025), transparent 65%);
+      radial-gradient(ellipse 85% 50% at 18% 6%, rgba(255, 255, 255, 0.095), transparent 60%),
+      radial-gradient(ellipse 70% 48% at 88% 18%, rgba(210, 210, 215, 0.07), transparent 60%),
+      radial-gradient(ellipse 75% 45% at 62% 96%, rgba(255, 255, 255, 0.06), transparent 62%);
+    background-attachment: fixed;
+  }
+  html[data-theme="random"] body {
+    background-color: #141418;
+    background-image:
+      radial-gradient(ellipse 75% 55% at 14% 10%, rgba(160, 170, 195, 0.22), transparent 60%),
+      radial-gradient(ellipse 68% 50% at 85% 12%, rgba(10, 132, 255, 0.20), transparent 58%),
+      radial-gradient(ellipse 62% 48% at 74% 88%, rgba(191, 90, 242, 0.14), transparent 60%),
+      radial-gradient(ellipse 60% 46% at 22% 84%, rgba(48, 209, 88, 0.10), transparent 58%);
     background-attachment: fixed;
   }
   :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
@@ -683,9 +731,11 @@ PAGE = r"""<!doctype html>
   .live.on::before { background: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
   .live.off::before { background: var(--amber); }
   .sb-foot-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .sb-theme-top { padding: 10px 12px 2px; }
+  .sb-theme-top .sb-tl { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint); margin: 0 0 5px 2px; }
   .themesw {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 3px;
     width: 100%;
     border: 1px solid var(--line-strong);
@@ -694,9 +744,10 @@ PAGE = r"""<!doctype html>
     background: var(--surface);
   }
   .themesw button {
+    flex: 1 1 auto;
     border: 0; background: transparent; color: var(--muted);
     border-radius: 7px;
-    padding: 5px 8px; font-size: 12px; font-weight: 500;
+    padding: 4px 7px; font-size: 11.5px; font-weight: 500;
     text-align: center;
     white-space: nowrap;
   }
@@ -1454,6 +1505,16 @@ PAGE = r"""<!doctype html>
       <div class="sb-bt"><strong>Enrollment</strong></div>
       <span class="sb-x" id="sbClose" aria-label="Close navigation">✕</span>
     </button>
+    <div class="sb-theme-top">
+      <span class="sb-tl">Theme</span>
+      <div class="themesw" role="group" aria-label="Color theme">
+        <button type="button" data-t="glass" title="Translucent obsidian glass theme">✦ Glass</button>
+        <button type="button" data-t="charcoal" title="Translucent neutral charcoal glass theme">▪ Charcoal</button>
+        <button type="button" data-t="random" title="Crisp vibrant frosted system theme">◈ Random</button>
+        <button type="button" data-t="dark" title="Classic solid dark theme">🌙 Dark</button>
+        <button type="button" data-t="light" title="Crisp light theme">☀️ Light</button>
+      </div>
+    </div>
     <div class="sb-search-wrap">
       <button type="button" class="sb-search" id="sbSearch" aria-label="Quick search (Ctrl+K)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -1464,14 +1525,6 @@ PAGE = r"""<!doctype html>
     <nav class="sb-nav" id="sbNav" aria-label="Sections"></nav>
     <div class="sb-foot">
       <p class="live" id="live-status" role="status">Checking latest update…</p>
-      <div class="sb-foot-row">
-        <div class="themesw" role="group" aria-label="Color theme">
-          <button type="button" data-t="glass" title="Translucent obsidian glass theme">✦ Glass</button>
-          <button type="button" data-t="charcoal" title="Neutral charcoal matte-glass theme">▪ Charcoal</button>
-          <button type="button" data-t="dark" title="Classic solid dark theme">🌙 Dark</button>
-          <button type="button" data-t="light" title="Crisp light theme">☀️ Light</button>
-        </div>
-      </div>
     </div>
   </aside>
   <div class="sb-backdrop" id="sbBackdrop"></div>
@@ -1489,6 +1542,7 @@ PAGE = r"""<!doctype html>
         <select id="themeSelect" class="theme-select" aria-label="Choose theme" title="Choose color theme">
           <option value="glass">✦ Glass</option>
           <option value="charcoal">▪ Charcoal</option>
+          <option value="random">◈ Random</option>
           <option value="dark">🌙 Dark</option>
           <option value="light">☀️ Light</option>
         </select>
@@ -2576,12 +2630,12 @@ const RENDER = {
       // Below, side by side: what each subject brings to the group, and how the group's share has moved
       const [a, b] = cols2(below);
       const gg = g.slice().sort((x, y) => y.e - x.e);
-      add(a, "h2", "4. What each program brings");
+      add(a, "h2", "What each program brings");
       add(a, "p", "Registrations and credit hours by subject; the label is each subject's share of the university.", "cap");
       hbar(box(a), gg.map(r => `${r.s} (${r.rs.toFixed(1)}%)`), gg.map(r => r.e), {xLabel: "Registrations", rowHeight: 22, colors: gg.map(() => C.gold)});
       const gch = g.slice().sort((x, y) => y.ch - x.ch);
       hbar(box(a), gch.map(r => `${r.s} (${r.cs.toFixed(1)}%)`), gch.map(r => r.ch), {xLabel: "Credit hours", rowHeight: 22, colors: gch.map(() => C.magenta)});
-      add(b, "h2", "5. The combination's share over time");
+      add(b, "h2", "The combination's share over time");
       const uh = t.uni_hist, ix = uh ? uh.dates.map((d, i) => d >= FULL_COUNT_DAY ? i : -1).filter(i => i >= 0) : [];
       if (ix.length >= 2) {
         const se = ix.map(i => uh.tot_e[i] ? S(g.map(r => (uh.e[r.s] || [])[i] || 0)) / uh.tot_e[i] * 100 : null);
@@ -3999,7 +4053,7 @@ document.getElementById("menuBtn").onclick = openNav;
 document.getElementById("sbClose").onclick = closeNav;
 document.getElementById("sbBackdrop").onclick = closeNav;
 
-const VALID_THEMES = ["glass", "charcoal", "dark", "light"];
+const VALID_THEMES = ["glass", "charcoal", "random", "dark", "light"];
 const curTheme = () => { const t = document.documentElement.dataset.theme; return VALID_THEMES.includes(t) ? t : "glass"; };
 function renderAll() { renderHeader(); renderTabs(); syncTheme(); }
 function syncTheme() {
