@@ -1,13 +1,13 @@
 Semester: Winter 2027. Data as of Wed, Dec 30, 2026. Classes run 2027-01-04 to 2027-01-22.
 
-AFISE totals: 108 registrations, 119 seats, 7 sections, 7 courses.
+AFISE totals: 107 registrations, 119 seats, 7 sections, 7 courses.
 
-Open sections 3, closed (full) sections 4, seats still open 11, fill 90.8%, average registrations per section 15.4.
+Open sections 3, closed (full) sections 4, seats still open 12, fill 89.9%, average registrations per section 15.3.
 
 Winter 2027 by subject (precomputed; use these instead of adding up rows):
 subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
 BUIS,13,17,1,0,1,0,0,76.5,4
-ECON,78,85,5,3,5,0,0,91.8,7
+ECON,77,85,5,3,5,0,0,90.6,8
 FINA,17,17,1,1,1,0,0,100.0,0
 
 
@@ -15,13 +15,13 @@ Sections by format: Online 7. Sections with no instructor assigned (TBA, Staff o
 
 Winter 2027 undergraduate (course numbers below 500) and graduate (500 and above):
 level,registrations,sections
-Undergraduate,108,7
+Undergraduate,107,7
 
 
 Winter 2027 courses ranked by registrations (precomputed):
 course,title,registrations,seats,sections
 ECON 483,Quantitative Methods Dm,19,17,1
-ECON 351,Bus/Econ Stat I,18,17,1
+ECON 351,Bus/Econ Stat I,17,17,1
 ECON 211,Principles of Macroeconomics,17,17,1
 FINA 320,Principles Of Finance,17,17,1
 ECON 212,Prin of Microeconomics,15,17,1
@@ -31,7 +31,7 @@ ECON 321,"Money, Banking and Financial Markets",9,17,1
 
 Winter 2027 AFISE instructors ranked by registrations (precomputed; TBA sections excluded):
 instructor,registrations,sections,online,courses
-T Badibanga,27,2,2,"ECON 321, ECON 351"
+T Badibanga,26,2,2,"ECON 321, ECON 351"
 A Ntembe,19,1,1,ECON 483
 S Sengupta,17,1,1,FINA 320
 L McNeil,17,1,1,ECON 211
@@ -41,7 +41,7 @@ S Srinivasan,13,1,1,BUIS 360
 
 Winter 2027 AFISE Faculty tab: every instructor across AFISE, PHIS and PHIT (precomputed; use this for questions about one instructor's total load or all their classes):
 instructor,registrations,sections,online,in_person,subjects,courses
-T Badibanga,27,2,2,0,ECON,"ECON 321, ECON 351"
+T Badibanga,26,2,2,0,ECON,"ECON 321, ECON 351"
 A Ntembe,19,1,1,0,ECON,ECON 483
 S Sengupta,17,1,1,0,FINA,FINA 320
 L McNeil,17,1,1,0,ECON,ECON 211
@@ -69,7 +69,7 @@ AFISE registrations by collection day:
 2026-12-27: 114
 2026-12-28: 113
 2026-12-29: 108
-2026-12-30: 108
+2026-12-30: 107
 
 UNIVERSITY ENROLLMENT (Winter 2027, all-subjects collection 2026-12-30; every subject at Bowie State, AFISE included): 736 registrations, 1320 seats (56% filled), 58 sections, 53 courses, 2289 credit hours, 26 subject areas.
 
@@ -112,7 +112,7 @@ Emptiest (5+ sections): MATH 43%, CRJU 43%, HIST 76%, ECON 92%
 
 University change from 2026-12-29 to 2026-12-30: total +0. Biggest gains: MATH +1. Biggest drops: BIOL -1.
 
-Whole university (2026-12-30): 736 registrations; AFISE share 14.7%. University credit hours 2289, AFISE 324 (14.2%).
+Whole university (2026-12-30): 736 registrations; AFISE share 14.5%. University credit hours 2289, AFISE 321 (14.0%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
