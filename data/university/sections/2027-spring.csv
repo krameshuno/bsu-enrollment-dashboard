@@ -1008,7 +1008,7 @@ Spring 2027,MUSA,178,Applied French-Horn,2464,1,Studio,Mon : 11:00 AM-11:50 AM,1
 Spring 2027,MUSA,204,Jazz Ensemble,1580,101,Laboratory,Mon : 7:00 PM-8:20 PM,1.0,A Parker,2.0,25.0,2026-12-30
 Spring 2027,MUSA,206,University Choir,1558,101,Laboratory,Mon Wed : 5:00 PM-6:25 PM,1.0,B Felder,1.0,25.0,2026-12-30
 Spring 2027,MUSA,208,Concert Band,1559,101,Laboratory,Tue Wed Thu Fri : 6:00 PM-8:00 PM,1.0,"B Bennett, M Simmons",7.0,80.0,2026-12-30
-Spring 2027,MUSA,210,Seminar,1560,101,Laboratory,To Be Announced,0.0,W Smith,6.0,18.0,2026-12-30
+Spring 2027,MUSA,210,Seminar,1560,101,Laboratory,To Be Announced,0.0,W Smith,7.0,18.0,2026-12-30
 Spring 2027,MUSA,254,Applied Trumpet,1561,1,Studio,To Be Announced,1.0,M Simmons,1.0,15.0,2026-12-30
 Spring 2027,MUSA,264,Applied Trombone,1562,555,Studio,Mon : 12:00 PM-1:00 PM,1.0,B Bennett,0.0,15.0,2026-12-30
 Spring 2027,MUSA,272,Applied Flute,1695,1,Studio,To Be Announced,1.0,"C Mitchell, II",2.0,10.0,2026-12-30
@@ -1039,13 +1039,13 @@ Spring 2027,MUSC,110,Introduction to Electronic Music,1414,1,Lecture/Lab,Tue Thu
 Spring 2027,MUSC,146,Music Hist Since 1810,1416,555,Lecture,Thu : 11:00 AM-1:50 PM,3.0,B Felder,8.0,17.0,2026-12-30
 Spring 2027,MUSC,156,Intermediate Music Theory,1417,1,Lecture,Tue Thu : 9:00 AM-10:50 AM,3.0,M Simmons,7.0,17.0,2026-12-30
 Spring 2027,MUSC,157,Sight Singing,1419,101,Laboratory,Mon Wed : 2:00 PM-3:15 PM,2.0,B Felder,8.0,35.0,2026-12-30
-Spring 2027,MUSC,211,Keyboard & Computer Sequencing (Lab/Lecture),1421,1,Lecture/Lab,Tue Thu : 12:00 PM-1:50 PM,3.0,S Prather,11.0,14.0,2026-12-30
-Spring 2027,MUSC,212,Computer Notations (Lab/Lecture),1422,1,Laboratory,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,W Cannon,6.0,15.0,2026-12-30
+Spring 2027,MUSC,211,Keyboard & Computer Sequencing (Lab/Lecture),1421,1,Lecture/Lab,Tue Thu : 12:00 PM-1:50 PM,3.0,S Prather,12.0,14.0,2026-12-30
+Spring 2027,MUSC,212,Computer Notations (Lab/Lecture),1422,1,Laboratory,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,W Cannon,7.0,15.0,2026-12-30
 Spring 2027,MUSC,256,Contemporary Music Theory (Theory IV),1423,1,Lecture,Tue Thu : 12:00 PM-1:50 PM,3.0,M Simmons,3.0,17.0,2026-12-30
 Spring 2027,MUSC,302,Introduction To Music,1425,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,B Bennett,27.0,30.0,2026-12-30
 Spring 2027,MUSC,302,Introduction To Music,1424,101,Lecture,Tue Thu : 1:00 PM-2:15 PM,3.0,B Felder,24.0,35.0,2026-12-30
 Spring 2027,MUSC,312,Electronic Composition and Arranging II,1426,101,Lecture/Lab,Mon Wed : 5:00 PM-6:50 PM,3.0,W Smith,5.0,17.0,2026-12-30
-Spring 2027,MUSC,345,Black American Music,1427,555,Lecture,Tue Thu : 3:00 PM-4:50 PM,3.0,B Felder,33.0,35.0,2026-12-30
+Spring 2027,MUSC,345,Black American Music,1427,555,Lecture,Tue Thu : 3:00 PM-4:50 PM,3.0,B Felder,34.0,35.0,2026-12-30
 Spring 2027,MUSC,408,Business of Music,1428,101,Lecture,Tue : 2:00 PM-5:00 PM,3.0,W Smith,13.0,17.0,2026-12-30
 Spring 2027,MUSC,409,Black Contemporary Music,2577,101,Studio,Mon Wed : 3:00 PM-4:30 PM,3.0,W Smith,0.0,17.0,2026-12-30
 Spring 2027,MUSC,411,Multimedia Recording & Production II (Lab/Lecture),1429,101,Lecture/Lab,Mon Wed : 1:00 PM-2:50 PM,3.0,W Cannon,7.0,17.0,2026-12-30
@@ -1354,9 +1354,6 @@ Spring 2027,SOWK,302,Social Work Research Approval Required,1013,100,Lecture,Tue
 Spring 2027,SOWK,303,Poverty: Myths and Realities Approval Required,2470,555,Lecture,To Be Announced,3.0,M Green,8.0,15.0,2026-12-30
 Spring 2027,SOWK,306,Social Work With Black Families,1014,555,Lecture,To Be Announced,3.0,M Green,19.0,17.0,2026-12-30
 Spring 2027,SOWK,309,Social Work And Addictions,1015,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,E Perkins,3.0,17.0,2026-12-30
-Spring 2027,SOWK,309,Social Work And Addictions,1016,555,Lecture,To Be Announced,3.0,E Perkins,17.0,17.0,2026-12-30
-Spring 2027,SOWK,312,"Religion,Spirituality and Helping Professions",1017,555,Lecture,To Be Announced,3.0,M Sermon,18.0,17.0,2026-12-30
-Spring 2027,SOWK,316,Social Work and HIV/AIDS,1018,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,E Perkins,0.0,17.0,2026-12-30
 Spring 2027,SOWK,400,Social Work Methods I Approval Required,1019,1,Lecture/Lab,Tue Thu : 12:30 PM-1:45 PM,3.0,M Sermon,16.0,17.0,2026-12-30
 Spring 2027,SOWK,400,Social Work Methods I Approval Required,1020,100,Lecture/Lab,Thu : 5:00 PM-7:30 PM,3.0,M Sermon,11.0,17.0,2026-12-30
 Spring 2027,SOWK,403,Field Instruction II & Seminar Approval Required,1021,100,Lecture/Lab,Thu : 5:30 PM-7:00 PM,5.0,D Gwynn,13.0,15.0,2026-12-30
@@ -1390,7 +1387,7 @@ Spring 2027,SPED,649,Part & Life Styles,2319,191,Lecture,Tue : 5:00 PM-7:30 PM,3
 Spring 2027,SPED,715,Practicum In Sped,2223,191,Practicum,Mon : 7:35 PM-10:05 PM,3.0,T Staff,11.0,25.0,2026-12-30
 Spring 2027,SPED,715,Practicum In Sped,2224,192,Practicum,Tue : 5:00 PM-7:30 PM,3.0,J Stephanson,17.0,25.0,2026-12-30
 Spring 2027,SPED,730,Seminar In Sped,2221,191,Lecture,Wed : 5:00 PM-7:00 PM,3.0,W Mazher,24.0,25.0,2026-12-30
-Spring 2027,SPED,730,Seminar In Sped,2220,192,Lecture,Mon : 5:00 PM-7:30 PM,3.0,W Mazher,8.0,25.0,2026-12-30
+Spring 2027,SPED,730,Seminar In Sped,2220,192,Lecture,Mon : 5:00 PM-7:30 PM,3.0,W Mazher,9.0,25.0,2026-12-30
 Spring 2027,SPED,730,Seminar In Sped,2222,193,Lecture,Mon : 5:00 PM-7:30 PM,3.0,V Wheeler-Davenport,16.0,25.0,2026-12-30
 Spring 2027,SPM,101,Introduction to Sport Management,1152,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,E Fulmore,16.0,20.0,2026-12-30
 Spring 2027,SPM,101,Introduction to Sport Management,1658,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,J Spears,13.0,25.0,2026-12-30
@@ -1414,7 +1411,7 @@ Spring 2027,SPSY,807,School Internship II,2307,191,Lecture,Thu : 4:55 PM-7:25 PM
 Spring 2027,THEA,103,Introduction To Technical Theatre,2422,181,Lecture,Tue : 5:00 PM-7:30 PM; Tue : 5:00 PM-7:30 PM,3.0,A Staff,18.0,17.0,2026-12-30
 Spring 2027,THEA,105,Introduction To Theatre Approval Required,1331,555,Lecture,Tue Thu : 1:00 PM-2:20 PM,3.0,P Kong,20.0,18.0,2026-12-30
 Spring 2027,THEA,110,Pilates Fitness,1336,1,Lecture,Tue Thu : 10:00 AM-11:15 AM,3.0,J Dorsey,18.0,18.0,2026-12-30
-Spring 2027,THEA,200,History and Culture of Black American Dance,1337,101,Lecture,Mon Wed : 3:00 PM-4:15 PM,3.0,S Short,12.0,18.0,2026-12-30
+Spring 2027,THEA,200,History and Culture of Black American Dance,1337,101,Lecture,Mon Wed : 3:00 PM-4:15 PM,3.0,S Short,13.0,18.0,2026-12-30
 Spring 2027,THEA,206,Acting II Scene Study,2420,171,Studio,Fri : 1:30 PM-5:20 PM,3.0,A Staff,5.0,25.0,2026-12-30
 Spring 2027,THEA,231,Theatre Histories: Origins and Evolutions,1340,555,Lecture,Tue Thu : 11:30 AM-12:50 PM,3.0,M Washington,3.0,17.0,2026-12-30
 Spring 2027,THEA,250,Modern Dance Innovations,1339,101,Lecture,Mon Wed : 4:00 PM-5:50 PM,3.0,E Smith,6.0,17.0,2026-12-30
@@ -1432,8 +1429,8 @@ Spring 2027,THEA,461,Senior Seminar I: Scholarship Approval Required,2368,555,Le
 Spring 2027,VCDM,219,Portfolio Review and Assessment I Approval Required,1366,171,Lecture,To Be Announced,0.0,"D Brown, O Chieke, T Melchishua",30.0,25.0,2026-12-30
 Spring 2027,VCDM,220,"Gaming, Animation, and Entertainment Design I Approval Required",1405,101,Lecture/Lab,Fri : 1:00 PM-4:20 PM,3.0,P Ikegwuono,7.0,18.0,2026-12-30
 Spring 2027,VCDM,230,Intro To Computer Graphics Approval Required,1368,1,Studio,Mon Wed : 9:00 AM-10:50 AM,3.0,O Chieke,12.0,18.0,2026-12-30
-Spring 2027,VCDM,230,Intro To Computer Graphics,1367,101,Studio,Tue : 5:00 PM-8:40 PM,3.0,K Holder,,,2026-12-30
-Spring 2027,VCDM,231,"Visual Literacy: Elements of Design, Color & Typography",1369,1,Studio,Mon Wed : 11:00 AM-12:50 PM,3.0,O Chieke,,,2026-12-30
+Spring 2027,VCDM,230,Intro To Computer Graphics,1367,101,Studio,Tue : 5:00 PM-8:40 PM,3.0,K Holder,12.0,18.0,2026-12-30
+Spring 2027,VCDM,231,"Visual Literacy: Elements of Design, Color & Typography",1369,1,Studio,Mon Wed : 11:00 AM-12:50 PM,3.0,O Chieke,16.0,18.0,2026-12-30
 Spring 2027,VCDM,231,"Visual Literacy: Elements of Design, Color & Typography",1370,2,Studio,Sat : 10:00 AM-1:20 PM,3.0,C Marsh,4.0,18.0,2026-12-30
 Spring 2027,VCDM,270,Introduction to Fashion Design,1371,1,Lecture,Mon Wed : 12:00 PM-1:50 PM,3.0,D Brown,0.0,11.0,2026-12-30
 Spring 2027,VCDM,321,Experimental Painting & Digital Textiles Approval Required,1432,555,Studio,Thu : 12:00 PM-1:50 PM; Tue : 12:00 PM-1:50 PM,3.0,G Lewis,16.0,17.0,2026-12-30
