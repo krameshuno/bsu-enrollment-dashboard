@@ -84,6 +84,54 @@ def rebuild_site() -> None:
         print(f"Could not rebuild the fast page: {(r.stderr or r.stdout).strip()[-500:]}")
 
 
+def _push_branch(branch: str, saved: Path, message: str) -> bool:
+    """Fetch origin/<branch>, merge saved data/, rebuild docs/ with that branch's build_site.py, and push."""
+    for attempt in range(5):
+        if git("fetch", "--quiet", "origin", branch, check=False).returncode != 0:
+            print(f"Could not fetch origin/{branch}.")
+            return False
+        git("reset", "--quiet", "--hard", f"origin/{branch}")
+        merge_into(saved)
+        rebuild_site()
+        git("add", "data", "docs")
+        if git("diff", "--cached", "--quiet", check=False).returncode == 0:
+            print(f"Nothing new for {branch} after merging with the latest data.")
+            return True
+        git("commit", "--quiet", "-m", message)
+        if git("push", "--quiet", "origin", f"HEAD:{branch}", check=False).returncode == 0:
+            print(f"Pushed data to {branch}{' after merging with another run' if attempt else ''}.")
+            return True
+        print(f"Another run pushed to {branch} first; merging again.")
+    print(f"Could not push the data to {branch} after 5 tries.")
+    return False
+
+
+def sync_branches(saved: Path, message: str, branches: tuple[str, ...] = ("main", "dev")) -> int:
+    """Push merged data + rebuilt docs/ to main, then sync any existing extra branches (like dev)
+    using each branch's own build_site.py so dev keeps its UI changes."""
+    if not _push_branch("main", saved, message):
+        return 1
+    if out := __import__("os").environ.get("GITHUB_OUTPUT"):
+        Path(out).open("a").write("changed=true\n")
+    synced_extra = False
+    for branch in branches:
+        if branch == "main":
+            continue
+        exists = git("ls-remote", "--exit-code", "--heads", "origin", branch, check=False).returncode == 0
+        if not exists:
+            print(f"Branch '{branch}' does not exist on origin; skipping.")
+            continue
+        if _push_branch(branch, saved, message):
+            synced_extra = True
+        else:
+            print(f"Warning: failed to sync data to '{branch}' (main is up to date).")
+    # Restore working tree to origin/main so subsequent deploy steps (e.g. Firebase Hosting) publish main.
+    if synced_extra:
+        git("fetch", "--quiet", "origin", "main", check=False)
+        git("reset", "--quiet", "--hard", "origin/main", check=False)
+    return 0
+
+
 def main(message: str) -> int:
     rebuild_site()
     git("add", "data", "docs")
@@ -92,24 +140,7 @@ def main(message: str) -> int:
         return 0
     saved = Path(tempfile.mkdtemp()) / "data"
     shutil.copytree(DATA, saved)
-    for attempt in range(5):
-        git("fetch", "--quiet", "origin", "main")
-        git("reset", "--quiet", "--hard", "origin/main")
-        merge_into(saved)
-        rebuild_site()
-        git("add", "data", "docs")
-        if git("diff", "--cached", "--quiet", check=False).returncode == 0:
-            print("Nothing new after merging with the latest data.")
-            return 0
-        git("commit", "--quiet", "-m", message)
-        if git("push", "--quiet", "origin", "HEAD:main", check=False).returncode == 0:
-            print(f"Pushed data{' after merging with another run' if attempt else ''}.")
-            if out := __import__("os").environ.get("GITHUB_OUTPUT"):
-                Path(out).open("a").write("changed=true\n")
-            return 0
-        print("Another run pushed first; merging again.")
-    print("Could not push the data after 5 tries.")
-    return 1
+    return sync_branches(saved, message, ("main", "dev"))
 
 
 if __name__ == "__main__":

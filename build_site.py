@@ -300,14 +300,21 @@ def build() -> str:
         "app_url_chat": config.APP_URL, "chat_url": getattr(config, "CHAT_URL", ""), "system": __import__("assistant").SYSTEM, "levels": en.LEVELS, "blocks": en.TIME_BLOCKS, "weekdays": en.WEEKDAYS,
         "hours": en.HOURS, "hour_labels": [en.hour_label(h) for h in en.HOURS],
     }
-    template = (d3charts._TEMPLATE.replace("__THEME__", json.dumps(d3charts.THEME))
+    template = (d3charts._TEMPLATE
+                .replace("<html><head><meta charset=\"utf-8\">", '<html style="color-scheme:dark"><head><meta charset="utf-8"><meta name="color-scheme" content="dark">')
+                .replace("html, body { margin: 0; padding: 0; background: __BG__;", "html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: dark;")
+                .replace("__THEME__", json.dumps({**d3charts.THEME, "bg": "#111726", "grid": "rgba(255,255,255,0.09)", "axis": "rgba(255,255,255,0.24)", "neutral": "rgba(255,255,255,0.12)"}))
                 .replace("__D3_URLS__", json.dumps(d3charts.D3_URLS))
                 .replace("__D3_INLINE__", (d3charts._inline_d3() or "").replace("</script", "<\\/script"))
-                .replace("__BG__", d3charts.THEME["bg"]).replace("__TEXT__", d3charts.THEME["text"]))
+                .replace("__BG__", "transparent").replace("__TEXT__", d3charts.THEME["text"])
+                .replace("background: #262626; border: 1px solid #525252;", "background: rgba(16,22,36,0.92); border: 1px solid rgba(255,255,255,0.18); backdrop-filter: blur(12px);"))
     # The same chart code on a white background, for the page's light theme
     light = {**d3charts.THEME, "bg": "#ffffff", "text": "#161616", "muted": "#525252", "grid": "#e0e0e0",
              "axis": "#8d8d8d", "neutral": "#e0e0e0"}
-    template_light = (d3charts._TEMPLATE.replace("__THEME__", json.dumps(light))
+    template_light = (d3charts._TEMPLATE
+                      .replace("<html><head><meta charset=\"utf-8\">", '<html style="color-scheme:light"><head><meta charset="utf-8"><meta name="color-scheme" content="light">')
+                      .replace("html, body { margin: 0; padding: 0; background: __BG__;", "html, body { margin: 0; padding: 0; background: transparent !important; color-scheme: light;")
+                      .replace("__THEME__", json.dumps(light))
                       .replace("__D3_URLS__", json.dumps(d3charts.D3_URLS))
                       .replace("__D3_INLINE__", (d3charts._inline_d3() or "").replace("</script", "<\\/script"))
                       .replace("__BG__", light["bg"]).replace("__TEXT__", light["text"])
@@ -330,226 +337,1313 @@ def build() -> str:
 PAGE = r"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Enrollment Dashboard</title>
-<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") === "light" ? "light" : "dark"; } catch (e) { document.documentElement.dataset.theme = "dark"; }</script>
+<title>Enrollment</title>
+<script>try { var _t = localStorage.getItem("theme"); document.documentElement.dataset.theme = ["glass","charcoal","random","frost","dark","light"].indexOf(_t) >= 0 ? _t : "random"; } catch (e) { document.documentElement.dataset.theme = "random"; }</script>
 <style>
-  :root { --bg:#161616; --panel:#262626; --line:#393939; --text:#F4F4F4; --muted:#A8A8A8; --blue:#648FFF; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 "Source Sans 3","Source Sans Pro",-apple-system,"Segoe UI",sans-serif; }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 28px 24px 60px; }
-  h1 { font-size: 38px; margin: 0 0 4px; } h2 { font-size: 22px; margin: 30px 0 6px; } h3 { font-size: 17px; margin: 18px 0 4px; }
-  .sub, .cap { color: var(--muted); font-size: 14px; } .cap { margin: 0 0 6px; }
-  .live { margin: 6px 0 0; color: var(--muted); font-size: 0.85rem; }
-  .live.on::before { content: "●"; color: #24a148; margin-right: 6px; }
-  .live.off::before { content: "●"; color: #6f6f6f; margin-right: 6px; }
-  .controls { display:flex; flex-wrap:wrap; gap:14px 22px; align-items:flex-end; margin: 18px 0 8px; padding: 14px 16px; background: var(--panel); border-radius: 10px; }
-  .controls label { display:block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
-  select { background:#161616; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 10px; font:inherit; }
-  .chips { display:flex; flex-wrap:wrap; gap:6px; } .chip { border:1px solid var(--line); border-radius: 14px; padding: 3px 11px; cursor:pointer; user-select:none; font-size:14px; }
-  .chip.on { background: var(--blue); border-color: var(--blue); color:#fff; }
-  .faccards { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 10px; margin: 14px 0 6px; }
-  .faccard { text-align:left; background:#161b22; border:1px solid #30363d; border-radius:10px; padding:10px 12px; color:inherit; font:inherit; cursor:pointer; }
-  .faccard b { display:block; margin-bottom:3px; } .faccard span { color:#a8a8a8; font-size:13px; display:block; }
-  .faccard span.mod { color:#a6c8ff; margin-top:3px; }
-  .faccard:hover { border-color:#78a9ff; } .faccard.on { border-color:#4589ff; background:#0f2a4d; }
-  .kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap: 12px; margin: 16px 0; }
-  .kpi { background: var(--panel); border-radius: 10px; padding: 12px 16px; } .kpi .l { color: var(--muted); font-size: 13px; }
-  .kpi .v { font-size: 32px; font-weight: 600; } .kpi .d { font-size: 13px; color: var(--muted); }
-  .insight { background: #1d2a44; border-left: 4px solid var(--blue); padding: 12px 16px; border-radius: 6px; color: #DDE6FF; }
-  .tabs { border-bottom: 1px solid var(--line); margin-top: 22px; position: sticky; top: 0; background: var(--bg); z-index: 5; padding-top: 6px; }
-  .grow { display: flex; flex-wrap: wrap; gap: 8px; }
-  .drow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
-  .drow .sl { color: var(--muted); font-size: 0.85rem; margin-right: 2px; }
-  .dbtn { background: #262626; color: #f4f4f4; border: 1px solid #525252; border-radius: 999px; padding: 5px 14px; cursor: pointer; font-weight: 600; }
-  .dbtn.on { background: #FFB000; color: #161616; border-color: #FFB000; }
-  .deptbox, .colbox, .unibox { margin-top: 8px; }
-  /* short tiles across the top of the AFISE and College pop-ups, so every tab shows its own information right under them */
-  .kpis.mini { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; }
-  .kpis.mini .kpi { padding: 6px 10px; } .kpis.mini .kpi .l { font-size: 12px; }
-  .kpis.mini .kpi .v { font-size: 20px; display: inline-block; margin-right: 6px; }
-  .kpis.mini .kpi .v + .d { display: inline; font-size: 12px; }
-  .kpis.mini .kpi .vs { font-size: 12px; margin-top: 2px; } .kpis.mini .kpi .vs + .d { display: none; }
-  @media (max-width: 760px) { .kpis.mini { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .cols .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .cols .kpi .v { font-size: 24px; }
-  .insight.sum { margin-top: 14px; }
-  .ask-ctx { white-space: nowrap; }
-  .cols .kpi { padding: 8px 12px; } .cols h3 { margin: 6px 0 0; } .cols .kpis { margin: 8px 0; }
-  .dept-bg { position: fixed; inset: 0; background: rgba(0,0,0,.65); z-index: 40; display: flex; align-items: center; justify-content: center; padding: 14px; }
-  .modal.dept-modal { width: min(1280px, 100%); max-height: none; height: calc(100vh - 28px); }
-  .dept-modal .mx { white-space: nowrap; }
-  .dept-modal .mtop { padding-bottom: 6px; }
-  .dept-modal .mh h2 small { color: var(--muted); font-weight: 400; font-size: 0.9rem; margin-left: 8px; }
-  .dept-modal .subjrow { margin-top: 6px; } .dept-modal .srow { margin-top: 6px; }
-  .dtools { display: flex; gap: 12px; align-items: center; } .dtools label { color: var(--muted); font-size: 0.85rem; }
-  .dtools select { background: #1e1e1e; color: #f4f4f4; border: 1px solid #525252; border-radius: 6px; padding: 4px 8px; margin-left: 4px; }
-  body.page-open { overflow: hidden; }
-  .deptcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; margin-top: 10px; }
-  .deptcard { text-align: left; background: #1e1e1e; border: 1px solid #FFB000; border-radius: 10px; padding: 14px 16px; color: #f4f4f4; cursor: pointer; display: flex; flex-direction: column; gap: 6px; font: inherit; }
-  .deptcard b { font-size: 1.3rem; color: #FFB000; } .deptcard .full { color: var(--muted); font-size: 0.9rem; } .deptcard .go { color: #78a9ff; font-weight: 600; }
-  .deptcard:hover { background: #262626; }
-  .deptcard .chg { font-size: 0.85rem; color: var(--muted); } .deptcard .chg .vs { font-weight: 700; }
-  .hubcard { border-color: #648FFF; padding: 12px 14px; gap: 4px; } .hubcard b { color: #78a9ff; font-size: 1.1rem; }
-  .tbl-compact td, .tbl-compact th { padding-top: 4px; padding-bottom: 4px; }
-  .tbl-compact thead th { position: sticky; top: 0; background: var(--panel); z-index: 1; }
-  a.lnk { color: #78a9ff; cursor: pointer; text-decoration: underline; }
-  .kpi .vs { font-weight: 700; font-size: 0.85rem; margin-top: 4px; }
-  .vs.up { color: #42be65; } .vs.down { color: #fa4d56; } .vs.same { color: #f1c21b; }
-  .controls #meta { flex: 1 1 320px; min-width: 0; } .themewrap { margin-left: auto; align-self: flex-start; } .themewrap label { display:block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
-  .themesw { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--bg); }
-  .themesw button { border: 0; background: transparent; color: var(--muted); border-radius: 999px; padding: 5px 12px; font-size: 13px; }
-  .themesw button.on { background: var(--blue); color: #fff; }
-  .themeicon { border-radius: 999px; padding: 4px 12px; font-size: 13px; white-space: nowrap; }
-  /* Light background: the same layout on white, with darker accents so text keeps its contrast */
-  html[data-theme="light"] { --bg:#f4f4f4; --panel:#ffffff; --line:#e0e0e0; --text:#161616; --muted:#525252; --blue:#0f62fe; color-scheme: light; }
-  html[data-theme="dark"] { color-scheme: dark; }
-  html[data-theme="light"] .kpi, html[data-theme="light"] .controls { box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-  html[data-theme="light"] select, html[data-theme="light"] input[type=search], html[data-theme="light"] .dtools select, html[data-theme="light"] .fq { background:#fff; color:#161616; border-color:#c6c6c6; }
-  html[data-theme="light"] a, html[data-theme="light"] a.lnk, html[data-theme="light"] a.subj { color:#0043ce; }
-  html[data-theme="light"] .faccard { background:#fff; border-color:#e0e0e0; } html[data-theme="light"] .faccard span { color:#525252; }
-  html[data-theme="light"] .faccard span.mod { color:#0043ce; } html[data-theme="light"] .faccard.on { background:#edf5ff; border-color:#0f62fe; }
-  html[data-theme="light"] .faccard .two { color:#da1e28; }
-  html[data-theme="light"] .insight { background:#edf5ff; color:#001d6c; }
-  html[data-theme="light"] .dbtn, html[data-theme="light"] .fchip { background:#fff; color:#161616; border-color:#c6c6c6; } html[data-theme="light"] .fchip small { color:#525252; }
-  html[data-theme="light"] .fchip.on { background:#0f62fe; color:#fff; } html[data-theme="light"] .fchip.on small { color:#d0e2ff; }
-  html[data-theme="light"] .dept-bg { background: rgba(22,22,22,.35); } html[data-theme="light"] .modal-bg { background: rgba(22,22,22,.3); }
-  html[data-theme="light"] .modal { box-shadow: 0 12px 40px rgba(0,0,0,.25); }
-  html[data-theme="light"] .deptcard { background:#fff; color:#161616; border-color:#b28600; } html[data-theme="light"] .deptcard b { color:#8e6a00; }
-  html[data-theme="light"] .deptcard:hover { background:#f4f4f4; } html[data-theme="light"] .deptcard .go { color:#0043ce; }
-  html[data-theme="light"] .hubcard { border-color:#0f62fe; } html[data-theme="light"] .hubcard b { color:#0043ce; }
-  html[data-theme="light"] .progs span { color:#393939; }
-  html[data-theme="light"] .warn { background:#fcf4d6; color:#483700; } html[data-theme="light"] .ok { background:#defbe6; color:#044317; }
-  html[data-theme="light"] .warn-red { background:#fff1f1; color:#750e13; }
-  html[data-theme="light"] .bar { background:#e0e0e0; }
-  html[data-theme="light"] .ut tbody tr:hover, html[data-theme="light"] tbody.cg tr.crs:hover td { background:#f4f4f4; }
-  html[data-theme="light"] tr.crs td { border-top-color:#c6c6c6; }
-  html[data-theme="light"] .kpi.hl { border-color:#b28600; } html[data-theme="light"] .kpi.hl .v { color:#8e6a00; }
-  html[data-theme="light"] .vs.up { color:#198038; } html[data-theme="light"] .vs.down { color:#da1e28; } html[data-theme="light"] .vs.same { color:#8e6a00; }
-  html[data-theme="light"] tr.afrow td, html[data-theme="light"] .cpclear:hover, html[data-theme="light"] .pk.on { background:#fcf4d6; }
-  html[data-theme="light"] .cphow, html[data-theme="light"] .cpzone.over { background:#edf5ff; border-color:#a6c8ff; }
-  html[data-theme="light"] .cpzone.mine, html[data-theme="light"] .gchip.af { background:#fcf4d6; }
-  html[data-theme="light"] .cpclear, html[data-theme="light"] .cpsum { color:#8e6a00; }
-  html[data-theme="light"] .cpcard, html[data-theme="light"] .gchip { background:#fff; } html[data-theme="light"] .gchip.ph { background:#f6f2ff; }
-  html[data-theme="light"] .cpx:hover, html[data-theme="light"] .gchip button:hover { color:#000; }
-  html[data-theme="light"] .sug { background:#fff; box-shadow: 0 8px 24px rgba(0,0,0,.15); } html[data-theme="light"] .sg.hi, html[data-theme="light"] .sg:hover { background:#edf5ff; }
-  html[data-theme="light"] .ai-pop { background:#fff; color:#161616; border-color:#e0e0e0; box-shadow: 0 18px 48px rgba(0,0,0,.25); }
-  html[data-theme="light"] .ai-msg.bot { background:#f4f4f4; } html[data-theme="light"] .ai-msg td { border-color:#c6c6c6; } html[data-theme="light"] .ai-msg pre { background:#f4f4f4; }
-  html[data-theme="light"] .ai-hints button { background:#edf5ff; color:#0043ce; border-color:#a6c8ff; } html[data-theme="light"] .ai-hl { color:#525252; }
-  html[data-theme="light"] .ai-comp { border-top-color:#e0e0e0; } html[data-theme="light"] .ai-comp textarea { background:#f4f4f4; color:#161616; border-color:#c6c6c6; }
-  html[data-theme="light"] .ai-foot { color:#525252; } html[data-theme="light"] .ai-foot a { color:#0043ce; } html[data-theme="light"] .ai-foot select { background:#fff; color:#161616; border-color:#c6c6c6; }
-  html[data-theme="light"] .ai-nudge { background:#161616; color:#f4f4f4; } html[data-theme="light"] .ai-nudge button { color:#c6c6c6; }
-  .hubcards { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); } .srow { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 6px; }
-  .subjrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
-  .subjrow .sl { font-size: 13px; color: var(--muted); font-weight: 600; }
-  .gtab { padding: 8px 16px; border-radius: 18px; cursor: pointer; border: 1px solid var(--line); color: var(--muted); font-weight: 600; }
-  .gtab.on { background: var(--blue); border-color: var(--blue); color: #fff; } .gtab .gn { font-size: 11px; opacity: .8; margin-left: 4px; }
-  .tab { padding: 10px 14px; cursor: pointer; color: var(--muted); border-bottom: 2px solid transparent; }
-  .tab.on { color: var(--blue); border-bottom-color: var(--blue); }
-  /* Pop-ups with tabs (instructor windows): the tabs sit in the fixed top, one part shows at a time */
-  .modal.tabbed { height: 88vh; } .mtabs { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 6px; }
-  .mtabs .tab { padding: 8px 14px; } .mtabs .tab:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
-  .mpane { display: none; padding-top: 6px; } .mpane.on { display: block; }
-  .subtabs { margin: 14px 0 2px; border-bottom: 1px solid var(--line); }
-  .progs { display: flex; flex-wrap: wrap; gap: 6px; } .progs span { border: 1px solid var(--line); border-radius: 12px; padding: 1px 9px; font-size: 13px; color: #c6c6c6; }
-  .pane { display:none; } .pane.on { display:block; }
-  .cols { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; } .cols > div { min-width: 0; } @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
-  iframe.chart { width: 100%; border: 0; display:block; }
-  .note { background: var(--panel); border-radius: 8px; padding: 12px 16px; color: var(--muted); margin: 12px 0; }
-  .warn { background: #3a2a12; color: #FFD8A8; } .ok { background: #12301f; color: #B6F0C9; }
-  table { width:100%; border-collapse: collapse; font-size: 14px; } th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
-  th { position: sticky; top: 0; background: var(--panel); cursor: pointer; } td.num, th.num { text-align: right; }
-  .tbl { max-height: 560px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
-  .bar { background: #333; border-radius: 3px; height: 8px; width: 90px; display:inline-block; vertical-align: middle; margin-right: 6px; }
-  .ut th { white-space: normal; vertical-align: bottom; line-height: 1.25; }
-  .ut th.n, .ut td.n { text-align: right; width: 90px; } .ut th.b, .ut td.b { text-align: left; }
-  .ut th.t, .ut td.t { text-align: left; } .ut tbody tr { cursor: pointer; } .ut tbody tr:hover { background: #262626; }
-  .ut th.b { padding-left: 8px; } .sh { display:inline-block; min-width: 52px; text-align:right; color: var(--muted); }
-  .ut td.b .bar { width: 140px; } a.subj { color: #9DB7FF; font-weight: 600; text-decoration: underline dotted; }
-  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 20px; }
-  .modal { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; width: min(1040px, 100%); max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; }
-  .mtop { padding: 14px 20px 8px; border-bottom: 1px solid var(--line); flex: none; }
-  .mbody { overflow: auto; padding: 0 20px 14px; flex: 1; }
-  .mx { font-weight: 600; } .mtools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
-  .mt2 { width: 100%; } .mt2 th { position: sticky; top: 0; background: var(--panel); z-index: 1; } .mt2 td { white-space: normal; }
-  .mt2 th.n, .mt2 td.n { text-align: right; }
-  tbody.cg tr.crs { cursor: pointer; } tbody.cg tr.crs:hover td { background: #262626; }
-  tbody.cg tr.secrow { display: none; } tbody.cg.open tr.secrow { display: table-row; }
-  .car { display: inline-block; width: 14px; color: var(--muted); transition: transform .15s; } tbody.cg.open .car { transform: rotate(90deg); }
-  .faccard .two { color: #ff8389; font-weight: 600; font-size: 0.8rem; margin-top: 2px; }
-  .warn-red { background: #2d0709; border: 1px solid #da1e28; color: #ffd7d9; border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
-  .same-name { margin: 6px 0 10px; }
-  .fbar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 4px 0 10px; }
-  .fbar .fq { margin: 0; }
-  .fq-big { width: min(420px, 100%); font-size: 1rem; padding: 10px 14px; }
-  .fchips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .fcl { color: var(--muted); font-size: 0.85rem; }
-  .fchip { background: #262626; color: #f4f4f4; border: 1px solid #525252; border-radius: 999px; padding: 3px 10px; cursor: pointer; font-size: 0.85rem; }
-  .fchip small { color: #a8a8a8; } .fchip.on { background: #0f62fe; border-color: #0f62fe; } .fchip.on small { color: #d0e2ff; }
-  .fcount { color: var(--muted); font-size: 0.85rem; }
-  .fq { background: #0f1522; border: 1px solid #3b4a6b; color: #f4f4f4; border-radius: 8px; padding: 8px 12px; margin: 4px 0 10px; width: min(320px, 100%); }
-  .mh { display: flex; justify-content: space-between; align-items: center; } .mh h2 { margin: 0; }
-  .msum { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0; color: var(--muted); } .msum b { color: var(--text); }
-  .mt { max-height: none; } .mt td, .mt th { white-space: normal; } .mt th.n, .mt td.n { text-align: right; }
-  tr.crs td { border-top: 1px solid #525252; } tr.secrow td { color: var(--muted); font-size: 13px; padding-top: 3px; padding-bottom: 3px; }
-  .kpi.hl { border: 1px solid #b28600; } .kpi.hl .v { color: #F1C21B; }
-  tr.afrow td { background: #2b2410; } .tag { font-size: 11px; background: #b28600; color: #161616; border-radius: 4px; padding: 1px 5px; margin-left: 6px; font-weight: 600; }
-  .bar.gold i { background: #F1C21B; } .tag.ph { background: #8A3FFC; color: #fff; }
-  .muted { color: var(--muted); font-size: 13px; }
-  .cphow { background: #1b2338; border: 1px solid #2f3d63; border-radius: 10px; padding: 10px 14px; margin: 6px 0 10px; }
-  .cphow ol { margin: 6px 0 0 18px; padding: 0; } .cphow li { margin: 3px 0; }
-  .cphr { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .cpclear { border: 1px solid #b28600; color: #F1C21B; background: transparent; font-weight: 600; }
-  .cpclear:hover { background: #2b2410; }
-  .cpquick { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0 10px; }
-  .cpboard { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 14px; }
-  @media (max-width: 760px) { .cpboard { grid-template-columns: 1fr; } }
-  .cpcol { display: flex; flex-direction: column; min-width: 0; } .cph { margin-bottom: 6px; }
-  .cptools { display: flex; gap: 8px; margin-bottom: 6px; } .cptools input { flex: 1; }
-  .cpzone { min-height: 240px; max-height: 340px; overflow: auto; border: 2px dashed var(--line); border-radius: 10px; padding: 8px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; transition: background .15s, border-color .15s; }
-  .cpzone.mine { border-color: #b28600; background: #1f1b10; } .cpzone.over { border-color: #78A9FF; background: #1b2338; }
-  .cpcard { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px; background: #262626; border: 1px solid var(--line); cursor: grab; user-select: none; }
-  .cpcard:hover { border-color: #78A9FF; } .cpcard.dragging { opacity: .4; } .cpcard.af { border-left: 4px solid #F1C21B; } .cpcard.ph { border-left: 4px solid #8A3FFC; }
-  .cpcard .muted { font-size: 12px; } .cpx { border: 0; background: transparent; color: var(--muted); padding: 0 2px; } .cpx:hover { color: #fff; }
-  .cpempty { width: 100%; text-align: center; padding: 70px 10px; color: var(--text); font-size: 15px; }
-  .cpsum { width: 100%; font-weight: 600; color: #F1C21B; margin-bottom: 4px; }
-  .gchips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; min-height: 30px; }
-  .gchip { display: inline-flex; align-items: center; gap: 6px; background: #262626; border: 1px solid var(--line); border-radius: 16px; padding: 3px 4px 3px 10px; font-weight: 600; }
-  .gchip.af { border-color: #b28600; background: #2b2410; } .gchip.ph { border-color: #8A3FFC; background: #241a38; }
-  .gchip button { border: 0; background: transparent; color: var(--muted); padding: 0 6px; font-size: 13px; } .gchip button:hover { color: #fff; }
-  .combo { position: relative; } .combo input { width: 100%; box-sizing: border-box; }
-  .sug { display: none; position: absolute; left: 0; right: 0; top: 100%; margin-top: 4px; background: #1f1f1f; border: 1px solid var(--line); border-radius: 8px; z-index: 20; max-height: 320px; overflow: auto; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
-  .sg { padding: 7px 10px; cursor: pointer; } .sg.hi, .sg:hover { background: #2b3550; } .sgnote { padding: 6px 10px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); }
-  .pick { max-height: 420px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; padding: 6px; margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; }
-  .pk { padding: 4px 6px; border-radius: 6px; cursor: pointer; white-space: nowrap; } .pk.on { background: #2b2410; outline: 1px solid #b28600; }
-  .k2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .bn { display:inline-block; min-width: 46px; text-align:right; }
-  .bar i { display:block; height:100%; background: var(--blue); border-radius: 3px; }
-  input[type=search] { background:#161616; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 10px; font:inherit; width: 260px; }
-  button { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
-  a { color: #9DB7FF; }
-  footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
-</style></head>
-<body><div class="wrap">
-  <h1>Enrollment Dashboard</h1>
-  <div class="sub">Bowie State University enrollment by subject, department and instructor, from the university's public class search, checked every hour.</div>
-  <p class="live" id="live-status" role="status">Latest enrollment checked …</p>
-  <div class="controls">
-    <div><label for="term">Semester</label><select id="term"></select></div>
+  :root {
+    --bg: #070a12;
+    --surface: rgba(20, 26, 40, 0.56);
+    --surface-2: rgba(28, 36, 54, 0.48);
+    --surface-hover: rgba(44, 56, 84, 0.54);
+    --sidebar-bg: rgba(11, 15, 25, 0.62);
+    --topbar-bg: rgba(10, 14, 24, 0.58);
+    --glass-blur: blur(20px) saturate(160%);
+    --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --line: rgba(255, 255, 255, 0.11);
+    --line-strong: rgba(255, 255, 255, 0.18);
+    --text: #f3f5f8;
+    --muted: #9aa3b2;
+    --faint: #6f7889;
+    --blue: #648fff;
+    --blue-soft: rgba(100, 143, 255, 0.14);
+    --blue-text: #9db7ff;
+    --gold: #eab308;
+    --gold-soft: rgba(234, 179, 8, 0.14);
+    --gold-text: #facc15;
+    --purple: #8b5cf6;
+    --purple-soft: rgba(139, 92, 246, 0.16);
+    --purple-text: #c4b5fd;
+    --green: #22c55e;
+    --green-soft: rgba(34, 197, 94, 0.14);
+    --green-text: #4ade80;
+    --red: #f43f5e;
+    --red-soft: rgba(244, 63, 94, 0.14);
+    --red-text: #fb7185;
+    --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.14);
+    --amber-text: #fbbf24;
+    --orange: #f97316;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-pill: 999px;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 20px 56px rgba(0, 0, 0, 0.55);
+    --sidebar-w: 262px;
+    --topbar-h: 58px;
+    --font: "Inter", "Source Sans 3", "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color-scheme: dark;
+  }
+  html[data-theme="charcoal"] {
+    --bg: #0c0c0d;
+    --surface: rgba(24, 24, 26, 0.54);
+    --surface-2: rgba(36, 36, 39, 0.46);
+    --surface-hover: rgba(54, 54, 58, 0.52);
+    --sidebar-bg: rgba(16, 16, 18, 0.58);
+    --topbar-bg: rgba(15, 15, 17, 0.56);
+    --glass-blur: blur(26px) saturate(118%);
+    --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.10), inset 0 -1px 0 rgba(255, 255, 255, 0.02);
+    --modal-bg: rgba(20, 20, 22, 0.72);
+    --line: rgba(255, 255, 255, 0.11);
+    --line-strong: rgba(255, 255, 255, 0.18);
+    --text: #f3f3f3;
+    --muted: #a3a3a3;
+    --faint: #737373;
+    --blue: #5b8def;
+    --blue-soft: rgba(91, 141, 239, 0.15);
+    --blue-text: #a6c4ff;
+    --gold: #d4a72c;
+    --gold-soft: rgba(212, 167, 44, 0.15);
+    --gold-text: #f0c954;
+    --green: #4ade80;
+    --green-soft: rgba(34, 94, 20, 0.55);
+    --green-text: #86efac;
+    color-scheme: dark;
+  }
+  html[data-theme="random"] {
+    --bg: #121215;
+    --surface: rgba(36, 36, 40, 0.54);
+    --surface-2: rgba(50, 50, 56, 0.44);
+    --surface-hover: rgba(72, 72, 80, 0.48);
+    --sidebar-bg: rgba(28, 28, 32, 0.62);
+    --topbar-bg: rgba(28, 28, 32, 0.58);
+    --glass-blur: blur(30px) saturate(190%);
+    --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+    --modal-bg: rgba(30, 30, 34, 0.72);
+    --line: rgba(255, 255, 255, 0.13);
+    --line-strong: rgba(255, 255, 255, 0.22);
+    --text: #f5f5f7;
+    --muted: #aeaeb2;
+    --faint: #8e8e93;
+    --blue: #0a84ff;
+    --blue-soft: rgba(10, 132, 255, 0.20);
+    --blue-text: #64d2ff;
+    --gold: #ffd60a;
+    --gold-soft: rgba(255, 214, 10, 0.16);
+    --gold-text: #ffd60a;
+    --purple: #bf5af2;
+    --purple-soft: rgba(191, 90, 242, 0.18);
+    --purple-text: #da8fff;
+    --green: #30d158;
+    --green-soft: rgba(48, 209, 88, 0.18);
+    --green-text: #30d158;
+    --red: #ff453a;
+    --red-soft: rgba(255, 69, 58, 0.18);
+    --red-text: #ff6961;
+    --amber: #ff9f0a;
+    --amber-soft: rgba(255, 159, 10, 0.18);
+    --amber-text: #ffb340;
+    --radius: 14px;
+    --radius-sm: 9px;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    color-scheme: dark;
+  }
+  html[data-theme="dark"] {
+    --bg: #121418;
+    --surface: #1a1d24;
+    --surface-2: #22262f;
+    --surface-hover: #2a2f3a;
+    --sidebar-bg: #15181e;
+    --topbar-bg: rgba(18, 20, 24, 0.94);
+    --glass-blur: none;
+    --glass-edge: none;
+    --modal-bg: #1a1d24;
+    --line: rgba(255, 255, 255, 0.09);
+    --line-strong: rgba(255, 255, 255, 0.16);
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+    --faint: #6b7280;
+    color-scheme: dark;
+  }
+  html[data-theme="frost"] {
+    --bg: #eef2f8;
+    --surface: rgba(255, 255, 255, 0.62);
+    --surface-2: rgba(255, 255, 255, 0.48);
+    --surface-hover: rgba(255, 255, 255, 0.80);
+    --sidebar-bg: rgba(248, 250, 254, 0.64);
+    --topbar-bg: rgba(248, 250, 254, 0.60);
+    --glass-blur: blur(30px) saturate(195%);
+    --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 0 0 0.5px rgba(255, 255, 255, 0.55);
+    --modal-bg: rgba(250, 252, 255, 0.78);
+    --line: rgba(15, 23, 42, 0.08);
+    --line-strong: rgba(15, 23, 42, 0.14);
+    --text: #1d1d1f;
+    --muted: #58585e;
+    --faint: #86868b;
+    --blue: #007aff;
+    --blue-soft: rgba(0, 122, 255, 0.12);
+    --blue-text: #0062cc;
+    --gold: #c68600;
+    --gold-soft: rgba(255, 196, 0, 0.18);
+    --gold-text: #8f5c00;
+    --purple: #8944ab;
+    --purple-soft: rgba(175, 82, 222, 0.13);
+    --purple-text: #723094;
+    --green: #28cd41;
+    --green-soft: rgba(52, 199, 89, 0.16);
+    --green-text: #147a2e;
+    --red: #ff3b30;
+    --red-soft: rgba(255, 59, 48, 0.12);
+    --red-text: #c2271e;
+    --amber: #ff9500;
+    --amber-soft: rgba(255, 149, 0, 0.14);
+    --amber-text: #9e5a00;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.10);
+    --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.18);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    color-scheme: light;
+  }
+  html[data-theme="light"] {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-hover: #eef2f7;
+    --sidebar-bg: #ffffff;
+    --topbar-bg: rgba(244, 246, 250, 0.88);
+    --glass-blur: none;
+    --glass-edge: none;
+    --modal-bg: #ffffff;
+    --line: rgba(15, 23, 42, 0.09);
+    --line-strong: rgba(15, 23, 42, 0.18);
+    --text: #0f172a;
+    --muted: #475569;
+    --faint: #64748b;
+    --blue: #2563eb;
+    --blue-soft: rgba(37, 99, 235, 0.10);
+    --blue-text: #1d4ed8;
+    --gold: #b45309;
+    --gold-soft: rgba(217, 119, 6, 0.11);
+    --gold-text: #92400e;
+    --purple: #7c3aed;
+    --purple-soft: rgba(124, 58, 237, 0.10);
+    --purple-text: #6d28d9;
+    --green: #16a34a;
+    --green-soft: rgba(22, 163, 74, 0.10);
+    --green-text: #15803d;
+    --red: #dc2626;
+    --red-soft: rgba(220, 38, 38, 0.09);
+    --red-text: #b91c1c;
+    --amber: #d97706;
+    --amber-soft: rgba(217, 119, 6, 0.12);
+    --amber-text: #b45309;
+    --orange: #ea580c;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.18);
+    color-scheme: light;
+  }
 
-    <div class="cap" id="meta"></div>
-    <div class="themewrap"><label>Theme</label><div class="themesw" role="group" aria-label="Color theme"><button type="button" data-t="dark" title="Dark background">🌙 Dark</button><button type="button" data-t="light" title="Light background">☀️ Light</button></div></div>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 14.5px/1.55 var(--font);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  html[data-theme="frost"] body {
+    background-color: #edf1f8;
+    background-image:
+      radial-gradient(ellipse 75% 58% at 12% 10%, rgba(125, 185, 255, 0.34), transparent 62%),
+      radial-gradient(ellipse 68% 52% at 88% 12%, rgba(205, 175, 255, 0.30), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 74% 88%, rgba(140, 228, 210, 0.28), transparent 60%),
+      radial-gradient(ellipse 60% 48% at 18% 85%, rgba(255, 200, 175, 0.24), transparent 60%);
+    background-attachment: fixed;
+  }
+  html[data-theme="glass"] body {
+    background-color: #070a12;
+    background-image:
+      radial-gradient(ellipse 80% 55% at 12% 8%, rgba(56, 110, 245, 0.24), transparent 62%),
+      radial-gradient(ellipse 65% 50% at 88% 12%, rgba(139, 92, 246, 0.20), transparent 60%),
+      radial-gradient(ellipse 70% 55% at 72% 88%, rgba(234, 179, 8, 0.10), transparent 60%),
+      radial-gradient(ellipse 55% 45% at 18% 82%, rgba(20, 184, 166, 0.11), transparent 58%);
+    background-attachment: fixed;
+  }
+  html[data-theme="charcoal"] body {
+    background-color: #0c0c0d;
+    background-image:
+      radial-gradient(ellipse 85% 50% at 18% 6%, rgba(255, 255, 255, 0.095), transparent 60%),
+      radial-gradient(ellipse 70% 48% at 88% 18%, rgba(210, 210, 215, 0.07), transparent 60%),
+      radial-gradient(ellipse 75% 45% at 62% 96%, rgba(255, 255, 255, 0.06), transparent 62%);
+    background-attachment: fixed;
+  }
+  html[data-theme="random"] body {
+    background-color: #141418;
+    background-image:
+      radial-gradient(ellipse 75% 55% at 14% 10%, rgba(160, 170, 195, 0.22), transparent 60%),
+      radial-gradient(ellipse 68% 50% at 85% 12%, rgba(10, 132, 255, 0.20), transparent 58%),
+      radial-gradient(ellipse 62% 48% at 74% 88%, rgba(191, 90, 242, 0.14), transparent 60%),
+      radial-gradient(ellipse 60% 46% at 22% 84%, rgba(48, 209, 88, 0.10), transparent 58%);
+    background-attachment: fixed;
+  }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  a { color: var(--blue-text); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button, select, input { font: inherit; color: inherit; }
+  button {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  }
+  button:hover { background: var(--surface-hover); border-color: var(--blue); }
+  select, input[type="search"], input[type="text"] {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    padding: 6px 10px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  select:focus, input[type="search"]:focus, input[type="text"]:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px var(--blue-soft);
+  }
+  input[type="search"] { width: min(300px, 100%); }
+  .num, td.num, th.num, .kpi .v, .bn, .sh, .tabnum { font-variant-numeric: tabular-nums; }
+
+  /* ===== App Shell ===== */
+  .app { display: flex; min-height: 100vh; }
+
+  /* Sidebar */
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: var(--sidebar-w);
+    background: var(--sidebar-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    z-index: 30;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .sb-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 14px 16px 12px;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+    text-align: left;
+    background: transparent;
+    border-top: 0; border-left: 0; border-right: 0;
+    border-radius: 0;
+    width: 100%;
+  }
+  .sb-brand:hover { background: var(--surface-hover); border-color: var(--line); }
+  .sb-logo {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb 0%, #648fff 55%, #eab308 100%);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; flex: none;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  }
+  .sb-logo svg { width: 19px; height: 19px; }
+  .sb-bt { min-width: 0; }
+  .sb-bt strong { display: block; font-size: 15.5px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; }
+  .sb-bt span { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.3; }
+  .sb-x { display: none; margin-left: auto; border: 0; background: transparent; padding: 4px 6px; font-size: 16px; color: var(--muted); }
+
+  .sb-search-wrap { padding: 10px 12px 6px; }
+  .sb-search {
+    width: 100%;
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+    font-size: 13px;
+    text-align: left;
+  }
+  .sb-search:hover { border-color: var(--line-strong); color: var(--text); background: var(--surface-2); }
+  .sb-search svg { width: 14px; height: 14px; flex: none; opacity: 0.75; }
+  .sb-search .sb-stxt { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  kbd {
+    font: 600 10.5px/1 var(--font);
+    padding: 3px 5px;
+    border-radius: 5px;
+    background: var(--surface-2);
+    border: 1px solid var(--line-strong);
+    color: var(--muted);
+    flex: none;
+  }
+
+  .sb-nav {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 6px 10px 14px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+  .sb-nav::-webkit-scrollbar { width: 6px; }
+  .sb-nav::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 3px; }
+  .nav-group { margin-top: 10px; }
+  .nav-group:first-child { margin-top: 2px; }
+  .nav-gbtn {
+    width: 100%;
+    display: flex; align-items: center; gap: 6px;
+    padding: 5px 8px;
+    border: 0;
+    background: transparent;
+    color: var(--faint);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-radius: 6px;
+    text-align: left;
+  }
+  .nav-gbtn:hover { background: var(--surface-hover); color: var(--text); }
+  .nav-gbtn .ng-car { margin-left: auto; transition: transform 0.16s ease; opacity: 0.7; font-size: 10px; }
+  .nav-group.closed .nav-gbtn .ng-car { transform: rotate(-90deg); }
+  .nav-group.closed .nav-items { display: none; }
+  .nav-items { display: flex; flex-direction: column; gap: 1px; margin-top: 2px; }
+  .nav-item {
+    width: 100%;
+    display: flex; align-items: center; gap: 9px;
+    padding: 6.5px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13.5px;
+    font-weight: 500;
+    text-align: left;
+    position: relative;
+  }
+  .nav-item svg { width: 15px; height: 15px; flex: none; opacity: 0.8; }
+  .nav-item:hover { background: var(--surface-hover); color: var(--text); }
+  .nav-item.on {
+    background: var(--blue-soft);
+    color: var(--blue-text);
+    font-weight: 600;
+  }
+  .nav-item.on::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 6px; bottom: 6px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--blue);
+  }
+  .nav-item .ni-lbl { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nav-item .ni-tag {
+    font-size: 10px; font-weight: 700;
+    padding: 1px 6px; border-radius: var(--radius-pill);
+    background: var(--purple-soft); color: var(--purple-text);
+    letter-spacing: 0.02em;
+  }
+  .nav-item .ni-cnt {
+    font-size: 11px; color: var(--faint); font-variant-numeric: tabular-nums;
+  }
+  .nav-item.on .ni-cnt { color: var(--blue-text); opacity: 0.85; }
+
+  .sb-foot {
+    border-top: 1px solid var(--line);
+    padding: 10px 12px 12px;
+    display: flex; flex-direction: column; gap: 8px;
+    background: var(--sidebar-bg);
+  }
+  .live {
+    margin: 0;
+    font-size: 11.5px;
+    line-height: 1.35;
+    color: var(--muted);
+    display: flex; align-items: flex-start; gap: 7px;
+  }
+  .live::before {
+    content: "";
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--faint);
+    margin-top: 4px; flex: none;
+  }
+  .live.on::before { background: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
+  .live.off::before { background: var(--amber); }
+  .sb-foot-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .sb-theme-top { padding: 10px 12px 2px; }
+  .sb-theme-top .sb-tl { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint); margin: 0 0 5px 2px; }
+  .themesw {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    width: 100%;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    padding: 3px;
+    background: var(--surface);
+  }
+  .themesw button {
+    flex: 1 1 auto;
+    border: 0; background: transparent; color: var(--muted);
+    border-radius: 7px;
+    padding: 4px 7px; font-size: 11.5px; font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .themesw button:hover { color: var(--text); background: var(--surface-hover); }
+  .themesw button.on { background: var(--blue); color: #fff; font-weight: 600; }
+  .theme-select {
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    padding: 5px 10px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer;
+  }
+  @media (max-width: 1024px) { .theme-select { display: none; } }
+
+  .sb-backdrop {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 25;
+    backdrop-filter: blur(2px);
+  }
+  body.nav-open .sb-backdrop { display: block; }
+
+  /* Main area */
+  .main-col {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-left: var(--sidebar-w);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* Topbar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    height: var(--topbar-h);
+    background: var(--topbar-bg);
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--glass-edge);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 24px;
+    z-index: 15;
+  }
+  /* Reserve space on wide screens so the external Operational health badge never overlaps buttons */
+  @media (min-width: 901px) { .topbar { padding-right: 138px; } }
+  .menu-btn {
+    display: none;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    width: 34px; height: 34px;
+    padding: 0;
+    align-items: center; justify-content: center;
+    flex: none;
+  }
+  .menu-btn svg { width: 18px; height: 18px; }
+  .breadcrumb {
+    display: flex; align-items: center; gap: 6px;
+    min-width: 0; flex: 1 1 auto;
+    font-size: 13.5px; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .breadcrumb a { color: var(--muted); cursor: pointer; font-weight: 500; }
+  .breadcrumb a:hover { color: var(--text); text-decoration: none; }
+  .breadcrumb .sep { opacity: 0.45; }
+  .breadcrumb b { color: var(--text); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+  .top-right { display: flex; align-items: center; gap: 8px; flex: none; }
+  .term-pick { display: flex; align-items: center; gap: 6px; }
+  .term-pick label { font-size: 12px; color: var(--muted); font-weight: 600; display: none; }
+  @media (min-width: 680px) { .term-pick label { display: inline; } }
+  .term-pick select { padding: 5px 10px; font-size: 13px; font-weight: 600; border-radius: var(--radius-pill); background: var(--surface); }
+  .icon-btn {
+    padding: 5px 10px; border-radius: var(--radius-pill); font-size: 12.5px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  }
+  .ask-ctx {
+    background: var(--blue-soft);
+    border: 1px solid rgba(100, 143, 255, 0.35);
+    color: var(--blue-text);
+    border-radius: var(--radius-pill);
+    padding: 5px 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .ask-ctx:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .top-cmdk { display: none; }
+  @media (max-width: 1024px) { .top-cmdk { display: inline-flex; } }
+
+  /* Content */
+  .content {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 16px 24px 80px;
+    flex: 1 1 auto;
+  }
+
+  /* Page header */
+  .page-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 8px 18px;
+    margin-bottom: 12px;
+  }
+  .page-head-main { min-width: 0; flex: 1 1 320px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--blue-text); margin-bottom: 4px;
+  }
+  .eyebrow.gold { color: var(--gold-text); }
+  .eyebrow.purple { color: var(--purple-text); }
+  h1 { font-size: clamp(24px, 3vw, 31px); font-weight: 750; letter-spacing: -0.025em; margin: 0 0 4px; line-height: 1.18; }
+  .page-sub { margin: 0; color: var(--muted); font-size: 14px; max-width: 72ch; }
+  .meta-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .mpill {
+    font-size: 12px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius-pill); padding: 4px 10px;
+    white-space: nowrap;
+  }
+  .mpill b { color: var(--text); font-weight: 600; }
+  .mpill.wait { border-style: dashed; color: var(--faint); max-width: 340px; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Filter chips bar */
+  .filter-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    background: var(--surface);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm), var(--glass-edge);
+  }
+  .filter-bar .sl { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .chip {
+    border: 1px solid var(--line-strong);
+    background: var(--surface-2);
+    color: var(--muted);
+    border-radius: var(--radius-pill);
+    padding: 4px 11px;
+    cursor: pointer; user-select: none;
+    font-size: 12.5px; font-weight: 600;
+    transition: all 0.14s ease;
+  }
+  .chip:hover { color: var(--text); border-color: var(--blue); }
+  .chip.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .chip.gold.on { background: #b45309; border-color: #eab308; color: #fff; }
+  html[data-theme="dark"] .chip.gold.on { background: var(--gold); border-color: var(--gold); color: #11141b; }
+  .chip-reset {
+    border: 0; background: transparent; color: var(--blue-text);
+    font-size: 12px; font-weight: 600; padding: 3px 6px; margin-left: auto;
+  }
+  .chip-reset:hover { background: var(--blue-soft); border-color: transparent; }
+
+  /* KPI Grid */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 16px;
+  }
+  .kpis.k3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kpis.k2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 1120px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .kpis, .kpis.k3, .kpis.k2 { grid-template-columns: 1fr; } }
+  .kpi {
+    background: var(--surface);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm), var(--glass-edge);
+    position: relative;
+    overflow: hidden;
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .kpi::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--blue); opacity: 0.55;
+  }
+  .kpi.hl::before { background: var(--gold); opacity: 0.95; }
+  .kpi.ph::before { background: var(--purple); opacity: 0.95; }
+  .kpi .l {
+    font-size: 12px; font-weight: 600; color: var(--muted);
+    letter-spacing: 0.01em;
+  }
+  .kpi .v {
+    font-size: 29px; font-weight: 750; letter-spacing: -0.025em;
+    line-height: 1.15; color: var(--text);
+  }
+  .kpi.hl .v { color: var(--gold-text); }
+  .kpi.ph .v { color: var(--purple-text); }
+  .kpi .d { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+  .kpi .vs {
+    display: inline-flex; align-items: center; gap: 4px;
+    width: fit-content; max-width: 100%;
+    font-size: 11.5px; font-weight: 700;
+    padding: 2px 8px; border-radius: var(--radius-pill);
+    margin-top: 3px;
+  }
+  .vs.up { background: var(--green-soft); color: var(--green-text); }
+  .vs.down { background: var(--red-soft); color: var(--red-text); }
+  .vs.same { background: var(--amber-soft); color: var(--amber-text); }
+  span.chg .vs { display: inline-flex; padding: 1px 6px; border-radius: var(--radius-pill); font-size: 11.5px; font-weight: 700; }
+
+  /* Insight / Callout */
+  .insight {
+    background: linear-gradient(135deg, var(--blue-soft), rgba(100, 143, 255, 0.04));
+    border: 1px solid rgba(100, 143, 255, 0.25);
+    border-left: 4px solid var(--blue);
+    padding: 13px 16px;
+    border-radius: var(--radius);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 16px;
+  }
+  .insight.gold {
+    background: linear-gradient(135deg, var(--gold-soft), rgba(234, 179, 8, 0.03));
+    border-color: rgba(234, 179, 8, 0.30);
+    border-left-color: var(--gold);
+  }
+  .insight.sum { margin-top: 10px; }
+
+  .note {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    color: var(--muted);
+    margin: 12px 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .warn { background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.35); color: var(--text); }
+  .ok { background: var(--green-soft); border-color: rgba(34, 197, 94, 0.35); color: var(--text); }
+  .warn-red { background: var(--red-soft); border: 1px solid rgba(244, 63, 94, 0.45); color: var(--text); border-radius: var(--radius); padding: 11px 14px; margin: 10px 0; font-size: 13.5px; }
+  .empty-state {
+    background: var(--surface);
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius);
+    padding: 28px 20px;
+    text-align: center;
+    margin: 14px 0;
+  }
+  .empty-state b { display: block; font-size: 15.5px; margin-bottom: 4px; color: var(--text); }
+  .empty-state p { margin: 0 auto 14px; color: var(--muted); max-width: 56ch; font-size: 13.5px; }
+  .empty-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+  /* Section jump bar */
+  #jumpBarSlot {
+    position: sticky;
+    top: var(--topbar-h);
+    z-index: 12;
+    margin: 0 0 16px;
+  }
+  #jumpBarSlot:empty { display: none; margin: 0; }
+  .jump-bar {
+    display: flex; align-items: center; gap: 6px;
+    overflow-x: auto;
+    padding: 8px 10px;
+    background: var(--topbar-bg);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm), var(--glass-edge);
+    scrollbar-width: none;
+  }
+  .jump-bar::-webkit-scrollbar { display: none; }
+  .jump-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--faint); margin-right: 4px; flex: none; }
+  .jump-pill {
+    flex: none;
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 12.5px; font-weight: 500;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+  .jump-pill:hover { color: var(--blue-text); border-color: var(--blue); background: var(--blue-soft); text-decoration: none; }
+
+  /* Headings & prose */
+  h2 { font-size: 19px; font-weight: 700; letter-spacing: -0.015em; margin: 26px 0 6px; line-height: 1.3; scroll-margin-top: 126px; }
+  .pane > h2:first-child, .mpane > h2:first-child { margin-top: 8px; }
+  h3 { font-size: 15.5px; font-weight: 650; margin: 18px 0 6px; line-height: 1.3; }
+  .sub, .cap { color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  .cap { margin: 0 0 10px; max-width: 82ch; }
+  .muted { color: var(--muted); font-size: 12.5px; }
+
+  /* Sub-tabs (segmented pill bar) */
+  .tab-head-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+    margin: 2px 0 12px;
+  }
+  .tab-head-row .mtabs { margin: 0; }
+  .view-toggle {
+    font-size: 12px; font-weight: 600; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius-pill); padding: 5px 11px;
+    white-space: nowrap;
+  }
+  .view-toggle:hover { color: var(--text); border-color: var(--blue); }
+  .tsec-pane { display: none; }
+  .tsec-pane.on { display: block; animation: fadeIn 0.16s ease; }
+  .pane.show-all .tsec-pane { display: block; margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+  .pane.show-all .tsec-pane:first-of-type { border-top: 0; padding-top: 0; }
+  .pane.show-all .tsec-pane::before {
+    content: attr(data-tlabel);
+    display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--blue-text); background: var(--blue-soft); border-radius: var(--radius-pill);
+    padding: 2px 8px; margin-bottom: 4px;
+  }
+  .mtabs {
+    display: flex; flex-wrap: wrap; gap: 4px;
+    padding: 4px;
+    background: var(--surface);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm), var(--glass-edge);
+    width: fit-content; max-width: 100%;
+    margin: 4px 0 12px;
+  }
+  .mtabs .tab {
+    padding: 6px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 13px; font-weight: 600;
+    border: 0;
+    background: transparent;
+    transition: all 0.14s ease;
+    white-space: nowrap;
+  }
+  .mtabs .tab:hover { color: var(--text); background: var(--surface-hover); }
+  .mtabs .tab.on { background: var(--blue); color: #fff; box-shadow: 0 1px 4px rgba(37, 99, 235, 0.35); }
+  .mpane { display: none; padding-top: 2px; }
+  .mpane.on { display: block; animation: fadeIn 0.16s ease; }
+  .pane { display: none; }
+  .pane.on { display: block; animation: fadeIn 0.16s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+  /* Chart cards & 2-col layout */
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin: 12px 0; }
+  .cols > div {
+    min-width: 0;
+    background: var(--surface);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm), var(--glass-edge);
+  }
+  .cols > div > h2:first-child, .cols > div > h3:first-child { margin-top: 0; }
+  .cols .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0 10px; }
+  .cols .kpi { padding: 10px 12px; background: var(--surface-2); box-shadow: none; }
+  .cols .kpi .v { font-size: 21px; }
+  @media (max-width: 960px) { .cols { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .cols .kpis { grid-template-columns: 1fr; } }
+
+  .chart-card {
+    background: var(--surface);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin: 8px 0 16px;
+    box-shadow: var(--shadow-sm), var(--glass-edge);
+    overflow: hidden;
+  }
+  .cols > div .chart-card { background: transparent; border: 0; padding: 0; margin: 6px 0 0; box-shadow: none; }
+  iframe.chart { width: 100%; border: 0; display: block; border-radius: 8px; background: transparent; color-scheme: dark; }
+  html[data-theme="light"] iframe.chart, html[data-theme="frost"] iframe.chart { color-scheme: light; }
+
+  /* Home / Executive Dashboard */
+  .home-hero-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0 22px; }
+  @media (max-width: 860px) { .home-hero-grid { grid-template-columns: 1fr; } }
+  .scope-card {
+    background: var(--surface);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm), var(--glass-edge);
+    display: flex; flex-direction: column; gap: 12px;
+    position: relative; overflow: hidden;
+  }
+  .scope-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--gold); }
+  .scope-card.blue::before { background: linear-gradient(90deg, var(--blue), var(--purple)); }
+  .sc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .sc-badge {
+    font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 3px 8px; border-radius: var(--radius-pill);
+    background: var(--gold-soft); color: var(--gold-text);
+  }
+  .scope-card.blue .sc-badge { background: var(--blue-soft); color: var(--blue-text); }
+  .sc-head h2 { margin: 4px 0 2px; font-size: 20px; }
+  .sc-head p { margin: 0; color: var(--muted); font-size: 13px; }
+  .sc-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .sc-stat .l { font-size: 11.5px; color: var(--muted); }
+  .sc-stat .v { font-size: 24px; font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .sc-stat .d { font-size: 11.5px; color: var(--faint); }
+  .sc-fillbar { height: 7px; border-radius: 999px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--line); }
+  .sc-fillbar i { display: block; height: 100%; background: linear-gradient(90deg, var(--blue), var(--gold)); border-radius: 999px; }
+  .sc-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .sc-chips span { font-size: 11.5px; font-weight: 600; color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 2px 8px; }
+  .sc-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 4px; border-top: 1px solid var(--line); }
+  .sc-actions button { font-size: 12.5px; font-weight: 600; padding: 6px 11px; border-radius: var(--radius-pill); }
+  .sc-actions button.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .sc-actions button.primary:hover { filter: brightness(1.08); }
+  .sc-chg { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+  .dir-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 10px 0 6px; }
+  @media (max-width: 820px) { .dir-grid { grid-template-columns: 1fr; } }
+  .dir-card {
+    background: var(--surface);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 15px 16px; box-shadow: var(--shadow-sm), var(--glass-edge);
+  }
+  .dir-card h3 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .dir-links { display: flex; flex-direction: column; gap: 4px; }
+  .dir-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    width: 100%; text-align: left;
+    padding: 8px 10px;
+    background: var(--surface-2);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+  }
+  .dir-link:hover { background: var(--blue-soft); border-color: rgba(100, 143, 255, 0.3); }
+  .dir-link b { display: block; font-size: 13.5px; color: var(--text); }
+  .dir-link span { display: block; font-size: 12px; color: var(--muted); }
+  .dir-link .dl-arr { color: var(--blue-text); font-weight: 700; flex: none; }
+
+  /* Hub cards (fallback directory views) */
+  .deptcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-top: 12px; }
+  .deptcard {
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    color: var(--text);
+    cursor: pointer;
+    display: flex; flex-direction: column; gap: 6px;
+    box-shadow: var(--shadow-sm);
+  }
+  .deptcard:hover { border-color: var(--blue); background: var(--surface-2); transform: translateY(-1px); }
+  .deptcard b { font-size: 17px; color: var(--gold-text); }
+  .hubcard b { color: var(--blue-text); font-size: 15.5px; }
+  .deptcard .full { color: var(--muted); font-size: 13px; }
+  .deptcard .go { color: var(--blue-text); font-weight: 600; font-size: 13px; margin-top: auto; }
+  .deptcard .chg { font-size: 12px; color: var(--muted); }
+  .progs { display: flex; flex-wrap: wrap; gap: 5px; }
+  .progs span { border: 1px solid var(--line); background: var(--surface-2); border-radius: var(--radius-pill); padding: 2px 8px; font-size: 11.5px; color: var(--muted); }
+
+  /* Tables */
+  .tbl-toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center;
+    padding: 10px 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    margin: 10px 0 10px;
+  }
+  .tbl-toolbar .fcount { margin-left: auto; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .tbl {
+    max-height: 580px;
+    overflow: auto;
+    background: var(--surface);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm), var(--glass-edge);
+    scrollbar-width: thin;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+  th {
+    position: sticky; top: 0;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    cursor: pointer; user-select: none; white-space: nowrap; z-index: 2;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  th:hover { color: var(--text); background: var(--surface-hover); }
+  tbody tr { transition: background 0.1s ease; }
+  tbody tr:hover { background: var(--surface-hover); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td { white-space: nowrap; }
+  td.wrap-cell { white-space: normal; min-width: 170px; max-width: 280px; line-height: 1.35; }
+  td.num, th.num { text-align: right; }
+  .tbl-compact td, .tbl-compact th { padding: 6px 10px; }
+  .bar { background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; height: 7px; width: 84px; display: inline-block; vertical-align: middle; margin-right: 7px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--blue); border-radius: 999px; }
+  .bar.gold i { background: var(--gold); }
+  .bn { display: inline-block; min-width: 44px; text-align: right; font-weight: 600; }
+  .sh { display: inline-block; min-width: 48px; text-align: right; color: var(--muted); font-size: 12px; }
+  .ut th { white-space: normal; vertical-align: bottom; line-height: 1.25; }
+  .ut th.n, .ut td.n { text-align: right; width: 86px; }
+  .ut th.b, .ut td.b, .ut th.t, .ut td.t { text-align: left; }
+  .ut td.b .bar { width: 112px; }
+  .ut tbody tr { cursor: pointer; }
+  a.subj, a.lnk { color: var(--blue-text); font-weight: 600; cursor: pointer; }
+  a.subj:hover, a.lnk:hover { text-decoration: underline; }
+  .st-pill {
+    display: inline-flex; align-items: center;
+    padding: 2px 8px; border-radius: var(--radius-pill);
+    font-size: 11.5px; font-weight: 700;
+  }
+  .st-open { background: var(--green-soft); color: var(--green-text); }
+  .st-closed { background: var(--red-soft); color: var(--red-text); }
+  .st-wait { background: var(--amber-soft); color: var(--amber-text); }
+  .st-other { background: var(--surface-2); color: var(--muted); }
+
+  /* Faculty cards */
+  .fbar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 10px 0 12px; }
+  .fq { background: var(--surface); border: 1px solid var(--line-strong); color: var(--text); border-radius: var(--radius-sm); padding: 8px 12px; width: min(340px, 100%); }
+  .fq-big { width: min(440px, 100%); font-size: 14.5px; padding: 9px 14px; }
+  .fchips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .fcl { color: var(--muted); font-size: 12px; font-weight: 700; }
+  .fchip { background: var(--surface); color: var(--muted); border: 1px solid var(--line-strong); border-radius: var(--radius-pill); padding: 4px 10px; cursor: pointer; font-size: 12.5px; font-weight: 600; }
+  .fchip small { color: var(--faint); font-weight: 500; }
+  .fchip.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .fchip.on small { color: rgba(255, 255, 255, 0.85); }
+  .fcount { color: var(--muted); font-size: 12.5px; font-weight: 500; }
+  .faccards { display: grid; grid-template-columns: repeat(auto-fill, minmax(238px, 1fr)); gap: 10px; margin: 10px 0 6px; }
+  .faccard {
+    text-align: left;
+    background: var(--surface);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    color: var(--text);
+    cursor: pointer;
+    box-shadow: var(--shadow-sm), var(--glass-edge);
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .faccard:hover { border-color: var(--blue); background: var(--surface-2); transform: translateY(-1px); }
+  .faccard.on { border-color: var(--blue); background: var(--blue-soft); }
+  .faccard b { font-size: 14.5px; display: block; color: var(--text); }
+  .faccard span { color: var(--muted); font-size: 12.5px; display: block; line-height: 1.4; }
+  .faccard span.mod { color: var(--blue-text); font-weight: 600; font-size: 12px; }
+  .faccard .two { color: var(--red-text); font-weight: 600; font-size: 11.5px; margin-top: 2px; }
+  .same-name { margin: 8px 0 10px; font-size: 12.5px; }
+
+  /* Combine Programs */
+  .cphow { background: var(--blue-soft); border: 1px solid rgba(100, 143, 255, 0.28); border-radius: var(--radius); padding: 12px 16px; margin: 8px 0 12px; }
+  .cphow ol { margin: 6px 0 0 18px; padding: 0; font-size: 13.5px; }
+  .cphow li { margin: 3px 0; }
+  .cpquick { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 12px; }
+  .cpboard { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+  @media (max-width: 780px) { .cpboard { grid-template-columns: 1fr; } }
+  .cpcol { display: flex; flex-direction: column; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
+  .cph { margin-bottom: 8px; font-size: 13.5px; }
+  .cphr { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .cpclear { border: 1px solid var(--gold); color: var(--gold-text); background: var(--gold-soft); font-weight: 600; font-size: 12.5px; padding: 4px 10px; border-radius: var(--radius-pill); }
+  .cptools { display: flex; gap: 8px; margin-bottom: 8px; }
+  .cptools input { flex: 1; min-width: 0; }
+  .cpzone {
+    min-height: 230px; max-height: 330px; overflow: auto;
+    border: 2px dashed var(--line-strong); border-radius: var(--radius-sm);
+    padding: 8px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px;
+    background: var(--surface-2); transition: background 0.15s, border-color 0.15s;
+  }
+  .cpzone.mine { border-color: var(--gold); background: var(--gold-soft); }
+  .cpzone.over { border-color: var(--blue); background: var(--blue-soft); }
+  .cpcard {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 10px; border-radius: 8px;
+    background: var(--surface); border: 1px solid var(--line-strong);
+    cursor: grab; user-select: none; font-size: 13px;
+  }
+  .cpcard:hover { border-color: var(--blue); }
+  .cpcard.dragging { opacity: 0.4; }
+  .cpcard.af { border-left: 3px solid var(--gold); }
+  .cpcard.ph { border-left: 3px solid var(--purple); }
+  .cpcard .muted { font-size: 11.5px; }
+  .cpx { border: 0; background: transparent; color: var(--muted); padding: 0 3px; font-size: 13px; }
+  .cpx:hover { color: var(--red-text); background: transparent; }
+  .cpempty { width: 100%; text-align: center; padding: 64px 10px; color: var(--muted); font-size: 14px; }
+  .cpsum { width: 100%; font-weight: 700; color: var(--gold-text); margin-bottom: 4px; font-size: 13px; }
+
+  /* Drill-down Modals (Subject, Instructor, Changes) — crisp & mobile-safe */
+  .modal-bg {
+    position: fixed; inset: 0;
+    background: rgba(0, 0, 0, 0.62);
+    backdrop-filter: blur(4px);
+    z-index: 1200;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px;
+  }
+  .modal {
+    background: var(--modal-bg, rgba(16, 22, 36, 0.78));
+    backdrop-filter: blur(26px) saturate(165%);
+    -webkit-backdrop-filter: blur(26px) saturate(165%);
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    width: min(1060px, 100%);
+    max-height: 90vh;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg), var(--glass-edge);
+    animation: fadeIn 0.16s ease;
+  }
+  html[data-theme="light"] .modal, html[data-theme="frost"] .modal { background: var(--modal-bg); }
+  .modal.tabbed { height: 88vh; }
+  .mtop {
+    padding: 14px 18px 10px;
+    border-bottom: 1px solid var(--line);
+    flex: none;
+    background: var(--surface);
+  }
+  .mh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; }
+  .mh h2 { margin: 0; font-size: 18px; min-width: 0; flex: 1 1 200px; }
+  .mh-r { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .mx { font-weight: 600; font-size: 12.5px; padding: 5px 11px; border-radius: var(--radius-pill); white-space: nowrap; }
+  .msum { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+  .msum b { color: var(--text); }
+  .mtools { display: flex; gap: 8px 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+  .mbody { overflow: auto; padding: 12px 18px 18px; flex: 1; }
+  .mt2 { width: 100%; }
+  .mt2 th { position: sticky; top: 0; background: var(--surface-2); z-index: 1; }
+  .mt2 td { white-space: normal; }
+  .mt2 td:first-child { white-space: nowrap; }
+  .mt2 th.n, .mt2 td.n { text-align: right; }
+  tbody.cg tr.crs { cursor: pointer; }
+  tbody.cg tr.crs:hover td { background: var(--surface-hover); }
+  tbody.cg tr.secrow { display: none; }
+  tbody.cg.open tr.secrow { display: table-row; }
+  tbody.cg tr.crs td { border-top: 1px solid var(--line-strong); }
+  tbody.cg tr.secrow td { color: var(--muted); font-size: 12.5px; padding-top: 4px; padding-bottom: 4px; background: var(--surface-2); }
+  .car { display: inline-block; width: 14px; color: var(--muted); transition: transform 0.15s; }
+  tbody.cg.open .car { transform: rotate(90deg); }
+  .mtop .mtabs { margin: 10px 0 0; }
+
+  /* Command Palette (Ctrl+K) */
+  .cmdk-bg {
+    position: fixed; inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 1300;
+    display: flex; align-items: flex-start; justify-content: center;
+    padding: 10vh 14px 20px;
+  }
+  .cmdk-bg[hidden] { display: none; }
+  .cmdk {
+    width: min(620px, 100%);
+    background: var(--modal-bg, rgba(16, 22, 36, 0.78));
+    backdrop-filter: blur(26px) saturate(165%);
+    -webkit-backdrop-filter: blur(26px) saturate(165%);
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    box-shadow: var(--shadow-lg), var(--glass-edge);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    max-height: 76vh;
+  }
+  html[data-theme="light"] .cmdk, html[data-theme="frost"] .cmdk { background: var(--modal-bg); }
+  .cmdk-in-wrap { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .cmdk-in-wrap svg { width: 18px; height: 18px; color: var(--muted); flex: none; }
+  .cmdk-in { flex: 1; border: 0; background: transparent; font-size: 15px; color: var(--text); outline: none; box-shadow: none !important; padding: 2px 0; }
+  .cmdk-list { overflow-y: auto; padding: 8px 8px 14px; scroll-padding-bottom: 14px; flex: 1; }
+  .cmdk-grp { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint); padding: 8px 10px 4px; }
+  .cmdk-item {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 10px; border: 0; border-radius: 8px; background: transparent; text-align: left;
+  }
+  .cmdk-item:hover, .cmdk-item.hi { background: var(--blue-soft); color: var(--blue-text); }
+  .cmdk-item b { display: block; font-size: 13.5px; color: inherit; }
+  .cmdk-item span { display: block; font-size: 12px; color: var(--muted); }
+  .cmdk-item .ck-tag { font-size: 11px; color: var(--faint); background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 2px 8px; flex: none; }
+  .cmdk-foot { display: flex; gap: 14px; padding: 8px 14px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--faint); background: var(--surface-2); }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 18px 26px 26px;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.55;
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto;
+    padding-right: 84px;
+  }
+
+  /* Responsive mobile layout */
+  @media (max-width: 1024px) {
+    .sidebar { transform: translateX(-100%); box-shadow: var(--shadow-lg); }
+    body.nav-open .sidebar { transform: translateX(0); }
+    .sb-x { display: inline-flex; }
+    .main-col { margin-left: 0; }
+    .menu-btn { display: inline-flex; }
+    .content { padding: 16px 14px 88px; }
+    footer { padding: 16px 14px 84px; }
+    .topbar { padding: 0 12px; gap: 6px; }
+    .topbar .ask-ctx span.ask-txt { display: none; }
+    .topbar .themeicon { display: none; }
+    .term-pick select { max-width: 155px; padding: 5px 8px; font-size: 12.5px; }
+    .mpill.wait { max-width: 100%; }
+  }
+  @media (max-width: 600px) {
+    .topbar { gap: 5px; }
+    .breadcrumb { font-size: 12.5px; }
+    .term-pick select { max-width: 132px; font-size: 12px; }
+    .modal-bg { padding: 8px; }
+    .modal { border-radius: 12px; max-height: 94vh; }
+    .modal.tabbed { height: 94vh; }
+    .mtop { padding: 12px 12px 8px; }
+    .mbody { padding: 10px 12px 14px; }
+    .mh h2 { font-size: 16px; flex-basis: 100%; }
+    .sc-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tbl-toolbar .fcount { margin-left: 0; width: 100%; }
+  }
+</style></head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
+    <button type="button" class="sb-brand" id="sbBrand">
+      <div class="sb-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><rect x="8" y="11" width="3" height="6" rx="1"/><rect x="13" y="7" width="3" height="10" rx="1"/><rect x="18" y="13" width="2.5" height="4" rx="1"/></svg>
+      </div>
+      <div class="sb-bt"><strong>Enrollment</strong></div>
+      <span class="sb-x" id="sbClose" aria-label="Close navigation">✕</span>
+    </button>
+    <div class="sb-theme-top">
+      <span class="sb-tl">Theme</span>
+      <div class="themesw" role="group" aria-label="Color theme">
+        <button type="button" data-t="glass" title="Translucent obsidian glass theme">✦ Glass</button>
+        <button type="button" data-t="charcoal" title="Translucent neutral charcoal glass theme">▪ Charcoal</button>
+        <button type="button" data-t="random" title="Crisp dark vibrant frosted theme">◈ Random</button>
+        <button type="button" data-t="frost" title="Bright translucent frosted glass theme">○ Frost</button>
+        <button type="button" data-t="dark" title="Classic solid dark theme">🌙 Dark</button>
+        <button type="button" data-t="light" title="Crisp light theme">☀️ Light</button>
+      </div>
+    </div>
+    <div class="sb-search-wrap">
+      <button type="button" class="sb-search" id="sbSearch" aria-label="Quick search (Ctrl+K)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sb-stxt">Jump to page, subject…</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+    </div>
+    <nav class="sb-nav" id="sbNav" aria-label="Sections"></nav>
+    <div class="sb-foot">
+      <p class="live" id="live-status" role="status">Checking latest update…</p>
+    </div>
+  </aside>
+  <div class="sb-backdrop" id="sbBackdrop"></div>
+
+  <div class="main-col">
+    <header class="topbar">
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Open navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <div class="top-right">
+        <button type="button" class="icon-btn top-cmdk" id="topCmdk" aria-label="Quick search">🔍</button>
+        <span id="topAsk"></span>
+        <div class="term-pick"><label for="term">Semester</label><select id="term" aria-label="Select semester"></select></div>
+        <select id="themeSelect" class="theme-select" aria-label="Choose theme" title="Choose color theme">
+          <option value="glass">✦ Glass</option>
+          <option value="charcoal">▪ Charcoal</option>
+          <option value="random" selected>◈ Random</option>
+          <option value="frost">○ Frost</option>
+          <option value="dark">🌙 Dark</option>
+          <option value="light">☀️ Light</option>
+        </select>
+      </div>
+    </header>
+
+    <main class="content" id="mainContent">
+      <div class="page-head">
+        <div class="page-head-main">
+          <div class="eyebrow" id="pageEyebrow"></div>
+          <h1 id="pageTitle">Enrollment</h1>
+          <p class="page-sub" id="pageSub"></p>
+        </div>
+        <div class="meta-pills" id="meta"></div>
+      </div>
+      <div id="filterSlot"></div>
+      <div id="kpiSlot">
+        <div class="kpis" id="ukpis"></div>
+        <div class="deptbox" id="deptbox"><div class="kpis" id="kpis"></div></div>
+        <div class="colbox" id="colbox"><div class="kpis" id="ckpis"></div></div>
+      </div>
+      <div id="insightSlot">
+        <div class="insight" id="insight"></div>
+        <div class="insight gold" id="cinsight"></div>
+      </div>
+      <div id="jumpBarSlot"></div>
+      <div id="panes"></div>
+    </main>
+    <footer id="footer"></footer>
   </div>
-  <div class="kpis" id="ukpis"></div>
-  <div class="tabs" id="tabs"></div>
-  <div class="deptbox" id="deptbox"><div class="kpis mini" id="kpis"></div></div><div class="insight" id="insight"></div>
-  <div class="colbox" id="colbox"><div class="kpis mini" id="ckpis"></div></div><div class="insight" id="cinsight"></div>
-  <div id="panes"></div>
-  <footer id="footer"></footer>
+</div>
+
+<div class="cmdk-bg" id="cmdkBg" hidden>
+  <div class="cmdk" role="dialog" aria-modal="true" aria-label="Quick jump search">
+    <div class="cmdk-in-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="text" class="cmdk-in" id="cmdkIn" placeholder="Search pages, subjects (e.g. BIOL), courses (e.g. BUIS 260), or instructors…" autocomplete="off">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="cmdk-list" id="cmdkList"></div>
+    <div class="cmdk-foot"><span>↑↓ Navigate</span><span>↵ Open</span><span>Esc Close</span></div>
+  </div>
 </div>
 <script id="data" type="application/json">__DATA__</script>
 <script>
 const DATA = JSON.parse(document.getElementById("data").textContent);
 const TEMPLATE = __TEMPLATE__, TEMPLATE_LIGHT = __TEMPLATE_LIGHT__;
-const isLight = () => document.documentElement.dataset.theme === "light";
+const isLight = () => document.documentElement.dataset.theme === "light" || document.documentElement.dataset.theme === "frost";
 const C = __COLORS__;
 const SUBJ_COLORS = {ACCT: C.blue, BUIS: C.magenta, ECON: C.gold, FINA: C.purple, INSS: C.orange, DANL: "#009D9A", PHIS: C.gold, PHIT: C.purple,
                      MGMT: "#A6C8FF", MKTG: "#FF7EB6", HURD: "#08BDBA", PUAD: "#D4BBFF"};
@@ -577,6 +1671,7 @@ const sum = a => a.reduce((x, y) => x + (y || 0), 0);
 // ---------- charts: the same D3 code as the Streamlit app, one small frame per chart ----------
 function chart(el, kind, spec, height) {
   const f = document.createElement("iframe"); f.className = "chart"; f.loading = "lazy";
+  f.setAttribute("allowtransparency", "true");
   f.style.height = (height + 8) + "px";
   f.srcdoc = (isLight() ? TEMPLATE_LIGHT : TEMPLATE).replace("__SPEC__", JSON.stringify({...spec, height}).replace(/<\//g, "<\\/")).replace("__KIND__", kind);
   el.appendChild(f);
@@ -613,19 +1708,40 @@ function h(tag, attrs = {}, html = "") { const e = document.createElement(tag);
 function add(pane, tag, html, cls) { const e = h(tag, cls ? {class: cls} : {}, html); pane.appendChild(e); return e; }
 function box(pane) { const d = h("div"); pane.appendChild(d); return d; }
 function cols2(pane) { const d = h("div", {class: "cols"}); const a = h("div"), b = h("div"); d.append(a, b); pane.appendChild(d); return [a, b]; }
+function statusBadge(st) {
+  const s = String(st || "").trim();
+  if (!s) return "";
+  const l = s.toLowerCase();
+  const cls = l === "open" ? "st-open" : l === "closed" ? "st-closed" : l.includes("wait") ? "st-wait" : "st-other";
+  return `<span class="st-pill ${cls}">${esc(s)}</span>`;
+}
 function table(pane, rows, columns) {
   // columns: [{k, label, num, fmt, bar}]
   const wrap = h("div", {class: "tbl"}); const t = h("table"); const thead = h("thead"); const tr = h("tr");
   let sortK = null, asc = true;
-  columns.forEach(c => { const th = h("th", c.num ? {class: "num"} : {}, esc(c.label));
-    th.onclick = () => { asc = sortK === c.k ? !asc : false; sortK = c.k; draw(); }; tr.appendChild(th); });
+  const ths = columns.map(c => {
+    const th = h("th", c.num ? {class: "num"} : {}, esc(c.label));
+    th.onclick = () => { asc = sortK === c.k ? !asc : (c.num ? false : true); sortK = c.k; draw(); };
+    tr.appendChild(th);
+    return [c, th];
+  });
   thead.appendChild(tr); t.appendChild(thead); const tb = h("tbody"); t.appendChild(tb); wrap.appendChild(t); pane.appendChild(wrap);
   function draw() {
+    ths.forEach(([c, th]) => {
+      th.textContent = c.label + (sortK === c.k ? (asc ? " ▲" : " ▼") : "");
+    });
     const rs = rows.slice(); if (sortK) rs.sort((a, b) => { const x = a[sortK], y = b[sortK];
       const r = (x == null) - (y == null) || (typeof x === "number" ? x - y : String(x).localeCompare(String(y))); return asc ? r : -r; });
+    if (!rs.length) {
+      tb.innerHTML = `<tr><td colspan="${columns.length}" style="text-align:center;color:var(--muted);padding:20px">No rows match the current filters.</td></tr>`;
+      return;
+    }
     tb.innerHTML = rs.map(r => "<tr>" + columns.map(c => { const v = r[c.k];
-      if (c.bar) return `<td><span class="bar"><i style="width:${Math.min(100, Math.round((v || 0) * 100))}%"></i></span>${pct(v)}</td>`;
-      return `<td${c.num ? ' class="num"' : ""}>${esc(c.fmt ? c.fmt(v) : (v == null ? "" : v))}</td>`; }).join("") + "</tr>").join("");
+      if (c.bar) return `<td><span class="bar"><i style="width:${Math.min(100, Math.round((v || 0) * 100))}%"></i></span><span class="tabnum">${pct(v)}</span></td>`;
+      if (c.k === "st" && !c.fmt) return `<td>${statusBadge(v)}</td>`;
+      const isTitle = c.k === "t";
+      const cls = [c.num ? "num" : "", isTitle ? "wrap-cell" : ""].filter(Boolean).join(" ");
+      return `<td${cls ? ` class="${cls}"` : ""}>${esc(c.fmt ? c.fmt(v) : (v == null ? "" : v))}</td>`; }).join("") + "</tr>").join("");
   }
   draw(); return {rows, draw};
 }
@@ -941,6 +2057,7 @@ function subTabs(p, key, tabs) {
     panes.forEach((pn, j) => pn.classList.toggle("on", i === j));
     btns.forEach((b, j) => { b.classList.toggle("on", i === j); b.setAttribute("aria-selected", i === j ? "true" : "false"); });
     if (!panes[i].dataset.done) { tabs[i][1](panes[i]); panes[i].dataset.done = 1; }
+    panes[i].querySelectorAll("iframe.chart").forEach(f => { const par = f.parentElement; if (par && par.tagName === "DIV" && !par.className && par.children.length === 1 && !par.closest(".cols > div")) par.classList.add("chart-card"); });
   };
   show(Math.min(SUBTAB[key] || 0, tabs.length - 1));
 }
@@ -1178,11 +2295,12 @@ function renderHeader() {
   }
   INSIGHT.textContent = parts.join(" ");
   const info = t.info || {};
+  const waitTxt = DATA.waiting.length ? `Not posted yet: ${DATA.waiting.join(", ")}` : "";
   document.getElementById("meta").innerHTML = [
-    info.first_class_day ? `Classes run ${fmtDay(info.first_class_day)} to ${fmtDay(info.last_class_day)}.` : "",
-    `Last collected ${fmtDay(t.latest)}.`,
-    DATA.waiting.length ? `Checked daily, classes not posted yet: ${DATA.waiting.join(", ")}.` : "",
-  ].filter(Boolean).join("<br>");
+    info.first_class_day ? `<span class="mpill">Classes <b>${esc(shortDay(info.first_class_day))} – ${esc(shortDay(info.last_class_day))}</b></span>` : "",
+    `<span class="mpill">Updated <b>${esc(fmtDay(t.latest))}</b></span>`,
+    waitTxt ? `<span class="mpill wait" title="${esc(waitTxt)}">${DATA.waiting.length} upcoming term${DATA.waiting.length === 1 ? "" : "s"} waiting</span>` : "",
+  ].filter(Boolean).join("");
   renderCollegeHeader(t);
 }
 
@@ -1317,7 +2435,7 @@ const RENDER = {
     const lvls = DATA.levels.filter(l => secs.some(s => s.lv === l));
     heat(box(p), subj, lvls, subj.map(s => lvls.map(l => sum(secs.filter(x => x.s === s && x.lv === l).map(x => x.e)))), {legend: "Registrations", rowHeight: 34});
     const g = subj.map(s => { const all = secs.filter(x => x.s === s), gr = all.filter(x => (x.lv || "").startsWith("Graduate")); return sum(all.map(x => x.e)) ? sum(gr.map(x => x.e)) / sum(all.map(x => x.e)) * 100 : 0; });
-    if (g.some(v => v > 0)) { add(p, "h2", "Graduate share of registrations by subject"); hbar(box(p), subj, g, {fmt: ".0f", suffix: "%", colors: subj.map(s => SUBJ_COLORS[s]), xLabel: "Graduate registrations"}); }
+    if (g.some(v => v > 0)) { add(p, "h2", "Graduate share of registrations by subject"); hbar(box(p), subj, g, {fmt: ".0f", suffix: "%", colors: subj.map(s => SUBJ_COLORS[s]), xLabel: "Graduate share (%)"}); }
     add(p, "h2", "Seats filled in each course"); add(p, "p", "Each row is a course; the color shows the share of its seats taken, the label shows enrolled of limit.", "cap");
     const cs = byCourse(secs).sort((a, b) => a.s.localeCompare(b.s) || a.c.localeCompare(b.c));
     heat(box(p), cs.map(c => `${c.c}  ${c.t.slice(0, 28)}`), ["Seats filled"], cs.map(c => [c.fill == null ? null : c.fill * 100]), {fmt: ".0f", suffix: "%", text: cs.map(c => [`${c.enrolled}/${c.capacity}`]), legend: "Seats filled", rowHeight: 22});
@@ -1380,7 +2498,7 @@ const RENDER = {
     const sel = AFISE_CODES, lab = u.afise;
     const rows = u.rows;
     const nTimed = rows.length, nAf = rows.filter(r => r[0] === lab).length;
-    const k = add(p, "div", "", "kpis");
+    const k = add(p, "div", "", "kpis k3");
     const sref = prevMainTerm(t, y => y.uni_sched && y.uni_sched.n_all), sd = sref && sref.uni_subj ? sref.uni_subj.date : (sref || {}).latest;
     const sv = sref ? [vsHtml(u.n_all, sref.uni_sched.n_all, sref, sd, "sections"), vsHtml(nTimed, sref.uni_sched.rows.length, sref, sd, "timed sections")] : ["", ""];
     k.innerHTML = [["University sections", fmt(u.n_all), `${u.n_subjects} subjects`, sv[0]], ["With set meeting times", fmt(nTimed), `${fmt(u.n_all - nTimed)} online or to be announced`, sv[1]], [`${lab} share of timed sections`, (nAf / Math.max(nTimed, 1) * 100).toFixed(1) + "%", `${nAf} sections in ${sel.join(", ") || "no subject"}`]]
@@ -1422,7 +2540,7 @@ const RENDER = {
     subjectMap(p, rows, "the university", "subject", ` For every subject's numbers in a sortable table, open <a class="lnk" data-go="Subjects at a glance">Subjects at a glance</a>.`);
     }],
     ["Summary", p => {
-    add(p, "p", `The whole university: every subject with classes this semester, from the all-subjects collection on ${u.date}. For AFISE on its own, open Departments, then AFISE.`, "cap");
+    add(p, "p", `The whole university: every subject with classes this semester, from the all-subjects collection on ${u.date}. For AFISE on its own, open AFISE Dept. in the sidebar.`, "cap");
     const reg = S(rows.map(r => r.e)), cap = S(rows.map(r => r.cap));
     const byE = rows.slice().sort((a, b) => b.e - a.e), top5 = byE.slice(0, 5), top5Share = S(top5.map(r => r.e)) / Math.max(reg, 1) * 100;
     const full = rows.filter(r => r.sec >= 5 && r.f != null).sort((a, b) => b.f - a.f);
@@ -1518,12 +2636,33 @@ const RENDER = {
     };
     dropTo(mine, addS); dropTo(pool, delS);
     q.oninput = drawPick; sortSel.onchange = drawPick;
-    const out = box(p), below = box(p);
+    const out = h("div"), below = h("div"), facPane = h("div");
+    const cpBar = h("div", {class: "mtabs", role: "tablist"});
+    const cpPanes = [h("div", {class: "tsec-pane on"}), h("div", {class: "tsec-pane"}), h("div", {class: "tsec-pane"})];
+    // Move existing picker UI into Tab 1 ("Pick programs")
+    [...p.children].forEach(el => cpPanes[0].appendChild(el));
+    cpPanes[1].append(out, below);
+    cpPanes[2].append(facPane);
+    p.append(cpBar, ...cpPanes);
+    const cpLabels = ["1. Pick programs", "2. Totals & charts", "3. Faculty"];
+    const cpBtns = cpLabels.map((lbl, i) => {
+      const b = h("button", {type: "button", class: "tab" + (i === 0 ? " on" : ""), role: "tab"}, esc(lbl));
+      b.onclick = () => showCp(i);
+      cpBar.appendChild(b);
+      return b;
+    });
+    const showCp = i => {
+      SUBTAB["combine"] = i;
+      cpPanes.forEach((pn, j) => pn.classList.toggle("on", j === i));
+      cpBtns.forEach((bt, j) => { bt.classList.toggle("on", j === i); bt.setAttribute("aria-selected", j === i ? "true" : "false"); });
+      window.scrollTo({top: 0, behavior: "instant"});
+    };
     const drawOut = () => {
-      out.innerHTML = ""; below.innerHTML = "";
+      out.innerHTML = ""; below.innerHTML = ""; facPane.innerHTML = "";
       const g = all.filter(r => state.grp.includes(r.s));
-      add(out, "h2", `3. What ${g.length ? (g.length === 1 ? g[0].s : `these ${g.length} programs`) : "they"} add up to`);
-      if (!g.length) { add(out, "div", "Drag one or more programs into Your combination to see their totals.", "note"); return; }
+      cpBtns[1].textContent = `2. Totals & charts (${g.length})`;
+      add(out, "h2", `What ${g.length ? (g.length === 1 ? g[0].s : `these ${g.length} programs`) : "they"} add up to`);
+      if (!g.length) { add(out, "div", "Drag or click one or more programs on the Pick programs tab to see their totals.", "note"); add(facPane, "div", "Pick one or more programs first to see their instructors.", "note"); cpBtns[2].textContent = "3. Faculty (0)"; return; }
       const ge = S(g.map(r => r.e)), gc = S(g.map(r => r.ch)), gs = S(g.map(r => r.sec)), gcap = S(g.map(r => r.cap));
       
       const k = add(out, "div", "", "kpis");
@@ -1544,12 +2683,12 @@ const RENDER = {
       // Below, side by side: what each subject brings to the group, and how the group's share has moved
       const [a, b] = cols2(below);
       const gg = g.slice().sort((x, y) => y.e - x.e);
-      add(a, "h2", "4. What each program brings");
+      add(a, "h2", "What each program brings");
       add(a, "p", "Registrations and credit hours by subject; the label is each subject's share of the university.", "cap");
       hbar(box(a), gg.map(r => `${r.s} (${r.rs.toFixed(1)}%)`), gg.map(r => r.e), {xLabel: "Registrations", rowHeight: 22, colors: gg.map(() => C.gold)});
       const gch = g.slice().sort((x, y) => y.ch - x.ch);
       hbar(box(a), gch.map(r => `${r.s} (${r.cs.toFixed(1)}%)`), gch.map(r => r.ch), {xLabel: "Credit hours", rowHeight: 22, colors: gch.map(() => C.magenta)});
-      add(b, "h2", "5. The combination's share over time");
+      add(b, "h2", "The combination's share over time");
       const uh = t.uni_hist, ix = uh ? uh.dates.map((d, i) => d >= FULL_COUNT_DAY ? i : -1).filter(i => i >= 0) : [];
       if (ix.length >= 2) {
         const se = ix.map(i => uh.tot_e[i] ? S(g.map(r => (uh.e[r.s] || [])[i] || 0)) / uh.tot_e[i] * 100 : null);
@@ -1560,8 +2699,10 @@ const RENDER = {
       } else add(b, "div", `Tracking starts ${FULL_COUNT_DAY}, the first day every subject was counted in full. The trend appears after the next daily collection.`, "note");
       // 6. Everyone who teaches in the combination: cards here, each card's charts in a pop-up window
       const TBA = FAC_TBA, {rows, fl} = facultyOf(t, g.map(r => r.s));
-      const fb = box(below);
-      add(fb, "h2", `6. Who teaches in ${g.length === 1 ? g[0].s : "these programs"} (${fl.filter(f => f.n !== TBA).length} instructors)`);
+      const namedCount = fl.filter(f => f.n !== TBA).length;
+      cpBtns[2].textContent = `3. Faculty (${namedCount})`;
+      const fb = facPane;
+      add(fb, "h2", `Who teaches in ${g.length === 1 ? g[0].s : "these programs"} (${namedCount} instructors)`);
       if (!rows.length) { add(fb, "div", "Instructors appear after the next all-subjects collection.", "note"); return; }
       add(fb, "p", "Sorted by registrations. Sections with no named instructor are grouped in the last card. <b>Click a card</b> to open that instructor's charts in a pop-up window.", "cap");
       add(fb, "div", SAME_NAME_NOTE + " Names marked in red teach two classes at overlapping times, a sign that they are two people.", "note same-name");
@@ -1591,8 +2732,14 @@ const RENDER = {
         fg.querySelectorAll(".faccard").forEach(o => o.classList.toggle("on", o === c));
         facultyModal(t, fl[c.dataset.i], {total: ge, label: "the combination's"});
       });
+      [out, below].forEach(el => el.querySelectorAll("iframe.chart").forEach(f => {
+        const par = f.parentElement;
+        if (par && par.tagName === "DIV" && !par.className && par.children.length === 1 && !par.closest(".cols > div")) par.classList.add("chart-card");
+      }));
     };
+    p.dataset.tabbed = "1";
     drawPick(); drawOut();
+    showCp(Math.min(SUBTAB["combine"] || 0, 2));
   },
   "University"(p) {
     const t = T(), rows = (t.uni_subj || {}).rows || [];
@@ -1800,18 +2947,49 @@ const RENDER = {
     Object.values(by).forEach(x => x.changed.sort((a, b) => Math.abs(b.d) - Math.abs(a.d)));
     const rows = Object.entries(by).map(([sj, x]) => ({s: sj, b: x.b, e: x.e, d: x.e - x.b, k: x.changed.length + x.added.length + x.removed.length})).filter(r => r.k)
       .sort((a, b) => Math.abs(b.d) - Math.abs(a.d) || b.k - a.k);
-    if (!rows.length) { add(p, "p", "No enrollment, limit, or status changes."); return; }
+    if (!rows.length) {
+      add(p, "div", `<b>No enrollment, limit, or status changes in this window</b><p>Between ${esc(fmtDay(t.prev))} and ${esc(fmtDay(t.latest))}, all tracked sections stayed the same. Explore longer-term movement in Growth or compare against past semesters.</p><div class="empty-actions"><button type="button" data-go-btn="Growth">Open Growth →</button><button type="button" data-go-btn="Compare semesters">Compare semesters</button><button type="button" data-go-btn="All sections">Browse all sections</button></div>`, "empty-state");
+      p.querySelectorAll("[data-go-btn]").forEach(b => b.onclick = () => SHOW && SHOW(b.dataset.goBtn));
+      return;
+    }
     const tot = rows.reduce((x, r) => x + r.k, 0);
     add(p, "p", `<b>${tot}</b> class${tot === 1 ? "" : "es"} changed in <b>${rows.length}</b> subject${rows.length === 1 ? "" : "s"}. <b>Click a subject</b> to see exactly which classes changed.`, "cap");
     changedSubjectsTable(p, rows, sj => changesModal(t, sj, by[sj], `${fmtDay(t.prev)} → ${fmtDay(t.latest)}`));
   },
   "All sections"(p) {
     const t = T(), secs = afiseSections(t).map(s => ({...s, f: s.cap ? s.e / s.cap : null, dd: t.prev_sections[s.n] ? (s.e || 0) - (t.prev_sections[s.n][0] || 0) : null}));
-    const bar = h("div", {style: "display:flex;gap:10px;align-items:center;margin:12px 0"}); const q = h("input", {type: "search", placeholder: "Search course, title, room…"});
-    const dl = h("button", {}, "Download CSV"); bar.append(q, dl); p.appendChild(bar);
-    const cols = [{k: "c", label: "Course"}, {k: "sec", label: "Section"}, {k: "n", label: "Class Nbr"}, {k: "t", label: "Title"}, {k: "st", label: "Status"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Limit", num: true}, {k: "f", label: "Fill", bar: true}, {k: "dd", label: "Change (last)", num: true, fmt: v => v == null ? "" : signed(v)}, {k: "m", label: "Meets"}, {k: "loc", label: "Room"}, {k: "sess", label: "Session"}];
-    const tb = table(p, secs, cols);
-    q.oninput = () => { const s = q.value.toLowerCase(); tb.rows.length = 0; secs.filter(r => !s || [r.c, r.t, r.loc, r.m].join(" ").toLowerCase().includes(s)).forEach(r => tb.rows.push(r)); tb.draw(); };
+    let fSt = "All", fMod = "All";
+    const bar = h("div", {class: "tbl-toolbar"});
+    const q = h("input", {type: "search", placeholder: "Search course, title, instructor, room…"});
+    const stWrap = h("div", {class: "fchips"});
+    const sts = ["All", ...["Open", "Wait List", "Closed"].filter(x => secs.some(r => r.st === x))];
+    const mods = ["All", ...["In person", "Online", "Hybrid"].filter(x => secs.some(r => (r.mod || formatOf(r.m)) === x))];
+    const modWrap = h("div", {class: "fchips"});
+    const count = h("span", {class: "fcount"});
+    const dl = h("button", {}, "↓ Download CSV");
+    bar.append(q, stWrap, mods.length > 2 ? modWrap : "", count, dl);
+    p.appendChild(bar);
+    const cols = [{k: "c", label: "Course"}, {k: "sec", label: "Sec"}, {k: "n", label: "Class #"}, {k: "t", label: "Title"}, {k: "ins2", label: "Instructor"}, {k: "st", label: "Status"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Limit", num: true}, {k: "f", label: "Fill", bar: true}, {k: "dd", label: "Δ Last", num: true, fmt: v => v == null ? "" : signed(v)}, {k: "m", label: "Meets"}, {k: "loc", label: "Room"}, {k: "sess", label: "Session"}];
+    const tb = table(p, secs.slice(), cols);
+    const apply = () => {
+      const s = q.value.trim().toLowerCase();
+      tb.rows.length = 0;
+      secs.filter(r => {
+        if (fSt !== "All" && r.st !== fSt) return false;
+        if (fMod !== "All" && (r.mod || formatOf(r.m)) !== fMod) return false;
+        return !s || [r.c, r.t, r.ins2, r.loc, r.m, r.n].join(" ").toLowerCase().includes(s);
+      }).forEach(r => tb.rows.push(r));
+      count.textContent = `Showing ${tb.rows.length} of ${secs.length} sections`;
+      tb.draw();
+    };
+    stWrap.innerHTML = sts.map(x => `<button type="button" class="fchip${x === "All" ? " on" : ""}" data-v="${esc(x)}">${esc(x)}</button>`).join("");
+    stWrap.querySelectorAll("button").forEach(b => b.onclick = () => { fSt = b.dataset.v; stWrap.querySelectorAll("button").forEach(o => o.classList.toggle("on", o === b)); apply(); });
+    if (mods.length > 2) {
+      modWrap.innerHTML = mods.map(x => `<button type="button" class="fchip${x === "All" ? " on" : ""}" data-v="${esc(x)}">${esc(x)}</button>`).join("");
+      modWrap.querySelectorAll("button").forEach(b => b.onclick = () => { fMod = b.dataset.v; modWrap.querySelectorAll("button").forEach(o => o.classList.toggle("on", o === b)); apply(); });
+    }
+    q.oninput = apply;
+    apply();
     dl.onclick = () => { const head = cols.map(c => c.label); const lines = [head.join(",")].concat(tb.rows.map(r => cols.map(c => `"${String(r[c.k] == null ? "" : r[c.k]).replace(/"/g, '""')}"`).join(",")));
       const a = h("a", {href: URL.createObjectURL(new Blob([lines.join("\n")], {type: "text/csv"})), download: `${t.slug}-sections.csv`}); a.click(); };
   },
@@ -1867,19 +3045,19 @@ const RENDER = {
     add(p, "p", "Public Health Informatics (PHIS) and Public Health Informatics and Technology (PHIT). These are reported separately and are not included in any AFISE total on this page.", "cap");
     if (!secs.length) { add(p, "div", `No PHIS or PHIT sections collected for ${t.name} yet.`, "note"); return; }
     const x = totals(secs), subj = bySubject(secs, Object.keys(DATA.extra));
-    const k = add(p, "div", "", "kpis");
+    const k = add(p, "div", "", "kpis k3");
     const pref = prevMainTerm(t, y => (y.sections || []).some(s => DATA.extra[s.s])), pv = {};
     if (pref) { const rx = totals(pref.sections.filter(s => DATA.extra[s.s]));
       pv.e = vsHtml(x.enrolled, rx.enrolled, pref, pref.latest, "registrations"); pv.cap = vsHtml(x.capacity, rx.capacity, pref, pref.latest, "seats");
       pv.s = vsHtml(x.sections, rx.sections, pref, pref.latest, "sections"); }
-    k.innerHTML = [["PHIS and PHIT registrations", fmt(x.enrolled), "", pv.e], ["Seats filled", pct(x.fill), `${fmt(x.capacity)} seats`, pv.cap], ["Sections", x.sections, `${x.open} open, ${x.closed} closed`, pv.s]]
-      .map(([l, v, d, e]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div>${e || ""}</div>`).join("");
+    k.innerHTML = [["PHIS & PHIT registrations", fmt(x.enrolled), "Excluded from AFISE totals", pv.e], ["Seats filled", pct(x.fill), `${fmt(x.capacity)} seats`, pv.cap], ["Sections", x.sections, `${x.open} open, ${x.closed} closed`, pv.s]]
+      .map(([l, v, d, e]) => `<div class="kpi ph"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div>${e || ""}</div>`).join("");
     const uk = t.uni ? t.uni.dates.length - 1 : -1;
-    if (uk >= 0) { const k2 = add(p, "div", "", "kpis");
+    if (uk >= 0) { const k2 = add(p, "div", "", "kpis k2");
       const ch = sum(subj.map(r => r.ch)), uT = t.uni.university[uk], uC = t.uni.uni_ch ? t.uni.uni_ch[uk] : null;
       k2.innerHTML = [["Share of university registrations", (x.enrolled / uT * 100).toFixed(1) + "%", `of ${fmt(uT)}`],
         ["Credit hours", fmt(Math.round(ch)), uC ? (ch / uC * 100).toFixed(1) + "% of the university's credit hours" : ""]]
-        .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join(""); }
+        .map(([l, v, d]) => `<div class="kpi ph"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join(""); }
     glanceTable(p, t, subj, "PHIS and PHIT at a glance");
     const [a, b] = cols2(p);
     add(a, "h2", "Registrations by subject"); hbar(box(a), subj.map(r => r.s), subj.map(r => r.enrolled), {colors: subj.map(r => SUBJ_COLORS[r.s]), xLabel: "Registrations"});
@@ -1922,7 +3100,7 @@ const RENDER = {
           add(p, "p", `<b>Sections by format:</b> ${modTxt(secs) || "none"}. ` + "Online means an online room or no set meeting times; in person means set meeting times (the class search's instruction mode is used once it is read).", "cap");
           if (name === t.tba) { const c = {}; secs.forEach(s => { const k = (s.ins || "").trim() || "(blank)"; c[k] = (c[k] || 0) + 1; });
             add(p, "p", `<b>${secs.length} sections</b> have no instructor assigned yet: ${Object.entries(c).map(([k, v]) => `${esc(k)} (${v})`).join(", ")}.`); }
-          const k = add(p, "div", "", "kpis");
+          const k = add(p, "div", "", "kpis k3");
           k.innerHTML = [["Registrations", fmt(x.enrolled), "seats taken across these sections"], ["Seats still open", fmt(Math.max(x.capacity - x.enrolled, 0)), "seats left before sections fill"], ["Seats filled", pct(x.fill), `${fmt(x.capacity)} seats`]]
             .map(([l, v, d]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
           add(p, "p", "Cross-listed sections are listed separately in the class search, so the section count can be higher than the number of classes taught. Registrations add up correctly either way: each registration is one seat in one section.", "cap");
@@ -1950,7 +3128,7 @@ const RENDER = {
   },
   "Data health"(p) {
     add(p, "h2", "Collection status"); add(p, "p", "Classes are read from Bowie State's class search every morning and night; a failed collection keeps the last good data and is retried two hours later.", "cap");
-    const rows = Object.entries(DATA.terms_meta).sort((a, b) => (b[1].first_seen || "").localeCompare(a[1].first_seen || "") || a[0].localeCompare(b[0]))
+    const rows = Object.entries(DATA.terms_meta).sort((a, b) => termKey(b[0]) - termKey(a[0]))
       .map(([n, i]) => ({n, posted: i.available ? "Yes" : "Not yet", checked: i.last_checked || "", last: i.last_snapshot ? fmtDay(i.last_snapshot) : "", sections: i.sections, fin: i.final_stamp ? fmtDay(i.final_stamp) : ""}));
     table(p, rows, [{k: "n", label: "Semester"}, {k: "posted", label: "Classes posted"}, {k: "checked", label: "Last checked"}, {k: "last", label: "Last collection"}, {k: "sections", label: "AFISE sections", num: true}, {k: "fin", label: "Final recorded"}]);
     if (DATA.chat_url) {
@@ -2132,7 +3310,7 @@ Object.assign(RENDER, {
     Object.values(by).forEach(x => x.changed.sort((a, b) => Math.abs(b.d) - Math.abs(a.d)));
     const rows = Object.entries(by).map(([sj, x]) => ({s: sj, b: x.b, e: x.e, d: x.e - x.b, k: x.changed.length + x.added.length + x.removed.length})).filter(r => r.k)
       .sort((a, b) => Math.abs(b.d) - Math.abs(a.d) || b.k - a.k);
-    if (!rows.length) { add(p, "p", "No enrollment, limit, or status changes."); return; }
+    if (!rows.length) { add(p, "div", `<b>No enrollment, limit, or status changes in this window</b><p>Every College of Business section stayed the same since the previous check. Check Growth or Compare Semesters for longer-term trends.</p><div class="empty-actions"><button type="button" data-go-btn="College growth">Open Growth →</button><button type="button" data-go-btn="College semesters">Compare Semesters</button><button type="button" data-go-btn="College sections">Browse All Sections</button></div>`, "empty-state"); p.querySelectorAll("[data-go-btn]").forEach(b => b.onclick = () => SHOW && SHOW(b.dataset.goBtn)); return; }
     const tot = rows.reduce((x, r) => x + r.k, 0);
     add(p, "p", `<b>${tot}</b> class${tot === 1 ? "" : "es"} changed in <b>${rows.length}</b> program${rows.length === 1 ? "" : "s"}. <b>Click a program</b> to see exactly which classes changed.`, "cap");
     const [a, b] = cols2(p);
@@ -2222,44 +3400,165 @@ Object.assign(RENDER, {
   },
 });
 
-// ---------- wiring ----------
-// Tabs come in groups: pick a group (AFISE, University, Data health, Combine programs), then one of its tabs
-// Each department's pages. AFISE is the first; add a department here, with its pages, to give it a button.
-// PHIS & PHIT sits with AFISE for navigation only; its numbers never count toward AFISE totals.
+// ---------- navigation, routing, Home dashboard & quick jump ----------
 const DEPTS = [
   ["AFISE", "Accounting, Business Information Systems, Data Analytics, Economics, Finance and Information Systems",
    ["Overview", "Growth", "Courses", "Schedule", "Rooms", "Changes", "All sections", "Compare semesters", "AFISE Faculty", "PHIS & PHIT"]],
 ];
-// Each college's pages, built like a department's but over all of the college's programs.
 const COLLEGES = [
   [COB, COB_CODES.map(progName).join(", "),
    ["College overview", "College growth", "College courses", "College schedule", "College rooms", "College changes", "College sections", "College semesters", "College faculty"]],
 ];
-const GROUPS = [
-  ["University", ["University", "University enrollment", "Subjects at a glance", "University schedule", "University changes", "University semesters", "Faculty search"]],
-  ["Colleges", ["Colleges", ...COLLEGES.flatMap(([, , ts]) => ts)]],
-  ["Departments", ["Departments", ...DEPTS.flatMap(([, , ts]) => ts)]],
-  ["Data health", ["Data health"]],
-  // Pick any subjects (programs) and see their combined registrations and credit hours
-  ["Combine programs", ["Subject group"]],
+const ICONS = {
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9"/></svg>',
+  map: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="11" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="18" width="7" height="3" rx="1"/></svg>',
+  table: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  trend: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',
+  pulse: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>',
+  compare: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>',
+  users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  room: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h1M14 9h1M9 13h1M14 13h1"/></svg>',
+  layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+  pie: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>',
+  health: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>',
+};
+const LABEL = {
+  "Home": "Dashboard Home",
+  "University enrollment": "Overview & Map",
+  "Subjects at a glance": "All Subjects",
+  "University schedule": "Schedule",
+  "University changes": "Changes",
+  "University semesters": "Compare Semesters",
+  "Faculty search": "Faculty Search",
+  "Subject group": "Combine Programs",
+  "College overview": "Overview",
+  "College growth": "Growth",
+  "College courses": "Courses",
+  "College schedule": "Schedule",
+  "College rooms": "Rooms",
+  "College changes": "Changes",
+  "College sections": "All Sections",
+  "College semesters": "Compare Semesters",
+  "College faculty": "Faculty Search",
+  "All sections": "All Sections",
+  "Compare semesters": "Compare Semesters",
+  "AFISE Faculty": "Faculty Search",
+  "Data health": "Data Health",
+};
+const PAGE_DESC = {
+  "Home": "Executive snapshot across Bowie State University, College of Business, and AFISE — pick any view to dive deeper.",
+  "University enrollment": "Whole-university enrollment totals, credit hours, and an interactive map of every subject offered this semester.",
+  "Subjects at a glance": "Every Bowie State subject in one searchable, sortable table. Click any row to open its classes and sections.",
+  "University schedule": "When classes meet across the week university-wide, including AFISE's share of each hour.",
+  "University changes": "Subject-by-subject and class-by-class movement since the previous full all-subjects collection.",
+  "University semesters": "Compare registrations and credit hours across semesters for every subject at the university.",
+  "Faculty search": "Find any instructor teaching this semester and inspect their sections, delivery format, and fill rates.",
+  "College overview": "College of Business headline metrics, share of the university, program map, and fill rates by program.",
+  "College growth": "Daily registration trends, credit hours, section counts, and top moving courses across College of Business programs.",
+  "College courses": "Course levels, fill heat maps, largest courses, class sizes, full sections, and low-enrollment scheduled sections.",
+  "College schedule": "Meeting day and time heat maps across College of Business programs.",
+  "College rooms": "Building and room usage across College of Business sections (where rooms are assigned).",
+  "College changes": "Sections that changed enrollment, capacity, or status since the last check.",
+  "College sections": "Filterable, searchable, downloadable table of every College of Business section.",
+  "College semesters": "Compare College of Business programs across Fall, Spring, and optional Winter/Summer terms.",
+  "College faculty": "Instructors teaching selected College of Business programs with detailed per-instructor pop-ups.",
+  "Overview": "AFISE headline metrics, share of the university, program map, and breakdown by subject.",
+  "Growth": "Daily registration growth, drops, seat fill rates, and biggest moving courses in AFISE.",
+  "Courses": "Course pipeline by level, fill heat map for every course, largest courses, class sizes, and full/small sections.",
+  "Schedule": "Meeting day and hour heat maps to spot busy times and cross-subject overlap.",
+  "Rooms": "Room utilization by building, day, and time block, plus individual room schedules.",
+  "Changes": "AFISE sections whose enrollment, capacity, or status changed since the last check.",
+  "All sections": "Filterable, searchable, downloadable table of every AFISE section.",
+  "Compare semesters": "Compare AFISE subjects across semesters with dumbbell diffs and final historical counts.",
+  "AFISE Faculty": "Every instructor teaching AFISE, PHIS, and PHIT sections with interactive breakdown pop-ups.",
+  "PHIS & PHIT": "Public Health Informatics (PHIS) and PHIT — reported separately and never counted in AFISE totals.",
+  "Subject group": "Combine any set of Bowie State subjects to inspect their joint registrations, credit hours, trends, and faculty.",
+  "Data health": "Live collection status per semester, last run details, and anonymous Ask AI usage counts.",
+  "University": "All Bowie State university-wide reports.",
+  "Colleges": "Browse college-level dashboards.",
+  "Departments": "Browse department-level dashboards.",
+};
+const ROUTES = {
+  "Home": "home",
+  "University": "university",
+  "University enrollment": "university/overview",
+  "Subjects at a glance": "university/subjects",
+  "University schedule": "university/schedule",
+  "University changes": "university/changes",
+  "University semesters": "university/semesters",
+  "Faculty search": "university/faculty",
+  "Colleges": "colleges",
+  "College overview": "college/overview",
+  "College growth": "college/growth",
+  "College courses": "college/courses",
+  "College schedule": "college/schedule",
+  "College rooms": "college/rooms",
+  "College changes": "college/changes",
+  "College sections": "college/sections",
+  "College semesters": "college/semesters",
+  "College faculty": "college/faculty",
+  "Departments": "departments",
+  "Overview": "afise/overview",
+  "Growth": "afise/growth",
+  "Courses": "afise/courses",
+  "Schedule": "afise/schedule",
+  "Rooms": "afise/rooms",
+  "Changes": "afise/changes",
+  "All sections": "afise/sections",
+  "Compare semesters": "afise/semesters",
+  "AFISE Faculty": "afise/faculty",
+  "PHIS & PHIT": "afise/phis-phit",
+  "Subject group": "tools/combine",
+  "Data health": "tools/health",
+};
+const ROUTE_TO_TAB = Object.fromEntries(Object.entries(ROUTES).map(([k, v]) => [v, k]));
+
+const NAV_GROUPS = [
+  { id: "start", title: "Start", collapsible: false, items: [
+    ["Home", "home"],
+  ]},
+  { id: "uni", title: "University", collapsible: true, items: [
+    ["University enrollment", "map"],
+    ["Subjects at a glance", "table"],
+    ["University schedule", "clock"],
+    ["University changes", "pulse"],
+    ["University semesters", "compare"],
+    ["Faculty search", "users"],
+  ]},
+  { id: "cob", title: "College of Business", collapsible: true, items: [
+    ["College overview", "pie"],
+    ["College growth", "trend"],
+    ["College courses", "book"],
+    ["College schedule", "clock"],
+    ["College rooms", "room"],
+    ["College changes", "pulse"],
+    ["College sections", "table"],
+    ["College semesters", "compare"],
+    ["College faculty", "users"],
+  ]},
+  { id: "afise", title: "AFISE Dept.", collapsible: true, items: [
+    ["Overview", "pie"],
+    ["Growth", "trend"],
+    ["Courses", "book"],
+    ["Schedule", "clock"],
+    ["Rooms", "room"],
+    ["Changes", "pulse"],
+    ["All sections", "table"],
+    ["Compare semesters", "compare"],
+    ["AFISE Faculty", "users"],
+    ["PHIS & PHIT", "shield", "Separate"],
+  ]},
+  { id: "tools", title: "Tools", collapsible: true, items: [
+    ["Subject group", "layers"],
+    ["Data health", "health"],
+  ]},
 ];
-const deptOf = name => (DEPTS.find(([, , ts]) => ts.includes(name)) || [null])[0];
-const colOf = name => (COLLEGES.find(([, , ts]) => ts.includes(name)) || [null])[0];
-const LABEL = {"Subjects at a glance": "Subjects at a glance", "University changes": "Changes", "University semesters": "Compare semesters", "Subject group": "Combine programs",
-  "College overview": "Overview", "College growth": "Growth", "College courses": "Courses", "College schedule": "Schedule", "College rooms": "Rooms",
-  "College changes": "Changes", "College sections": "All sections", "College semesters": "Compare semesters", "College faculty": "Faculty search"};   // shorter names on the tab buttons
-const groupOf = name => (GROUPS.find(([, ts]) => ts.includes(name)) || GROUPS[0])[0];
-const lastIn = {};                     // the last tab used in each group, so switching back returns to it
-// AFISE subject buttons sit right under the group buttons, for the groups that use them (built once, kept across redraws)
-const SUBJROW = h("div", {class: "subjrow"},
-  `<span class="sl">AFISE subjects</span><div class="chips" id="subjects"></div><span class="muted">Click to include or leave out a subject.</span>`);
-// The College of Business program buttons, the same way, for the college's pages
-const COBROW = h("div", {class: "subjrow"},
-  `<span class="sl">College of Business programs</span><div class="chips" id="cobsubjects"></div><span class="muted">Click to include or leave out a program.</span>`);
-// The main page shows a group's cards (University, Departments); each page opens in one large pop-up with a
-// fixed top (group, its pages, semester, Ask AI, Close) and a scrolling body, so the page itself stays short.
-const HUBS = ["University", "Departments", "Colleges"];
-const ASKQ = {   // the "Ask AI about this" question for each page
+const ALL_NAV_TABS = Object.keys(ROUTES);
+const ASKQ = {
+  "Home": t => `Give me a quick executive summary of Bowie State enrollment in ${t}, including the College of Business and AFISE.`,
   "University enrollment": t => `Which subjects have the most registrations and credit hours in ${t}, and which are the fullest?`,
   "Subjects at a glance": t => `Which subjects are the fullest and which have the most empty seats in ${t}?`,
   "University schedule": t => `When do most classes meet in ${t}, and which days and times are busiest?`,
@@ -2269,114 +3568,619 @@ const ASKQ = {   // the "Ask AI about this" question for each page
   "Data health": t => `Is the enrollment data up to date, and when was it last collected?`,
   "Subject group": t => `Which programs add the most registrations and credit hours in ${t}?`,
 };
-const groupLabel = name => deptOf(name) || colOf(name) || (groupOf(name) === "Combine programs" ? "Combine programs" : groupOf(name));
-function renderTabs() {
-  const tabs = document.getElementById("tabs"), panes = document.getElementById("panes"), deptbox = DEPTBOX, colbox = COLBOX;
-  tabs.innerHTML = ""; panes.innerHTML = "";
-  document.querySelector(".dept-bg")?.remove();
-  const gRow = h("div", {class: "grow"}), sRow = h("div", {class: "srow"});
-  const subjRow = SUBJROW;
-  tabs.append(gRow);
-  const pBg = h("div", {class: "dept-bg"}), pModal = h("div", {class: "modal dept-modal", role: "dialog", "aria-modal": "true"});
-  pModal.innerHTML = `<div class="mtop"><div class="mh"><h2 id="dTitle"></h2><div class="dtools"><span id="dAsk"></span><label>Semester <select id="dTerm"></select></label><button type="button" class="themeicon" title="Switch between dark and light" aria-label="Switch between dark and light background"></button><button class="mx" id="dClose" aria-label="Close">✕ Close</button></div></div></div><div class="mbody" id="dBody"></div>`;
-  pBg.appendChild(pModal); document.body.appendChild(pBg); pBg.style.display = "none";
-  const pTop = pModal.querySelector(".mtop"), pBody = pModal.querySelector("#dBody"), pPanes = h("div");
-  const unibox = h("div", {class: "unibox"});
-  pTop.append(subjRow, COBROW, deptbox, colbox, unibox, sRow);
-  pBody.append(pPanes);
-  [INSIGHT, CINSIGHT].forEach(x => x.remove());
-  const pTerm = pModal.querySelector("#dTerm");
-  pTerm.innerHTML = DATA.terms.map(t => `<option value="${esc(t.name)}">${esc(t.name + (t.name === DATA.newest ? " (newest)" : ""))}</option>`).join("");
-  pTerm.value = state.term;
-  pTerm.onchange = () => { state.term = pTerm.value; setTimeout(() => window.aiWarm && window.aiWarm(), 0); document.getElementById("term").value = state.term; renderAll(); };
-  const paneOf = {};
-  TABS.forEach(name => { const pane = h("div", {class: "pane"}); paneOf[name] = pane; (HUBS.includes(name) ? panes : pPanes).appendChild(pane); });
-  let hub = HUBS.includes(state.lastHub) ? state.lastHub : "University";
-  const close = () => show(hub);
-  pModal.querySelector("#dClose").onclick = close;
-  pBg.onclick = e => { if (e.target === pBg) close(); };
-  const show = name => {
-    if (!TABS.includes(name)) name = "University";
-    state.tab = name; const g = groupOf(name), dept = deptOf(name), col = colOf(name); lastIn[g] = name;
-    if (HUBS.includes(name)) hub = state.lastHub = name;
-    gRow.querySelectorAll(".gtab").forEach(x => x.classList.toggle("on", x.dataset.g === (HUBS.includes(name) ? g : groupOf(hub))));
-    const inPop = !HUBS.includes(name);
-    pBg.style.display = inPop ? "" : "none";
-    document.body.classList.toggle("page-open", inPop);
-    if (inPop) {
-      const label = groupLabel(name), full = dept ? DEPTS.find(([k]) => k === dept)[1] : "";   // a college names its programs on the chips below
-      pModal.querySelector("#dTitle").innerHTML = `${esc(label)}${full ? ` <small>${esc(full)}</small>` : ""}`;
-      const q = dept ? `How is ${dept} doing in ${state.term}? Registrations by subject, the fullest sections and the share of the university.`
-              : col ? `How is the ${col} doing in ${state.term}? Registrations by program (${COB_CODES.join(", ")}), the fullest sections and its share of the university.`
-              : (ASKQ[name] ? ASKQ[name](state.term) : "");
-      pModal.querySelector("#dAsk").innerHTML = q ? askBtn(q) : "";
-      deptbox.style.display = dept === "AFISE" ? "" : "none";
-      subjRow.style.display = dept === "AFISE" ? "" : "none";
-      colbox.style.display = col === COB ? "" : "none";
-      COBROW.style.display = col === COB ? "" : "none";
-      const uk = document.getElementById("ukpis");
-      unibox.innerHTML = g === "University" && uk && uk.innerHTML ? `<div class="kpis mini">${uk.innerHTML}</div>` : "";
-      unibox.style.display = unibox.innerHTML ? "" : "none";
-      const list = dept ? DEPTS.find(([k]) => k === dept)[2] : col ? COLLEGES.find(([k]) => k === col)[2] : GROUPS.find(([k]) => k === g)[1].filter(n => !HUBS.includes(n));
-      sRow.innerHTML = "";
-      list.forEach(n => { const tb = h("div", {class: "tab" + (n === name ? " on" : "")}, esc(LABEL[n] || n)); tb.onclick = () => show(n); sRow.appendChild(tb); });
-      sRow.style.display = list.length > 1 ? "" : "none";
-      if (dept) lastIn["dept:" + dept] = name;
-      if (col) lastIn["col:" + col] = name;
+const deptOf = name => (DEPTS.find(([, , ts]) => ts.includes(name)) || [null])[0];
+const colOf = name => (COLLEGES.find(([, , ts]) => ts.includes(name)) || [null])[0];
+const groupNameOf = name => {
+  if (name === "Home") return "Home";
+  if (deptOf(name)) return "AFISE Dept.";
+  if (colOf(name)) return COB;
+  if (name === "Subject group" || name === "Data health") return "Tools";
+  return "University";
+};
+const closedGroups = {};
+
+// Build the reusable filter chip rows once
+const SUBJROW = h("div", {class: "filter-bar"},
+  `<span class="sl">AFISE subjects</span><div class="chips" id="subjects"></div><button type="button" class="chip-reset" id="afiseReset">Select all</button>`);
+const COBROW = h("div", {class: "filter-bar"},
+  `<span class="sl">College of Business programs</span><div class="chips" id="cobsubjects"></div><button type="button" class="chip-reset" id="cobReset">Select all</button>`);
+
+// Brand-new Executive Home Landing View
+RENDER["Home"] = p => {
+  const t = T();
+  const us = (t.uni_subj || {}).rows || [];
+  const uTot = sum(us.map(r => r[2])), uCap = sum(us.map(r => r[3])), uSec = sum(us.map(r => r[1]));
+  const afSecs = t.sections.filter(s => s.s in DATA.subjects), af = totals(afSecs);
+  const cobSecsAll = cobAll(t), cob = totals(cobSecsAll);
+  const afShare = uTot ? (af.enrolled / uTot * 100).toFixed(1) + "%" : "—";
+  const cobShare = uTot ? (cob.enrolled / uTot * 100).toFixed(1) + "%" : "—";
+  const nIns = new Set(Object.values(t.uni_secs || {}).flatMap(a => a.map(r => r[7]).filter(n => n && !FAC_TBA_RE.test(n)))).size;
+  const fullest = [...us].filter(r => r[1] >= 5 && r[3]).sort((a, b) => b[2] / b[3] - a[2] / a[3])[0];
+
+  // Executive insight strip
+  if (us.length) {
+    const byE = us.slice().sort((a, b) => b[2] - a[2]).slice(0, 5);
+    const ins = add(p, "div", "", "insight");
+    ins.innerHTML = `<b>${esc(t.name)} Snapshot:</b> <b>${fmt(uTot)}</b> registrations across <b>${us.length}</b> subjects and <b>${fmt(uSec)}</b> sections (<b>${uCap ? Math.round(uTot / uCap * 100) + "%" : "—"}</b> of seats filled). Largest subjects: ${byE.map(r => `<b>${esc(r[0])}</b> (${fmt(r[2])})`).join(", ")}.` +
+      (fullest ? ` Fullest subject (5+ sections): <b>${esc(fullest[0])}</b> (${Math.round(fullest[2] / fullest[3] * 100)}%).` : "");
+  }
+
+  // Side-by-side College of Business & AFISE cards
+  const grid = add(p, "div", "", "home-hero-grid");
+  const cobCard = h("section", {class: "scope-card blue"});
+  cobCard.innerHTML = `
+    <div class="sc-head">
+      <div><span class="sc-badge">College · ${COB_CODES.length} programs</span><h2>College of Business</h2><p>All AFISE programs plus MGMT, MKTG, HURD &amp; PUAD</p></div>
+    </div>
+    <div class="sc-nums">
+      <div class="sc-stat"><div class="l">Registrations</div><div class="v">${fmt(cob.enrolled)}</div><div class="d">${cobShare} of university</div></div>
+      <div class="sc-stat"><div class="l">Seats filled</div><div class="v">${pct(cob.fill)}</div><div class="d">${fmt(cob.capacity)} seats</div></div>
+      <div class="sc-stat"><div class="l">Sections</div><div class="v">${fmt(cob.sections)}</div><div class="d">${cob.courses} courses</div></div>
+    </div>
+    <div class="sc-fillbar" title="${pct(cob.fill)} of seats filled"><i style="width:${Math.min(100, Math.round((cob.fill || 0) * 100))}%"></i></div>
+    <div class="sc-chg">${dayChg(t, COB_CODES) || ""} ${colChg(t, COB_CODES) || ""}</div>
+    <div class="sc-chips">${COB_CODES.map(s => `<span title="${esc(progName(s))}">${esc(s)}</span>`).join("")}</div>
+    <div class="sc-actions">
+      <button type="button" class="primary" data-go="College overview">Overview →</button>
+      <button type="button" data-go="College courses">Courses</button>
+      <button type="button" data-go="College growth">Growth</button>
+      <button type="button" data-go="College faculty">Faculty</button>
+    </div>`;
+  const afCard = h("section", {class: "scope-card"});
+  const afRef = prevMainTerm(t, y => (y.sections || []).some(s => s.s in DATA.subjects));
+  let afChg = "";
+  if (afRef) {
+    const rx = totals(afRef.sections.filter(s => s.s in DATA.subjects));
+    const sn = afiseShares(t, AFISE_CODES), sp = afiseShares(afRef, AFISE_CODES);
+    afChg = chgLine(afRef, [chgChip(af.enrolled, rx.enrolled, "registrations", "registration"), chgChip(af.sections, rx.sections, "sections", "section", false), sn && sp ? shareChip(sn[0], sp[0]) : ""]);
+  }
+  afCard.innerHTML = `
+    <div class="sc-head">
+      <div><span class="sc-badge">Department · ${AFISE_CODES.length} subjects</span><h2>AFISE Department</h2><p>Accounting, BUIS, Data Analytics, Economics, Finance &amp; INSS</p></div>
+    </div>
+    <div class="sc-nums">
+      <div class="sc-stat"><div class="l">Registrations</div><div class="v">${fmt(af.enrolled)}</div><div class="d">${afShare} of university</div></div>
+      <div class="sc-stat"><div class="l">Seats filled</div><div class="v">${pct(af.fill)}</div><div class="d">${fmt(af.capacity)} seats</div></div>
+      <div class="sc-stat"><div class="l">Sections</div><div class="v">${fmt(af.sections)}</div><div class="d">${af.courses} courses</div></div>
+    </div>
+    <div class="sc-fillbar" title="${pct(af.fill)} of seats filled"><i style="width:${Math.min(100, Math.round((af.fill || 0) * 100))}%"></i></div>
+    <div class="sc-chg">${dayChg(t, AFISE_CODES) || ""} ${afChg}</div>
+    <div class="sc-chips">${AFISE_CODES.map(s => `<span title="${esc(DATA.subjects[s] || "")}">${esc(s)}</span>`).join("")}</div>
+    <div class="sc-actions">
+      <button type="button" class="primary" data-go="Overview">Overview →</button>
+      <button type="button" data-go="Courses">Courses</button>
+      <button type="button" data-go="All sections">All Sections</button>
+      <button type="button" data-go="AFISE Faculty">Faculty</button>
+    </div>`;
+  grid.append(cobCard, afCard);
+  grid.querySelectorAll("[data-go]").forEach(b => b.onclick = () => SHOW(b.dataset.go));
+
+  // Categorized quick explorer directory
+  add(p, "h2", "Explore all views");
+  add(p, "p", "Everything is organized in the sidebar on the left, or press Ctrl+K anytime to jump directly to any page, subject, course, or instructor.", "cap");
+  const cats = [
+    ["Enrollment & Subjects", [
+      ["University enrollment", "Overview & Subject Map", `${us.length || 0} subjects sized by registrations or credit hours`],
+      ["Subjects at a glance", "All Subjects Table", "Sortable table with university shares & class pop-ups"],
+      ["Subject group", "Combine Programs", "Drag & drop any subjects to measure their combined share"],
+    ]],
+    ["Schedules & Rooms", [
+      ["University schedule", "University Schedule", "Busiest days and hours across all Bowie State classes"],
+      ["Schedule", "AFISE Schedule", "Hourly overlap grid across AFISE, PHIS & PHIT"],
+      ["Rooms", "AFISE Rooms", "Building & room usage by day and time block"],
+    ]],
+    ["Changes & History", [
+      ["University changes", "University Changes", "Daily subject-by-subject and section movement"],
+      ["University semesters", "Compare University Terms", `${DATA.terms.length} semesters side by side`],
+      ["Growth", "AFISE Growth", "Daily trends, drops, fill rates, and biggest movers"],
+    ]],
+    ["People & System Health", [
+      ["Faculty search", "University Faculty Search", nIns ? `Search all ${fmt(nIns)} instructors this semester` : "Find any instructor"],
+      ["PHIS & PHIT", "PHIS & PHIT (Separate)", "Public Health Informatics reported apart from AFISE"],
+      ["Data health", "Data Health & Status", "Collection timestamps, retries, and Ask AI usage"],
+    ]],
+  ];
+  const dg = add(p, "div", "", "dir-grid");
+  dg.innerHTML = cats.map(([title, items]) => `
+    <div class="dir-card"><h3>${esc(title)}</h3><div class="dir-links">
+      ${items.map(([tab, label, desc]) => `<button type="button" class="dir-link" data-go="${esc(tab)}"><div><b>${esc(label)}</b><span>${esc(desc)}</span></div><span class="dl-arr">→</span></button>`).join("")}
+    </div></div>`).join("");
+  dg.querySelectorAll("[data-go]").forEach(b => b.onclick = () => SHOW(b.dataset.go));
+};
+
+// Auto-enhance any rendered pane: wrap standalone chart iframes in .chart-card,
+// organize long multi-chart pages into single-screen tabbed sections (with a 1-click "Show all" toggle),
+// and keep a sticky jump bar only if a page still has 3+ untabbed h2 headings.
+const TAB_PRESETS = {
+  "Growth": [
+    {label: "Trends", match: /over time, by subject|total registrations/i},
+    {label: "Daily change", match: /gained or lost/i},
+    {label: "Fill & share", match: /seats filled|share of all/i},
+    {label: "Status & history", match: /open, wait-listed|past semesters/i},
+  ],
+  "College growth": [
+    {label: "Trends", match: /over time, by program|total registrations/i},
+    {label: "Daily change", match: /gained or lost/i},
+    {label: "Credit & share", match: /credit hours|share of the college|sections over time|share of the university/i},
+    {label: "Past semesters", match: /past semesters/i},
+  ],
+  "Courses": [
+    {label: "Level & sizes", match: /course level|graduate share|class sizes/i},
+    {label: "Course fill map", match: /seats filled in each course/i},
+    {label: "Largest courses", match: /largest courses/i},
+    {label: "Full & small", match: /full or wait-listed|small sections/i},
+  ],
+  "College courses": [
+    {label: "Level & sizes", match: /course level|graduate share|class sizes/i},
+    {label: "Course fill map", match: /seats filled in each course/i},
+    {label: "Largest courses", match: /largest courses/i},
+    {label: "Full & small", match: /full or wait-listed|small sections/i},
+  ],
+  "Schedule": [
+    {label: "Day & time", match: /when classes meet|meeting days by subject/i},
+    {label: "Hourly overlap", match: /has classes in session/i},
+    {label: "Peak & format", match: /busiest hours|scheduled vs online/i},
+  ],
+  "College schedule": [
+    {label: "Day & time", match: /when classes meet|meeting days by subject/i},
+    {label: "Hourly overlap", match: /has classes in session/i},
+    {label: "Peak & format", match: /busiest hours|scheduled vs online/i},
+  ],
+  "University schedule": [
+    {label: "By subject", match: /has classes in session/i},
+    {label: "Busiest hours", match: /busiest hours/i},
+    {label: "AFISE share", match: /share of the classes/i},
+  ],
+  "Rooms": [
+    {label: "Buildings", match: /by building/i},
+    {label: "Room usage", match: /how busy each room|registrations in each room|seats filled in each room/i},
+    {label: "One room's week", match: /one room/i},
+    {label: "Room schedule", match: /room schedule/i},
+  ],
+  "College rooms": [
+    {label: "Buildings", match: /by building/i},
+    {label: "Room usage", match: /how busy each room|registrations in each room|seats filled in each room/i},
+    {label: "One room's week", match: /one room/i},
+    {label: "Room schedule", match: /room schedule/i},
+  ],
+  "Compare semesters": [
+    {label: "Totals", match: /registrations by subject|total registrations/i},
+    {label: "Compare two", match: /difference between/i},
+    {label: "Finals", match: /final registrations/i},
+  ],
+  "College semesters": [
+    {label: "Totals", match: /registrations in each|total registrations|total credit/i},
+    {label: "Compare two", match: /difference between/i},
+    {label: "Finals", match: /final registrations/i},
+  ],
+  "University semesters": [
+    {label: "Totals", match: /university registrations/i},
+    {label: "Compare two", match: /difference between/i},
+  ],
+  "PHIS & PHIT": [
+    {label: "At a glance", match: /at a glance/i},
+    {label: "Charts & trend", match: /registrations by|over time/i},
+    {label: "All sections", match: /sections$/i},
+  ],
+};
+const VIEW_ALL = {};
+function tabifyPane(pane, name) {
+  const preset = TAB_PRESETS[name];
+  if (!preset || pane.dataset.tabbed) return;
+  const kids = [...pane.children];
+  // Group top-level elements into logical h2 chunks (keeping any leading controls/KPIs above the tabs)
+  const lead = [], chunks = [];
+  let cur = null;
+  kids.forEach(el => {
+    const h2 = el.tagName === "H2" ? el : (el.classList.contains("cols") ? el.querySelector("h2") : null);
+    if (h2) {
+      cur = {text: h2.textContent.trim(), nodes: [el]};
+      chunks.push(cur);
+    } else if (cur) {
+      cur.nodes.push(el);
+    } else {
+      lead.push(el);
     }
-    Object.entries(paneOf).forEach(([n, pn]) => pn.classList.toggle("on", n === name || n === hub));
-    [hub, name].forEach(n => { const pane = paneOf[n]; if (!pane.dataset.done) { RENDER[n](pane); pane.dataset.done = 1; } });
-    if (inPop) pBody.scrollTop = 0;
-  };
-  SHOW = show;
-  GROUPS.forEach(([g, list]) => {
-    const b = h("div", {class: "gtab", "data-g": g}, esc(g));
-    // University, Departments and Colleges show their cards; Data health and Combine programs open straight in the pop-up
-    b.onclick = () => show(HUBS.includes(list[0]) ? list[0] : (lastIn[g] || list[0])); gRow.appendChild(b);
   });
-  show(TABS.includes(state.tab) ? state.tab : "University");
+  if (chunks.length < 2) return;
+  const buckets = preset.map(p => ({label: p.label, nodes: []}));
+  chunks.forEach(ch => {
+    const idx = preset.findIndex(p => p.match.test(ch.text));
+    const target = buckets[idx >= 0 ? idx : 0];
+    target.nodes.push(...ch.nodes);
+  });
+  const active = buckets.filter(b => b.nodes.length > 0);
+  if (active.length < 2) return;
+
+  pane.dataset.tabbed = "1";
+  const row = h("div", {class: "tab-head-row"});
+  const bar = h("div", {class: "mtabs", role: "tablist", "aria-label": `${name} sections`});
+  const toggle = h("button", {type: "button", class: "view-toggle"});
+  row.append(bar, toggle);
+  const panels = active.map(b => {
+    const d = h("div", {class: "tsec-pane", role: "tabpanel", "data-tlabel": b.label});
+    b.nodes.forEach(n => d.appendChild(n));
+    return d;
+  });
+  const key = "page:" + name;
+  const btns = active.map((b, i) => {
+    const btn = h("button", {type: "button", class: "tab", role: "tab"}, esc(b.label));
+    btn.onclick = () => select(i);
+    btn.onkeydown = e => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        const j = (i + (e.key === "ArrowRight" ? 1 : active.length - 1)) % active.length;
+        select(j); btns[j].focus();
+      }
+    };
+    bar.appendChild(btn);
+    return btn;
+  });
+  const select = i => {
+    SUBTAB[key] = i;
+    panels.forEach((pn, j) => pn.classList.toggle("on", j === i));
+    btns.forEach((bt, j) => {
+      bt.classList.toggle("on", j === i);
+      bt.setAttribute("aria-selected", j === i ? "true" : "false");
+    });
+  };
+  const syncMode = () => {
+    const all = !!VIEW_ALL[name];
+    pane.classList.toggle("show-all", all);
+    bar.style.display = all ? "none" : "";
+    toggle.textContent = all ? "⊞ Tabbed view" : "▤ Show all on one page";
+  };
+  toggle.onclick = () => { VIEW_ALL[name] = !VIEW_ALL[name]; syncMode(); };
+  // Re-attach cleanly: lead controls first, then tab bar, then tab panels
+  if (lead.length) lead[lead.length - 1].after(row);
+  else pane.prepend(row);
+  let after = row;
+  panels.forEach(pn => { after.after(pn); after = pn; });
+  select(Math.min(SUBTAB[key] || 0, active.length - 1));
+  syncMode();
 }
-// Esc closes the page pop-up, unless a smaller pop-up (an instructor, a subject) is open on top of it
-document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("page-open") && !document.querySelector(".modal-bg")) SHOW && SHOW(state.lastHub || "University"); });
+
+function enhancePane(pane) {
+  // Wrap direct iframe charts inside .chart-card containers for clean framing
+  pane.querySelectorAll("iframe.chart").forEach(f => {
+    if (f.parentElement && f.parentElement.classList.contains("chart-card")) return;
+    if (f.closest(".cols > div")) return;
+    const par = f.parentElement;
+    if (par && par.tagName === "DIV" && !par.className && par.children.length === 1) {
+      par.classList.add("chart-card");
+    }
+  });
+  // Group long multi-chart pages into single-screen tabs (zero scrolling, zero lost info!)
+  tabifyPane(pane, state.tab);
+  // Build sticky Jump to section bar only if this view isn't tabbed and still has 3+ h2 headings
+  const slot = document.getElementById("jumpBarSlot");
+  slot.innerHTML = "";
+  if (pane.dataset.tabbed) return;
+  const hs = [...pane.querySelectorAll("h2")].filter(el => el.offsetParent !== null || !el.closest(".mpane"));
+  if (hs.length >= 3 && state.tab !== "Home") {
+    const bar = h("nav", {class: "jump-bar", "aria-label": "Jump to section"});
+    bar.innerHTML = `<span class="jump-lbl">Jump to</span>`;
+    hs.forEach((hd, i) => {
+      const id = "sec-" + i + "-" + hd.textContent.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 32);
+      hd.id = id;
+      const raw = hd.textContent.replace(/^\d+\.\s*/, "").replace(/·.*$/, "").replace(/\([^)]*\)\s*$/, "").trim();
+      const short = raw.length > 28 ? raw.slice(0, 28).replace(/\s+\S*$/, "") + "…" : raw;
+      const a = h("a", {href: "#" + (ROUTES[state.tab] || "home"), class: "jump-pill", title: hd.textContent.trim()}, esc(short));
+      a.onclick = e => { e.preventDefault(); hd.scrollIntoView({behavior: "smooth", block: "start"}); };
+      bar.appendChild(a);
+    });
+    slot.appendChild(bar);
+  }
+}
+
+function buildSidebar() {
+  const nav = document.getElementById("sbNav");
+  nav.innerHTML = "";
+  const t = T();
+  const counts = {
+    "Subjects at a glance": ((t.uni_subj || {}).rows || []).length || "",
+    "All sections": afiseSections(t).length || "",
+    "College sections": cobSections(t).length || "",
+  };
+  NAV_GROUPS.forEach(g => {
+    const grp = h("div", {class: "nav-group" + (g.collapsible && closedGroups[g.id] ? " closed" : ""), "data-gid": g.id});
+    if (g.id !== "start") {
+      const gb = h("button", {type: "button", class: "nav-gbtn", "aria-expanded": closedGroups[g.id] ? "false" : "true"},
+        `<span>${esc(g.title)}</span><span class="ng-car" aria-hidden="true">▾</span>`);
+      gb.onclick = () => {
+        closedGroups[g.id] = !closedGroups[g.id];
+        grp.classList.toggle("closed", !!closedGroups[g.id]);
+        gb.setAttribute("aria-expanded", closedGroups[g.id] ? "false" : "true");
+      };
+      grp.appendChild(gb);
+    }
+    const items = h("div", {class: "nav-items"});
+    g.items.forEach(([tab, icon, tag]) => {
+      const btn = h("button", {type: "button", class: "nav-item" + (state.tab === tab ? " on" : ""), "data-tab": tab},
+        `${ICONS[icon] || ""}<span class="ni-lbl">${esc(LABEL[tab] || tab)}</span>${tag ? `<span class="ni-tag">${esc(tag)}</span>` : counts[tab] ? `<span class="ni-cnt">${esc(counts[tab])}</span>` : ""}`);
+      if (state.tab === tab) btn.setAttribute("aria-current", "page");
+      btn.onclick = () => { SHOW(tab); closeNav(); };
+      items.appendChild(btn);
+    });
+    grp.appendChild(items);
+    nav.appendChild(grp);
+  });
+}
+
+function openNav() { document.body.classList.add("nav-open"); }
+function closeNav() { document.body.classList.remove("nav-open"); }
+
 let SHOW = null;
+function renderTabs() {
+  const panes = document.getElementById("panes");
+  const filterSlot = document.getElementById("filterSlot");
+  const uk = document.getElementById("ukpis");
+  const deptbox = DEPTBOX, colbox = COLBOX;
+  panes.innerHTML = "";
+  const paneOf = {};
+  ALL_NAV_TABS.forEach(name => {
+    const pane = h("div", {class: "pane", "data-name": name});
+    paneOf[name] = pane;
+    panes.appendChild(pane);
+  });
+
+  const show = (name, skipHash) => {
+    if (!RENDER[name]) name = "Home";
+    state.tab = name;
+    const dept = deptOf(name), col = colOf(name), gname = groupNameOf(name);
+    const isPhis = name === "PHIS & PHIT";
+    const isHome = name === "Home";
+    const isUni = gname === "University";
+
+    // Update URL hash for bookmarkable links & Back/Forward support
+    const route = ROUTES[name] || "home";
+    if (!skipHash && window.location.hash !== "#" + route) {
+      try { history.pushState(null, "", "#" + route); } catch (e) { window.location.hash = route; }
+    }
+
+    // Sidebar active state (auto-expand the group containing the current tab)
+    const activeGrp = NAV_GROUPS.find(g => g.items.some(([tb]) => tb === name));
+    if (activeGrp && closedGroups[activeGrp.id]) closedGroups[activeGrp.id] = false;
+    buildSidebar();
+
+    // Breadcrumb
+    const bc = document.getElementById("breadcrumb");
+    if (isHome) bc.innerHTML = `<b>Dashboard Home</b>`;
+    else bc.innerHTML = `<a data-go="Home">Home</a><span class="sep">›</span><span>${esc(gname)}</span><span class="sep">›</span><b>${esc(LABEL[name] || name)}</b>`;
+    bc.querySelectorAll("[data-go]").forEach(a => a.onclick = () => show(a.dataset.go));
+
+    // Page title, eyebrow & description
+    const ey = document.getElementById("pageEyebrow");
+    ey.textContent = isHome ? `Bowie State University · ${state.term}` : `${gname} · ${state.term}`;
+    ey.className = "eyebrow" + (isPhis ? " purple" : (dept || col) ? " gold" : "");
+    document.getElementById("pageTitle").textContent = isHome ? "Enrollment" : (LABEL[name] || name);
+    document.getElementById("pageSub").textContent = PAGE_DESC[name] || "";
+
+    // Contextual Ask AI button in topbar
+    const q = dept && !isPhis ? `How is ${dept} doing in ${state.term}? Registrations by subject, the fullest sections and the share of the university.`
+            : col ? `How is the ${col} doing in ${state.term}? Registrations by program (${COB_CODES.join(", ")}), the fullest sections and its share of the university.`
+            : (ASKQ[name] ? ASKQ[name](state.term) : `Tell me about ${LABEL[name] || name} in ${state.term}.`);
+    document.getElementById("topAsk").innerHTML = DATA.chat_url ? `<button type="button" class="ask-ctx" data-q="${esc(q)}" title="Ask AI about this page">💬 <span class="ask-txt">Ask AI</span></button>` : "";
+
+    // Filter chips: show ONLY on AFISE (non-PHIS) or College of Business pages
+    SUBJROW.remove(); COBROW.remove();
+    if (dept === "AFISE" && !isPhis) filterSlot.appendChild(SUBJROW);
+    else if (col === COB) filterSlot.appendChild(COBROW);
+
+    // Scoped KPI strip: show the RIGHT KPIs for the current view — never stack competing KPI bars!
+    const hasUni = uk.innerHTML.trim().length > 0;
+    uk.style.display = (isHome || isUni) && hasUni && name !== "University changes" && name !== "University schedule" ? "" : "none";
+    deptbox.style.display = dept === "AFISE" && !isPhis ? "" : "none";
+    colbox.style.display = col === COB ? "" : "none";
+
+    // Insight banners stay inside their own Overview Summary sub-tabs (never duplicated above every page)
+    INSIGHT.style.display = "none";
+    CINSIGHT.style.display = "none";
+    INSIGHT.classList.remove("sum");
+    CINSIGHT.classList.remove("sum");
+    if (name === "Overview") { INSIGHT.style.display = ""; }
+    if (name === "College overview") { CINSIGHT.style.display = ""; }
+
+    // Activate & lazily render pane
+    Object.entries(paneOf).forEach(([n, pn]) => pn.classList.toggle("on", n === name));
+    const pane = paneOf[name];
+    if (!pane.dataset.done) {
+      RENDER[name](pane);
+      pane.dataset.done = "1";
+    }
+    enhancePane(pane);
+    window.scrollTo({top: 0, behavior: "instant"});
+  };
+
+  SHOW = show;
+  const fromHash = ROUTE_TO_TAB[(window.location.hash || "").replace(/^#\/?/, "")];
+  const initial = fromHash || (RENDER[state.tab] ? state.tab : "Home");
+  show(initial, true);
+}
+
+// ---------- Command Palette (Ctrl+K / /) ----------
+function initCmdK() {
+  const bg = document.getElementById("cmdkBg"), input = document.getElementById("cmdkIn"), list = document.getElementById("cmdkList");
+  let items = [], hi = 0;
+  const open = () => { bg.hidden = false; input.value = ""; build(""); input.focus(); };
+  const close = () => { bg.hidden = true; };
+  const build = q => {
+    const qq = q.trim().toLowerCase();
+    const t = T();
+    const hits = [];
+    // Pages
+    ALL_NAV_TABS.filter(tab => !["University", "Colleges", "Departments"].includes(tab)).forEach(tab => {
+      const lbl = LABEL[tab] || tab, grp = groupNameOf(tab);
+      if (!qq || (lbl + " " + grp + " " + (PAGE_DESC[tab] || "")).toLowerCase().includes(qq)) {
+        hits.push({cat: "Pages", title: lbl, sub: grp, tag: "Page", act: () => { close(); SHOW(tab); }});
+      }
+    });
+    // Subjects
+    const us = (t.uni_subj || {}).rows || [];
+    us.forEach(r => {
+      const code = r[0], nm = DATA.subjects[code] || (DATA.extra || {})[code] || (DATA.college_names || {})[code] || "";
+      if (!qq || (code + " " + nm).toLowerCase().includes(qq)) {
+        hits.push({cat: "Subjects", title: code + (nm ? " · " + nm : ""), sub: `${fmt(r[2])} registrations · ${r[1]} sections`, tag: "Subject",
+          act: () => { close(); subjectModal(t, code, {sec: r[1], e: r[2], rs: r[6], ch: Math.round(r[4]), f: r[5]}, null); }});
+      }
+    });
+    // Courses (only when searching to keep initial list snappy)
+    if (qq.length >= 2) {
+      const seen = new Set();
+      Object.entries(t.uni_secs || {}).forEach(([sj, secs]) => secs.forEach(x => {
+        const key = `${sj} ${x[0]}`;
+        if (seen.has(key)) return;
+        if ((key + " " + (x[1] || "")).toLowerCase().includes(qq)) {
+          seen.add(key);
+          const sr = us.find(r => r[0] === sj);
+          hits.push({cat: "Courses", title: `${key} — ${x[1] || ""}`, sub: `Open ${sj} classes`, tag: "Course",
+            act: () => { close(); subjectModal(t, sj, sr ? {sec: sr[1], e: sr[2], rs: sr[6], ch: Math.round(sr[4]), f: sr[5]} : null, null); }});
+        }
+      }));
+      // Instructors
+      const insMap = new Map();
+      Object.entries(t.uni_secs || {}).forEach(([sj, secs]) => secs.forEach(x => {
+        const n = (x[7] || "").trim();
+        if (!n || FAC_TBA_RE.test(n) || !n.toLowerCase().includes(qq)) return;
+        insMap.set(n, (insMap.get(n) || 0) + (x[5] || 0));
+      }));
+      [...insMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).forEach(([n, reg]) => {
+        hits.push({cat: "Instructors", title: n, sub: `${fmt(reg)} registrations in ${t.name}`, tag: "Faculty",
+          act: () => {
+            close();
+            const subjects = [...new Set([...Object.keys(t.uni_secs || {}), ...Object.keys(DATA.subjects), ...Object.keys(DATA.extra || {})])];
+            const {rows, fl} = facultyOf(t, subjects);
+            const f = fl.find(x => x.n === n);
+            if (f) facultyModal(t, f, {total: sum(rows.map(r => r.e)), label: "the university's"});
+          }});
+      });
+    }
+    const maxPerCat = qq ? 10 : 6;
+    const grouped = {};
+    hits.forEach(x => { (grouped[x.cat] = grouped[x.cat] || []).push(x); });
+    items = [];
+    let html = "";
+    Object.entries(grouped).forEach(([cat, arr]) => {
+      const slice = arr.slice(0, maxPerCat);
+      html += `<div class="cmdk-grp">${esc(cat)}</div>`;
+      slice.forEach(it => {
+        const idx = items.length;
+        items.push(it);
+        html += `<button type="button" class="cmdk-item" data-i="${idx}"><div><b>${esc(it.title)}</b><span>${esc(it.sub)}</span></div><span class="ck-tag">${esc(it.tag)}</span></button>`;
+      });
+    });
+    if (!items.length) html = `<div style="padding:20px;text-align:center;color:var(--muted)">No matches for "${esc(q)}". Try a page name, subject code, course number, or instructor surname.</div>`;
+    list.innerHTML = html;
+    hi = 0;
+    highlight();
+    list.querySelectorAll(".cmdk-item").forEach(b => b.onclick = () => items[+b.dataset.i].act());
+  };
+  const highlight = () => {
+    list.querySelectorAll(".cmdk-item").forEach((b, i) => {
+      b.classList.toggle("hi", i === hi);
+      if (i === hi) b.scrollIntoView({block: "nearest"});
+    });
+  };
+  input.oninput = () => build(input.value);
+  input.onkeydown = e => {
+    if (e.key === "ArrowDown") { e.preventDefault(); hi = (hi + 1) % Math.max(items.length, 1); highlight(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); hi = (hi - 1 + Math.max(items.length, 1)) % Math.max(items.length, 1); highlight(); }
+    else if (e.key === "Enter" && items[hi]) { e.preventDefault(); items[hi].act(); }
+    else if (e.key === "Escape") { e.preventDefault(); close(); }
+  };
+  bg.onclick = e => { if (e.target === bg) close(); };
+  document.getElementById("sbSearch").onclick = open;
+  document.getElementById("topCmdk").onclick = open;
+  document.addEventListener("keydown", e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); bg.hidden ? open() : close(); }
+    else if (e.key === "/" && bg.hidden && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "")) { e.preventDefault(); open(); }
+  });
+}
+
+window.addEventListener("hashchange", () => {
+  const tab = ROUTE_TO_TAB[(window.location.hash || "").replace(/^#\/?/, "")];
+  if (tab && SHOW && tab !== state.tab) SHOW(tab, true);
+});
 document.addEventListener("click", e => { const a = e.target.closest("a.lnk[data-go]"); if (a && SHOW) { e.preventDefault(); SHOW(a.dataset.go); } });
+document.getElementById("sbBrand").onclick = () => { SHOW && SHOW("Home"); closeNav(); };
+document.getElementById("menuBtn").onclick = openNav;
+document.getElementById("sbClose").onclick = closeNav;
+document.getElementById("sbBackdrop").onclick = closeNav;
+
+const VALID_THEMES = ["glass", "charcoal", "random", "frost", "dark", "light"];
+const curTheme = () => { const t = document.documentElement.dataset.theme; return VALID_THEMES.includes(t) ? t : "random"; };
 function renderAll() { renderHeader(); renderTabs(); syncTheme(); }
-// Dark (the default) or light background, remembered in this browser; switching redraws the charts
 function syncTheme() {
-  const t = isLight() ? "light" : "dark";
+  const t = curTheme();
   document.querySelectorAll(".themesw button").forEach(b => { b.classList.toggle("on", b.dataset.t === t); b.setAttribute("aria-pressed", b.dataset.t === t ? "true" : "false"); });
-  document.querySelectorAll(".themeicon").forEach(b => { b.textContent = t === "light" ? "🌙 Dark" : "☀️ Light"; });
+  const ts = document.getElementById("themeSelect"); if (ts) ts.value = t;
 }
 function setTheme(t) {
-  if ((isLight() ? "light" : "dark") === t) return;
+  if (!VALID_THEMES.includes(t)) t = "random";
+  if (curTheme() === t) return;
+  const wasLight = isLight();
   document.documentElement.dataset.theme = t;
   try { localStorage.setItem("theme", t); } catch (e) {}
-  const pane = document.querySelector(".dept-bg .mbody"), y = pane ? pane.scrollTop : 0;
-  document.querySelector(".modal-bg")?.remove();   // an open instructor or class pop-up would keep the old colors
-  renderAll();
-  const p2 = document.querySelector(".dept-bg .mbody"); if (p2) p2.scrollTop = y;
+  syncTheme();
+  // Only rebuild chart iframes when switching between light and dark-family themes (glass/charcoal/dark share transparent dark charts!)
+  if (wasLight !== isLight()) {
+    const y = window.scrollY;
+    document.querySelector(".modal-bg")?.remove();
+    renderAll();
+    window.scrollTo({top: y, behavior: "instant"});
+  }
 }
 document.addEventListener("click", e => {
-  const b = e.target.closest(".themesw button"); if (b) { setTheme(b.dataset.t); return; }
-  if (e.target.closest(".themeicon")) setTheme(isLight() ? "dark" : "light");
+  const b = e.target.closest(".themesw button"); if (b) setTheme(b.dataset.t);
 });
+document.addEventListener("change", e => {
+  if (e.target && e.target.id === "themeSelect") setTheme(e.target.value);
+});
+
 function init() {
   if (!DATA.terms.length) { INSIGHT.textContent = "No enrollment collected yet."; return; }
+  state.tab = "Home";
   const sel = document.getElementById("term");
   DATA.terms.forEach(t => sel.appendChild(h("option", {value: t.name}, esc(t.name + (t.name === DATA.newest ? " (newest)" : "")))));
-  sel.value = state.term; sel.onchange = () => { state.term = sel.value; renderAll(); setTimeout(() => window.aiWarm && window.aiWarm(), 0); };
+  sel.value = state.term;
+  sel.onchange = () => { state.term = sel.value; renderAll(); setTimeout(() => window.aiWarm && window.aiWarm(), 0); };
+
   const chips = SUBJROW.querySelector("#subjects");
-  Object.entries(DATA.subjects).forEach(([code, name]) => { const c = h("span", {class: "chip on", title: name}, code);
-    c.onclick = () => { const on = state.subjects.includes(code); if (on && state.subjects.length === 1) return;
+  Object.entries(DATA.subjects).forEach(([code, name]) => {
+    const c = h("button", {type: "button", class: "chip gold on", title: name, "data-code": code}, code);
+    c.onclick = () => {
+      const on = state.subjects.includes(code);
+      if (on && state.subjects.length === 1) return;
       state.subjects = on ? state.subjects.filter(s => s !== code) : Object.keys(DATA.subjects).filter(s => s === code || state.subjects.includes(s));
-      c.classList.toggle("on", !on); renderAll(); }; chips.appendChild(c); });
+      c.classList.toggle("on", !on); renderAll();
+    };
+    chips.appendChild(c);
+  });
+  SUBJROW.querySelector("#afiseReset").onclick = () => {
+    state.subjects = Object.keys(DATA.subjects);
+    chips.querySelectorAll(".chip").forEach(c => c.classList.add("on"));
+    renderAll();
+  };
+
   const cchips = COBROW.querySelector("#cobsubjects");
-  COB_CODES.forEach(code => { const c = h("span", {class: "chip on", title: progName(code)}, code);
-    c.onclick = () => { const on = state.cob.includes(code); if (on && state.cob.length === 1) return;
+  COB_CODES.forEach(code => {
+    const c = h("button", {type: "button", class: "chip gold on", title: progName(code), "data-code": code}, code);
+    c.onclick = () => {
+      const on = state.cob.includes(code);
+      if (on && state.cob.length === 1) return;
       state.cob = on ? state.cob.filter(s => s !== code) : COB_CODES.filter(s => s === code || state.cob.includes(s));
-      c.classList.toggle("on", !on); renderAll(); }; cchips.appendChild(c); });
-  document.getElementById("footer").innerHTML = `Source: Bowie State University class search (pcs.bowiestate.edu), read every morning and night. A registration is one seat in one section, so a student in two of these courses counts twice. Page built ${fmtDay(DATA.generated)}.`;
+      c.classList.toggle("on", !on); renderAll();
+    };
+    cchips.appendChild(c);
+  });
+  COBROW.querySelector("#cobReset").onclick = () => {
+    state.cob = COB_CODES.slice();
+    cchips.querySelectorAll(".chip").forEach(c => c.classList.add("on"));
+    renderAll();
+  };
+
+  document.getElementById("footer").innerHTML = `Source: Bowie State University public class search (<a href="https://pcs.bowiestate.edu" target="_blank" rel="noopener">pcs.bowiestate.edu</a>), checked every hour with full summaries morning and night. A registration is one seat in one section, so a student enrolled in two courses counts twice. Page built ${fmtDay(DATA.generated)}.`;
   renderAll();
+  initCmdK();
 }
 init();
 
@@ -2389,7 +4193,7 @@ init();
     const t = new Date(when).toLocaleString("en-US", {timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit"});
     const nx = new Date(); nx.setSeconds(0, 0); if (nx.getMinutes() >= 50) nx.setHours(nx.getHours() + 1); nx.setMinutes(50);
     const nt = nx.toLocaleTimeString("en-US", {timeZone: "America/New_York", hour: "numeric", minute: "2-digit"});
-    el.textContent = `Latest enrollment checked ${t} · next check about ${nt} (every hour) · Bowie State class search`;
+    el.textContent = `Checked ${t} · next ~${nt} (hourly)`;
     el.className = "live " + (ok ? "on" : "off");
     el.title = ok ? "Checked within the last two hours" : "No successful check in the last two hours";
   };
@@ -2610,7 +4414,7 @@ body.ai-open .ai-fab{opacity:1}
 .ai-foot label{display:flex;gap:6px;align-items:center}
 .ai-foot .ai-note{font-style:italic}
 .ai-foot select{background:#262626;color:#f4f4f4;border:1px solid #393939;border-radius:6px;padding:2px 6px;font-size:11.5px;max-width:240px}
-.ai-pop{position:fixed;right:20px;bottom:76px;z-index:1000;width:min(540px,calc(100vw - 32px));height:min(780px,calc(100vh - 150px));font-size:15.5px;display:flex;flex-direction:column;background:#161616;color:#f4f4f4;border:1px solid #393939;border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,.6);overflow:hidden;animation:ainu .2s ease}
+.ai-pop{position:fixed;right:20px;bottom:76px;z-index:1000;width:min(540px,calc(100vw - 32px));height:min(780px,calc(100vh - 150px));font-size:15.5px;display:flex;flex-direction:column;background:var(--modal-bg,rgba(16,22,36,0.78));backdrop-filter:blur(26px) saturate(165%);-webkit-backdrop-filter:blur(26px) saturate(165%);color:var(--text,#f4f4f4);border:1px solid var(--line-strong,rgba(255,255,255,0.16));border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,0.08);overflow:hidden;animation:ainu .2s ease}
 .ai-pop[hidden]{display:none}
 .ai-head{display:flex;align-items:center;gap:10px;padding:14px 12px 14px 16px;background:linear-gradient(135deg,#3d5fd6,#6a4fd8);color:#fff}
 .ai-av{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex:none}

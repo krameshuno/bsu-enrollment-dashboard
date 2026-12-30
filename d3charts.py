@@ -717,15 +717,24 @@ function drawTreemap(spec, W, H) {
          (d.data.note ? `<br><span class="k">${d.data.note}</span>` : "") + `<br><span class="k">Click for its classes</span>`, ev))
     .on("mouseleave", hideTip)
     .on("click", (ev, d) => { try { window.parent.postMessage({type: "pick", key: d.data.key || d.data.label}, "*"); } catch (e) {} });
-  g.append("rect").attr("width", d => Math.max(0, d.x1 - d.x0)).attr("height", d => Math.max(0, d.y1 - d.y0)).attr("rx", 3)
-    .attr("fill", d => d.data.color || THEME.positive);
+  g.append("rect").attr("width", d => Math.max(0, d.x1 - d.x0)).attr("height", d => Math.max(0, d.y1 - d.y0)).attr("rx", 4)
+    .attr("fill", d => d.data.color || THEME.positive)
+    .attr("stroke", THEME.bg).attr("stroke-width", 0.5)
+    .on("mouseenter", function () { d3.select(this).attr("opacity", 0.9); })
+    .on("mouseleave", function () { d3.select(this).attr("opacity", 1); });
   const ink = c => d3.lab(c).l > 60 ? "#161616" : "#F4F4F4";
   g.each(function (d) {
     const w = d.x1 - d.x0, h = d.y1 - d.y0, sel = d3.select(this), c = ink(d.data.color || THEME.positive);
-    if (w < 30 || h < 16) return;
-    const big = w > 70 && h > 34;
-    sel.append("text").attr("x", 5).attr("y", 14).attr("fill", c).attr("font-size", big ? 13 : 11).attr("font-weight", 700).text(d.data.label);
-    if (big) sel.append("text").attr("x", 5).attr("y", 29).attr("fill", c).attr("font-size", 11.5).text(`${f(d.value)} · ${d.data.share != null ? d.data.share.toFixed(1) : (d.value / total * 100).toFixed(1)}%`);
+    const label = String(d.data.label || "");
+    const fs = w > 76 && h > 36 ? 13 : 10.5;
+    const estW = label.length * (fs * 0.72) + 14;
+    if (h < fs + 11 || w < estW || w < 38) return;
+    sel.append("text").attr("x", 6).attr("y", fs + 4).attr("fill", c).attr("font-size", fs).attr("font-weight", 700).text(label);
+    const sub = `${f(d.value)} · ${d.data.share != null ? d.data.share.toFixed(1) : (d.value / total * 100).toFixed(1)}%`;
+    const subW = sub.length * 6.8 + 14;
+    if (h >= 40 && w >= subW) {
+      sel.append("text").attr("x", 6).attr("y", fs + 19).attr("fill", c).attr("fill-opacity", 0.88).attr("font-size", 11).text(sub);
+    }
   });
 }
 

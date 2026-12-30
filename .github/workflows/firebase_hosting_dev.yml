@@ -1,0 +1,70 @@
+name: Deploy dev preview (Firebase Hosting)
+
+# Publishes the `dev` branch ONLY to a separate Firebase Hosting preview channel (`dev`),
+# leaving production (main -> https://afise-enrollment.web.app) completely untouched.
+# Requires the existing repository secret FIREBASE_SERVICE_ACCOUNT.
+
+on:
+  push:
+    branches: [dev]
+    paths: ["docs/**", "firebase.json", "build_site.py", "d3charts.py", ".github/workflows/firebase_hosting_dev.yml"]
+  workflow_dispatch:
+    inputs:
+      sync_data:
+        description: "Copy latest data/ from main and rebuild docs/ before deploying dev"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: firebase-dev-preview
+  cancel-in-progress: true
+
+jobs:
+  deploy-dev:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        if: inputs.sync_data == true
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Sync latest data/ from main and rebuild dev site (optional)
+        if: inputs.sync_data == true
+        run: |
+          git fetch origin main
+          git checkout origin/main -- data
+          python -m pip install -q -r requirements.txt
+          python build_site.py
+          if ! git diff --quiet -- data docs; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data docs
+            git commit -m "Sync data from main into dev"
+            git push origin HEAD:dev
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Deploy to Firebase Hosting `dev` channel
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/sa.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          OUT=$(npx --yes firebase-tools@13 hosting:channel:deploy dev --project afise-enrollment --expires 30d --json)
+          URL=$(echo "$OUT" | node -e "const d = JSON.parse(require('fs').readFileSync(0,'utf8')); const ch = Object.values(d.result || {})[0]; console.log(ch && ch.url ? ch.url : '');")
+          echo "Dev preview URL: $URL"
+          echo "### Dev preview deployed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Branch: \`dev\` (production \`main\` untouched)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- URL: $URL" >> "$GITHUB_STEP_SUMMARY"
