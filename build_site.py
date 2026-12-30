@@ -338,7 +338,7 @@ PAGE = r"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enrollment</title>
-<script>try { var _t = localStorage.getItem("theme"); document.documentElement.dataset.theme = ["glass","charcoal","random","frost","dark","light"].indexOf(_t) >= 0 ? _t : "glass"; } catch (e) { document.documentElement.dataset.theme = "glass"; }</script>
+<script>try { var _t = localStorage.getItem("theme"); document.documentElement.dataset.theme = ["glass","charcoal","random","frost","dark","light"].indexOf(_t) >= 0 ? _t : "random"; } catch (e) { document.documentElement.dataset.theme = "random"; }</script>
 <style>
   :root {
     --bg: #070a12;
@@ -1594,7 +1594,7 @@ PAGE = r"""<!doctype html>
         <select id="themeSelect" class="theme-select" aria-label="Choose theme" title="Choose color theme">
           <option value="glass">✦ Glass</option>
           <option value="charcoal">▪ Charcoal</option>
-          <option value="random">◈ Random</option>
+          <option value="random" selected>◈ Random</option>
           <option value="frost">○ Frost</option>
           <option value="dark">🌙 Dark</option>
           <option value="light">☀️ Light</option>
@@ -4107,7 +4107,7 @@ document.getElementById("sbClose").onclick = closeNav;
 document.getElementById("sbBackdrop").onclick = closeNav;
 
 const VALID_THEMES = ["glass", "charcoal", "random", "frost", "dark", "light"];
-const curTheme = () => { const t = document.documentElement.dataset.theme; return VALID_THEMES.includes(t) ? t : "glass"; };
+const curTheme = () => { const t = document.documentElement.dataset.theme; return VALID_THEMES.includes(t) ? t : "random"; };
 function renderAll() { renderHeader(); renderTabs(); syncTheme(); }
 function syncTheme() {
   const t = curTheme();
@@ -4115,7 +4115,7 @@ function syncTheme() {
   const ts = document.getElementById("themeSelect"); if (ts) ts.value = t;
 }
 function setTheme(t) {
-  if (!VALID_THEMES.includes(t)) t = "glass";
+  if (!VALID_THEMES.includes(t)) t = "random";
   if (curTheme() === t) return;
   const wasLight = isLight();
   document.documentElement.dataset.theme = t;
