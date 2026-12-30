@@ -218,6 +218,9 @@ def term_payload(term: str, info: dict) -> dict | None:
     cd = daily.groupby(["course", "date"])["enrolled"].sum().unstack()
     cd = cd.reindex(columns=dates[-30:])
     course_daily = {c: [_num(v) for v in row] for c, row in cd.iterrows()}
+    # Per-section daily registrations for every hourly-tracked class (AFISE, PHIS/PHIT, and any tracked CoB subject)
+    sd = daily.pivot_table(index="class_nbr", columns="date", values="enrolled", aggfunc="last").reindex(columns=dates).fillna(0)
+    sec_daily = {str(k): [_num(v) for v in row] for k, row in sd.iterrows()}
     # AFISE Faculty covers AFISE, PHIS and PHIT only; College of Business programs have their own page
     af_daily = daily[daily["subject"].isin(set(config.SUBJECTS) | set(config.EXTRA_SUBJECTS))]
     fac = af_daily.assign(ins=af_daily["instructor"].fillna("").str.strip().where(~en.is_tba(af_daily["instructor"]), en.TBA)
@@ -239,6 +242,7 @@ def term_payload(term: str, info: dict) -> dict | None:
                         if week and week != latest else {}),
         "dates": dates, "subj": subj_series, "status": status_series,
         "course_dates": dates[-30:], "course_daily": course_daily,
+        "sec_daily": sec_daily,
         "fac_names": fac_names, "tba": en.TBA,
         "fac_daily": {n: [_num(fac.get((n, d), 0)) for d in dates] for n in fac_names},
         "college": _college_payload(snap, en.snapshot(hist, prev) if prev else None, usec, prev_u, daily, dates),
@@ -1710,7 +1714,7 @@ function hbar(el, labels, values, o = {}) {
 }
 function line(el, dates, series, o = {}) {
   chart(el, "line", {x: dates.map(String), xType: o.categories ? "point" : "time", step: false, band: null,
-    series: series.map(s => ({label: s.label, color: s.color, values: s.values, dashed: false, annotate: s.annotate === undefined ? true : s.annotate})),
+    series: series.map(s => ({label: s.label, color: s.color, values: s.values, dashed: !!s.dashed, annotate: s.annotate === undefined ? true : s.annotate})),
     yLabel: o.yLabel || "", fmt: o.fmt || ",.0f", suffix: o.suffix || "", refLine: null,
     dateFmt: o.dateFmt || "%b %-d", tipDateFmt: o.dateFmt || "%b %-d"}, o.height || 320);
 }
@@ -1905,12 +1909,19 @@ function formatOf(meet, known) {
   return !meet || /to be announced|\btba\b/i.test(meet) ? "Online" : "In person";
 }
 function facultyOf(t, subjects) {
-  const rows = [], known = {};
+  const rows = [], known = {}, secNbr = {};
   const nk = x => { const s = String(x || "").trim(); return /^\d+$/.test(s) ? (s.replace(/^0+/, "") || "0") : s; };
-  (t.sections || []).forEach(x => { if (x.mod) known[`${x.s} ${nk(x.cat)}-${nk(x.sec)}`] = x.mod; });
-  subjects.forEach(sj => (((t.uni_secs || {})[sj]) || afiseSecs(t, sj)).forEach(([cat, title, sec, comp, meet, e, cap, ins]) =>
-    rows.push({s: sj, cat, title, sec, comp, meet, mod: formatOf(meet, known[`${sj} ${nk(cat)}-${nk(sec)}`]),
-               e: e || 0, cap: cap || 0, ins: !(ins || "").trim() || FAC_TBA_RE.test(ins) ? FAC_TBA : ins.trim()})));
+  (t.sections || []).forEach(x => {
+    const kk = `${x.s} ${nk(x.cat)}-${nk(x.sec)}`;
+    if (x.mod) known[kk] = x.mod;
+    if (x.n) secNbr[kk] = String(x.n);
+  });
+  subjects.forEach(sj => (((t.uni_secs || {})[sj]) || afiseSecs(t, sj)).forEach(([cat, title, sec, comp, meet, e, cap, ins, nbr]) => {
+    const kk = `${sj} ${nk(cat)}-${nk(sec)}`;
+    rows.push({s: sj, cat, title, sec, comp, meet, mod: formatOf(meet, known[kk]),
+               e: e || 0, cap: cap || 0, n: nbr != null ? String(nbr) : (secNbr[kk] || ""),
+               ins: !(ins || "").trim() || FAC_TBA_RE.test(ins) ? FAC_TBA : ins.trim()});
+  }));
   return groupFaculty(rows);
 }
 // One card per instructor (sections with no named instructor share one), most registrations first
@@ -1961,13 +1972,88 @@ function buildUniFacIndex(t) {
   (t.sections || []).forEach(x => { if (x.mod) known[`${x.s} ${nk(x.cat)}-${nk(x.sec)}`] = x.mod; });
   (t.sections || []).forEach(x => addRow({
     s: x.s, cat: x.cat, title: x.t, sec: x.sec, comp: x.st || "", meet: x.m,
-    mod: x.mod || formatOf(x.m), e: x.e || 0, cap: x.cap || 0, ins: (x.ins || "").trim()
+    mod: x.mod || formatOf(x.m), e: x.e || 0, cap: x.cap || 0, n: x.n ? String(x.n) : "", ins: (x.ins || "").trim()
   }, true));
-  Object.entries(t.uni_secs || {}).forEach(([sj, list]) => list.forEach(([cat, title, sec, comp, meet, e, cap, ins]) => addRow({
+  Object.entries(t.uni_secs || {}).forEach(([sj, list]) => list.forEach(([cat, title, sec, comp, meet, e, cap, ins, nbr]) => addRow({
     s: sj, cat, title, sec, comp, meet, mod: formatOf(meet, known[`${sj} ${nk(cat)}-${nk(sec)}`]),
-    e: e || 0, cap: cap || 0, ins: (ins || "").trim()
+    e: e || 0, cap: cap || 0, n: nbr != null ? String(nbr) : "", ins: (ins || "").trim()
   }, false)));
   return byIns;
+}
+
+// Multi-line growth view for an instructor's Over time tab:
+// 1) Total vs In-program vs Outside tracked registrations (when outside hourly-tracked classes exist)
+// 2) Growth over time for EVERY hourly-tracked class the instructor teaches (plus a compact change table)
+function renderFacultyOverTime(pn, t, rows, scopeLabel, fallbackOver) {
+  const dates = t.dates || [], sd = t.sec_daily || {};
+  const tracked = rows.filter(r => r.n && sd[r.n]).sort((a, b) => (b.e || 0) - (a.e || 0));
+  const untracked = rows.filter(r => !r.n || !sd[r.n]);
+  if (dates.length < 2) {
+    add(pn, "div", "Growth over time appears once at least two days have been collected.", "note");
+    return;
+  }
+  if (!tracked.length) {
+    if (fallbackOver && fallbackOver.values && fallbackOver.values.some(v => v)) {
+      add(pn, "h2", "Registrations over time");
+      line(box(pn), fallbackOver.dates, [{label: "Registrations", color: C.blue, values: fallbackOver.values, annotate: "latest"}], {yLabel: "Registrations"});
+    } else {
+      add(pn, "div", "These classes come from the daily all-subjects snapshot rather than hourly tracking, so multi-day growth lines are not available yet.", "note");
+    }
+    return;
+  }
+  const sumSeries = list => dates.map((_, i) => list.reduce((acc, r) => acc + (sd[r.n][i] || 0), 0));
+  const inList = scopeLabel ? tracked.filter(r => r.scope === scopeLabel) : tracked;
+  const outList = scopeLabel ? tracked.filter(r => r.scope !== scopeLabel) : [];
+  const hasSplit = inList.length > 0 && outList.length > 0;
+  const totSeries = sumSeries(tracked);
+  add(pn, "h2", hasSplit ? "Total, in-program & outside growth over time" : "Total registrations over time");
+  if (hasSplit) {
+    const outSubj = [...new Set(outList.map(r => r.s))].sort().join(", ");
+    line(box(pn), dates, [
+      {label: "Total (all tracked)", color: C.blue, values: totSeries, annotate: "latest"},
+      {label: `In ${scopeLabel}`, color: C.gold, values: sumSeries(inList), annotate: "latest"},
+      {label: `Outside (${outSubj})`, color: C.purple, values: sumSeries(outList), dashed: true, annotate: "latest"},
+    ], {yLabel: "Registrations", height: 290});
+    add(pn, "p", `Includes ${inList.length} ${scopeLabel} class${inList.length === 1 ? "" : "es"} and ${outList.length} outside class${outList.length === 1 ? "" : "es"} (${outSubj}). Purple dashed line shows outside-program growth separately so ${scopeLabel} totals stay clear.`, "cap");
+  } else {
+    line(box(pn), dates, [
+      {label: scopeLabel && outList.length ? `Outside (${[...new Set(outList.map(r => r.s))].sort().join(", ")})` : "Total tracked registrations",
+       color: scopeLabel && outList.length ? C.purple : C.blue, values: totSeries, annotate: "latest"}
+    ], {yLabel: "Registrations", height: 270});
+  }
+  // Per-class growth chart (every hourly-tracked section)
+  if (tracked.length >= 1) {
+    const pal = [C.blue, C.gold, C.purple, C.magenta, C.orange, "#30d158", "#64d2ff", "#ffd60a", "#bf5af2", "#ff6961", "#5ac8fa", "#a8e6cf"];
+    add(pn, "h2", `Growth by class (${tracked.length} tracked section${tracked.length === 1 ? "" : "s"})`);
+    const series = tracked.map((r, i) => ({
+      label: `${r.s} ${r.cat}-${r.sec}${scopeLabel && r.scope !== scopeLabel ? " *" : ""}`,
+      color: pal[i % pal.length],
+      values: sd[r.n],
+      dashed: !!(scopeLabel && r.scope !== scopeLabel),
+      annotate: "latest",
+    }));
+    line(box(pn), dates, series, {yLabel: "Registrations", height: Math.max(290, Math.min(400, 260 + tracked.length * 10))});
+    if (hasSplit) add(pn, "p", `* Outside ${scopeLabel} (dashed line).`, "cap");
+    const tblRows = tracked.map(r => {
+      const vals = sd[r.n], first = vals[0] || 0, last = vals[vals.length - 1] || 0, diff = last - first;
+      return {
+        c: `${r.s} ${r.cat}-${r.sec}`,
+        t: r.title || "",
+        sc: scopeLabel ? r.scope : r.s,
+        f: first,
+        l: last,
+        d: diff,
+      };
+    });
+    const cols = [{k: "c", label: "Class"}, {k: "t", label: "Title"}];
+    if (scopeLabel) cols.push({k: "sc", label: "Group"});
+    cols.push({k: "f", label: fmtDay(dates[0]), num: true}, {k: "l", label: fmtDay(dates[dates.length - 1]), num: true}, {k: "d", label: "Change", num: true, fmt: v => v > 0 ? `+${v}` : String(v)});
+    table(pn, tblRows, cols);
+  }
+  if (untracked.length) {
+    const names = untracked.map(r => `${r.s} ${r.cat}-${r.sec}`).join(", ");
+    add(pn, "div", `Also teaches ${esc(names)} — read from the daily all-subjects snapshot, so multi-day history is not stored for ${untracked.length === 1 ? "that class" : "those classes"} yet.`, "note");
+  }
 }
 
 // Pop-up modal for AFISE / College of Business faculty: keeps program counts strictly separate while showing
@@ -2015,8 +2101,10 @@ function scopedFacultyModal(t, d, scopeLabel, scopeTotal, uniTotal, over) {
         [{k: "sc", label: "Group"}, {k: "c", label: "Course"}, {k: "t", label: "Title"}, {k: "sec", label: "Sec"}, {k: "comp", label: "Type"}, {k: "fm", label: "Format"}, {k: "m", label: "Meets"}, {k: "e", label: "Enrolled", num: true}, {k: "cap", label: "Seats", num: true}, {k: "f", label: "Filled"}]);
     }],
   ];
-  if (over && over.values && over.dates.length >= 2 && over.values.some(v => v))
-    tabs.push(["Over time", pn => { add(pn, "h2", `Registrations over time (hourly tracked)`); line(box(pn), over.dates, [{label: "Registrations", color: C.blue, values: over.values}], {yLabel: "Registrations"}); }]);
+  const hasOver = ((t.dates || []).length >= 2 && all.some(r => r.n && (t.sec_daily || {})[r.n])) ||
+    (over && over.values && over.dates.length >= 2 && over.values.some(v => v));
+  if (hasOver)
+    tabs.push(["Over time", pn => renderFacultyOverTime(pn, t, all, scopeLabel, over)]);
   tabModal(`${d.n} · ${t.name}`, sumHtml, tabs, `What classes does ${d.n} teach in ${t.name}, including classes outside ${scopeLabel}?`);
 }
 
@@ -2055,8 +2143,10 @@ function facultyModal(t, f, of, over) {
       add(pn, "p", "Click a column heading to sort.", "cap");
     }],
   ];
-  if (over && over.values && over.dates.length >= 2 && over.values.some(v => v))
-    tabs.push(["Over time", pn => { add(pn, "h2", "Registrations over time"); line(box(pn), over.dates, [{label: "Registrations", color: C.blue, values: over.values}], {yLabel: "Registrations"}); }]);
+  const hasOver = ((t.dates || []).length >= 2 && ms.some(r => r.n && (t.sec_daily || {})[r.n])) ||
+    (over && over.values && over.dates.length >= 2 && over.values.some(v => v));
+  if (hasOver)
+    tabs.push(["Over time", pn => renderFacultyOverTime(pn, t, ms, null, over)]);
   tabModal(`${f.n} · ${t.name}`, `<span><b>${fmt(f.e)}</b> registrations</span><span><b>${f.rows.length}</b> sections</span><span><b>${pctTxt(f.e, f.cap)}</b> of seats filled</span><span>${[...f.subj].sort().join(", ")}</span>`,
     tabs, `What does ${f.n} teach in ${t.name}, and how full are those classes?`);
 }
@@ -3187,7 +3277,7 @@ const RENDER = {
     const grid = add(p, "div", "", "faccards");
     const modTxt = ss => ["In person", "Online", "Hybrid"].map(m => [m, ss.filter(s => s.mod === m).length]).filter(([, n]) => n).map(([m, n]) => `${n} ${m.toLowerCase()}`).join(" · ");
     const tileData = names.map(n => {
-      const inRows = inSecsOf(n).map(x => ({s: x.s, cat: x.cat, title: x.t, sec: x.sec, comp: x.st || "", meet: x.m, mod: x.mod || formatOf(x.m), e: x.e || 0, cap: x.cap || 0, ins: n, scope: "AFISE"}));
+      const inRows = inSecsOf(n).map(x => ({s: x.s, cat: x.cat, title: x.t, sec: x.sec, comp: x.st || "", meet: x.m, mod: x.mod || formatOf(x.m), e: x.e || 0, cap: x.cap || 0, n: x.n ? String(x.n) : "", ins: n, scope: "AFISE"}));
       const allRows = n === t.tba ? inRows : (uniAll[n] || inRows).map(r => ({...r, scope: sel.includes(r.s) ? "AFISE" : "Outside AFISE"}));
       const outRows = allRows.filter(r => r.scope !== "AFISE");
       const xIn = {e: sum(inRows.map(r => r.e)), cap: sum(inRows.map(r => r.cap)), n: inRows.length};
@@ -3461,7 +3551,7 @@ Object.assign(RENDER, {
   "College faculty"(p) {
     const t = T(), src = (t.college || {}).src || {}, sel = cobSel(), secs = cobSections(t);
     const uniAll = buildUniFacIndex(t);
-    const rows = secs.map(x => ({s: x.s, cat: x.cat, title: x.t, sec: x.sec, comp: x.st || "", meet: x.m, mod: x.mod || formatOf(x.m), e: x.e || 0, cap: x.cap || 0,
+    const rows = secs.map(x => ({s: x.s, cat: x.cat, title: x.t, sec: x.sec, comp: x.st || "", meet: x.m, mod: x.mod || formatOf(x.m), e: x.e || 0, cap: x.cap || 0, n: x.n ? String(x.n) : "",
       ins: !(x.ins || "").trim() || FAC_TBA_RE.test(x.ins) ? FAC_TBA : x.ins.trim()}));
     const {fl} = groupFaculty(rows), named = fl.filter(f => f.n !== FAC_TBA);
     const cobTotal = sum(rows.map(r => r.e));
