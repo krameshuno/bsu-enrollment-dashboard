@@ -1,182 +1,182 @@
 Semester: Spring 2027. Data as of Wed, Dec 30, 2026. Classes run 2027-01-25 to 2027-05-10.
 
-AFISE totals: 1123 registrations, 2525 seats, 101 sections, 54 courses.
+AFISE totals: 1126 registrations, 2525 seats, 101 sections, 54 courses.
 
-Open sections 84, closed (full) sections 17, seats still open 1402, fill 44.5%, average registrations per section 11.1.
+Open sections 84, closed (full) sections 17, seats still open 1399, fill 44.6%, average registrations per section 11.1.
 
 Spring 2027 by subject (precomputed; use these instead of adding up rows):
-subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
-ACCT,278,500,20,6,2,18,0,55.6,222
-BUIS,250,325,13,5,3,9,0,76.9,75
-DANL,32,75,3,0,0,2,2,42.7,43
-ECON,347,700,28,6,5,23,10,49.6,353
-FINA,143,350,14,0,3,8,1,40.9,207
-INSS,73,575,23,0,16,5,7,12.7,502
+subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
+ACCT,278,500,20,6,2,18,0,55.6,222
+BUIS,250,325,13,5,3,9,0,76.9,75
+DANL,32,75,3,0,0,2,2,42.7,43
+ECON,350,700,28,6,5,23,10,50.0,350
+FINA,143,350,14,0,3,8,1,40.9,207
+INSS,73,575,23,0,16,5,7,12.7,502
 
 
 Sections by format: In person 65, Online 29, Hybrid 7. Sections with no instructor assigned (TBA, Staff or blank): 20.
 
 Spring 2027 undergraduate (course numbers below 500) and graduate (500 and above):
-level,registrations,sections
-Graduate,86,24
-Undergraduate,1037,77
+level,registrations,sections
+Graduate,86,24
+Undergraduate,1040,77
 
 
 Spring 2027 courses ranked by registrations (precomputed):
-course,title,registrations,seats,sections
-ECON 211,Principles of Macroeconomics,104,150,6
-ACCT 212,Princ Of Accounting II,99,100,4
-ACCT 211,Princ Of Accounting I,91,125,5
-ECON 212,Prin of Microeconomics,77,75,3
-BUIS 360,Infor Systems For Mgmt,72,75,3
-BUIS 260,Computer App In Business,66,75,3
-FINA 320,Principles Of Finance,54,125,5
-ECON 483,Quantitative Methods Dm,44,100,4
-FINA 222,Personal Finance,44,100,4
-ECON 321,"Money, Banking and Financial Markets",42,125,5
-ECON 351,Bus/Econ Stat I,39,75,3
-BUIS 463,Digital Business Innovation & Entrepreneurship,38,50,2
-BUIS 400,Special Topics in Information Systems,26,25,1
-DANL 280,Fundamentals of Data Science and Analytics,24,25,1
-FINA 323,Small Business Finance and Accounting,23,25,1
-INSS 573,Digital Innovation & Entrepreneurship,21,75,3
-INSS 540,Information Systems Analysis and Design,19,50,2
-BUIS 362,Database For Business,19,25,1
-BUIS 475,Information Systems Proj Mgmt,17,25,1
-ECON 341,International Trade and Finance,14,25,1
-ACCT 316,Corp & Partnership Acct,13,25,1
-ACCT 413,Gvt & Institutional Acct,10,25,1
-ACCT 411,Advanced Accounting I,10,25,1
-ACCT 312,Inter Accounting II,9,25,1
-ACCT 418,Auditing,8,25,1
-INSS 788,Information Systems Practicum II,8,50,2
-ECON 422,Public Finance and Budgeting,7,25,1
-ECON 312,Intermediate Microeconomics,7,25,1
-ACCT 315,Income Tax Accounting,7,25,1
-ACCT 611,Accounting for Decision Making,7,25,1
-DANL 340,Visualization and Visual Analytics,7,25,1
-FINA 424,Commercial Banking,7,25,1
-BUIS 462,Decision Science and Analytics,6,25,1
-BUIS 305,Fundamentals of Programming and Application Development for Business,6,25,1
-ACCT 412,Advanced Accounting II,6,25,1
-ACCT 311,Inter Accounting I,6,25,1
-ACCT 416,Managerial Accounting,6,25,1
-ACCT 417,Accounting Systems,6,25,1
-ECON 311,Intermediate Macroeconomics,6,25,1
-INSS 725,Issues in Information Sys Management,6,50,2
-INSS 515,Principles and Practices of Information Systems Development,6,50,2
-FINA 520,Financial Management,6,25,1
-FINA 422,Investments,5,25,1
-INSS 675,Information Systems Project Management,5,50,2
-INSS 662,Decision Support & Intel Systs,4,50,2
-FINA 421,Corp Finance,4,25,1
-ECON 423,Monetary And Fiscal Policy,3,25,1
-ECON 493,Elements of Econometrics,3,25,1
-ECON 522,Public Finance,1,25,1
-DANL 480,Big Data Analytics,1,25,1
-INSS 400,Introduction to Information Systems,1,50,2
-INSS 778,Information Systems Risk Management,1,50,2
-INSS 780,Information Systems Practicum,1,50,2
-INSS 785,Special Topics,1,50,2
+course,title,registrations,seats,sections
+ECON 211,Principles of Macroeconomics,104,150,6
+ACCT 212,Princ Of Accounting II,99,100,4
+ACCT 211,Princ Of Accounting I,91,125,5
+ECON 212,Prin of Microeconomics,77,75,3
+BUIS 360,Infor Systems For Mgmt,72,75,3
+BUIS 260,Computer App In Business,66,75,3
+FINA 320,Principles Of Finance,54,125,5
+ECON 321,"Money, Banking and Financial Markets",44,125,5
+FINA 222,Personal Finance,44,100,4
+ECON 483,Quantitative Methods Dm,44,100,4
+ECON 351,Bus/Econ Stat I,39,75,3
+BUIS 463,Digital Business Innovation & Entrepreneurship,38,50,2
+BUIS 400,Special Topics in Information Systems,26,25,1
+DANL 280,Fundamentals of Data Science and Analytics,24,25,1
+FINA 323,Small Business Finance and Accounting,23,25,1
+INSS 573,Digital Innovation & Entrepreneurship,21,75,3
+INSS 540,Information Systems Analysis and Design,19,50,2
+BUIS 362,Database For Business,19,25,1
+BUIS 475,Information Systems Proj Mgmt,17,25,1
+ECON 341,International Trade and Finance,15,25,1
+ACCT 316,Corp & Partnership Acct,13,25,1
+ACCT 413,Gvt & Institutional Acct,10,25,1
+ACCT 411,Advanced Accounting I,10,25,1
+ACCT 312,Inter Accounting II,9,25,1
+ACCT 418,Auditing,8,25,1
+INSS 788,Information Systems Practicum II,8,50,2
+ECON 422,Public Finance and Budgeting,7,25,1
+ECON 312,Intermediate Microeconomics,7,25,1
+ACCT 315,Income Tax Accounting,7,25,1
+ACCT 611,Accounting for Decision Making,7,25,1
+DANL 340,Visualization and Visual Analytics,7,25,1
+FINA 424,Commercial Banking,7,25,1
+BUIS 462,Decision Science and Analytics,6,25,1
+BUIS 305,Fundamentals of Programming and Application Development for Business,6,25,1
+ACCT 412,Advanced Accounting II,6,25,1
+ACCT 311,Inter Accounting I,6,25,1
+ACCT 416,Managerial Accounting,6,25,1
+ACCT 417,Accounting Systems,6,25,1
+ECON 311,Intermediate Macroeconomics,6,25,1
+INSS 725,Issues in Information Sys Management,6,50,2
+INSS 515,Principles and Practices of Information Systems Development,6,50,2
+FINA 520,Financial Management,6,25,1
+FINA 422,Investments,5,25,1
+INSS 675,Information Systems Project Management,5,50,2
+INSS 662,Decision Support & Intel Systs,4,50,2
+FINA 421,Corp Finance,4,25,1
+ECON 423,Monetary And Fiscal Policy,3,25,1
+ECON 493,Elements of Econometrics,3,25,1
+ECON 522,Public Finance,1,25,1
+DANL 480,Big Data Analytics,1,25,1
+INSS 400,Introduction to Information Systems,1,50,2
+INSS 778,Information Systems Risk Management,1,50,2
+INSS 780,Information Systems Practicum,1,50,2
+INSS 785,Special Topics,1,50,2
 
 
 Spring 2027 AFISE instructors ranked by registrations (precomputed; TBA sections excluded):
-instructor,registrations,sections,online,courses
-H Haughton,91,4,0,"BUIS 260, BUIS 360"
-E Osei,83,4,0,"ACCT 211, ACCT 212, ACCT 312"
-H Alabsi,65,3,2,"BUIS 360, INSS 540"
-A Mangle,60,7,5,"BUIS 463, INSS 573, INSS 778"
-L McNeil,58,4,0,"ECON 211, ECON 341, ECON 351, ECON 422"
-T Badibanga,57,4,0,"ECON 211, ECON 321, ECON 351, ECON 483"
-S Srinivasan,52,5,3,"BUIS 305, BUIS 362, BUIS 400, INSS 785"
-S Manyara,51,4,0,"ACCT 211, ACCT 212, ACCT 411"
-B Mcneal,50,4,0,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
-E Faux,50,4,0,"ECON 212, ECON 321, ECON 351, ECON 483"
-J Mulusa,43,2,0,"ECON 211, ECON 212"
-T Assefa,41,3,1,"FINA 320, FINA 323, FINA 424"
-S Sengupta,37,4,1,"FINA 320, FINA 422, FINA 520"
-T Haque Simu,35,4,0,"FINA 222, FINA 320, FINA 421"
-M Yomi,32,2,1,"ACCT 211, ACCT 611"
-R Obeidat,32,3,0,"BUIS 462, DANL 280, INSS 662"
-K Lare-Lantone,25,2,0,"ECON 211, ECON 321"
-S Paylor,25,1,0,ACCT 211
-M Sullivan,21,2,0,"BUIS 475, INSS 675"
-B Toure,17,1,1,FINA 222
-A Ntembe,11,2,1,"ECON 483, ECON 522"
-S Williams,10,1,0,ACCT 413
-D Anyiwo,9,4,2,"INSS 515, INSS 725, INSS 780"
-A Zenebe,8,2,1,INSS 788
-S Afolabi,8,1,0,ACCT 418
-F Knight,7,1,0,ACCT 315
-F Douglas,6,1,0,ACCT 311
-S Akinyele,6,1,1,ACCT 417
-R Duyile,3,1,0,FINA 222
+instructor,registrations,sections,online,courses
+H Haughton,91,4,0,"BUIS 260, BUIS 360"
+E Osei,83,4,0,"ACCT 211, ACCT 212, ACCT 312"
+H Alabsi,65,3,2,"BUIS 360, INSS 540"
+A Mangle,60,7,5,"BUIS 463, INSS 573, INSS 778"
+L McNeil,59,4,0,"ECON 211, ECON 341, ECON 351, ECON 422"
+T Badibanga,59,4,0,"ECON 211, ECON 321, ECON 351, ECON 483"
+S Srinivasan,52,5,3,"BUIS 305, BUIS 362, BUIS 400, INSS 785"
+S Manyara,51,4,0,"ACCT 211, ACCT 212, ACCT 411"
+B Mcneal,50,4,0,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
+E Faux,50,4,0,"ECON 212, ECON 321, ECON 351, ECON 483"
+J Mulusa,43,2,0,"ECON 211, ECON 212"
+T Assefa,41,3,1,"FINA 320, FINA 323, FINA 424"
+S Sengupta,37,4,1,"FINA 320, FINA 422, FINA 520"
+T Haque Simu,35,4,0,"FINA 222, FINA 320, FINA 421"
+M Yomi,32,2,1,"ACCT 211, ACCT 611"
+R Obeidat,32,3,0,"BUIS 462, DANL 280, INSS 662"
+K Lare-Lantone,25,2,0,"ECON 211, ECON 321"
+S Paylor,25,1,0,ACCT 211
+M Sullivan,21,2,0,"BUIS 475, INSS 675"
+B Toure,17,1,1,FINA 222
+A Ntembe,11,2,1,"ECON 483, ECON 522"
+S Williams,10,1,0,ACCT 413
+D Anyiwo,9,4,2,"INSS 515, INSS 725, INSS 780"
+A Zenebe,8,2,1,INSS 788
+S Afolabi,8,1,0,ACCT 418
+F Knight,7,1,0,ACCT 315
+F Douglas,6,1,0,ACCT 311
+S Akinyele,6,1,1,ACCT 417
+R Duyile,3,1,0,FINA 222
 
 
 Spring 2027 AFISE Faculty tab: every instructor across AFISE, PHIS and PHIT (precomputed; use this for questions about one instructor's total load or all their classes):
-instructor,registrations,sections,online,in_person,subjects,courses
-H Haughton,91,4,0,4,BUIS,"BUIS 260, BUIS 360"
-R Knight,88,3,2,1,MGMT,"MGMT 344, MGMT 440"
-E Osei,83,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 312"
-M Bumpus,74,4,3,1,MGMT,"MGMT 344, MGMT 442, MGMT 472, MGMT 571"
-A Mangle,71,8,5,3,"BUIS, INSS, PHIS","BUIS 463, INSS 573, INSS 778, PHIS 367"
-J Treadwell,70,4,1,3,"HURD, MGMT","HURD 774, MGMT 101, MGMT 241, MGMT 441"
-H Alabsi,70,4,2,2,"BUIS, INSS, PHIS","BUIS 360, INSS 540, PHIS 361"
-G Acikdilli,67,4,1,2,MKTG,"MKTG 231, MKTG 335, MKTG 431, MKTG 538"
-I Brown,62,4,0,4,MGMT,"MGMT 344, MGMT 480"
-S Srinivasan,62,7,4,3,"BUIS, INSS, PHIS, PHIT","BUIS 305, BUIS 362, BUIS 400, INSS 785, PHIS 305, PHIT 485"
-A Mishra,60,2,1,1,MKTG,"MKTG 231, MKTG 420"
-L McNeil,58,4,0,4,ECON,"ECON 211, ECON 341, ECON 351, ECON 422"
-D Craig,58,2,2,0,"MGMT, MKTG","MGMT 256, MKTG 334"
-T Badibanga,57,4,0,4,ECON,"ECON 211, ECON 321, ECON 351, ECON 483"
-A Dicks,55,3,0,3,MGMT,"MGMT 101, MGMT 256, MGMT 649"
-S Manyara,51,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 411"
-A Reynolds,51,3,0,3,"MGMT, MKTG","MGMT 541, MKTG 231, MKTG 341"
-E Faux,50,4,0,4,ECON,"ECON 212, ECON 321, ECON 351, ECON 483"
-B Mcneal,50,4,0,4,ACCT,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
-R Lowery,45,3,0,3,MGMT,"MGMT 345, MGMT 347, MGMT 465"
-O Oyeleye,44,2,0,2,MGMT,"MGMT 101, MGMT 241"
-J Mulusa,43,2,0,2,ECON,"ECON 211, ECON 212"
-T Thomas,41,7,0,4,"MGMT, PUAD","MGMT 544, MGMT 584, MGMT 640, MGMT 677, PUAD 605, PUAD 710"
-T Assefa,41,3,1,2,FINA,"FINA 320, FINA 323, FINA 424"
-S Sengupta,37,4,1,2,FINA,"FINA 320, FINA 422, FINA 520"
-T Haque Simu,35,4,0,2,FINA,"FINA 222, FINA 320, FINA 421"
-M Yomi,32,2,1,1,ACCT,"ACCT 211, ACCT 611"
-R Obeidat,32,3,0,1,"BUIS, DANL, INSS","BUIS 462, DANL 280, INSS 662"
-G Gurily,30,1,0,1,MGMT,MGMT 101
-C Oyegoke,29,1,1,0,MGMT,MGMT 371
-D Brown,28,1,0,1,MGMT,MGMT 256
-S Paylor,25,1,0,1,ACCT,ACCT 211
-K Lare-Lantone,25,2,0,2,ECON,"ECON 211, ECON 321"
-K Kapur,24,4,0,3,"MGMT, PUAD","MGMT 352, MGMT 652, MGMT 741, PUAD 799"
-M Sullivan,21,2,0,2,"BUIS, INSS","BUIS 475, INSS 675"
-A Zenebe,20,3,1,2,"INSS, PHIS","INSS 788, PHIS 362"
-E Carter,17,2,1,1,MKTG,"MKTG 350, MKTG 430"
-B Toure,17,1,1,0,FINA,FINA 222
-C Thomas,12,1,0,1,MGMT,MGMT 241
-A Ayodeji-Ogundiran,11,7,2,5,HURD,"HURD 690, HURD 741, HURD 748, HURD 764, HURD 765, HURD 791, HURD 799"
-J Steinfeld,11,3,0,0,PUAD,"PUAD 502, PUAD 630, PUAD 704"
-A Ntembe,11,2,1,1,ECON,"ECON 483, ECON 522"
-Y Caldwell,11,1,0,1,MKTG,MKTG 337
-S Williams,10,1,0,1,ACCT,ACCT 413
-M Jackson,10,4,1,3,HURD,"HURD 601, HURD 732, HURD 736, HURD 880"
-C Beckett,9,2,0,0,PUAD,"PUAD 524, PUAD 601"
-D Anyiwo,9,4,2,2,INSS,"INSS 515, INSS 725, INSS 780"
-S Afolabi,8,1,0,1,ACCT,ACCT 418
-F Knight,7,1,0,1,ACCT,ACCT 315
-W Edmonds,7,3,1,2,"HURD, MGMT","HURD 806, MGMT 256, MGMT 344"
-S Akinyele,6,1,1,0,ACCT,ACCT 417
-F Douglas,6,1,0,1,ACCT,ACCT 311
-R Duyile,3,1,0,1,FINA,FINA 222
-J Hyman,3,2,0,0,MGMT,"MGMT 501, MGMT 511"
-N Zebere,2,2,1,1,HURD,"HURD 783, HURD 789"
-C Session,0,2,2,0,HURD,"HURD 785, HURD 787"
+instructor,registrations,sections,online,in_person,subjects,courses
+H Haughton,91,4,0,4,BUIS,"BUIS 260, BUIS 360"
+R Knight,88,3,2,1,MGMT,"MGMT 344, MGMT 440"
+E Osei,83,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 312"
+M Bumpus,74,4,3,1,MGMT,"MGMT 344, MGMT 442, MGMT 472, MGMT 571"
+A Mangle,71,8,5,3,"BUIS, INSS, PHIS","BUIS 463, INSS 573, INSS 778, PHIS 367"
+J Treadwell,70,4,1,3,"HURD, MGMT","HURD 774, MGMT 101, MGMT 241, MGMT 441"
+H Alabsi,70,4,2,2,"BUIS, INSS, PHIS","BUIS 360, INSS 540, PHIS 361"
+G Acikdilli,67,4,1,2,MKTG,"MKTG 231, MKTG 335, MKTG 431, MKTG 538"
+I Brown,63,4,0,4,MGMT,"MGMT 344, MGMT 480"
+S Srinivasan,62,7,4,3,"BUIS, INSS, PHIS, PHIT","BUIS 305, BUIS 362, BUIS 400, INSS 785, PHIS 305, PHIT 485"
+A Mishra,60,2,1,1,MKTG,"MKTG 231, MKTG 420"
+L McNeil,59,4,0,4,ECON,"ECON 211, ECON 341, ECON 351, ECON 422"
+T Badibanga,59,4,0,4,ECON,"ECON 211, ECON 321, ECON 351, ECON 483"
+D Craig,58,2,2,0,"MGMT, MKTG","MGMT 256, MKTG 334"
+A Dicks,55,3,0,3,MGMT,"MGMT 101, MGMT 256, MGMT 649"
+S Manyara,51,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 411"
+A Reynolds,51,3,0,3,"MGMT, MKTG","MGMT 541, MKTG 231, MKTG 341"
+E Faux,50,4,0,4,ECON,"ECON 212, ECON 321, ECON 351, ECON 483"
+B Mcneal,50,4,0,4,ACCT,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
+R Lowery,45,3,0,3,MGMT,"MGMT 345, MGMT 347, MGMT 465"
+O Oyeleye,44,2,0,2,MGMT,"MGMT 101, MGMT 241"
+J Mulusa,43,2,0,2,ECON,"ECON 211, ECON 212"
+T Thomas,41,7,0,4,"MGMT, PUAD","MGMT 544, MGMT 584, MGMT 640, MGMT 677, PUAD 605, PUAD 710"
+T Assefa,41,3,1,2,FINA,"FINA 320, FINA 323, FINA 424"
+S Sengupta,37,4,1,2,FINA,"FINA 320, FINA 422, FINA 520"
+T Haque Simu,35,4,0,2,FINA,"FINA 222, FINA 320, FINA 421"
+M Yomi,32,2,1,1,ACCT,"ACCT 211, ACCT 611"
+R Obeidat,32,3,0,1,"BUIS, DANL, INSS","BUIS 462, DANL 280, INSS 662"
+G Gurily,30,1,0,1,MGMT,MGMT 101
+C Oyegoke,29,1,1,0,MGMT,MGMT 371
+D Brown,28,1,0,1,MGMT,MGMT 256
+S Paylor,25,1,0,1,ACCT,ACCT 211
+K Lare-Lantone,25,2,0,2,ECON,"ECON 211, ECON 321"
+K Kapur,24,4,0,3,"MGMT, PUAD","MGMT 352, MGMT 652, MGMT 741, PUAD 799"
+M Sullivan,21,2,0,2,"BUIS, INSS","BUIS 475, INSS 675"
+A Zenebe,20,3,1,2,"INSS, PHIS","INSS 788, PHIS 362"
+E Carter,17,2,1,1,MKTG,"MKTG 350, MKTG 430"
+B Toure,17,1,1,0,FINA,FINA 222
+C Thomas,12,1,0,1,MGMT,MGMT 241
+A Ayodeji-Ogundiran,11,7,2,5,HURD,"HURD 690, HURD 741, HURD 748, HURD 764, HURD 765, HURD 791, HURD 799"
+J Steinfeld,11,3,0,0,PUAD,"PUAD 502, PUAD 630, PUAD 704"
+A Ntembe,11,2,1,1,ECON,"ECON 483, ECON 522"
+Y Caldwell,11,1,0,1,MKTG,MKTG 337
+S Williams,10,1,0,1,ACCT,ACCT 413
+M Jackson,10,4,1,3,HURD,"HURD 601, HURD 732, HURD 736, HURD 880"
+C Beckett,9,2,0,0,PUAD,"PUAD 524, PUAD 601"
+D Anyiwo,9,4,2,2,INSS,"INSS 515, INSS 725, INSS 780"
+S Afolabi,8,1,0,1,ACCT,ACCT 418
+F Knight,7,1,0,1,ACCT,ACCT 315
+W Edmonds,7,3,1,2,"HURD, MGMT","HURD 806, MGMT 256, MGMT 344"
+S Akinyele,6,1,1,0,ACCT,ACCT 417
+F Douglas,6,1,0,1,ACCT,ACCT 311
+R Duyile,3,1,0,1,FINA,FINA 222
+J Hyman,3,2,0,0,MGMT,"MGMT 501, MGMT 511"
+N Zebere,2,2,1,1,HURD,"HURD 783, HURD 789"
+C Session,0,2,2,0,HURD,"HURD 785, HURD 787"
 
 
 PHIS and PHIT (not in AFISE totals):
-subject,registrations,seats,sections
-PHIS,49,180,7
-PHIT,12,75,3
+subject,registrations,seats,sections
+PHIS,49,180,7
+PHIT,12,75,3
 
 
 Rooms by number of sections (precomputed): TBA 189, On-Line Course 2
@@ -198,98 +198,98 @@ AFISE registrations by collection day:
 2026-12-27: 1094
 2026-12-28: 1114
 2026-12-29: 1123
-2026-12-30: 1123
+2026-12-30: 1126
 
 AFISE registrations by subject and collection day (last 15 days):
-date,ACCT,BUIS,DANL,ECON,FINA,INSS
-2026-12-16,247,235,31,316,130,61
-2026-12-17,262,236,32,320,134,62
-2026-12-18,269,240,32,325,135,65
-2026-12-19,271,240,32,326,136,65
-2026-12-20,272,240,31,328,135,65
-2026-12-21,273,241,32,336,135,68
-2026-12-22,274,242,32,336,134,68
-2026-12-23,274,242,32,337,134,68
-2026-12-24,274,242,32,337,134,68
-2026-12-25,272,241,32,338,134,68
-2026-12-26,273,244,32,338,135,69
-2026-12-27,273,245,32,338,136,70
-2026-12-28,276,248,32,346,139,73
-2026-12-29,278,250,32,347,143,73
-2026-12-30,278,250,32,347,143,73
+date,ACCT,BUIS,DANL,ECON,FINA,INSS
+2026-12-16,247,235,31,316,130,61
+2026-12-17,262,236,32,320,134,62
+2026-12-18,269,240,32,325,135,65
+2026-12-19,271,240,32,326,136,65
+2026-12-20,272,240,31,328,135,65
+2026-12-21,273,241,32,336,135,68
+2026-12-22,274,242,32,336,134,68
+2026-12-23,274,242,32,337,134,68
+2026-12-24,274,242,32,337,134,68
+2026-12-25,272,241,32,338,134,68
+2026-12-26,273,244,32,338,135,69
+2026-12-27,273,245,32,338,136,70
+2026-12-28,276,248,32,346,139,73
+2026-12-29,278,250,32,347,143,73
+2026-12-30,278,250,32,350,143,73
 
 
 UNIVERSITY ENROLLMENT (Spring 2027, all-subjects collection 2026-12-30; every subject at Bowie State, AFISE included): 15158 registrations, 33474 seats (45% filled), 1460 sections, 847 courses, 46109 credit hours, 67 subject areas.
 
 UNIVERSITY ENROLLMENT BY SUBJECT (Spring 2027, 2026-12-30; rank = rank by registrations):
-rank,subject,registrations,seats,fill_pct,sections,courses,credit_hours,reg_share_pct,ch_share_pct
-1,ENGL,1196,2055,58.0,87,23,3588,7.89,7.78
-2,PSYC,1025,1781,58.0,75,42,3107,6.76,6.74
-3,COSC,897,3585,25.0,153,78,2784,5.92,6.04
-4,BIOL,880,1573,56.0,57,32,3228,5.81,7.0
-5,COMM,750,977,77.0,41,19,2250,4.95,4.88
-6,MGMT,704,1201,59.0,44,26,2112,4.64,4.58
-7,HIST,554,760,73.0,29,12,1662,3.65,3.6
-8,MATH,547,1849,30.0,67,18,1755,3.61,3.81
-9,NURS,530,1598,33.0,117,39,1394,3.5,3.02
-10,CRJU,472,1067,44.0,46,25,1416,3.11,3.07
-11,CTEC,445,1565,28.0,65,38,1385,2.94,3.0
-12,SOCI,409,680,60.0,29,18,1227,2.7,2.66
-13,VCDM,379,573,66.0,33,28,956,2.5,2.07
-14,EDAD,355,755,47.0,36,17,927,2.34,2.01
-15,ECON,348,700,50.0,28,12,1044,2.3,2.26
-16,ART,333,539,62.0,27,19,991,2.2,2.15
-17,CHEM,318,539,59.0,22,14,1253,2.1,2.72
-18,ACCT,278,500,56.0,20,13,834,1.83,1.81
-19,HEED,275,275,100.0,11,2,825,1.81,1.79
-20,COUN,266,408,65.0,22,18,765,1.75,1.66
-21,BUIS,250,325,77.0,13,8,750,1.65,1.63
-22,MKTG,232,380,61.0,13,11,696,1.53,1.51
-23,PHIL,232,280,83.0,11,4,696,1.53,1.51
-24,SPM,226,303,75.0,14,12,766,1.49,1.66
-25,SOWK,209,307,68.0,17,10,679,1.38,1.47
-26,SPED,208,425,49.0,17,10,690,1.37,1.5
-27,CAAS,204,375,54.0,15,12,612,1.35,1.33
-28,MUSC,192,321,60.0,16,15,568,1.27,1.23
-29,PHSC,156,155,101.0,3,2,624,1.03,1.35
-30,EDUC,156,510,31.0,21,15,483,1.03,1.05
-31,MUSA,151,1033,15.0,44,40,119,1.0,0.26
-32,SPAN,147,300,49.0,12,4,441,0.97,0.96
-33,FINA,143,350,41.0,14,7,429,0.94,0.93
-34,MISC,130,210,62.0,8,8,230,0.86,0.5
-35,THEA,127,305,42.0,18,18,378,0.84,0.82
-36,IDIS,120,200,60.0,10,3,360,0.79,0.78
-37,MHCO,120,201,60.0,11,11,339,0.79,0.74
-38,RLIT,113,225,50.0,9,9,339,0.75,0.74
-39,GOVT,111,300,37.0,12,11,333,0.73,0.72
-40,GEOG,77,155,50.0,6,3,231,0.51,0.5
-41,INSS,73,575,13.0,23,11,219,0.48,0.47
-42,HSAM,71,275,26.0,11,11,225,0.47,0.49
-43,PHYS,70,125,56.0,5,5,280,0.46,0.61
-44,FRSE,61,90,68.0,2,1,183,0.4,0.4
-45,COES,60,173,35.0,10,10,180,0.4,0.39
-46,ORGC,59,325,18.0,13,13,156,0.39,0.34
-47,PHSS,54,200,27.0,8,8,167,0.36,0.36
-48,PHIS,49,180,27.0,7,7,147,0.32,0.32
-49,BUAD,44,77,57.0,5,2,132,0.29,0.29
-50,ECED,41,165,25.0,9,6,205,0.27,0.44
-51,PUAD,38,200,19.0,8,8,87,0.25,0.19
-52,PHED,34,55,62.0,2,2,34,0.22,0.07
-53,DANL,32,75,43.0,3,3,96,0.21,0.21
-54,HURD,29,425,7.0,17,17,75,0.19,0.16
-55,ANTH,25,25,100.0,1,1,75,0.16,0.16
-56,ELED,25,91,27.0,7,5,165,0.16,0.36
-57,SPSY,24,73,33.0,5,5,72,0.16,0.16
-58,FREN,21,75,28.0,3,3,63,0.14,0.14
-59,PPEC,20,25,80.0,1,1,60,0.13,0.13
-60,CRTL,15,275,5.0,11,7,45,0.1,0.1
-61,ESOL,13,50,26.0,2,2,39,0.09,0.08
-62,PHIT,12,75,16.0,3,3,36,0.08,0.08
-63,JAPN,12,75,16.0,3,3,36,0.08,0.08
-64,SCED,4,50,8.0,2,1,48,0.03,0.1
-65,ELEC,4,35,11.0,3,3,12,0.03,0.03
-66,ESAS,3,20,15.0,2,2,6,0.02,0.01
-67,ARMI,0,25,0.0,1,1,0,0.0,0.0
+rank,subject,registrations,seats,fill_pct,sections,courses,credit_hours,reg_share_pct,ch_share_pct
+1,ENGL,1196,2055,58.0,87,23,3588,7.89,7.78
+2,PSYC,1025,1781,58.0,75,42,3107,6.76,6.74
+3,COSC,897,3585,25.0,153,78,2784,5.92,6.04
+4,BIOL,880,1573,56.0,57,32,3228,5.81,7.0
+5,COMM,750,977,77.0,41,19,2250,4.95,4.88
+6,MGMT,704,1201,59.0,44,26,2112,4.64,4.58
+7,HIST,554,760,73.0,29,12,1662,3.65,3.6
+8,MATH,547,1849,30.0,67,18,1755,3.61,3.81
+9,NURS,530,1598,33.0,117,39,1394,3.5,3.02
+10,CRJU,472,1067,44.0,46,25,1416,3.11,3.07
+11,CTEC,445,1565,28.0,65,38,1385,2.94,3.0
+12,SOCI,409,680,60.0,29,18,1227,2.7,2.66
+13,VCDM,379,573,66.0,33,28,956,2.5,2.07
+14,EDAD,355,755,47.0,36,17,927,2.34,2.01
+15,ECON,348,700,50.0,28,12,1044,2.3,2.26
+16,ART,333,539,62.0,27,19,991,2.2,2.15
+17,CHEM,318,539,59.0,22,14,1253,2.1,2.72
+18,ACCT,278,500,56.0,20,13,834,1.83,1.81
+19,HEED,275,275,100.0,11,2,825,1.81,1.79
+20,COUN,266,408,65.0,22,18,765,1.75,1.66
+21,BUIS,250,325,77.0,13,8,750,1.65,1.63
+22,MKTG,232,380,61.0,13,11,696,1.53,1.51
+23,PHIL,232,280,83.0,11,4,696,1.53,1.51
+24,SPM,226,303,75.0,14,12,766,1.49,1.66
+25,SOWK,209,307,68.0,17,10,679,1.38,1.47
+26,SPED,208,425,49.0,17,10,690,1.37,1.5
+27,CAAS,204,375,54.0,15,12,612,1.35,1.33
+28,MUSC,192,321,60.0,16,15,568,1.27,1.23
+29,PHSC,156,155,101.0,3,2,624,1.03,1.35
+30,EDUC,156,510,31.0,21,15,483,1.03,1.05
+31,MUSA,151,1033,15.0,44,40,119,1.0,0.26
+32,SPAN,147,300,49.0,12,4,441,0.97,0.96
+33,FINA,143,350,41.0,14,7,429,0.94,0.93
+34,MISC,130,210,62.0,8,8,230,0.86,0.5
+35,THEA,127,305,42.0,18,18,378,0.84,0.82
+36,IDIS,120,200,60.0,10,3,360,0.79,0.78
+37,MHCO,120,201,60.0,11,11,339,0.79,0.74
+38,RLIT,113,225,50.0,9,9,339,0.75,0.74
+39,GOVT,111,300,37.0,12,11,333,0.73,0.72
+40,GEOG,77,155,50.0,6,3,231,0.51,0.5
+41,INSS,73,575,13.0,23,11,219,0.48,0.47
+42,HSAM,71,275,26.0,11,11,225,0.47,0.49
+43,PHYS,70,125,56.0,5,5,280,0.46,0.61
+44,FRSE,61,90,68.0,2,1,183,0.4,0.4
+45,COES,60,173,35.0,10,10,180,0.4,0.39
+46,ORGC,59,325,18.0,13,13,156,0.39,0.34
+47,PHSS,54,200,27.0,8,8,167,0.36,0.36
+48,PHIS,49,180,27.0,7,7,147,0.32,0.32
+49,BUAD,44,77,57.0,5,2,132,0.29,0.29
+50,ECED,41,165,25.0,9,6,205,0.27,0.44
+51,PUAD,38,200,19.0,8,8,87,0.25,0.19
+52,PHED,34,55,62.0,2,2,34,0.22,0.07
+53,DANL,32,75,43.0,3,3,96,0.21,0.21
+54,HURD,29,425,7.0,17,17,75,0.19,0.16
+55,ANTH,25,25,100.0,1,1,75,0.16,0.16
+56,ELED,25,91,27.0,7,5,165,0.16,0.36
+57,SPSY,24,73,33.0,5,5,72,0.16,0.16
+58,FREN,21,75,28.0,3,3,63,0.14,0.14
+59,PPEC,20,25,80.0,1,1,60,0.13,0.13
+60,CRTL,15,275,5.0,11,7,45,0.1,0.1
+61,ESOL,13,50,26.0,2,2,39,0.09,0.08
+62,PHIT,12,75,16.0,3,3,36,0.08,0.08
+63,JAPN,12,75,16.0,3,3,36,0.08,0.08
+64,SCED,4,50,8.0,2,1,48,0.03,0.1
+65,ELEC,4,35,11.0,3,3,12,0.03,0.03
+66,ESAS,3,20,15.0,2,2,6,0.02,0.01
+67,ARMI,0,25,0.0,1,1,0,0.0,0.0
 
 
 University rankings (Spring 2027, 2026-12-30):
@@ -306,257 +306,257 @@ UNIVERSITY SCHEDULE TAB (Spring 2027, every subject at Bowie State, latest colle
 University sections meeting on each weekday (precomputed; a Mon/Wed class counts on both days): Mon 415, Tue 417, Wed 440, Thu 394, Fri 196, Sat 16. The busiest day is Wed.
 
 University sections in session by day and hour (precomputed):
-,8 AM,9 AM,10 AM,11 AM,12 PM,1 PM,2 PM,3 PM,4 PM,5 PM,6 PM,7 PM,8 PM,9 PM
-Mon,19,44,65,82,79,78,53,42,48,94,100,108,46,32
-Tue,21,74,79,109,159,90,21,16,38,109,122,128,47,34
-Wed,17,37,59,79,80,74,58,48,60,119,131,128,47,38
-Thu,16,69,76,103,151,88,19,14,37,98,108,116,46,35
-Fri,9,19,34,44,37,41,28,15,12,16,19,17,4,2
-Sat,1,10,13,14,12,11,4,1,0,0,0,0,0,0
+,8 AM,9 AM,10 AM,11 AM,12 PM,1 PM,2 PM,3 PM,4 PM,5 PM,6 PM,7 PM,8 PM,9 PM
+Mon,19,44,65,82,79,78,53,42,48,94,100,108,46,32
+Tue,21,74,79,109,159,90,21,16,38,109,122,128,47,34
+Wed,17,37,59,79,80,74,58,48,60,119,131,128,47,38
+Thu,16,69,76,103,151,88,19,14,37,98,108,116,46,35
+Fri,9,19,34,44,37,41,28,15,12,16,19,17,4,2
+Sat,1,10,13,14,12,11,4,1,0,0,0,0,0,0
 
 
 Sections meeting on each weekday by subject group (AFISE is one group; precomputed):
-,Mon,Tue,Wed,Thu,Fri,Sat
-AFISE (all six subjects),33,26,34,25,27,0
-COSC,34,36,36,35,0,1
-ENGL,33,38,35,38,31,1
-CTEC,32,31,32,32,6,0
-PSYC,18,25,22,19,4,1
-MATH,26,22,25,24,1,0
-NURS,13,16,8,5,0,0
-BIOL,20,18,26,20,11,1
-EDAD,6,6,6,9,2,7
-COMM,16,12,16,10,10,0
-MGMT,11,15,12,14,8,0
-VCDM,12,10,10,10,2,1
-MUSA,18,4,12,4,8,0
-CRJU,12,7,13,7,11,2
-HIST,11,11,7,10,5,0
-COUN,5,5,4,7,0,1
-All other subjects,115,135,142,125,70,1
+,Mon,Tue,Wed,Thu,Fri,Sat
+AFISE (all six subjects),33,26,34,25,27,0
+COSC,34,36,36,35,0,1
+ENGL,33,38,35,38,31,1
+CTEC,32,31,32,32,6,0
+PSYC,18,25,22,19,4,1
+MATH,26,22,25,24,1,0
+NURS,13,16,8,5,0,0
+BIOL,20,18,26,20,11,1
+EDAD,6,6,6,9,2,7
+COMM,16,12,16,10,10,0
+MGMT,11,15,12,14,8,0
+VCDM,12,10,10,10,2,1
+MUSA,18,4,12,4,8,0
+CRJU,12,7,13,7,11,2
+HIST,11,11,7,10,5,0
+COUN,5,5,4,7,0,1
+All other subjects,115,135,142,125,70,1
 
 
 Sections in session by subject group and hour, all weekdays together (precomputed):
-,8 AM,9 AM,10 AM,11 AM,12 PM,1 PM,2 PM,3 PM,4 PM,5 PM,6 PM,7 PM,8 PM,9 PM
-AFISE (all six subjects),11,27,33,32,24,21,8,0,0,26,26,29,3,3
-COSC,12,22,18,37,39,21,12,16,8,30,31,55,27,26
-ENGL,11,33,36,43,65,34,11,12,2,10,10,6,0,0
-CTEC,4,8,10,31,43,41,25,0,32,50,50,50,39,32
-PSYC,4,15,13,15,22,17,6,5,28,34,34,37,20,20
-MATH,9,20,16,22,36,14,10,20,13,17,17,17,2,0
-NURS,8,12,10,16,13,12,6,6,4,4,13,11,10,1
-BIOL,3,9,27,24,31,32,28,14,22,18,13,1,0,0
-EDAD,2,7,7,7,4,5,4,2,2,11,28,28,26,10
-COMM,0,3,12,22,21,15,8,8,3,10,7,7,0,0
-MGMT,4,6,6,15,21,10,8,0,0,20,14,14,4,4
-VCDM,0,5,14,14,16,16,7,7,3,8,10,10,3,0
-MUSA,0,0,0,1,2,3,0,3,0,8,32,29,5,0
-CRJU,0,7,9,9,16,10,3,3,6,5,5,5,0,0
-HIST,0,4,7,9,17,14,0,0,0,7,7,11,4,4
-COUN,0,1,1,1,1,1,0,0,16,16,16,21,6,6
-All other subjects,15,74,107,133,147,116,47,40,56,162,167,166,41,35
+,8 AM,9 AM,10 AM,11 AM,12 PM,1 PM,2 PM,3 PM,4 PM,5 PM,6 PM,7 PM,8 PM,9 PM
+AFISE (all six subjects),11,27,33,32,24,21,8,0,0,26,26,29,3,3
+COSC,12,22,18,37,39,21,12,16,8,30,31,55,27,26
+ENGL,11,33,36,43,65,34,11,12,2,10,10,6,0,0
+CTEC,4,8,10,31,43,41,25,0,32,50,50,50,39,32
+PSYC,4,15,13,15,22,17,6,5,28,34,34,37,20,20
+MATH,9,20,16,22,36,14,10,20,13,17,17,17,2,0
+NURS,8,12,10,16,13,12,6,6,4,4,13,11,10,1
+BIOL,3,9,27,24,31,32,28,14,22,18,13,1,0,0
+EDAD,2,7,7,7,4,5,4,2,2,11,28,28,26,10
+COMM,0,3,12,22,21,15,8,8,3,10,7,7,0,0
+MGMT,4,6,6,15,21,10,8,0,0,20,14,14,4,4
+VCDM,0,5,14,14,16,16,7,7,3,8,10,10,3,0
+MUSA,0,0,0,1,2,3,0,3,0,8,32,29,5,0
+CRJU,0,7,9,9,16,10,3,3,6,5,5,5,0,0
+HIST,0,4,7,9,17,14,0,0,0,7,7,11,4,4
+COUN,0,1,1,1,1,1,0,0,16,16,16,21,6,6
+All other subjects,15,74,107,133,147,116,47,40,56,162,167,166,41,35
 
 
 AFISE share of university sections in session, by hour (percent): 8 AM 13.3%, 9 AM 10.7%, 10 AM 10.1%, 11 AM 7.4%, 12 PM 4.6%, 1 PM 5.5%, 2 PM 4.4%, 3 PM 0.0%, 4 PM 0.0%, 5 PM 6.0%, 6 PM 5.4%, 7 PM 5.8%, 8 PM 1.6%, 9 PM 2.1%.
 
-Whole university (2026-12-30): 15158 registrations; AFISE share 7.4%. University credit hours 46109, AFISE 3369 (7.3%).
+Whole university (2026-12-30): 15158 registrations; AFISE share 7.4%. University credit hours 46109, AFISE 3378 (7.3%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
 Winter 2027: 108 AFISE registrations (latest)
 
 Spring 2027 every section (registrations = enrolled; location is the room; waitlist is students waiting):
-subject,course,title,section,instructor,meetings,location,enrolled,capacity,waitlist,status,units,format
-ACCT,ACCT 211,Princ Of Accounting I,001,E Osei,Mon Wed Fri : 1:00 PM-1:50 PM,TBA,25,25,,Closed,3.0,In person
-ACCT,ACCT 211,Princ Of Accounting I,002,M Yomi,Tue Thu : 9:30 AM-10:45 AM,TBA,25,25,,Closed,3.0,In person
-ACCT,ACCT 211,Princ Of Accounting I,003,S Paylor,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,25,25,,Closed,3.0,In person
-ACCT,ACCT 211,Princ Of Accounting I,004,S Manyara,Mon Wed Fri : 10:00 AM-10:50 AM,TBA,10,25,,Open,3.0,In person
-ACCT,ACCT 211,Princ Of Accounting I,005,S Manyara,Tue : 8:00 AM-10:30 AM,TBA,6,25,,Open,3.0,In person
-ACCT,ACCT 212,Princ Of Accounting II,001,S Manyara,Mon Wed Fri : 12:00 PM-12:50 PM,TBA,25,25,,Closed,3.0,In person
-ACCT,ACCT 212,Princ Of Accounting II,002,E Osei,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,24,25,,Open,3.0,In person
-ACCT,ACCT 212,Princ Of Accounting II,003,E Osei,Tue Thu : 12:30 PM-1:45 PM,TBA,25,25,,Closed,3.0,In person
-ACCT,ACCT 212,Princ Of Accounting II,004,B Mcneal,Mon Wed Fri : 9:00 AM-9:50 AM,TBA,25,25,,Closed,3.0,In person
-ACCT,ACCT 311,Inter Accounting I,100,F Douglas,Tue : 5:00 PM-7:30 PM,TBA,6,25,,Open,3.0,In person
-ACCT,ACCT 312,Inter Accounting II,001,E Osei,Mon Wed Fri : 9:00 AM-9:50 AM,TBA,9,25,,Open,3.0,In person
-ACCT,ACCT 315,Income Tax Accounting,100,F Knight,Thu : 5:00 PM-7:30 PM,TBA,7,25,,Open,3.0,In person
-ACCT,ACCT 316,Corp & Partnership Acct,001,B Mcneal,Mon Wed Fri : 10:00 AM-10:50 AM,TBA,13,25,,Open,3.0,In person
-ACCT,ACCT 411,Advanced Accounting I,100,S Manyara,Wed : 5:00 PM-7:30 PM,TBA,10,25,,Open,3.0,In person
-ACCT,ACCT 412,Advanced Accounting II,001,B Mcneal,Thu : 10:00 AM-12:30 PM,TBA,6,25,,Open,3.0,In person
-ACCT,ACCT 413,Gvt & Institutional Acct,100,S Williams,Thu : 5:00 PM-7:30 PM,TBA,10,25,,Open,3.0,In person
-ACCT,ACCT 416,Managerial Accounting,001,B Mcneal,Mon Wed Fri : 2:00 PM-2:50 PM,TBA,6,25,,Open,3.0,In person
-ACCT,ACCT 417,Accounting Systems,555,S Akinyele,Mon : 7:30 PM-10:00 PM,TBA,6,25,,Open,3.0,Online
-ACCT,ACCT 418,Auditing,001,S Afolabi,Mon Wed Fri : 9:00 AM-9:50 AM,TBA,8,25,,Open,3.0,In person
-ACCT,ACCT 611,Accounting for Decision Making,555,M Yomi,Mon : 7:30 PM-10:00 PM,TBA,7,25,,Open,3.0,Online
-BUIS,BUIS 260,Computer App In Business,001,H Haughton,Mon Wed Fri : 9:00 AM-9:50 AM,TBA,18,25,,Open,3.0,In person
-BUIS,BUIS 260,Computer App In Business,002,H Haughton,Mon Wed Fri : 10:00 AM-10:50 AM,TBA,25,25,,Closed,3.0,In person
-BUIS,BUIS 260,Computer App In Business,121,H Haughton,Mon : 5:00 PM-7:30 PM,TBA,23,25,,Open,3.0,In person
-BUIS,BUIS 305,Fundamentals of Programming and Application Development for Business,001,S Srinivasan,Tue Thu : 1:00 PM-2:15 PM,TBA,6,25,,Open,3.0,In person
-BUIS,BUIS 360,Infor Systems For Mgmt,001,H Haughton,Mon Wed Fri : 1:00 PM-1:50 PM,TBA,25,25,,Closed,3.0,In person
-BUIS,BUIS 360,Infor Systems For Mgmt,002,H Alabsi,Tue Thu : 11:00 AM-12:15 PM,TBA,22,25,,Open,3.0,In person
-BUIS,BUIS 360,Infor Systems For Mgmt,555,H Alabsi,To Be Announced,TBA,25,25,,Closed,3.0,Online
-BUIS,BUIS 362,Database For Business,001,S Srinivasan,Tue Thu : 11:00 AM-12:15 PM,TBA,19,25,,Open,3.0,In person
-BUIS,BUIS 400,Special Topics in Information Systems,555,S Srinivasan,To Be Announced,TBA,26,25,,Closed,3.0,Online
-BUIS,BUIS 462,Decision Science and Analytics,001,R Obeidat,Wed : 5:00 PM-7:30 PM,TBA,6,25,,Open,3.0,Hybrid
-BUIS,BUIS 463,Digital Business Innovation & Entrepreneurship,001,A Mangle,Tue Thu : 9:30 AM-10:45 AM,TBA,13,25,,Open,3.0,In person
-BUIS,BUIS 463,Digital Business Innovation & Entrepreneurship,555,A Mangle,To Be Announced,TBA,25,25,,Closed,3.0,Online
-BUIS,BUIS 475,Information Systems Proj Mgmt,121,M Sullivan,Tue : 5:00 PM-7:30 PM,TBA,17,25,,Open,3.0,In person
-DANL,DANL 280,Fundamentals of Data Science and Analytics,001,R Obeidat,Mon Wed Fri : 10:00 AM-10:50 AM,TBA,24,25,,Open,3.0,In person
-DANL,DANL 340,Visualization and Visual Analytics,001,B Staff,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,7,25,,Open,3.0,Hybrid
-DANL,DANL 480,Big Data Analytics,121,B Staff,Tue Thu : 12:30 PM-1:45 PM,TBA,1,25,,Open,3.0,In person
-ECON,ECON 211,Principles of Macroeconomics,001,K Lare-Lantone,Tue Thu : 11:00 AM-12:15 PM,TBA,24,25,,Open,3.0,In person
-ECON,ECON 211,Principles of Macroeconomics,002,L McNeil,Mon Wed Fri : 1:00 PM-1:50 PM,TBA,25,25,,Closed,3.0,In person
-ECON,ECON 211,Principles of Macroeconomics,003,J Mulusa,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,17,25,,Open,3.0,In person
-ECON,ECON 211,Principles of Macroeconomics,004,T Badibanga,Tue Thu : 12:30 PM-1:45 PM,TBA,25,25,,Closed,3.0,In person
-ECON,ECON 211,Principles of Macroeconomics,005,A Staff,Mon Wed Fri : 8:00 AM-8:50 AM,TBA,8,25,,Open,3.0,In person
-ECON,ECON 211,Principles of Macroeconomics,101,A Staff,Wed : 5:00 PM-7:30 PM,TBA,5,25,,Open,3.0,In person
-ECON,ECON 212,Prin of Microeconomics,001,A Staff,Tue Thu : 12:30 PM-1:45 PM,TBA,26,25,,Closed,3.0,In person
-ECON,ECON 212,Prin of Microeconomics,002,J Mulusa,Mon Wed Fri : 10:00 AM-10:50 AM,TBA,26,25,,Closed,3.0,In person
-ECON,ECON 212,Prin of Microeconomics,100,E Faux,Wed : 5:00 PM-7:30 PM,TBA,25,25,,Closed,3.0,In person
-ECON,ECON 311,Intermediate Macroeconomics,555,A Staff,To Be Announced,TBA,6,25,,Open,3.0,Online
-ECON,ECON 312,Intermediate Microeconomics,555,A Staff,To Be Announced,TBA,7,25,,Open,3.0,Online
-ECON,ECON 321,"Money, Banking and Financial Markets",001,E Faux,Mon Wed Fri : 2:00 PM-2:50 PM,TBA,10,25,,Open,3.0,In person
-ECON,ECON 321,"Money, Banking and Financial Markets",002,T Badibanga,Tue Thu : 9:30 AM-10:45 AM,TBA,11,25,,Open,3.0,In person
-ECON,ECON 321,"Money, Banking and Financial Markets",101,K Lare-Lantone,Mon : 5:00 PM-7:30 PM,TBA,1,25,,Open,3.0,In person
-ECON,ECON 321,"Money, Banking and Financial Markets",102,A Staff,Mon : 5:00 PM-7:30 PM,TBA,0,25,,Open,3.0,In person
-ECON,ECON 321,"Money, Banking and Financial Markets",555,A Staff,To Be Announced,TBA,20,25,,Open,3.0,Online
-ECON,ECON 341,International Trade and Finance,001,L McNeil,Mon Wed Fri : 10:00 AM-10:50 AM,TBA,14,25,,Open,3.0,In person
-ECON,ECON 351,Bus/Econ Stat I,001,E Faux,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,9,25,,Open,3.0,In person
-ECON,ECON 351,Bus/Econ Stat I,002,T Badibanga,Tue Thu : 11:00 AM-12:15 PM,TBA,18,25,,Open,3.0,In person
-ECON,ECON 351,Bus/Econ Stat I,100,L McNeil,Tue : 5:00 PM-7:30 PM,TBA,12,25,,Open,3.0,In person
-ECON,ECON 422,Public Finance and Budgeting,001,L McNeil,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,7,25,,Open,3.0,In person
-ECON,ECON 423,Monetary And Fiscal Policy,100,A Staff,Thu : 5:00 PM-7:30 PM,TBA,3,25,,Open,3.0,In person
-ECON,ECON 483,Quantitative Methods Dm,001,A Ntembe,Tue Thu : 8:00 AM-9:15 AM,TBA,10,25,,Open,3.0,In person
-ECON,ECON 483,Quantitative Methods Dm,002,E Faux,Mon Wed Fri : 10:00 AM-10:50 AM,TBA,6,25,,Open,3.0,In person
-ECON,ECON 483,Quantitative Methods Dm,101,T Badibanga,Wed : 5:00 PM-7:30 PM,TBA,3,25,,Open,3.0,In person
-ECON,ECON 483,Quantitative Methods Dm,555,A Staff,To Be Announced,TBA,25,25,,Closed,3.0,Online
-ECON,ECON 493,Elements of Econometrics,001,A Staff,Tue Thu : 12:30 PM-1:45 PM,TBA,3,25,,Open,3.0,In person
-ECON,ECON 522,Public Finance,555,A Ntembe,To Be Announced,TBA,1,25,,Open,3.0,Online
-FINA,FINA 222,Personal Finance,001,R Duyile,Mon Wed Fri : 8:00 AM-8:50 AM,TBA,3,25,,Open,3.0,In person
-FINA,FINA 222,Personal Finance,002,T Haque Simu,Tue Thu : 8:00 AM-9:15 AM,TBA,6,25,,Open,3.0,In person
-FINA,FINA 222,Personal Finance,003,T Haque Simu,Tue Thu : 9:30 AM-10:45 AM,TBA,18,25,,Open,3.0,In person
-FINA,FINA 222,Personal Finance,555,B Toure,Fri : 5:00 PM-7:30 PM,TBA,17,25,,Open,3.0,Online
-FINA,FINA 320,Principles Of Finance,002,S Sengupta,Tue Thu : 9:30 AM-10:45 AM,TBA,14,25,,Open,3.0,In person
-FINA,FINA 320,Principles Of Finance,003,T Assefa,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,11,25,,Open,3.0,In person
-FINA,FINA 320,Principles Of Finance,004,S Sengupta,Tue Thu : 11:00 AM-12:15 PM,TBA,12,25,,Open,3.0,In person
-FINA,FINA 320,Principles Of Finance,100,T Haque Simu,Mon : 5:00 PM-7:30 PM,TBA,7,25,,Open,3.0,Hybrid
-FINA,FINA 320,Principles Of Finance,102,A Staff,To Be Announced,TBA,10,25,,Open,3.0,In person
-FINA,FINA 323,Small Business Finance and Accounting,555,T Assefa,To Be Announced,TBA,23,25,,Open,3.0,Online
-FINA,FINA 421,Corp Finance,001,T Haque Simu,Thu : 5:00 PM-7:30 PM,TBA,4,25,,Open,3.0,Hybrid
-FINA,FINA 422,Investments,101,S Sengupta,Wed : 5:00 PM-7:30 PM,TBA,5,25,,Open,3.0,Hybrid
-FINA,FINA 424,Commercial Banking,101,T Assefa,Tue : 5:00 PM-7:30 PM,TBA,7,25,,Open,3.0,In person
-FINA,FINA 520,Financial Management,555,S Sengupta,Thu : 7:30 PM-10:00 PM,TBA,6,25,,Open,3.0,Online
-HURD,HURD 601,Human Resource Dev,191,M Jackson,Tue : 5:00 PM-10:00 PM,TBA,5,25,,Open,3.0,In person
-HURD,HURD 690,Fund Of Adult Learning,191,A Ayodeji-Ogundiran,Mon : 5:00 PM-10:00 PM,TBA,3,25,,Open,3.0,In person
-HURD,HURD 732,Org Beh Mod & Sm Grp Dyn,192,M Jackson,Thu : 5:00 PM-10:00 PM,TBA,2,25,,Open,3.0,In person
-HURD,HURD 736,HRD Practicum I,191,M Jackson,Wed : 5:00 PM-10:00 PM,TBA,3,25,,Open,3.0,In person
-HURD,HURD 741,Organization Dev,192,A Ayodeji-Ogundiran,Tue : 5:00 PM-10:00 PM,TBA,0,25,,Open,3.0,In person
-HURD,HURD 748,Leadership Development,192,A Ayodeji-Ogundiran,Wed : 5:00 PM-10:00 PM,TBA,3,25,,Open,3.0,Online
-HURD,HURD 764,Train Process & Practice,191,A Ayodeji-Ogundiran,Wed : 5:00 PM-10:00 PM,TBA,1,25,,Open,3.0,In person
-HURD,HURD 765,Training II,192,A Ayodeji-Ogundiran,Thu : 5:00 PM-10:00 PM,TBA,0,25,,Open,3.0,In person
-HURD,HURD 774,Strategic Planning,191,J Treadwell,To Be Announced,TBA,1,25,,Open,3.0,Online
-HURD,HURD 783,Fundamentals of Project Management,191,N Zebere,Mon : 5:00 PM-10:00 PM,TBA,1,25,,Open,3.0,In person
-HURD,HURD 785,Leading Projects: The Human Resource Development Side of Project,192,C Session,To Be Announced,TBA,0,25,,Open,3.0,Online
-HURD,HURD 787,Strategic Viewpoints on Project Management,192,C Session,Wed : 5:00 PM-10:00 PM,TBA,0,25,,Open,3.0,Online
-HURD,HURD 789,Advanced Project Management in HRD,191,N Zebere,Wed : 5:00 PM-10:00 PM,TBA,1,25,,Open,3.0,Online
-HURD,HURD 791,Project Planning & Control Concepts,191,A Ayodeji-Ogundiran,To Be Announced,TBA,0,25,,Open,3.0,Online
-HURD,HURD 799,Comp Exam-Hurd,191,A Ayodeji-Ogundiran,To Be Announced,TBA,4,25,,Open,0.0,In person
-HURD,HURD 806,Research And Rept Writ,191,W Edmonds,Tue : 5:00 PM-10:00 PM,TBA,5,25,,Open,3.0,Online
-HURD,HURD 880,Integ Sem Adv Iss In HRD,192,M Jackson,Tue : 5:00 PM-10:00 PM,TBA,0,25,,Open,3.0,Online
-INSS,INSS 400,Introduction to Information Systems,400,B Staff,To Be Announced,TBA,1,25,,Open,3.0,Online
-INSS,INSS 400,Introduction to Information Systems,555,B Staff,To Be Announced,TBA,0,25,,Open,3.0,Online
-INSS,INSS 515,Principles and Practices of Information Systems Development,191,D Anyiwo,Wed : 5:00 PM-7:30 PM,TBA,3,25,,Open,3.0,In person
-INSS,INSS 515,Principles and Practices of Information Systems Development,400,B Staff,To Be Announced,TBA,3,25,,Open,3.0,Online
-INSS,INSS 540,Information Systems Analysis and Design,191,To Be Announced,Mon : 5:00 PM-7:30 PM,TBA,1,25,,Open,3.0,Hybrid
-INSS,INSS 540,Information Systems Analysis and Design,400,H Alabsi,To Be Announced,TBA,18,25,,Open,3.0,Online
-INSS,INSS 573,Digital Innovation & Entrepreneurship,191,A Mangle,Thu : 5:00 PM-7:30 PM,TBA,9,25,,Open,3.0,In person
-INSS,INSS 573,Digital Innovation & Entrepreneurship,400,A Mangle,To Be Announced,TBA,12,25,,Open,3.0,Online
-INSS,INSS 573,Digital Innovation & Entrepreneurship,555,A Mangle,To Be Announced,TBA,0,25,,Open,3.0,Online
-INSS,INSS 662,Decision Support & Intel Systs,400,B Staff,To Be Announced,TBA,2,25,,Open,3.0,Online
-INSS,INSS 662,Decision Support & Intel Systs,562,R Obeidat,Wed : 5:00 PM-7:30 PM,TBA,2,25,,Open,3.0,Hybrid
-INSS,INSS 675,Information Systems Project Management,191,M Sullivan,Tue : 5:00 PM-7:30 PM,TBA,4,25,,Open,3.0,In person
-INSS,INSS 675,Information Systems Project Management,400,B Staff,To Be Announced,TBA,1,25,,Open,3.0,Online
-INSS,INSS 725,Issues in Information Sys Management,400,D Anyiwo,To Be Announced,TBA,5,25,,Open,3.0,Online
-INSS,INSS 725,Issues in Information Sys Management,555,D Anyiwo,To Be Announced,TBA,1,25,,Open,3.0,Online
-INSS,INSS 778,Information Systems Risk Management,400,A Mangle,To Be Announced,TBA,0,25,,Open,3.0,Online
-INSS,INSS 778,Information Systems Risk Management,555,A Mangle,To Be Announced,TBA,1,25,,Open,3.0,Online
-INSS,INSS 780,Information Systems Practicum,191,D Anyiwo,Tue : 5:00 PM-7:30 PM,TBA,0,25,,Open,3.0,In person
-INSS,INSS 780,Information Systems Practicum,400,To Be Announced,To Be Announced,,1,25,,Open,3.0,Online
-INSS,INSS 785,Special Topics,400,S Srinivasan,To Be Announced,TBA,1,25,,Open,3.0,Online
-INSS,INSS 785,Special Topics,555,S Srinivasan,To Be Announced,TBA,0,25,,Open,3.0,Online
-INSS,INSS 788,Information Systems Practicum II,191,A Zenebe,Tue : 5:00 PM-7:30 PM,TBA,2,25,,Open,3.0,In person
-INSS,INSS 788,Information Systems Practicum II,400,A Zenebe,To Be Announced,TBA,6,25,,Open,3.0,Online
-MGMT,MGMT 101,Introduction to Business,002,O Oyeleye,Mon Wed : 8:00 AM-10:50 AM,TBA,30,30,,Closed,3.0,In person
-MGMT,MGMT 101,Introduction to Business,003,J Treadwell,Tue Thu : 9:30 AM-10:45 AM,TBA,30,30,,Closed,3.0,In person
-MGMT,MGMT 101,Introduction to Business,005,A Dicks,Tue Thu : 11:00 AM-12:00 PM,TBA,30,30,,Closed,3.0,In person
-MGMT,MGMT 101,Introduction to Business,008,G Gurily,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,30,30,,Closed,3.0,In person
-MGMT,MGMT 101,Introduction to Business,009,M Staff,Tue Thu : 12:30 PM-1:45 PM,TBA,12,30,,Open,3.0,Online
-MGMT,MGMT 241,Principles of Management,001,J Treadwell,Tue Thu : 11:00 AM-12:15 PM,TBA,31,30,,Closed,3.0,In person
-MGMT,MGMT 241,Principles of Management,101,C Thomas,Mon Wed Fri : 5:00 PM-5:50 PM,TBA,12,30,,Open,3.0,In person
-MGMT,MGMT 241,Principles of Management,102,O Oyeleye,Mon Wed : 8:00 AM-10:50 AM,TBA,14,30,,Open,3.0,In person
-MGMT,MGMT 241,Principles of Management,555,M Staff,To Be Announced,TBA,29,30,,Open,3.0,Online
-MGMT,MGMT 256,Professional Development & Ethics,001,A Dicks,Tue Thu : 5:00 PM-7:50 PM,TBA,17,30,,Open,3.0,In person
-MGMT,MGMT 256,Professional Development & Ethics,002,D Brown,Mon Wed : 12:00 PM-2:50 PM,TBA,28,30,,Open,3.0,In person
-MGMT,MGMT 256,Professional Development & Ethics Approval Required,101,W Edmonds,To Be Announced,TBA,1,1,,Closed,3.0,In person
-MGMT,MGMT 256,Professional Development & Ethics,555,D Craig,To Be Announced,TBA,30,30,,Closed,3.0,Online
-MGMT,MGMT 344,Organizational Behavior,001,I Brown,Mon Wed Fri : 12:00 PM-12:50 PM,TBA,15,30,,Open,3.0,In person
-MGMT,MGMT 344,Organizational Behavior,002,M Bumpus,Tue Thu : 11:00 AM-12:15 PM,TBA,5,30,,Open,3.0,In person
-MGMT,MGMT 344,Organizational Behavior Approval Required,101,W Edmonds,To Be Announced,TBA,1,1,,Closed,3.0,In person
-MGMT,MGMT 344,Organizational Behavior,102,I Brown,Mon Wed : 11:00 AM-11:50 AM,TBA,9,30,,Open,3.0,In person
-MGMT,MGMT 344,Organizational Behavior,555,R Knight,To Be Announced,TBA,24,30,,Open,3.0,Online
-MGMT,MGMT 345,Prin Of Super & Leadshp,001,R Lowery,Tue Thu : 11:00 AM-12:15 PM,TBA,30,30,,Closed,3.0,In person
-MGMT,MGMT 347,Management Problems,001,R Lowery,Mon Wed Fri : 5:00 PM-5:50 PM,TBA,13,30,,Open,3.0,In person
-MGMT,MGMT 352,International Business,001,K Kapur,Tue Thu : 12:30 PM-1:45 PM,TBA,5,30,,Open,3.0,In person
-MGMT,MGMT 371,Labor Relations & Law,555,C Oyegoke,To Be Announced,TBA,29,30,,Open,3.0,Online
-MGMT,MGMT 440,Business Strategy & Policy,001,R Knight,Tue Thu : 12:30 PM-1:45 PM,TBA,32,32,,Closed,3.0,In person
-MGMT,MGMT 440,Business Strategy & Policy,555,R Knight,To Be Announced,TBA,32,32,,Closed,3.0,Online
-MGMT,MGMT 441,Entrepreneurship & New Enterprises,001,J Treadwell,Tue Thu : 12:30 PM-1:45 PM,TBA,8,30,,Open,3.0,In person
-MGMT,MGMT 442,Small Business Operations and Management,101,M Bumpus,To Be Announced,TBA,30,30,,Closed,3.0,Online
-MGMT,MGMT 465,Managing the Venture Financing Process,001,R Lowery,Mon Wed Fri : 2:00 PM-2:50 PM,TBA,2,30,,Open,3.0,In person
-MGMT,MGMT 472,Conflict Mangement,001,M Bumpus,To Be Announced,TBA,30,30,,Closed,3.0,Online
-MGMT,MGMT 480,Production And Oper Mgmt,001,I Brown,Mon Wed Fri : 2:00 PM-2:50 PM,TBA,12,30,,Open,3.0,In person
-MGMT,MGMT 480,Production And Oper Mgmt,002,I Brown,Tue Thu : 11:00 AM-12:15 PM,TBA,26,30,,Open,3.0,In person
-MGMT,MGMT 480,Production And Oper Mgmt,555,M Staff,To Be Announced,TBA,30,30,,Closed,3.0,In person
-MGMT,MGMT 501,Managing Pub & Priv Org,101,J Hyman,Tue : 5:30 PM-8:00 PM,TBA,1,25,,Open,3.0,Hybrid
-MGMT,MGMT 511,Organ Behavior,101,J Hyman,Wed : 5:30 PM-8:00 PM,TBA,2,25,,Open,3.0,Hybrid
-MGMT,MGMT 541,Entrepreneurship,191,A Reynolds,To Be Announced,TBA,8,25,,Open,3.0,In person
-MGMT,MGMT 544,Org Theory And Behavior,101,T Thomas,Tue : 5:00 PM-7:30 PM,TBA,3,25,,Open,3.0,In person
-MGMT,MGMT 544,Org Theory And Behavior,102,T Thomas,Tue : 5:00 PM-10:00 PM,TBA,4,25,,Open,3.0,In person
-MGMT,MGMT 571,Human Resource Mgmt,101,M Bumpus,To Be Announced,TBA,9,25,,Open,3.0,Online
-MGMT,MGMT 584,Management Statistics,101,T Thomas,Mon : 5:30 PM-8:00 PM,TBA,10,25,,Open,3.0,Hybrid
-MGMT,MGMT 585,Quant Meth/Decsis Making,191,M Staff,Thu : 5:00 PM-10:00 PM,TBA,7,25,,Open,3.0,In person
-MGMT,MGMT 640,Bus Strategy Policy,191,T Thomas,Fri : 5:00 PM-10:00 PM,TBA,10,25,,Open,3.0,In person
-MGMT,MGMT 649,Seminar In Management,192,A Dicks,Fri : 5:00 PM-10:00 PM,TBA,8,25,,Open,3.0,In person
-MGMT,MGMT 652,International Business,192,K Kapur,Tue Thu : 5:00 PM-7:30 PM,TBA,7,25,,Open,3.0,In person
-MGMT,MGMT 677,Labor Mgmt Relations,101,T Thomas,Wed : 5:30 PM-8:00 PM,TBA,5,25,,Open,3.0,Hybrid
-MGMT,MGMT 741,Organ Development,001,K Kapur,Thu : 5:30 PM-8:00 PM,TBA,3,25,,Open,3.0,Hybrid
-MKTG,MKTG 231,Principles Of Marketing,101,A Mishra,Tue Thu : 12:30 PM-1:45 PM,TBA,30,30,,Closed,3.0,In person
-MKTG,MKTG 231,Principles Of Marketing,102,G Acikdilli,Mon Wed Fri : 12:00 PM-12:50 PM,TBA,30,30,,Closed,3.0,In person
-MKTG,MKTG 231,Principles Of Marketing,103,A Reynolds,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,30,30,,Closed,3.0,In person
-MKTG,MKTG 334,Salesmanship,555,D Craig,To Be Announced,TBA,28,30,,Open,3.0,Online
-MKTG,MKTG 335,Retailing,555,G Acikdilli,To Be Announced,TBA,22,30,,Open,3.0,Online
-MKTG,MKTG 337,Advertising,101,Y Caldwell,Tue : 5:00 PM-7:30 PM,TBA,11,30,,Open,3.0,In person
-MKTG,MKTG 341,Entertainment Marketing,101,A Reynolds,Mon Wed Fri : 1:00 PM-3:50 PM,TBA,13,30,,Open,3.0,In person
-MKTG,MKTG 350,Fashion Marketing,101,E Carter,Tue Thu : 10:00 AM-12:50 PM,TBA,5,25,,Open,3.0,In person
-MKTG,MKTG 420,Social Media Marketing,101,A Mishra,To Be Announced,TBA,30,30,,Closed,3.0,Online
-MKTG,MKTG 430,Marketing Research,555,E Carter,To Be Announced,TBA,12,30,,Open,3.0,Online
-MKTG,MKTG 431,International Marketing,101,G Acikdilli,Mon Wed Fri : 1:00 PM-1:50 PM,TBA,7,30,,Open,3.0,In person
-MKTG,MKTG 438,Marketing Strategy,555,To Be Announced,To Be Announced,,6,30,,Open,3.0,Hybrid
-MKTG,MKTG 538,Marketing Management,192,G Acikdilli,Wed : 5:00 PM-10:00 PM,TBA,8,25,,Open,3.0,Hybrid
-PHIS,PHIS 305,Programming for Healthcare,001,S Srinivasan,Tue Thu : 1:00 PM-2:15 PM,TBA,8,30,,Open,3.0,In person
-PHIS,PHIS 361,Public Health Information Systems Analysis & Design,101,H Alabsi,Thu : 5:00 PM-7:30 PM,TBA,5,25,,Open,3.0,In person
-PHIS,PHIS 362,Public Health Data Management,001,A Zenebe,Tue Thu : 11:00 AM-12:15 PM,TBA,12,25,,Open,3.0,In person
-PHIS,PHIS 367,Fundamentals of Public and Population Dava Privacy and Security,001,A Mangle,Tue Thu : 12:30 PM-1:45 PM,TBA,11,25,,Open,3.0,In person
-PHIS,PHIS 410,Public Health & Clinical Classifications systems,001,B Staff,Tue Thu : 9:30 AM-10:45 AM,TBA,10,25,,Open,3.0,In person
-PHIS,PHIS 475,Public Health Informatics Project Management,101,To Be Announced,Mon : 5:00 PM-7:30 PM,TBA,3,25,,Open,3.0,In person
-PHIS,PHIS 656,Adv Public Health Informatics,400,B Staff,To Be Announced,On-Line Course,0,25,,Open,3.0,In person
-PHIT,PHIT 285,Intro to Public Health Informatics and Technology,180,B Staff,Mon Wed Fri : 9:00 AM-9:50 AM,TBA,10,25,,Open,3.0,In person
-PHIT,PHIT 480,Big Data and Analytics Public Health,001,B Staff,Tue Thu : 12:30 PM-1:45 PM,TBA,0,25,,Open,3.0,In person
-PHIT,PHIT 485,Special Topics in PHIT,555,S Srinivasan,To Be Announced,On-Line Course,2,25,,Open,3.0,Online
-PUAD,PUAD 502,Qualitative Research Mth,101,J Steinfeld,Tue : 5:30 PM-8:00 PM,TBA,3,25,,Open,3.0,Hybrid
-PUAD,PUAD 524,Public Budgeting,101,C Beckett,Wed : 5:30 PM-8:00 PM,TBA,7,25,,Open,3.0,Hybrid
-PUAD,PUAD 601,Concepts of Public Admin,101,C Beckett,Thu : 5:30 PM-8:00 PM,TBA,2,25,,Open,3.0,Hybrid
-PUAD,PUAD 605,Manager In Tech Society,192,T Thomas,Tue : 5:00 PM-10:00 PM,TBA,5,25,,Open,3.0,In person
-PUAD,PUAD 630,Public Policy Analysis,101,J Steinfeld,Mon : 5:30 PM-8:00 PM,TBA,5,25,,Open,3.0,Hybrid
-PUAD,PUAD 704,Evaluation Research,191,J Steinfeld,Wed : 5:30 PM-8:00 PM,TBA,3,25,,Open,3.0,Hybrid
-PUAD,PUAD 710,Intergov'T Relations Sem,101,T Thomas,Thu : 5:30 PM-8:00 PM,TBA,4,25,,Open,3.0,Hybrid
-PUAD,PUAD 799,Comp Exam-Puad,191,K Kapur,To Be Announced,TBA,9,25,,Open,0.0,In person
+subject,course,title,section,instructor,meetings,location,enrolled,capacity,waitlist,status,units,format
+ACCT,ACCT 211,Princ Of Accounting I,001,E Osei,Mon Wed Fri : 1:00 PM-1:50 PM,TBA,25,25,,Closed,3.0,In person
+ACCT,ACCT 211,Princ Of Accounting I,002,M Yomi,Tue Thu : 9:30 AM-10:45 AM,TBA,25,25,,Closed,3.0,In person
+ACCT,ACCT 211,Princ Of Accounting I,003,S Paylor,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,25,25,,Closed,3.0,In person
+ACCT,ACCT 211,Princ Of Accounting I,004,S Manyara,Mon Wed Fri : 10:00 AM-10:50 AM,TBA,10,25,,Open,3.0,In person
+ACCT,ACCT 211,Princ Of Accounting I,005,S Manyara,Tue : 8:00 AM-10:30 AM,TBA,6,25,,Open,3.0,In person
+ACCT,ACCT 212,Princ Of Accounting II,001,S Manyara,Mon Wed Fri : 12:00 PM-12:50 PM,TBA,25,25,,Closed,3.0,In person
+ACCT,ACCT 212,Princ Of Accounting II,002,E Osei,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,24,25,,Open,3.0,In person
+ACCT,ACCT 212,Princ Of Accounting II,003,E Osei,Tue Thu : 12:30 PM-1:45 PM,TBA,25,25,,Closed,3.0,In person
+ACCT,ACCT 212,Princ Of Accounting II,004,B Mcneal,Mon Wed Fri : 9:00 AM-9:50 AM,TBA,25,25,,Closed,3.0,In person
+ACCT,ACCT 311,Inter Accounting I,100,F Douglas,Tue : 5:00 PM-7:30 PM,TBA,6,25,,Open,3.0,In person
+ACCT,ACCT 312,Inter Accounting II,001,E Osei,Mon Wed Fri : 9:00 AM-9:50 AM,TBA,9,25,,Open,3.0,In person
+ACCT,ACCT 315,Income Tax Accounting,100,F Knight,Thu : 5:00 PM-7:30 PM,TBA,7,25,,Open,3.0,In person
+ACCT,ACCT 316,Corp & Partnership Acct,001,B Mcneal,Mon Wed Fri : 10:00 AM-10:50 AM,TBA,13,25,,Open,3.0,In person
+ACCT,ACCT 411,Advanced Accounting I,100,S Manyara,Wed : 5:00 PM-7:30 PM,TBA,10,25,,Open,3.0,In person
+ACCT,ACCT 412,Advanced Accounting II,001,B Mcneal,Thu : 10:00 AM-12:30 PM,TBA,6,25,,Open,3.0,In person
+ACCT,ACCT 413,Gvt & Institutional Acct,100,S Williams,Thu : 5:00 PM-7:30 PM,TBA,10,25,,Open,3.0,In person
+ACCT,ACCT 416,Managerial Accounting,001,B Mcneal,Mon Wed Fri : 2:00 PM-2:50 PM,TBA,6,25,,Open,3.0,In person
+ACCT,ACCT 417,Accounting Systems,555,S Akinyele,Mon : 7:30 PM-10:00 PM,TBA,6,25,,Open,3.0,Online
+ACCT,ACCT 418,Auditing,001,S Afolabi,Mon Wed Fri : 9:00 AM-9:50 AM,TBA,8,25,,Open,3.0,In person
+ACCT,ACCT 611,Accounting for Decision Making,555,M Yomi,Mon : 7:30 PM-10:00 PM,TBA,7,25,,Open,3.0,Online
+BUIS,BUIS 260,Computer App In Business,001,H Haughton,Mon Wed Fri : 9:00 AM-9:50 AM,TBA,18,25,,Open,3.0,In person
+BUIS,BUIS 260,Computer App In Business,002,H Haughton,Mon Wed Fri : 10:00 AM-10:50 AM,TBA,25,25,,Closed,3.0,In person
+BUIS,BUIS 260,Computer App In Business,121,H Haughton,Mon : 5:00 PM-7:30 PM,TBA,23,25,,Open,3.0,In person
+BUIS,BUIS 305,Fundamentals of Programming and Application Development for Business,001,S Srinivasan,Tue Thu : 1:00 PM-2:15 PM,TBA,6,25,,Open,3.0,In person
+BUIS,BUIS 360,Infor Systems For Mgmt,001,H Haughton,Mon Wed Fri : 1:00 PM-1:50 PM,TBA,25,25,,Closed,3.0,In person
+BUIS,BUIS 360,Infor Systems For Mgmt,002,H Alabsi,Tue Thu : 11:00 AM-12:15 PM,TBA,22,25,,Open,3.0,In person
+BUIS,BUIS 360,Infor Systems For Mgmt,555,H Alabsi,To Be Announced,TBA,25,25,,Closed,3.0,Online
+BUIS,BUIS 362,Database For Business,001,S Srinivasan,Tue Thu : 11:00 AM-12:15 PM,TBA,19,25,,Open,3.0,In person
+BUIS,BUIS 400,Special Topics in Information Systems,555,S Srinivasan,To Be Announced,TBA,26,25,,Closed,3.0,Online
+BUIS,BUIS 462,Decision Science and Analytics,001,R Obeidat,Wed : 5:00 PM-7:30 PM,TBA,6,25,,Open,3.0,Hybrid
+BUIS,BUIS 463,Digital Business Innovation & Entrepreneurship,001,A Mangle,Tue Thu : 9:30 AM-10:45 AM,TBA,13,25,,Open,3.0,In person
+BUIS,BUIS 463,Digital Business Innovation & Entrepreneurship,555,A Mangle,To Be Announced,TBA,25,25,,Closed,3.0,Online
+BUIS,BUIS 475,Information Systems Proj Mgmt,121,M Sullivan,Tue : 5:00 PM-7:30 PM,TBA,17,25,,Open,3.0,In person
+DANL,DANL 280,Fundamentals of Data Science and Analytics,001,R Obeidat,Mon Wed Fri : 10:00 AM-10:50 AM,TBA,24,25,,Open,3.0,In person
+DANL,DANL 340,Visualization and Visual Analytics,001,B Staff,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,7,25,,Open,3.0,Hybrid
+DANL,DANL 480,Big Data Analytics,121,B Staff,Tue Thu : 12:30 PM-1:45 PM,TBA,1,25,,Open,3.0,In person
+ECON,ECON 211,Principles of Macroeconomics,001,K Lare-Lantone,Tue Thu : 11:00 AM-12:15 PM,TBA,24,25,,Open,3.0,In person
+ECON,ECON 211,Principles of Macroeconomics,002,L McNeil,Mon Wed Fri : 1:00 PM-1:50 PM,TBA,25,25,,Closed,3.0,In person
+ECON,ECON 211,Principles of Macroeconomics,003,J Mulusa,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,17,25,,Open,3.0,In person
+ECON,ECON 211,Principles of Macroeconomics,004,T Badibanga,Tue Thu : 12:30 PM-1:45 PM,TBA,25,25,,Closed,3.0,In person
+ECON,ECON 211,Principles of Macroeconomics,005,A Staff,Mon Wed Fri : 8:00 AM-8:50 AM,TBA,8,25,,Open,3.0,In person
+ECON,ECON 211,Principles of Macroeconomics,101,A Staff,Wed : 5:00 PM-7:30 PM,TBA,5,25,,Open,3.0,In person
+ECON,ECON 212,Prin of Microeconomics,001,A Staff,Tue Thu : 12:30 PM-1:45 PM,TBA,26,25,,Closed,3.0,In person
+ECON,ECON 212,Prin of Microeconomics,002,J Mulusa,Mon Wed Fri : 10:00 AM-10:50 AM,TBA,26,25,,Closed,3.0,In person
+ECON,ECON 212,Prin of Microeconomics,100,E Faux,Wed : 5:00 PM-7:30 PM,TBA,25,25,,Closed,3.0,In person
+ECON,ECON 311,Intermediate Macroeconomics,555,A Staff,To Be Announced,TBA,6,25,,Open,3.0,Online
+ECON,ECON 312,Intermediate Microeconomics,555,A Staff,To Be Announced,TBA,7,25,,Open,3.0,Online
+ECON,ECON 321,"Money, Banking and Financial Markets",001,E Faux,Mon Wed Fri : 2:00 PM-2:50 PM,TBA,10,25,,Open,3.0,In person
+ECON,ECON 321,"Money, Banking and Financial Markets",002,T Badibanga,Tue Thu : 9:30 AM-10:45 AM,TBA,13,25,,Open,3.0,In person
+ECON,ECON 321,"Money, Banking and Financial Markets",101,K Lare-Lantone,Mon : 5:00 PM-7:30 PM,TBA,1,25,,Open,3.0,In person
+ECON,ECON 321,"Money, Banking and Financial Markets",102,A Staff,Mon : 5:00 PM-7:30 PM,TBA,0,25,,Open,3.0,In person
+ECON,ECON 321,"Money, Banking and Financial Markets",555,A Staff,To Be Announced,TBA,20,25,,Open,3.0,Online
+ECON,ECON 341,International Trade and Finance,001,L McNeil,Mon Wed Fri : 10:00 AM-10:50 AM,TBA,15,25,,Open,3.0,In person
+ECON,ECON 351,Bus/Econ Stat I,001,E Faux,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,9,25,,Open,3.0,In person
+ECON,ECON 351,Bus/Econ Stat I,002,T Badibanga,Tue Thu : 11:00 AM-12:15 PM,TBA,18,25,,Open,3.0,In person
+ECON,ECON 351,Bus/Econ Stat I,100,L McNeil,Tue : 5:00 PM-7:30 PM,TBA,12,25,,Open,3.0,In person
+ECON,ECON 422,Public Finance and Budgeting,001,L McNeil,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,7,25,,Open,3.0,In person
+ECON,ECON 423,Monetary And Fiscal Policy,100,A Staff,Thu : 5:00 PM-7:30 PM,TBA,3,25,,Open,3.0,In person
+ECON,ECON 483,Quantitative Methods Dm,001,A Ntembe,Tue Thu : 8:00 AM-9:15 AM,TBA,10,25,,Open,3.0,In person
+ECON,ECON 483,Quantitative Methods Dm,002,E Faux,Mon Wed Fri : 10:00 AM-10:50 AM,TBA,6,25,,Open,3.0,In person
+ECON,ECON 483,Quantitative Methods Dm,101,T Badibanga,Wed : 5:00 PM-7:30 PM,TBA,3,25,,Open,3.0,In person
+ECON,ECON 483,Quantitative Methods Dm,555,A Staff,To Be Announced,TBA,25,25,,Closed,3.0,Online
+ECON,ECON 493,Elements of Econometrics,001,A Staff,Tue Thu : 12:30 PM-1:45 PM,TBA,3,25,,Open,3.0,In person
+ECON,ECON 522,Public Finance,555,A Ntembe,To Be Announced,TBA,1,25,,Open,3.0,Online
+FINA,FINA 222,Personal Finance,001,R Duyile,Mon Wed Fri : 8:00 AM-8:50 AM,TBA,3,25,,Open,3.0,In person
+FINA,FINA 222,Personal Finance,002,T Haque Simu,Tue Thu : 8:00 AM-9:15 AM,TBA,6,25,,Open,3.0,In person
+FINA,FINA 222,Personal Finance,003,T Haque Simu,Tue Thu : 9:30 AM-10:45 AM,TBA,18,25,,Open,3.0,In person
+FINA,FINA 222,Personal Finance,555,B Toure,Fri : 5:00 PM-7:30 PM,TBA,17,25,,Open,3.0,Online
+FINA,FINA 320,Principles Of Finance,002,S Sengupta,Tue Thu : 9:30 AM-10:45 AM,TBA,14,25,,Open,3.0,In person
+FINA,FINA 320,Principles Of Finance,003,T Assefa,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,11,25,,Open,3.0,In person
+FINA,FINA 320,Principles Of Finance,004,S Sengupta,Tue Thu : 11:00 AM-12:15 PM,TBA,12,25,,Open,3.0,In person
+FINA,FINA 320,Principles Of Finance,100,T Haque Simu,Mon : 5:00 PM-7:30 PM,TBA,7,25,,Open,3.0,Hybrid
+FINA,FINA 320,Principles Of Finance,102,A Staff,To Be Announced,TBA,10,25,,Open,3.0,In person
+FINA,FINA 323,Small Business Finance and Accounting,555,T Assefa,To Be Announced,TBA,23,25,,Open,3.0,Online
+FINA,FINA 421,Corp Finance,001,T Haque Simu,Thu : 5:00 PM-7:30 PM,TBA,4,25,,Open,3.0,Hybrid
+FINA,FINA 422,Investments,101,S Sengupta,Wed : 5:00 PM-7:30 PM,TBA,5,25,,Open,3.0,Hybrid
+FINA,FINA 424,Commercial Banking,101,T Assefa,Tue : 5:00 PM-7:30 PM,TBA,7,25,,Open,3.0,In person
+FINA,FINA 520,Financial Management,555,S Sengupta,Thu : 7:30 PM-10:00 PM,TBA,6,25,,Open,3.0,Online
+HURD,HURD 601,Human Resource Dev,191,M Jackson,Tue : 5:00 PM-10:00 PM,TBA,5,25,,Open,3.0,In person
+HURD,HURD 690,Fund Of Adult Learning,191,A Ayodeji-Ogundiran,Mon : 5:00 PM-10:00 PM,TBA,3,25,,Open,3.0,In person
+HURD,HURD 732,Org Beh Mod & Sm Grp Dyn,192,M Jackson,Thu : 5:00 PM-10:00 PM,TBA,2,25,,Open,3.0,In person
+HURD,HURD 736,HRD Practicum I,191,M Jackson,Wed : 5:00 PM-10:00 PM,TBA,3,25,,Open,3.0,In person
+HURD,HURD 741,Organization Dev,192,A Ayodeji-Ogundiran,Tue : 5:00 PM-10:00 PM,TBA,0,25,,Open,3.0,In person
+HURD,HURD 748,Leadership Development,192,A Ayodeji-Ogundiran,Wed : 5:00 PM-10:00 PM,TBA,3,25,,Open,3.0,Online
+HURD,HURD 764,Train Process & Practice,191,A Ayodeji-Ogundiran,Wed : 5:00 PM-10:00 PM,TBA,1,25,,Open,3.0,In person
+HURD,HURD 765,Training II,192,A Ayodeji-Ogundiran,Thu : 5:00 PM-10:00 PM,TBA,0,25,,Open,3.0,In person
+HURD,HURD 774,Strategic Planning,191,J Treadwell,To Be Announced,TBA,1,25,,Open,3.0,Online
+HURD,HURD 783,Fundamentals of Project Management,191,N Zebere,Mon : 5:00 PM-10:00 PM,TBA,1,25,,Open,3.0,In person
+HURD,HURD 785,Leading Projects: The Human Resource Development Side of Project,192,C Session,To Be Announced,TBA,0,25,,Open,3.0,Online
+HURD,HURD 787,Strategic Viewpoints on Project Management,192,C Session,Wed : 5:00 PM-10:00 PM,TBA,0,25,,Open,3.0,Online
+HURD,HURD 789,Advanced Project Management in HRD,191,N Zebere,Wed : 5:00 PM-10:00 PM,TBA,1,25,,Open,3.0,Online
+HURD,HURD 791,Project Planning & Control Concepts,191,A Ayodeji-Ogundiran,To Be Announced,TBA,0,25,,Open,3.0,Online
+HURD,HURD 799,Comp Exam-Hurd,191,A Ayodeji-Ogundiran,To Be Announced,TBA,4,25,,Open,0.0,In person
+HURD,HURD 806,Research And Rept Writ,191,W Edmonds,Tue : 5:00 PM-10:00 PM,TBA,5,25,,Open,3.0,Online
+HURD,HURD 880,Integ Sem Adv Iss In HRD,192,M Jackson,Tue : 5:00 PM-10:00 PM,TBA,0,25,,Open,3.0,Online
+INSS,INSS 400,Introduction to Information Systems,400,B Staff,To Be Announced,TBA,1,25,,Open,3.0,Online
+INSS,INSS 400,Introduction to Information Systems,555,B Staff,To Be Announced,TBA,0,25,,Open,3.0,Online
+INSS,INSS 515,Principles and Practices of Information Systems Development,191,D Anyiwo,Wed : 5:00 PM-7:30 PM,TBA,3,25,,Open,3.0,In person
+INSS,INSS 515,Principles and Practices of Information Systems Development,400,B Staff,To Be Announced,TBA,3,25,,Open,3.0,Online
+INSS,INSS 540,Information Systems Analysis and Design,191,To Be Announced,Mon : 5:00 PM-7:30 PM,TBA,1,25,,Open,3.0,Hybrid
+INSS,INSS 540,Information Systems Analysis and Design,400,H Alabsi,To Be Announced,TBA,18,25,,Open,3.0,Online
+INSS,INSS 573,Digital Innovation & Entrepreneurship,191,A Mangle,Thu : 5:00 PM-7:30 PM,TBA,9,25,,Open,3.0,In person
+INSS,INSS 573,Digital Innovation & Entrepreneurship,400,A Mangle,To Be Announced,TBA,12,25,,Open,3.0,Online
+INSS,INSS 573,Digital Innovation & Entrepreneurship,555,A Mangle,To Be Announced,TBA,0,25,,Open,3.0,Online
+INSS,INSS 662,Decision Support & Intel Systs,400,B Staff,To Be Announced,TBA,2,25,,Open,3.0,Online
+INSS,INSS 662,Decision Support & Intel Systs,562,R Obeidat,Wed : 5:00 PM-7:30 PM,TBA,2,25,,Open,3.0,Hybrid
+INSS,INSS 675,Information Systems Project Management,191,M Sullivan,Tue : 5:00 PM-7:30 PM,TBA,4,25,,Open,3.0,In person
+INSS,INSS 675,Information Systems Project Management,400,B Staff,To Be Announced,TBA,1,25,,Open,3.0,Online
+INSS,INSS 725,Issues in Information Sys Management,400,D Anyiwo,To Be Announced,TBA,5,25,,Open,3.0,Online
+INSS,INSS 725,Issues in Information Sys Management,555,D Anyiwo,To Be Announced,TBA,1,25,,Open,3.0,Online
+INSS,INSS 778,Information Systems Risk Management,400,A Mangle,To Be Announced,TBA,0,25,,Open,3.0,Online
+INSS,INSS 778,Information Systems Risk Management,555,A Mangle,To Be Announced,TBA,1,25,,Open,3.0,Online
+INSS,INSS 780,Information Systems Practicum,191,D Anyiwo,Tue : 5:00 PM-7:30 PM,TBA,0,25,,Open,3.0,In person
+INSS,INSS 780,Information Systems Practicum,400,To Be Announced,To Be Announced,,1,25,,Open,3.0,Online
+INSS,INSS 785,Special Topics,400,S Srinivasan,To Be Announced,TBA,1,25,,Open,3.0,Online
+INSS,INSS 785,Special Topics,555,S Srinivasan,To Be Announced,TBA,0,25,,Open,3.0,Online
+INSS,INSS 788,Information Systems Practicum II,191,A Zenebe,Tue : 5:00 PM-7:30 PM,TBA,2,25,,Open,3.0,In person
+INSS,INSS 788,Information Systems Practicum II,400,A Zenebe,To Be Announced,TBA,6,25,,Open,3.0,Online
+MGMT,MGMT 101,Introduction to Business,002,O Oyeleye,Mon Wed : 8:00 AM-10:50 AM,TBA,30,30,,Closed,3.0,In person
+MGMT,MGMT 101,Introduction to Business,003,J Treadwell,Tue Thu : 9:30 AM-10:45 AM,TBA,30,30,,Closed,3.0,In person
+MGMT,MGMT 101,Introduction to Business,005,A Dicks,Tue Thu : 11:00 AM-12:00 PM,TBA,30,30,,Closed,3.0,In person
+MGMT,MGMT 101,Introduction to Business,008,G Gurily,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,30,30,,Closed,3.0,In person
+MGMT,MGMT 101,Introduction to Business,009,M Staff,Tue Thu : 12:30 PM-1:45 PM,TBA,12,30,,Open,3.0,Online
+MGMT,MGMT 241,Principles of Management,001,J Treadwell,Tue Thu : 11:00 AM-12:15 PM,TBA,31,30,,Closed,3.0,In person
+MGMT,MGMT 241,Principles of Management,101,C Thomas,Mon Wed Fri : 5:00 PM-5:50 PM,TBA,12,30,,Open,3.0,In person
+MGMT,MGMT 241,Principles of Management,102,O Oyeleye,Mon Wed : 8:00 AM-10:50 AM,TBA,14,30,,Open,3.0,In person
+MGMT,MGMT 241,Principles of Management,555,M Staff,To Be Announced,TBA,30,30,,Closed,3.0,Online
+MGMT,MGMT 256,Professional Development & Ethics,001,A Dicks,Tue Thu : 5:00 PM-7:50 PM,TBA,17,30,,Open,3.0,In person
+MGMT,MGMT 256,Professional Development & Ethics,002,D Brown,Mon Wed : 12:00 PM-2:50 PM,TBA,28,30,,Open,3.0,In person
+MGMT,MGMT 256,Professional Development & Ethics Approval Required,101,W Edmonds,To Be Announced,TBA,1,1,,Closed,3.0,In person
+MGMT,MGMT 256,Professional Development & Ethics,555,D Craig,To Be Announced,TBA,30,30,,Closed,3.0,Online
+MGMT,MGMT 344,Organizational Behavior,001,I Brown,Mon Wed Fri : 12:00 PM-12:50 PM,TBA,15,30,,Open,3.0,In person
+MGMT,MGMT 344,Organizational Behavior,002,M Bumpus,Tue Thu : 11:00 AM-12:15 PM,TBA,5,30,,Open,3.0,In person
+MGMT,MGMT 344,Organizational Behavior Approval Required,101,W Edmonds,To Be Announced,TBA,1,1,,Closed,3.0,In person
+MGMT,MGMT 344,Organizational Behavior,102,I Brown,Mon Wed : 11:00 AM-11:50 AM,TBA,9,30,,Open,3.0,In person
+MGMT,MGMT 344,Organizational Behavior,555,R Knight,To Be Announced,TBA,24,30,,Open,3.0,Online
+MGMT,MGMT 345,Prin Of Super & Leadshp,001,R Lowery,Tue Thu : 11:00 AM-12:15 PM,TBA,30,30,,Closed,3.0,In person
+MGMT,MGMT 347,Management Problems,001,R Lowery,Mon Wed Fri : 5:00 PM-5:50 PM,TBA,13,30,,Open,3.0,In person
+MGMT,MGMT 352,International Business,001,K Kapur,Tue Thu : 12:30 PM-1:45 PM,TBA,5,30,,Open,3.0,In person
+MGMT,MGMT 371,Labor Relations & Law,555,C Oyegoke,To Be Announced,TBA,29,30,,Open,3.0,Online
+MGMT,MGMT 440,Business Strategy & Policy,001,R Knight,Tue Thu : 12:30 PM-1:45 PM,TBA,32,32,,Closed,3.0,In person
+MGMT,MGMT 440,Business Strategy & Policy,555,R Knight,To Be Announced,TBA,32,32,,Closed,3.0,Online
+MGMT,MGMT 441,Entrepreneurship & New Enterprises,001,J Treadwell,Tue Thu : 12:30 PM-1:45 PM,TBA,8,30,,Open,3.0,In person
+MGMT,MGMT 442,Small Business Operations and Management,101,M Bumpus,To Be Announced,TBA,30,30,,Closed,3.0,Online
+MGMT,MGMT 465,Managing the Venture Financing Process,001,R Lowery,Mon Wed Fri : 2:00 PM-2:50 PM,TBA,2,30,,Open,3.0,In person
+MGMT,MGMT 472,Conflict Mangement,001,M Bumpus,To Be Announced,TBA,30,30,,Closed,3.0,Online
+MGMT,MGMT 480,Production And Oper Mgmt,001,I Brown,Mon Wed Fri : 2:00 PM-2:50 PM,TBA,12,30,,Open,3.0,In person
+MGMT,MGMT 480,Production And Oper Mgmt,002,I Brown,Tue Thu : 11:00 AM-12:15 PM,TBA,27,30,,Open,3.0,In person
+MGMT,MGMT 480,Production And Oper Mgmt,555,M Staff,To Be Announced,TBA,30,30,,Closed,3.0,In person
+MGMT,MGMT 501,Managing Pub & Priv Org,101,J Hyman,Tue : 5:30 PM-8:00 PM,TBA,1,25,,Open,3.0,Hybrid
+MGMT,MGMT 511,Organ Behavior,101,J Hyman,Wed : 5:30 PM-8:00 PM,TBA,2,25,,Open,3.0,Hybrid
+MGMT,MGMT 541,Entrepreneurship,191,A Reynolds,To Be Announced,TBA,8,25,,Open,3.0,In person
+MGMT,MGMT 544,Org Theory And Behavior,101,T Thomas,Tue : 5:00 PM-7:30 PM,TBA,3,25,,Open,3.0,In person
+MGMT,MGMT 544,Org Theory And Behavior,102,T Thomas,Tue : 5:00 PM-10:00 PM,TBA,4,25,,Open,3.0,In person
+MGMT,MGMT 571,Human Resource Mgmt,101,M Bumpus,To Be Announced,TBA,9,25,,Open,3.0,Online
+MGMT,MGMT 584,Management Statistics,101,T Thomas,Mon : 5:30 PM-8:00 PM,TBA,10,25,,Open,3.0,Hybrid
+MGMT,MGMT 585,Quant Meth/Decsis Making,191,M Staff,Thu : 5:00 PM-10:00 PM,TBA,7,25,,Open,3.0,In person
+MGMT,MGMT 640,Bus Strategy Policy,191,T Thomas,Fri : 5:00 PM-10:00 PM,TBA,10,25,,Open,3.0,In person
+MGMT,MGMT 649,Seminar In Management,192,A Dicks,Fri : 5:00 PM-10:00 PM,TBA,8,25,,Open,3.0,In person
+MGMT,MGMT 652,International Business,192,K Kapur,Tue Thu : 5:00 PM-7:30 PM,TBA,7,25,,Open,3.0,In person
+MGMT,MGMT 677,Labor Mgmt Relations,101,T Thomas,Wed : 5:30 PM-8:00 PM,TBA,5,25,,Open,3.0,Hybrid
+MGMT,MGMT 741,Organ Development,001,K Kapur,Thu : 5:30 PM-8:00 PM,TBA,3,25,,Open,3.0,Hybrid
+MKTG,MKTG 231,Principles Of Marketing,101,A Mishra,Tue Thu : 12:30 PM-1:45 PM,TBA,30,30,,Closed,3.0,In person
+MKTG,MKTG 231,Principles Of Marketing,102,G Acikdilli,Mon Wed Fri : 12:00 PM-12:50 PM,TBA,30,30,,Closed,3.0,In person
+MKTG,MKTG 231,Principles Of Marketing,103,A Reynolds,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,30,30,,Closed,3.0,In person
+MKTG,MKTG 334,Salesmanship,555,D Craig,To Be Announced,TBA,28,30,,Open,3.0,Online
+MKTG,MKTG 335,Retailing,555,G Acikdilli,To Be Announced,TBA,22,30,,Open,3.0,Online
+MKTG,MKTG 337,Advertising,101,Y Caldwell,Tue : 5:00 PM-7:30 PM,TBA,11,30,,Open,3.0,In person
+MKTG,MKTG 341,Entertainment Marketing,101,A Reynolds,Mon Wed Fri : 1:00 PM-3:50 PM,TBA,13,30,,Open,3.0,In person
+MKTG,MKTG 350,Fashion Marketing,101,E Carter,Tue Thu : 10:00 AM-12:50 PM,TBA,5,25,,Open,3.0,In person
+MKTG,MKTG 420,Social Media Marketing,101,A Mishra,To Be Announced,TBA,30,30,,Closed,3.0,Online
+MKTG,MKTG 430,Marketing Research,555,E Carter,To Be Announced,TBA,12,30,,Open,3.0,Online
+MKTG,MKTG 431,International Marketing,101,G Acikdilli,Mon Wed Fri : 1:00 PM-1:50 PM,TBA,7,30,,Open,3.0,In person
+MKTG,MKTG 438,Marketing Strategy,555,To Be Announced,To Be Announced,,6,30,,Open,3.0,Hybrid
+MKTG,MKTG 538,Marketing Management,192,G Acikdilli,Wed : 5:00 PM-10:00 PM,TBA,8,25,,Open,3.0,Hybrid
+PHIS,PHIS 305,Programming for Healthcare,001,S Srinivasan,Tue Thu : 1:00 PM-2:15 PM,TBA,8,30,,Open,3.0,In person
+PHIS,PHIS 361,Public Health Information Systems Analysis & Design,101,H Alabsi,Thu : 5:00 PM-7:30 PM,TBA,5,25,,Open,3.0,In person
+PHIS,PHIS 362,Public Health Data Management,001,A Zenebe,Tue Thu : 11:00 AM-12:15 PM,TBA,12,25,,Open,3.0,In person
+PHIS,PHIS 367,Fundamentals of Public and Population Dava Privacy and Security,001,A Mangle,Tue Thu : 12:30 PM-1:45 PM,TBA,11,25,,Open,3.0,In person
+PHIS,PHIS 410,Public Health & Clinical Classifications systems,001,B Staff,Tue Thu : 9:30 AM-10:45 AM,TBA,10,25,,Open,3.0,In person
+PHIS,PHIS 475,Public Health Informatics Project Management,101,To Be Announced,Mon : 5:00 PM-7:30 PM,TBA,3,25,,Open,3.0,In person
+PHIS,PHIS 656,Adv Public Health Informatics,400,B Staff,To Be Announced,On-Line Course,0,25,,Open,3.0,In person
+PHIT,PHIT 285,Intro to Public Health Informatics and Technology,180,B Staff,Mon Wed Fri : 9:00 AM-9:50 AM,TBA,10,25,,Open,3.0,In person
+PHIT,PHIT 480,Big Data and Analytics Public Health,001,B Staff,Tue Thu : 12:30 PM-1:45 PM,TBA,0,25,,Open,3.0,In person
+PHIT,PHIT 485,Special Topics in PHIT,555,S Srinivasan,To Be Announced,On-Line Course,2,25,,Open,3.0,Online
+PUAD,PUAD 502,Qualitative Research Mth,101,J Steinfeld,Tue : 5:30 PM-8:00 PM,TBA,3,25,,Open,3.0,Hybrid
+PUAD,PUAD 524,Public Budgeting,101,C Beckett,Wed : 5:30 PM-8:00 PM,TBA,7,25,,Open,3.0,Hybrid
+PUAD,PUAD 601,Concepts of Public Admin,101,C Beckett,Thu : 5:30 PM-8:00 PM,TBA,2,25,,Open,3.0,Hybrid
+PUAD,PUAD 605,Manager In Tech Society,192,T Thomas,Tue : 5:00 PM-10:00 PM,TBA,5,25,,Open,3.0,In person
+PUAD,PUAD 630,Public Policy Analysis,101,J Steinfeld,Mon : 5:30 PM-8:00 PM,TBA,5,25,,Open,3.0,Hybrid
+PUAD,PUAD 704,Evaluation Research,191,J Steinfeld,Wed : 5:30 PM-8:00 PM,TBA,3,25,,Open,3.0,Hybrid
+PUAD,PUAD 710,Intergov'T Relations Sem,101,T Thomas,Thu : 5:30 PM-8:00 PM,TBA,4,25,,Open,3.0,Hybrid
+PUAD,PUAD 799,Comp Exam-Puad,191,K Kapur,To Be Announced,TBA,9,25,,Open,0.0,In person
