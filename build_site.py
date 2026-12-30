@@ -1044,6 +1044,11 @@ PAGE = r"""<!doctype html>
   }
   .kpis.k3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .kpis.k2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpis.ph-compact { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .kpis.ph-compact .kpi { padding: 10px 12px; }
+  .kpis.ph-compact .kpi .v { font-size: 20px; }
+  @media (max-width: 1120px) { .kpis.ph-compact { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .kpis.ph-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 1120px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .kpis, .kpis.k3, .kpis.k2 { grid-template-columns: 1fr; } }
   .kpi {
@@ -2554,11 +2559,14 @@ function renderHeader() {
       vsSecs = vsHtml(usec, sum(ref.uni_subj.rows.map(r => r[1])), ref, ref.uni_subj.date, "sections");
       if (ucourses && ref.uni_secs) vsCourses = vsHtml(ucourses, uniCourses(ref), ref, ref.uni_secs_date || ref.uni_subj.date, "courses");
     }
+    const cobTotE = totals(cobAll(t)).enrolled;
+    const phSecs = t.sections.filter(s => DATA.extra && DATA.extra[s.s]), phE = sum(phSecs.map(s => s.e));
+    const cobShareTxt = ` · College of Business is ${(cobTotE / Math.max(ue, 1) * 100).toFixed(1)}%`;
     uk.innerHTML = [
-      ["University registrations", fmt(ue), uniChangeH(t, ` · AFISE is ${(tot.enrolled / Math.max(ue, 1) * 100).toFixed(1)}%`), vs],
+      ["University registrations", fmt(ue), uniChangeH(t, cobShareTxt), vs],
       ["University seats filled", pct(ue / Math.max(ucap, 1)), `${fmt(ucap)} seats in total`, vsSeats],
       ["University sections", fmt(usec), `${fmt(Math.round(sum(ur.map(r => r[4]))))} credit hours`, vsSecs],
-      ["University courses", ucourses ? fmt(ucourses) : "–", `${ur.length} subject areas`, vsCourses],
+      ["University courses", ucourses ? fmt(ucourses) : "–", `${ur.length} subject areas` + (phE ? ` · PHIS/PHIT: ${fmt(phE)} sep.` : ""), vsCourses],
     ].map(([l, v, d, extra]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d && d.h ? d.h : esc(d)}</div>${extra || ""}</div>`).join("");
     uk.style.display = "";
   } else uk.style.display = "none";
@@ -3351,22 +3359,26 @@ const RENDER = {
   },
   "PHIS & PHIT"(p) {
     const t = T(), secs = t.sections.filter(s => DATA.extra[s.s]);
-    add(p, "p", "Public Health Informatics (PHIS) and Public Health Informatics and Technology (PHIT). These are reported separately and are not included in any AFISE total on this page.", "cap");
     if (!secs.length) { add(p, "div", `No PHIS or PHIT sections collected for ${t.name} yet.`, "note"); return; }
     const x = totals(secs), subj = bySubject(secs, Object.keys(DATA.extra));
-    const k = add(p, "div", "", "kpis k3");
     const pref = prevMainTerm(t, y => (y.sections || []).some(s => DATA.extra[s.s])), pv = {};
     if (pref) { const rx = totals(pref.sections.filter(s => DATA.extra[s.s]));
       pv.e = vsHtml(x.enrolled, rx.enrolled, pref, pref.latest, "registrations"); pv.cap = vsHtml(x.capacity, rx.capacity, pref, pref.latest, "seats");
       pv.s = vsHtml(x.sections, rx.sections, pref, pref.latest, "sections"); }
-    k.innerHTML = [["PHIS & PHIT registrations", fmt(x.enrolled), "Excluded from AFISE totals", pv.e], ["Seats filled", pct(x.fill), `${fmt(x.capacity)} seats`, pv.cap], ["Sections", x.sections, `${x.open} open, ${x.closed} closed`, pv.s]]
-      .map(([l, v, d, e]) => `<div class="kpi ph"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div>${e || ""}</div>`).join("");
     const uk = t.uni ? t.uni.dates.length - 1 : -1;
-    if (uk >= 0) { const k2 = add(p, "div", "", "kpis k2");
-      const ch = sum(subj.map(r => r.ch)), uT = t.uni.university[uk], uC = t.uni.uni_ch ? t.uni.uni_ch[uk] : null;
-      k2.innerHTML = [["Share of university registrations", (x.enrolled / uT * 100).toFixed(1) + "%", `of ${fmt(uT)}`],
-        ["Credit hours", fmt(Math.round(ch)), uC ? (ch / uC * 100).toFixed(1) + "% of the university's credit hours" : ""]]
-        .map(([l, v, d]) => `<div class="kpi ph"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join(""); }
+    const ch = sum(subj.map(r => r.ch)), uT = uk >= 0 ? t.uni.university[uk] : 0, uC = uk >= 0 && t.uni.uni_ch ? t.uni.uni_ch[uk] : null;
+    // Compact single-row purple KPI strip (all 5 metrics in one row, zero wasted height)
+    const cards = [
+      ["PHIS & PHIT", fmt(x.enrolled), "Not in AFISE / CoB", pv.e],
+      ["Seats filled", pct(x.fill), `${fmt(x.capacity)} seats`, pv.cap],
+      ["Sections", x.sections, `${x.open} open · ${x.closed} closed`, pv.s],
+    ];
+    if (uT) {
+      cards.push(["Uni share", (x.enrolled / uT * 100).toFixed(1) + "%", `of ${fmt(uT)} reg`, ""]);
+      cards.push(["Credit hrs", fmt(Math.round(ch)), uC ? `${(ch / uC * 100).toFixed(1)}% of uni` : "", ""]);
+    }
+    const k = add(p, "div", "", "kpis ph-compact");
+    k.innerHTML = cards.map(([l, v, d, e]) => `<div class="kpi ph"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div>${e || ""}</div>`).join("");
     glanceTable(p, t, subj, "PHIS and PHIT at a glance");
     const [a, b] = cols2(p);
     add(a, "h2", "Registrations by subject"); hbar(box(a), subj.map(r => r.s), subj.map(r => r.enrolled), {colors: subj.map(r => SUBJ_COLORS[r.s]), xLabel: "Registrations"});
