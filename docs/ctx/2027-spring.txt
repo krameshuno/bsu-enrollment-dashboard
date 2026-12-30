@@ -1,8 +1,8 @@
 Semester: Spring 2027. Data as of Tue, Dec 29, 2026. Classes run 2027-01-25 to 2027-05-10.
 
-AFISE totals: 1121 registrations, 2525 seats, 101 sections, 54 courses.
+AFISE totals: 1122 registrations, 2525 seats, 101 sections, 54 courses.
 
-Open sections 83, closed (full) sections 18, seats still open 1404, fill 44.4%, average registrations per section 11.1.
+Open sections 83, closed (full) sections 18, seats still open 1403, fill 44.4%, average registrations per section 11.1.
 
 Spring 2027 by subject (precomputed; use these instead of adding up rows):
 subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
@@ -10,7 +10,7 @@ ACCT,278,500,20,7,2,18,0,55.6,222
 BUIS,250,325,13,5,3,9,0,76.9,75
 DANL,32,75,3,0,0,2,2,42.7,43
 ECON,347,700,28,6,5,23,10,49.6,353
-FINA,141,350,14,0,3,8,1,40.3,209
+FINA,142,350,14,0,3,8,1,40.6,208
 INSS,73,575,23,0,16,5,7,12.7,502
 
 
@@ -19,7 +19,7 @@ Sections by format: In person 65, Online 29, Hybrid 7. Sections with no instruct
 Spring 2027 undergraduate (course numbers below 500) and graduate (500 and above):
 level,registrations,sections
 Graduate,86,24
-Undergraduate,1035,77
+Undergraduate,1036,77
 
 
 Spring 2027 courses ranked by registrations (precomputed):
@@ -32,7 +32,7 @@ BUIS 360,Infor Systems For Mgmt,72,75,3
 BUIS 260,Computer App In Business,66,75,3
 FINA 320,Principles Of Finance,54,125,5
 ECON 483,Quantitative Methods Dm,44,100,4
-FINA 222,Personal Finance,42,100,4
+FINA 222,Personal Finance,43,100,4
 ECON 321,"Money, Banking and Financial Markets",42,125,5
 ECON 351,Bus/Econ Stat I,39,75,3
 BUIS 463,Digital Business Innovation & Entrepreneurship,38,50,2
@@ -95,7 +95,7 @@ S Manyara,50,4,0,"ACCT 211, ACCT 212, ACCT 411"
 J Mulusa,43,2,0,"ECON 211, ECON 212"
 T Assefa,41,3,1,"FINA 320, FINA 323, FINA 424"
 S Sengupta,37,4,1,"FINA 320, FINA 422, FINA 520"
-T Haque Simu,34,4,0,"FINA 222, FINA 320, FINA 421"
+T Haque Simu,35,4,0,"FINA 222, FINA 320, FINA 421"
 M Yomi,32,2,1,"ACCT 211, ACCT 611"
 R Obeidat,32,3,0,"BUIS 462, DANL 280, INSS 662"
 K Lare-Lantone,25,2,0,"ECON 211, ECON 321"
@@ -140,7 +140,7 @@ J Mulusa,43,2,0,2,ECON,"ECON 211, ECON 212"
 T Thomas,41,7,0,4,"MGMT, PUAD","MGMT 544, MGMT 584, MGMT 640, MGMT 677, PUAD 605, PUAD 710"
 T Assefa,41,3,1,2,FINA,"FINA 320, FINA 323, FINA 424"
 S Sengupta,37,4,1,2,FINA,"FINA 320, FINA 422, FINA 520"
-T Haque Simu,34,4,0,2,FINA,"FINA 222, FINA 320, FINA 421"
+T Haque Simu,35,4,0,2,FINA,"FINA 222, FINA 320, FINA 421"
 M Yomi,32,2,1,1,ACCT,"ACCT 211, ACCT 611"
 R Obeidat,32,3,0,1,"BUIS, DANL, INSS","BUIS 462, DANL 280, INSS 662"
 G Gurily,30,1,0,1,MGMT,MGMT 101
@@ -197,7 +197,7 @@ AFISE registrations by collection day:
 2026-12-26: 1091
 2026-12-27: 1094
 2026-12-28: 1114
-2026-12-29: 1121
+2026-12-29: 1122
 
 AFISE registrations by subject and collection day (last 15 days):
 date,ACCT,BUIS,DANL,ECON,FINA,INSS
@@ -214,7 +214,7 @@ date,ACCT,BUIS,DANL,ECON,FINA,INSS
 2026-12-26,273,244,32,338,135,69
 2026-12-27,273,245,32,338,136,70
 2026-12-28,276,248,32,346,139,73
-2026-12-29,278,250,32,347,141,73
+2026-12-29,278,250,32,347,142,73
 
 
 UNIVERSITY ENROLLMENT (Spring 2027, all-subjects collection 2026-12-29; every subject at Bowie State, AFISE included): 15149 registrations, 33525 seats (45% filled), 1463 sections, 849 courses, 46080 credit hours, 67 subject areas.
@@ -357,7 +357,7 @@ All other subjects,15,74,107,133,149,118,47,40,56,162,167,166,41,35
 
 AFISE share of university sections in session, by hour (percent): 8 AM 13.3%, 9 AM 10.7%, 10 AM 10.1%, 11 AM 7.4%, 12 PM 4.6%, 1 PM 5.5%, 2 PM 4.4%, 3 PM 0.0%, 4 PM 0.0%, 5 PM 6.0%, 6 PM 5.4%, 7 PM 5.8%, 8 PM 1.6%, 9 PM 2.1%.
 
-Whole university (2026-12-29): 15149 registrations; AFISE share 7.4%. University credit hours 46080, AFISE 3363 (7.3%).
+Whole university (2026-12-29): 15149 registrations; AFISE share 7.4%. University credit hours 46080, AFISE 3366 (7.3%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
@@ -431,7 +431,7 @@ ECON,ECON 493,Elements of Econometrics,001,A Staff,Tue Thu : 12:30 PM-1:45 PM,TB
 ECON,ECON 522,Public Finance,555,A Ntembe,To Be Announced,TBA,1,25,,Open,3.0,Online
 FINA,FINA 222,Personal Finance,001,R Duyile,Mon Wed Fri : 8:00 AM-8:50 AM,TBA,3,25,,Open,3.0,In person
 FINA,FINA 222,Personal Finance,002,T Haque Simu,Tue Thu : 8:00 AM-9:15 AM,TBA,6,25,,Open,3.0,In person
-FINA,FINA 222,Personal Finance,003,T Haque Simu,Tue Thu : 9:30 AM-10:45 AM,TBA,17,25,,Open,3.0,In person
+FINA,FINA 222,Personal Finance,003,T Haque Simu,Tue Thu : 9:30 AM-10:45 AM,TBA,18,25,,Open,3.0,In person
 FINA,FINA 222,Personal Finance,555,B Toure,Fri : 5:00 PM-7:30 PM,TBA,16,25,,Open,3.0,Online
 FINA,FINA 320,Principles Of Finance,002,S Sengupta,Tue Thu : 9:30 AM-10:45 AM,TBA,14,25,,Open,3.0,In person
 FINA,FINA 320,Principles Of Finance,003,T Assefa,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,11,25,,Open,3.0,In person
