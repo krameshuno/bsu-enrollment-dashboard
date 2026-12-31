@@ -88,83 +88,79 @@ date,BUIS,ECON,FINA
 2026-12-31,13,76,17
 
 
-UNIVERSITY ENROLLMENT (Winter 2027, all-subjects collection 2026-12-31; every subject at Bowie State, AFISE included): 723 registrations, 1270 seats (57% filled), 56 sections, 51 courses, 2250 credit hours, 24 subject areas.
+UNIVERSITY ENROLLMENT (Winter 2027, all-subjects collection 2026-12-31; every subject at Bowie State, AFISE included): 713 registrations, 1220 seats (58% filled), 54 sections, 49 courses, 2215 credit hours, 23 subject areas.
 
 UNIVERSITY ENROLLMENT BY SUBJECT (Winter 2027, 2026-12-31; rank = rank by registrations):
 rank,subject,registrations,seats,fill_pct,sections,courses,credit_hours,reg_share_pct,ch_share_pct
-1,MATH,116.0,275.0,42.0,11,11,382,16.04,16.98
-2,HIST,87.0,115.0,76.0,5,3,261,12.03,11.6
-3,BIOL,81.0,100.0,81.0,3,3,285,11.2,12.67
-4,ECON,76.0,85.0,89.0,5,5,228,10.51,10.13
-5,COMM,54.0,100.0,54.0,4,4,162,7.47,7.2
-6,PSYC,40.0,50.0,80.0,2,2,120,5.53,5.33
-7,CRJU,38.0,90.0,42.0,6,3,114,5.26,5.07
-8,PHIL,35.0,50.0,70.0,2,2,105,4.84,4.67
-9,EDUC,35.0,85.0,41.0,3,3,105,4.84,4.67
-10,CAAS,20.0,25.0,80.0,1,1,60,2.77,2.67
-11,FINA,17.0,17.0,100.0,1,1,51,2.35,2.27
-12,ART,16.0,17.0,94.0,1,1,48,2.21,2.13
-13,MUSC,15.0,17.0,88.0,1,1,45,2.07,2.0
-14,MGMT,15.0,25.0,60.0,1,1,45,2.07,2.0
-15,GEOG,15.0,25.0,60.0,1,1,45,2.07,2.0
-16,BUIS,13.0,17.0,76.0,1,1,39,1.8,1.73
-17,SOCI,11.0,25.0,44.0,1,1,33,1.52,1.47
-18,MHCO,11.0,25.0,44.0,1,1,33,1.52,1.47
-19,THEA,8.0,17.0,47.0,1,1,24,1.11,1.07
-20,COUN,8.0,25.0,32.0,1,1,24,1.11,1.07
-21,COSC,5.0,25.0,20.0,1,1,20,0.69,0.89
-22,ORGC,4.0,25.0,16.0,1,1,12,0.55,0.53
-23,HSAM,2.0,25.0,8.0,1,1,6,0.28,0.27
-24,SPSY,1.0,10.0,10.0,1,1,3,0.14,0.13
+1,MATH,115.0,275.0,42.0,11,11,379,16.13,17.11
+2,HIST,87.0,115.0,76.0,5,3,261,12.2,11.78
+3,BIOL,81.0,100.0,81.0,3,3,285,11.36,12.87
+4,ECON,76.0,85.0,89.0,5,5,228,10.66,10.29
+5,COMM,54.0,100.0,54.0,4,4,162,7.57,7.31
+6,PSYC,41.0,50.0,82.0,2,2,123,5.75,5.55
+7,CRJU,38.0,90.0,42.0,6,3,114,5.33,5.15
+8,PHIL,35.0,50.0,70.0,2,2,105,4.91,4.74
+9,EDUC,30.0,60.0,50.0,2,2,90,4.21,4.06
+10,CAAS,20.0,25.0,80.0,1,1,60,2.81,2.71
+11,FINA,17.0,17.0,100.0,1,1,51,2.38,2.3
+12,ART,16.0,17.0,94.0,1,1,48,2.24,2.17
+13,MGMT,15.0,25.0,60.0,1,1,45,2.1,2.03
+14,MUSC,15.0,17.0,88.0,1,1,45,2.1,2.03
+15,GEOG,15.0,25.0,60.0,1,1,45,2.1,2.03
+16,BUIS,13.0,17.0,76.0,1,1,39,1.82,1.76
+17,SOCI,11.0,25.0,44.0,1,1,33,1.54,1.49
+18,MHCO,11.0,25.0,44.0,1,1,33,1.54,1.49
+19,COUN,8.0,25.0,32.0,1,1,24,1.12,1.08
+20,THEA,8.0,17.0,47.0,1,1,24,1.12,1.08
+21,ORGC,4.0,25.0,16.0,1,1,12,0.56,0.54
+22,HSAM,2.0,25.0,8.0,1,1,6,0.28,0.27
+23,SPSY,1.0,10.0,10.0,1,1,3,0.14,0.14
 
 
 University rankings (Winter 2027, 2026-12-31):
-Most registrations: MATH 116, HIST 87, BIOL 81, ECON 76, COMM 54, PSYC 40, CRJU 38, PHIL 35, EDUC 35, CAAS 20
-Most credit hours: MATH 382, BIOL 285, HIST 261, ECON 228, COMM 162, PSYC 120, CRJU 114, PHIL 105, EDUC 105, CAAS 60
-Most sections: MATH 11, CRJU 6, ECON 5, HIST 5, COMM 4, BIOL 3, EDUC 3, PSYC 2, PHIL 2, CAAS 1
+Most registrations: MATH 115, HIST 87, BIOL 81, ECON 76, COMM 54, PSYC 41, CRJU 38, PHIL 35, EDUC 30, CAAS 20
+Most credit hours: MATH 379, BIOL 285, HIST 261, ECON 228, COMM 162, PSYC 123, CRJU 114, PHIL 105, EDUC 90, CAAS 60
+Most sections: MATH 11, CRJU 6, HIST 5, ECON 5, COMM 4, BIOL 3, PSYC 2, PHIL 2, EDUC 2, CAAS 1
 Fullest (5+ sections, % of seats filled): ECON 89%, HIST 76%, MATH 42%, CRJU 42%
 Emptiest (5+ sections): MATH 42%, CRJU 42%, HIST 76%, ECON 89%
 
-University change from 2026-12-30 to 2026-12-31: total -3. Biggest gains: . Biggest drops: CRJU -1, ECON -1, MATH -1.
+University change from 2026-12-30 to 2026-12-31: total -13. Biggest gains: PSYC +1. Biggest drops: EDUC -5, MATH -2, CRJU -1, ECON -1.
 
-UNIVERSITY SCHEDULE TAB (Winter 2027, every subject at Bowie State, latest collection): 56 sections in 24 subjects; 8 have set meeting times, the rest are online or to be announced.
+UNIVERSITY SCHEDULE TAB (Winter 2027, every subject at Bowie State, latest collection): 54 sections in 23 subjects; 6 have set meeting times, the rest are online or to be announced.
 
-University sections meeting on each weekday (precomputed; a Mon/Wed class counts on both days): Mon 7, Tue 7, Wed 8, Thu 7, Fri 1. The busiest day is Wed.
+University sections meeting on each weekday (precomputed; a Mon/Wed class counts on both days): Mon 5, Tue 6, Wed 6, Thu 6. The busiest day is Tue.
 
 University sections in session by day and hour (precomputed):
-,9 AM,10 AM,11 AM,12 PM,1 PM,3 PM,4 PM,5 PM,6 PM,7 PM,8 PM,9 PM
-Mon,1,2,2,2,1,1,1,5,5,5,4,3
-Tue,2,3,3,3,2,0,0,4,4,4,4,3
-Wed,2,3,3,3,2,1,1,5,5,5,4,3
-Thu,2,3,3,3,2,0,0,4,4,4,4,3
-Fri,0,0,0,0,0,1,1,1,1,1,0,0
+,9 AM,10 AM,11 AM,12 PM,1 PM,5 PM,6 PM,7 PM,8 PM,9 PM
+Mon,1,2,2,2,1,3,3,3,3,2
+Tue,2,3,3,3,2,3,3,3,3,2
+Wed,2,3,3,3,2,3,3,3,3,2
+Thu,2,3,3,3,2,3,3,3,3,2
 
 
 Sections meeting on each weekday by subject group (AFISE is one group; precomputed):
-,Mon,Tue,Wed,Thu,Fri
-AFISE (all six subjects),1,1,1,1,0
-EDUC,2,2,2,2,0
-COSC,1,0,1,0,1
-COUN,1,1,1,1,0
-MHCO,1,1,1,1,0
-SPSY,0,1,1,1,0
-THEA,1,1,1,1,0
+,Mon,Tue,Wed,Thu
+AFISE (all six subjects),1,1,1,1
+COUN,1,1,1,1
+EDUC,1,1,1,1
+MHCO,1,1,1,1
+SPSY,0,1,1,1
+THEA,1,1,1,1
 
 
 Sections in session by subject group and hour, all weekdays together (precomputed):
-,9 AM,10 AM,11 AM,12 PM,1 PM,3 PM,4 PM,5 PM,6 PM,7 PM,8 PM,9 PM
-AFISE (all six subjects),4,4,4,4,0,0,0,0,0,0,0,0
-EDUC,0,0,0,0,0,0,0,8,8,8,8,4
-COSC,0,0,0,0,0,3,3,3,3,3,0,0
-COUN,0,0,0,0,0,0,0,4,4,4,4,4
-MHCO,0,0,0,0,0,0,0,4,4,4,4,4
-SPSY,3,3,3,3,3,0,0,0,0,0,0,0
-THEA,0,4,4,4,4,0,0,0,0,0,0,0
+,9 AM,10 AM,11 AM,12 PM,1 PM,5 PM,6 PM,7 PM,8 PM,9 PM
+AFISE (all six subjects),4,4,4,4,0,0,0,0,0,0
+COUN,0,0,0,0,0,4,4,4,4,4
+EDUC,0,0,0,0,0,4,4,4,4,0
+MHCO,0,0,0,0,0,4,4,4,4,4
+SPSY,3,3,3,3,3,0,0,0,0,0
+THEA,0,4,4,4,4,0,0,0,0,0
 
 
-AFISE share of university sections in session, by hour (percent): 9 AM 57.1%, 10 AM 36.4%, 11 AM 36.4%, 12 PM 36.4%, 1 PM 0.0%, 3 PM 0.0%, 4 PM 0.0%, 5 PM 0.0%, 6 PM 0.0%, 7 PM 0.0%, 8 PM 0.0%, 9 PM 0.0%.
+AFISE share of university sections in session, by hour (percent): 9 AM 57.1%, 10 AM 36.4%, 11 AM 36.4%, 12 PM 36.4%, 1 PM 0.0%, 5 PM 0.0%, 6 PM 0.0%, 7 PM 0.0%, 8 PM 0.0%, 9 PM 0.0%.
 
-Whole university (2026-12-31): 723 registrations; AFISE share 14.7%. University credit hours 2250, AFISE 318 (14.1%).
+Whole university (2026-12-31): 713 registrations; AFISE share 14.9%. University credit hours 2215, AFISE 318 (14.4%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
