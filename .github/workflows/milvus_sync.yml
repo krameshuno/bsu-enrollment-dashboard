@@ -48,7 +48,7 @@ jobs:
           else
             python milvus_sync.py
           fi
-          python -c "
+          python - << 'PY'
           import os
           from pymilvus import MilvusClient
           uri = os.environ.get('MILVUS_URI', '').strip() or 'https://milvus.nrp-nautilus.io:50051'
@@ -66,7 +66,7 @@ jobs:
               c.flush(collection_name=col)
               print(col, 'stats (after flush):', c.get_collection_stats(col))
               c.load_collection(collection_name=col)
-              rows = c.query(collection_name=col, filter='kind == "term_summary"', output_fields=['id','term','scope','text'], limit=3)
+              rows = c.query(collection_name=col, filter='kind == "term_summary"', output_fields=['id', 'term', 'scope', 'text'], limit=3)
               for r in rows:
                   print('  sample:', r.get('id'), '|', r.get('term'), '|', ' '.join(str(r.get('text') or '').splitlines())[:140])
-          "
+          PY
