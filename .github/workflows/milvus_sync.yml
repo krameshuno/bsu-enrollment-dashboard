@@ -1,0 +1,67 @@
+name: Sync NRP Milvus
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Optional record limit for a fast smoke test (blank = sync all records)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -q -r requirements.txt pymilvus
+
+      - name: Sync to NRP Milvus and verify
+        env:
+          MILVUS_URI: ${{ secrets.MILVUS_URI }}
+          MILVUS_USER: ${{ secrets.MILVUS_USER }}
+          MILVUS_PASSWORD: ${{ secrets.MILVUS_PASSWORD }}
+          MILVUS_DB: ${{ secrets.MILVUS_DB }}
+          NRP_API_KEY: ${{ secrets.NRP_API_KEY }}
+          NRP_EMBED_MODEL: ${{ vars.NRP_EMBED_MODEL }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          python -c "
+          import os
+          for k in ('MILVUS_URI','MILVUS_USER','MILVUS_PASSWORD','MILVUS_DB','NRP_API_KEY','NRP_EMBED_MODEL'):
+              print(f'{k}: set={bool(os.environ.get(k, \"\").strip())}')
+          "
+          if [ -n "$LIMIT" ]; then
+            python milvus_sync.py --limit "$LIMIT"
+          else
+            python milvus_sync.py
+          fi
+          python -c "
+          import os
+          from pymilvus import MilvusClient
+          uri = os.environ.get('MILVUS_URI', '').strip() or 'https://milvus.nrp-nautilus.io:50051'
+          user = os.environ.get('MILVUS_USER', '').strip()
+          pw = os.environ.get('MILVUS_PASSWORD', '').strip()
+          db = os.environ.get('MILVUS_DB', '').strip()
+          kw = {'uri': uri, 'token': f'{user}:{pw}'}
+          if db:
+              kw['db_name'] = db
+          c = MilvusClient(**kw)
+          print('Databases visible:', c.list_databases())
+          print('Collections:', c.list_collections())
+          col = os.environ.get('MILVUS_COLLECTION', '').strip() or 'bsu_enrollment'
+          if col in c.list_collections():
+              print(col, 'stats:', c.get_collection_stats(col))
+          "
