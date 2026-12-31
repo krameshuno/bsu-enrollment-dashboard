@@ -1,12 +1,12 @@
 Semester: Spring 2027. Data as of Wed, Dec 30, 2026. Classes run 2027-01-25 to 2027-05-10.
 
-AFISE totals: 1127 registrations, 2525 seats, 101 sections, 54 courses.
+AFISE totals: 1126 registrations, 2525 seats, 101 sections, 54 courses.
 
-Open sections 84, closed (full) sections 17, seats still open 1398, fill 44.6%, average registrations per section 11.2.
+Open sections 84, closed (full) sections 17, seats still open 1399, fill 44.6%, average registrations per section 11.1.
 
 Spring 2027 by subject (precomputed; use these instead of adding up rows):
 subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
-ACCT,278,500,20,6,2,18,0,55.6,222
+ACCT,277,500,20,6,2,18,0,55.4,223
 BUIS,250,325,13,5,3,9,0,76.9,75
 DANL,32,75,3,0,0,2,2,42.7,43
 ECON,351,700,28,6,5,23,10,50.1,349
@@ -18,7 +18,7 @@ Sections by format: In person 65, Online 29, Hybrid 7. Sections with no instruct
 
 Spring 2027 undergraduate (course numbers below 500) and graduate (500 and above):
 level,registrations,sections
-Graduate,86,24
+Graduate,85,24
 Undergraduate,1041,77
 
 
@@ -52,16 +52,16 @@ ACCT 418,Auditing,8,25,1
 INSS 788,Information Systems Practicum II,8,50,2
 ECON 422,Public Finance and Budgeting,7,25,1
 ECON 312,Intermediate Microeconomics,7,25,1
-ACCT 315,Income Tax Accounting,7,25,1
-ACCT 611,Accounting for Decision Making,7,25,1
 DANL 340,Visualization and Visual Analytics,7,25,1
+ACCT 315,Income Tax Accounting,7,25,1
 FINA 424,Commercial Banking,7,25,1
 BUIS 462,Decision Science and Analytics,6,25,1
+ACCT 417,Accounting Systems,6,25,1
 BUIS 305,Fundamentals of Programming and Application Development for Business,6,25,1
+ACCT 416,Managerial Accounting,6,25,1
 ACCT 412,Advanced Accounting II,6,25,1
 ACCT 311,Inter Accounting I,6,25,1
-ACCT 416,Managerial Accounting,6,25,1
-ACCT 417,Accounting Systems,6,25,1
+ACCT 611,Accounting for Decision Making,6,25,1
 ECON 311,Intermediate Macroeconomics,6,25,1
 INSS 725,Issues in Information Sys Management,6,50,2
 INSS 515,Principles and Practices of Information Systems Development,6,50,2
@@ -96,8 +96,8 @@ J Mulusa,43,2,0,"ECON 211, ECON 212"
 T Assefa,41,3,1,"FINA 320, FINA 323, FINA 424"
 S Sengupta,37,4,1,"FINA 320, FINA 422, FINA 520"
 T Haque Simu,35,4,0,"FINA 222, FINA 320, FINA 421"
-M Yomi,32,2,1,"ACCT 211, ACCT 611"
 R Obeidat,32,3,0,"BUIS 462, DANL 280, INSS 662"
+M Yomi,31,2,1,"ACCT 211, ACCT 611"
 K Lare-Lantone,25,2,0,"ECON 211, ECON 321"
 S Paylor,25,1,0,ACCT 211
 M Sullivan,21,2,0,"BUIS 475, INSS 675"
@@ -129,7 +129,7 @@ A Mishra,60,2,1,1,MKTG,"MKTG 231, MKTG 420"
 L McNeil,60,4,0,4,ECON,"ECON 211, ECON 341, ECON 351, ECON 422"
 T Badibanga,59,4,0,4,ECON,"ECON 211, ECON 321, ECON 351, ECON 483"
 D Craig,58,2,2,0,"MGMT, MKTG","MGMT 256, MKTG 334"
-A Dicks,55,3,0,3,MGMT,"MGMT 101, MGMT 256, MGMT 649"
+A Dicks,54,3,0,3,MGMT,"MGMT 101, MGMT 256, MGMT 649"
 S Manyara,51,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 411"
 A Reynolds,51,3,0,3,"MGMT, MKTG","MGMT 541, MKTG 231, MKTG 341"
 E Faux,50,4,0,4,ECON,"ECON 212, ECON 321, ECON 351, ECON 483"
@@ -141,8 +141,8 @@ T Thomas,41,7,0,4,"MGMT, PUAD","MGMT 544, MGMT 584, MGMT 640, MGMT 677, PUAD 605
 T Assefa,41,3,1,2,FINA,"FINA 320, FINA 323, FINA 424"
 S Sengupta,37,4,1,2,FINA,"FINA 320, FINA 422, FINA 520"
 T Haque Simu,35,4,0,2,FINA,"FINA 222, FINA 320, FINA 421"
-M Yomi,32,2,1,1,ACCT,"ACCT 211, ACCT 611"
 R Obeidat,32,3,0,1,"BUIS, DANL, INSS","BUIS 462, DANL 280, INSS 662"
+M Yomi,31,2,1,1,ACCT,"ACCT 211, ACCT 611"
 G Gurily,30,1,0,1,MGMT,MGMT 101
 C Oyegoke,29,1,1,0,MGMT,MGMT 371
 D Brown,28,1,0,1,MGMT,MGMT 256
@@ -198,7 +198,7 @@ AFISE registrations by collection day:
 2026-12-27: 1094
 2026-12-28: 1114
 2026-12-29: 1123
-2026-12-30: 1127
+2026-12-30: 1126
 
 UNIVERSITY ENROLLMENT (Spring 2027, all-subjects collection 2026-12-30; every subject at Bowie State, AFISE included): 15240 registrations, 33575 seats (45% filled), 1465 sections, 851 courses, 46348 credit hours, 67 subject areas.
 
@@ -282,7 +282,7 @@ Emptiest (5+ sections): CRTL 5%, HURD 7%, INSS 13%, MUSA 15%, ORGC 18%, PUAD 19%
 
 University change from 2026-12-29 to 2026-12-30: total +75. Biggest gains: COSC +10, PSYC +8, CTEC +7, ENGL +6, MATH +5, VCDM +5, SPED +5, ECON +4. Biggest drops: CAAS -1, CRTL -1.
 
-Whole university (2026-12-30): 15240 registrations; AFISE share 7.4%. University credit hours 46348, AFISE 3381 (7.3%).
+Whole university (2026-12-30): 15240 registrations; AFISE share 7.4%. University credit hours 46348, AFISE 3378 (7.3%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
