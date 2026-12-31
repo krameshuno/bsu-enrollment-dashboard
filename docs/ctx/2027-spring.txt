@@ -1,16 +1,16 @@
 Semester: Spring 2027. Data as of Thu, Dec 31, 2026. Classes run 2027-01-25 to 2027-05-10.
 
-AFISE totals: 1136 registrations, 2525 seats, 101 sections, 54 courses.
+AFISE totals: 1138 registrations, 2525 seats, 101 sections, 54 courses.
 
-Open sections 84, closed (full) sections 17, seats still open 1389, fill 45.0%, average registrations per section 11.2.
+Open sections 84, closed (full) sections 17, seats still open 1387, fill 45.1%, average registrations per section 11.3.
 
 Spring 2027 by subject (precomputed; use these instead of adding up rows):
 subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
 ACCT,279,500,20,7,2,18,0,55.8,221
 BUIS,251,325,13,4,3,9,0,77.2,74
 DANL,32,75,3,0,0,2,2,42.7,43
-ECON,355,700,28,6,5,23,10,50.7,345
-FINA,144,350,14,0,3,8,1,41.1,206
+ECON,356,700,28,6,5,23,10,50.9,344
+FINA,145,350,14,0,3,8,1,41.4,205
 INSS,75,575,23,0,16,5,7,13.0,500
 
 
@@ -19,7 +19,7 @@ Sections by format: In person 65, Online 29, Hybrid 7. Sections with no instruct
 Spring 2027 undergraduate (course numbers below 500) and graduate (500 and above):
 level,registrations,sections
 Graduate,88,24
-Undergraduate,1048,77
+Undergraduate,1050,77
 
 
 Spring 2027 courses ranked by registrations (precomputed):
@@ -34,11 +34,11 @@ FINA 320,Principles Of Finance,54,125,5
 ECON 321,"Money, Banking and Financial Markets",45,125,5
 FINA 222,Personal Finance,45,100,4
 ECON 483,Quantitative Methods Dm,44,100,4
-ECON 351,Bus/Econ Stat I,42,75,3
+ECON 351,Bus/Econ Stat I,43,75,3
 BUIS 463,Digital Business Innovation & Entrepreneurship,38,50,2
 BUIS 400,Special Topics in Information Systems,26,25,1
 DANL 280,Fundamentals of Data Science and Analytics,24,25,1
-FINA 323,Small Business Finance and Accounting,23,25,1
+FINA 323,Small Business Finance and Accounting,24,25,1
 INSS 573,Digital Innovation & Entrepreneurship,21,75,3
 INSS 540,Information Systems Analysis and Design,20,50,2
 BUIS 362,Database For Business,19,25,1
@@ -89,11 +89,11 @@ T Badibanga,61,4,0,"ECON 211, ECON 321, ECON 351, ECON 483"
 A Mangle,60,7,5,"BUIS 463, INSS 573, INSS 778"
 L McNeil,60,4,0,"ECON 211, ECON 341, ECON 351, ECON 422"
 S Srinivasan,52,5,3,"BUIS 305, BUIS 362, BUIS 400, INSS 785"
+E Faux,52,4,0,"ECON 212, ECON 321, ECON 351, ECON 483"
 S Manyara,51,4,0,"ACCT 211, ACCT 212, ACCT 411"
-E Faux,51,4,0,"ECON 212, ECON 321, ECON 351, ECON 483"
 B Mcneal,50,4,0,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
 J Mulusa,43,2,0,"ECON 211, ECON 212"
-T Assefa,41,3,1,"FINA 320, FINA 323, FINA 424"
+T Assefa,42,3,1,"FINA 320, FINA 323, FINA 424"
 S Sengupta,37,4,1,"FINA 320, FINA 422, FINA 520"
 T Haque Simu,35,4,0,"FINA 222, FINA 320, FINA 421"
 M Yomi,32,2,1,"ACCT 211, ACCT 611"
@@ -123,22 +123,22 @@ H Alabsi,71,4,2,2,"BUIS, INSS, PHIS","BUIS 360, INSS 540, PHIS 361"
 A Mangle,71,8,5,3,"BUIS, INSS, PHIS","BUIS 463, INSS 573, INSS 778, PHIS 367"
 J Treadwell,70,4,1,3,"HURD, MGMT","HURD 774, MGMT 101, MGMT 241, MGMT 441"
 G Acikdilli,67,4,1,2,MKTG,"MKTG 231, MKTG 335, MKTG 431, MKTG 538"
-I Brown,64,4,0,4,MGMT,"MGMT 344, MGMT 480"
+I Brown,65,4,0,4,MGMT,"MGMT 344, MGMT 480"
 S Srinivasan,62,7,4,3,"BUIS, INSS, PHIS, PHIT","BUIS 305, BUIS 362, BUIS 400, INSS 785, PHIS 305, PHIT 485"
 T Badibanga,61,4,0,4,ECON,"ECON 211, ECON 321, ECON 351, ECON 483"
 L McNeil,60,4,0,4,ECON,"ECON 211, ECON 341, ECON 351, ECON 422"
 A Mishra,60,2,1,1,MKTG,"MKTG 231, MKTG 420"
 D Craig,58,2,2,0,"MGMT, MKTG","MGMT 256, MKTG 334"
 A Dicks,56,3,0,3,MGMT,"MGMT 101, MGMT 256, MGMT 649"
-S Manyara,51,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 411"
-E Faux,51,4,0,4,ECON,"ECON 212, ECON 321, ECON 351, ECON 483"
+E Faux,52,4,0,4,ECON,"ECON 212, ECON 321, ECON 351, ECON 483"
 A Reynolds,51,3,0,3,"MGMT, MKTG","MGMT 541, MKTG 231, MKTG 341"
+S Manyara,51,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 411"
 B Mcneal,50,4,0,4,ACCT,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
-R Lowery,45,3,0,3,MGMT,"MGMT 345, MGMT 347, MGMT 465"
+R Lowery,46,3,0,3,MGMT,"MGMT 345, MGMT 347, MGMT 465"
 O Oyeleye,44,2,0,2,MGMT,"MGMT 101, MGMT 241"
 J Mulusa,43,2,0,2,ECON,"ECON 211, ECON 212"
+T Assefa,42,3,1,2,FINA,"FINA 320, FINA 323, FINA 424"
 T Thomas,41,7,0,4,"MGMT, PUAD","MGMT 544, MGMT 584, MGMT 640, MGMT 677, PUAD 605, PUAD 710"
-T Assefa,41,3,1,2,FINA,"FINA 320, FINA 323, FINA 424"
 S Sengupta,37,4,1,2,FINA,"FINA 320, FINA 422, FINA 520"
 T Haque Simu,35,4,0,2,FINA,"FINA 222, FINA 320, FINA 421"
 M Yomi,32,2,1,1,ACCT,"ACCT 211, ACCT 611"
@@ -199,7 +199,7 @@ AFISE registrations by collection day:
 2026-12-28: 1114
 2026-12-29: 1123
 2026-12-30: 1127
-2026-12-31: 1136
+2026-12-31: 1138
 
 AFISE registrations by subject and collection day (last 15 days):
 date,ACCT,BUIS,DANL,ECON,FINA,INSS
@@ -217,7 +217,7 @@ date,ACCT,BUIS,DANL,ECON,FINA,INSS
 2026-12-28,276,248,32,346,139,73
 2026-12-29,278,250,32,347,143,73
 2026-12-30,278,250,32,351,143,73
-2026-12-31,279,251,32,355,144,75
+2026-12-31,279,251,32,356,145,75
 
 
 UNIVERSITY ENROLLMENT (Spring 2027, all-subjects collection 2026-12-31; every subject at Bowie State, AFISE included): 15327 registrations, 33578 seats (46% filled), 1466 sections, 851 courses, 46638 credit hours, 67 subject areas.
@@ -360,7 +360,7 @@ All other subjects,15,74,107,133,149,118,47,40,56,162,167,166,41,35
 
 AFISE share of university sections in session, by hour (percent): 8 AM 13.3%, 9 AM 10.7%, 10 AM 10.1%, 11 AM 7.4%, 12 PM 4.6%, 1 PM 5.5%, 2 PM 4.4%, 3 PM 0.0%, 4 PM 0.0%, 5 PM 6.0%, 6 PM 5.4%, 7 PM 5.8%, 8 PM 1.6%, 9 PM 2.1%.
 
-Whole university (2026-12-31): 15327 registrations; AFISE share 7.4%. University credit hours 46638, AFISE 3408 (7.3%).
+Whole university (2026-12-31): 15327 registrations; AFISE share 7.4%. University credit hours 46638, AFISE 3414 (7.3%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
@@ -421,7 +421,7 @@ ECON,ECON 321,"Money, Banking and Financial Markets",101,K Lare-Lantone,Mon : 5:
 ECON,ECON 321,"Money, Banking and Financial Markets",102,A Staff,Mon : 5:00 PM-7:30 PM,TBA,0,25,,Open,3.0,In person
 ECON,ECON 321,"Money, Banking and Financial Markets",555,A Staff,To Be Announced,TBA,20,25,,Open,3.0,Online
 ECON,ECON 341,International Trade and Finance,001,L McNeil,Mon Wed Fri : 10:00 AM-10:50 AM,TBA,15,25,,Open,3.0,In person
-ECON,ECON 351,Bus/Econ Stat I,001,E Faux,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,10,25,,Open,3.0,In person
+ECON,ECON 351,Bus/Econ Stat I,001,E Faux,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,11,25,,Open,3.0,In person
 ECON,ECON 351,Bus/Econ Stat I,002,T Badibanga,Tue Thu : 11:00 AM-12:15 PM,TBA,19,25,,Open,3.0,In person
 ECON,ECON 351,Bus/Econ Stat I,100,L McNeil,Tue : 5:00 PM-7:30 PM,TBA,13,25,,Open,3.0,In person
 ECON,ECON 422,Public Finance and Budgeting,001,L McNeil,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,7,25,,Open,3.0,In person
@@ -441,7 +441,7 @@ FINA,FINA 320,Principles Of Finance,003,T Assefa,Mon Wed Fri : 11:00 AM-11:50 AM
 FINA,FINA 320,Principles Of Finance,004,S Sengupta,Tue Thu : 11:00 AM-12:15 PM,TBA,12,25,,Open,3.0,In person
 FINA,FINA 320,Principles Of Finance,100,T Haque Simu,Mon : 5:00 PM-7:30 PM,TBA,7,25,,Open,3.0,Hybrid
 FINA,FINA 320,Principles Of Finance,102,A Staff,To Be Announced,TBA,10,25,,Open,3.0,In person
-FINA,FINA 323,Small Business Finance and Accounting,555,T Assefa,To Be Announced,TBA,23,25,,Open,3.0,Online
+FINA,FINA 323,Small Business Finance and Accounting,555,T Assefa,To Be Announced,TBA,24,25,,Open,3.0,Online
 FINA,FINA 421,Corp Finance,001,T Haque Simu,Thu : 5:00 PM-7:30 PM,TBA,4,25,,Open,3.0,Hybrid
 FINA,FINA 422,Investments,101,S Sengupta,Wed : 5:00 PM-7:30 PM,TBA,5,25,,Open,3.0,Hybrid
 FINA,FINA 424,Commercial Banking,101,T Assefa,Tue : 5:00 PM-7:30 PM,TBA,7,25,,Open,3.0,In person
@@ -499,13 +499,13 @@ MGMT,MGMT 256,Professional Development & Ethics,001,A Dicks,Tue Thu : 5:00 PM-7:
 MGMT,MGMT 256,Professional Development & Ethics,002,D Brown,Mon Wed : 12:00 PM-2:50 PM,TBA,28,30,,Open,3.0,In person
 MGMT,MGMT 256,Professional Development & Ethics Approval Required,101,W Edmonds,To Be Announced,TBA,1,1,,Closed,3.0,In person
 MGMT,MGMT 256,Professional Development & Ethics,555,D Craig,To Be Announced,TBA,30,30,,Closed,3.0,Online
-MGMT,MGMT 344,Organizational Behavior,001,I Brown,Mon Wed Fri : 12:00 PM-12:50 PM,TBA,15,30,,Open,3.0,In person
+MGMT,MGMT 344,Organizational Behavior,001,I Brown,Mon Wed Fri : 12:00 PM-12:50 PM,TBA,16,30,,Open,3.0,In person
 MGMT,MGMT 344,Organizational Behavior,002,M Bumpus,Tue Thu : 11:00 AM-12:15 PM,TBA,5,30,,Open,3.0,In person
 MGMT,MGMT 344,Organizational Behavior Approval Required,101,W Edmonds,To Be Announced,TBA,1,1,,Closed,3.0,In person
 MGMT,MGMT 344,Organizational Behavior,102,I Brown,Mon Wed : 11:00 AM-11:50 AM,TBA,9,30,,Open,3.0,In person
 MGMT,MGMT 344,Organizational Behavior,555,R Knight,To Be Announced,TBA,24,30,,Open,3.0,Online
 MGMT,MGMT 345,Prin Of Super & Leadshp,001,R Lowery,Tue Thu : 11:00 AM-12:15 PM,TBA,30,30,,Closed,3.0,In person
-MGMT,MGMT 347,Management Problems,001,R Lowery,Mon Wed Fri : 5:00 PM-5:50 PM,TBA,13,30,,Open,3.0,In person
+MGMT,MGMT 347,Management Problems,001,R Lowery,Mon Wed Fri : 5:00 PM-5:50 PM,TBA,14,30,,Open,3.0,In person
 MGMT,MGMT 352,International Business,001,K Kapur,Tue Thu : 12:30 PM-1:45 PM,TBA,5,30,,Open,3.0,In person
 MGMT,MGMT 371,Labor Relations & Law,555,C Oyegoke,To Be Announced,TBA,29,30,,Open,3.0,Online
 MGMT,MGMT 440,Business Strategy & Policy,001,R Knight,Tue Thu : 12:30 PM-1:45 PM,TBA,32,32,,Closed,3.0,In person
