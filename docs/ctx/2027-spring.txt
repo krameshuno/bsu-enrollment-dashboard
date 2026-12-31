@@ -490,7 +490,7 @@ MGMT,MGMT 101,Introduction to Business,002,O Oyeleye,Mon Wed : 8:00 AM-10:50 AM,
 MGMT,MGMT 101,Introduction to Business,003,J Treadwell,Tue Thu : 9:30 AM-10:45 AM,TBA,30,30,,Closed,3.0,In person
 MGMT,MGMT 101,Introduction to Business,005,A Dicks,Tue Thu : 11:00 AM-12:00 PM,TBA,30,30,,Closed,3.0,In person
 MGMT,MGMT 101,Introduction to Business,008,G Gurily,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,30,30,,Closed,3.0,In person
-MGMT,MGMT 101,Introduction to Business,009,M Staff,Tue Thu : 12:30 PM-1:45 PM,TBA,13,30,,Open,3.0,Online
+MGMT,MGMT 101,Introduction to Business,009,M Staff,Tue Thu : 12:30 PM-1:45 PM,TBA,14,30,,Open,3.0,Online
 MGMT,MGMT 241,Principles of Management,001,J Treadwell,Tue Thu : 11:00 AM-12:15 PM,TBA,31,30,,Closed,3.0,In person
 MGMT,MGMT 241,Principles of Management,101,C Thomas,Mon Wed Fri : 5:00 PM-5:50 PM,TBA,12,30,,Open,3.0,In person
 MGMT,MGMT 241,Principles of Management,102,O Oyeleye,Mon Wed : 8:00 AM-10:50 AM,TBA,14,30,,Open,3.0,In person
