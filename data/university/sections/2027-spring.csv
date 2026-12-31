@@ -189,7 +189,7 @@ Spring 2027,COMM,103,Public Speaking,1519,1,Lecture,Tue Thu : 12:00 PM-1:20 PM,3
 Spring 2027,COMM,103,Public Speaking,1522,2,Lecture,Tue Thu : 2:00 PM-3:20 PM,3.0,S Briscoe,25,25,2026-12-31
 Spring 2027,COMM,103,Public Speaking,1264,3,Lecture,Wed Fri : 11:00 AM-12:20 PM,3.0,R Daniel,16,25,2026-12-31
 Spring 2027,COMM,103,Public Speaking,1542,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,S Greenblat,22,25,2026-12-31
-Spring 2027,COMM,103,Public Speaking,2308,555,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,A Krishnasamy,25,25,2026-12-31
+Spring 2027,COMM,103,Public Speaking,2308,555,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,A Krishnasamy,24,25,2026-12-31
 Spring 2027,COMM,205,Media Literacy for Diverse Audiences,1703,1,Lecture,Mon : 2:00 PM-4:30 PM,3.0,J Cubbage,14,25,2026-12-31
 Spring 2027,COMM,240,Introduction to Mass Communications,1278,1,Lecture,Mon : 11:00 AM-1:30 PM,3.0,D Ellis,8,25,2026-12-31
 Spring 2027,COMM,240,Introduction to Mass Communications,1204,555,Lecture,To Be Announced,3.0,T Dunn-Square,25,25,2026-12-31
@@ -203,7 +203,7 @@ Spring 2027,COMM,336,Advertising Promotion,1265,555,Laboratory,Tue : 5:00 PM-7:3
 Spring 2027,COMM,341,Media Ethics,1279,1,Lecture,Mon : 2:00 PM-4:30 PM,3.0,D Ellis,17,25,2026-12-31
 Spring 2027,COMM,341,Media Ethics,1523,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,S Briscoe,9,25,2026-12-31
 Spring 2027,COMM,419,Public Engagement and Analysis,1263,1,Lecture,Wed : 2:00 PM-4:30 PM,3.0,R Daniel,16,25,2026-12-31
-Spring 2027,COMM,421,Broadcast Prog I,1359,1,Lecture,Mon : 10:00 AM-12:30 PM,3.0,O Thomas,18,25,2026-12-31
+Spring 2027,COMM,421,Broadcast Prog I,1359,1,Lecture,Mon : 10:00 AM-12:30 PM,3.0,O Thomas,19,25,2026-12-31
 Spring 2027,COMM,423,Broadcst Law Pol & Admin,1280,1,Lecture,Wed : 11:00 AM-1:30 PM,3.0,D Ellis,26,25,2026-12-31
 Spring 2027,COMM,424,Capstone: Strategic Public Relations,1261,1,Laboratory,Tue Thu : 11:00 AM-12:20 PM,3.0,R Daniel,11,25,2026-12-31
 Spring 2027,COMM,425,Digital Radio Production I,1362,1,Studio,Tue : 10:00 AM-12:30 PM,3.0,O Thomas,6,25,2026-12-31
@@ -644,7 +644,7 @@ Spring 2027,ENGL,102,Argument and Research,1716,9,Lecture,Mon Wed Fri : 12:00 PM
 Spring 2027,ENGL,102,Argument and Research,1717,10,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,S Shariff,25,25,2026-12-31
 Spring 2027,ENGL,102,Argument and Research,1718,11,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,S Johnson,25,25,2026-12-31
 Spring 2027,ENGL,102,Argument and Research,1719,12,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,H Glover,25,25,2026-12-31
-Spring 2027,ENGL,102,Argument and Research,1720,13,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,H Glover,20,25,2026-12-31
+Spring 2027,ENGL,102,Argument and Research,1720,13,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,H Glover,21,25,2026-12-31
 Spring 2027,ENGL,102,Argument and Research,1721,14,Lecture,Tue Thu : 8:00 AM-9:20 AM,3.0,P Thomas,24,25,2026-12-31
 Spring 2027,ENGL,102,Argument and Research,1722,15,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,K Drummond,24,25,2026-12-31
 Spring 2027,ENGL,102,Argument and Research,1724,16,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,A Batts,25,25,2026-12-31
@@ -730,11 +730,11 @@ Spring 2027,GEOG,101,Elements Of Geography I,1915,2,Lecture,Tue Thu : 11:00 AM-1
 Spring 2027,GEOG,101,Elements Of Geography I,1916,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,S Reddy,14,25,2026-12-31
 Spring 2027,GEOG,101,Elements Of Geography I,1917,555,Lecture,To Be Announced,3.0,S Reddy,30,30,2026-12-31
 Spring 2027,GEOG,211,Economic Geography,1920,555,Lecture,To Be Announced,3.0,P Muraya,4,25,2026-12-31
-Spring 2027,GEOG,220,Geography Of Africa,1921,555,Lecture,To Be Announced,3.0,S Reddy,7,25,2026-12-31
+Spring 2027,GEOG,220,Geography Of Africa,1921,555,Lecture,To Be Announced,3.0,S Reddy,6,25,2026-12-31
 Spring 2027,GOVT,130,Intro To Political Sci,1944,1,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,W Jackson,17,25,2026-12-31
 Spring 2027,GOVT,130,Intro To Political Sci,1945,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,W Jackson,9,25,2026-12-31
 Spring 2027,GOVT,140,Intro To Comp Politics,1946,1,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,D Robertson,11,25,2026-12-31
-Spring 2027,GOVT,240,Black Politics,1947,555,Lecture,To Be Announced,3.0,D Robertson,12,25,2026-12-31
+Spring 2027,GOVT,240,Black Politics,1947,555,Lecture,To Be Announced,3.0,D Robertson,11,25,2026-12-31
 Spring 2027,GOVT,283,Policy Analysis and Social Justice,1950,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,C Walker,11,25,2026-12-31
 Spring 2027,GOVT,300,Women and Politics,1948,555,Lecture,To Be Announced,3.0,C Walker,20,25,2026-12-31
 Spring 2027,GOVT,316,Modern Political Phil,2538,575,Lecture,Thu : 5:00 PM-7:30 PM,3.0,C Walker,2,25,2026-12-31
@@ -902,7 +902,7 @@ Spring 2027,MATH,215,Elements Of Calculus,1879,2,Lecture,Tue Thu : 11:00 AM-12:4
 Spring 2027,MATH,215,Elements Of Calculus,1882,181,Lecture,To Be Announced; Tue Thu : -,4.0,C Scott,3,25,2026-12-31
 Spring 2027,MATH,215,Elements Of Calculus,1880,555,Lecture,To Be Announced,4.0,C Scott,11,25,2026-12-31
 Spring 2027,MATH,225,Calculus I,1886,2,Lecture,Mon Wed : 11:00 AM-12:40 PM,4.0,S LaLonde,13,25,2026-12-31
-Spring 2027,MATH,225,Calculus I,2414,181,Lecture,To Be Announced; Mon Wed : -,4.0,E Klimova,3,25,2026-12-31
+Spring 2027,MATH,225,Calculus I,2414,181,Lecture,To Be Announced; Mon Wed : -,4.0,E Klimova,4,25,2026-12-31
 Spring 2027,MATH,225,Calculus I,1887,555,Lecture,To Be Announced,4.0,E Klimova,20,20,2026-12-31
 Spring 2027,MATH,226,Calculus II,1888,1,Lecture,Mon Wed : 9:00 AM-10:40 AM,4.0,S LaLonde,12,25,2026-12-31
 Spring 2027,MATH,226,Calculus II,1889,181,Lecture,To Be Announced,4.0,S LaLonde,18,18,2026-12-31
@@ -1393,7 +1393,7 @@ Spring 2027,SPED,715,Practicum In Sped,2223,191,Practicum,Mon : 7:35 PM-10:05 PM
 Spring 2027,SPED,715,Practicum In Sped,2224,192,Practicum,Tue : 5:00 PM-7:30 PM,3.0,J Stephanson,19,25,2026-12-31
 Spring 2027,SPED,730,Seminar In Sped,2221,191,Lecture,Wed : 5:00 PM-7:00 PM,3.0,W Mazher,25,25,2026-12-31
 Spring 2027,SPED,730,Seminar In Sped,2220,192,Lecture,Mon : 5:00 PM-7:30 PM,3.0,W Mazher,11,25,2026-12-31
-Spring 2027,SPED,730,Seminar In Sped,2222,193,Lecture,Mon : 5:00 PM-7:30 PM,3.0,V Wheeler-Davenport,16,25,2026-12-31
+Spring 2027,SPED,730,Seminar In Sped,2222,193,Lecture,Mon : 5:00 PM-7:30 PM,3.0,V Wheeler-Davenport,17,25,2026-12-31
 Spring 2027,SPM,101,Introduction to Sport Management,1152,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,E Fulmore,16,20,2026-12-31
 Spring 2027,SPM,101,Introduction to Sport Management,1658,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,J Spears,13,25,2026-12-31
 Spring 2027,SPM,203,Ethics In Sport Management,1178,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,A Kaya,23,25,2026-12-31
@@ -1403,7 +1403,7 @@ Spring 2027,SPM,303,Sport Marketing and Promotion,1134,1,Lecture,Mon : 11:00 AM-
 Spring 2027,SPM,305,Facility Management and Design,1180,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,A Kaya,15,20,2026-12-31
 Spring 2027,SPM,310,Governance in Sport,1183,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,A Kaya,17,20,2026-12-31
 Spring 2027,SPM,313,Independent Research/Study in Sport Management,1150,1,Independent Study,Tue Thu : 11:00 AM-12:15 PM,2.0,A Anderson,20,20,2026-12-31
-Spring 2027,SPM,315,Legal Aspect of Sports,1187,1,Lecture,Wed : 11:00 AM-1:30 PM,3.0,J Spears,14,25,2026-12-31
+Spring 2027,SPM,315,Legal Aspect of Sports,1187,1,Lecture,Wed : 11:00 AM-1:30 PM,3.0,J Spears,15,25,2026-12-31
 Spring 2027,SPM,325,Finance and Economics of Sport,1185,1,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,J Spears,16,25,2026-12-31
 Spring 2027,SPM,405,Organization and Administration of Sports,1151,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,E Fulmore,23,25,2026-12-31
 Spring 2027,SPM,410,Diversity in Sport Management,1184,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,A Kaya,21,25,2026-12-31
