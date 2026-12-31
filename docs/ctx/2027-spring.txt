@@ -1,8 +1,8 @@
-Semester: Spring 2027. Data as of Wed, Dec 30, 2026. Classes run 2027-01-25 to 2027-05-10.
+Semester: Spring 2027. Data as of Thu, Dec 31, 2026. Classes run 2027-01-25 to 2027-05-10.
 
-AFISE totals: 1127 registrations, 2525 seats, 101 sections, 54 courses.
+AFISE totals: 1129 registrations, 2525 seats, 101 sections, 54 courses.
 
-Open sections 84, closed (full) sections 17, seats still open 1398, fill 44.6%, average registrations per section 11.2.
+Open sections 84, closed (full) sections 17, seats still open 1396, fill 44.7%, average registrations per section 11.2.
 
 Spring 2027 by subject (precomputed; use these instead of adding up rows):
 subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
@@ -11,14 +11,14 @@ BUIS,250,325,13,5,3,9,0,76.9,75
 DANL,32,75,3,0,0,2,2,42.7,43
 ECON,351,700,28,6,5,23,10,50.1,349
 FINA,143,350,14,0,3,8,1,40.9,207
-INSS,73,575,23,0,16,5,7,12.7,502
+INSS,75,575,23,0,16,5,7,13.0,500
 
 
 Sections by format: In person 65, Online 29, Hybrid 7. Sections with no instructor assigned (TBA, Staff or blank): 20.
 
 Spring 2027 undergraduate (course numbers below 500) and graduate (500 and above):
 level,registrations,sections
-Graduate,86,24
+Graduate,88,24
 Undergraduate,1041,77
 
 
@@ -40,7 +40,7 @@ BUIS 400,Special Topics in Information Systems,26,25,1
 DANL 280,Fundamentals of Data Science and Analytics,24,25,1
 FINA 323,Small Business Finance and Accounting,23,25,1
 INSS 573,Digital Innovation & Entrepreneurship,21,75,3
-INSS 540,Information Systems Analysis and Design,19,50,2
+INSS 540,Information Systems Analysis and Design,20,50,2
 BUIS 362,Database For Business,19,25,1
 BUIS 475,Information Systems Proj Mgmt,17,25,1
 ECON 341,International Trade and Finance,15,25,1
@@ -54,16 +54,16 @@ ECON 422,Public Finance and Budgeting,7,25,1
 ECON 312,Intermediate Microeconomics,7,25,1
 ACCT 315,Income Tax Accounting,7,25,1
 ACCT 611,Accounting for Decision Making,7,25,1
-DANL 340,Visualization and Visual Analytics,7,25,1
+INSS 725,Issues in Information Sys Management,7,50,2
 FINA 424,Commercial Banking,7,25,1
-BUIS 462,Decision Science and Analytics,6,25,1
+DANL 340,Visualization and Visual Analytics,7,25,1
 BUIS 305,Fundamentals of Programming and Application Development for Business,6,25,1
 ACCT 412,Advanced Accounting II,6,25,1
 ACCT 311,Inter Accounting I,6,25,1
 ACCT 416,Managerial Accounting,6,25,1
 ACCT 417,Accounting Systems,6,25,1
+BUIS 462,Decision Science and Analytics,6,25,1
 ECON 311,Intermediate Macroeconomics,6,25,1
-INSS 725,Issues in Information Sys Management,6,50,2
 INSS 515,Principles and Practices of Information Systems Development,6,50,2
 FINA 520,Financial Management,6,25,1
 FINA 422,Investments,5,25,1
@@ -104,7 +104,7 @@ M Sullivan,21,2,0,"BUIS 475, INSS 675"
 B Toure,17,1,1,FINA 222
 A Ntembe,11,2,1,"ECON 483, ECON 522"
 S Williams,10,1,0,ACCT 413
-D Anyiwo,9,4,2,"INSS 515, INSS 725, INSS 780"
+D Anyiwo,10,4,2,"INSS 515, INSS 725, INSS 780"
 A Zenebe,8,2,1,INSS 788
 S Afolabi,8,1,0,ACCT 418
 F Knight,7,1,0,ACCT 315
@@ -159,9 +159,9 @@ J Steinfeld,11,3,0,0,PUAD,"PUAD 502, PUAD 630, PUAD 704"
 A Ntembe,11,2,1,1,ECON,"ECON 483, ECON 522"
 Y Caldwell,11,1,0,1,MKTG,MKTG 337
 S Williams,10,1,0,1,ACCT,ACCT 413
+D Anyiwo,10,4,2,2,INSS,"INSS 515, INSS 725, INSS 780"
 M Jackson,10,4,1,3,HURD,"HURD 601, HURD 732, HURD 736, HURD 880"
 C Beckett,9,2,0,0,PUAD,"PUAD 524, PUAD 601"
-D Anyiwo,9,4,2,2,INSS,"INSS 515, INSS 725, INSS 780"
 S Afolabi,8,1,0,1,ACCT,ACCT 418
 F Knight,7,1,0,1,ACCT,ACCT 315
 W Edmonds,7,3,1,2,"HURD, MGMT","HURD 806, MGMT 256, MGMT 344"
@@ -199,10 +199,10 @@ AFISE registrations by collection day:
 2026-12-28: 1114
 2026-12-29: 1123
 2026-12-30: 1127
+2026-12-31: 1129
 
 AFISE registrations by subject and collection day (last 15 days):
 date,ACCT,BUIS,DANL,ECON,FINA,INSS
-2026-12-16,247,235,31,316,130,61
 2026-12-17,262,236,32,320,134,62
 2026-12-18,269,240,32,325,135,65
 2026-12-19,271,240,32,326,136,65
@@ -217,6 +217,7 @@ date,ACCT,BUIS,DANL,ECON,FINA,INSS
 2026-12-28,276,248,32,346,139,73
 2026-12-29,278,250,32,347,143,73
 2026-12-30,278,250,32,351,143,73
+2026-12-31,278,250,32,351,143,75
 
 
 UNIVERSITY ENROLLMENT (Spring 2027, all-subjects collection 2026-12-31; every subject at Bowie State, AFISE included): 15271 registrations, 33575 seats (45% filled), 1465 sections, 851 courses, 46460 credit hours, 67 subject areas.
@@ -359,7 +360,7 @@ All other subjects,15,74,107,133,149,118,47,40,56,162,167,166,41,35
 
 AFISE share of university sections in session, by hour (percent): 8 AM 13.3%, 9 AM 10.7%, 10 AM 10.1%, 11 AM 7.4%, 12 PM 4.6%, 1 PM 5.5%, 2 PM 4.4%, 3 PM 0.0%, 4 PM 0.0%, 5 PM 6.0%, 6 PM 5.4%, 7 PM 5.8%, 8 PM 1.6%, 9 PM 2.1%.
 
-Whole university (2026-12-31): 15271 registrations; AFISE share 7.4%. University credit hours 46460, AFISE 3381 (7.3%).
+Whole university (2026-12-31): 15271 registrations; AFISE share 7.4%. University credit hours 46460, AFISE 3387 (7.3%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
@@ -466,7 +467,7 @@ INSS,INSS 400,Introduction to Information Systems,400,B Staff,To Be Announced,TB
 INSS,INSS 400,Introduction to Information Systems,555,B Staff,To Be Announced,TBA,0,25,,Open,3.0,Online
 INSS,INSS 515,Principles and Practices of Information Systems Development,191,D Anyiwo,Wed : 5:00 PM-7:30 PM,TBA,3,25,,Open,3.0,In person
 INSS,INSS 515,Principles and Practices of Information Systems Development,400,B Staff,To Be Announced,TBA,3,25,,Open,3.0,Online
-INSS,INSS 540,Information Systems Analysis and Design,191,To Be Announced,Mon : 5:00 PM-7:30 PM,TBA,1,25,,Open,3.0,Hybrid
+INSS,INSS 540,Information Systems Analysis and Design,191,To Be Announced,Mon : 5:00 PM-7:30 PM,TBA,2,25,,Open,3.0,Hybrid
 INSS,INSS 540,Information Systems Analysis and Design,400,H Alabsi,To Be Announced,TBA,18,25,,Open,3.0,Online
 INSS,INSS 573,Digital Innovation & Entrepreneurship,191,A Mangle,Thu : 5:00 PM-7:30 PM,TBA,9,25,,Open,3.0,In person
 INSS,INSS 573,Digital Innovation & Entrepreneurship,400,A Mangle,To Be Announced,TBA,12,25,,Open,3.0,Online
@@ -475,7 +476,7 @@ INSS,INSS 662,Decision Support & Intel Systs,400,B Staff,To Be Announced,TBA,2,2
 INSS,INSS 662,Decision Support & Intel Systs,562,R Obeidat,Wed : 5:00 PM-7:30 PM,TBA,2,25,,Open,3.0,Hybrid
 INSS,INSS 675,Information Systems Project Management,191,M Sullivan,Tue : 5:00 PM-7:30 PM,TBA,4,25,,Open,3.0,In person
 INSS,INSS 675,Information Systems Project Management,400,B Staff,To Be Announced,TBA,1,25,,Open,3.0,Online
-INSS,INSS 725,Issues in Information Sys Management,400,D Anyiwo,To Be Announced,TBA,5,25,,Open,3.0,Online
+INSS,INSS 725,Issues in Information Sys Management,400,D Anyiwo,To Be Announced,TBA,6,25,,Open,3.0,Online
 INSS,INSS 725,Issues in Information Sys Management,555,D Anyiwo,To Be Announced,TBA,1,25,,Open,3.0,Online
 INSS,INSS 778,Information Systems Risk Management,400,A Mangle,To Be Announced,TBA,0,25,,Open,3.0,Online
 INSS,INSS 778,Information Systems Risk Management,555,A Mangle,To Be Announced,TBA,1,25,,Open,3.0,Online
