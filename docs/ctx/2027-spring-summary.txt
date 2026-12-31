@@ -153,15 +153,15 @@ M Sullivan,21,2,0,2,"BUIS, INSS","BUIS 475, INSS 675"
 A Zenebe,20,3,1,2,"INSS, PHIS","INSS 788, PHIS 362"
 E Carter,17,2,1,1,MKTG,"MKTG 350, MKTG 430"
 B Toure,17,1,1,0,FINA,FINA 222
+J Steinfeld,12,3,0,0,PUAD,"PUAD 502, PUAD 630, PUAD 704"
 C Thomas,12,1,0,1,MGMT,MGMT 241
 A Ayodeji-Ogundiran,11,7,2,5,HURD,"HURD 690, HURD 741, HURD 748, HURD 764, HURD 765, HURD 791, HURD 799"
-J Steinfeld,11,3,0,0,PUAD,"PUAD 502, PUAD 630, PUAD 704"
 A Ntembe,11,2,1,1,ECON,"ECON 483, ECON 522"
 Y Caldwell,11,1,0,1,MKTG,MKTG 337
 S Williams,10,1,0,1,ACCT,ACCT 413
-D Anyiwo,10,4,2,2,INSS,"INSS 515, INSS 725, INSS 780"
+C Beckett,10,2,0,0,PUAD,"PUAD 524, PUAD 601"
 M Jackson,10,4,1,3,HURD,"HURD 601, HURD 732, HURD 736, HURD 880"
-C Beckett,9,2,0,0,PUAD,"PUAD 524, PUAD 601"
+D Anyiwo,10,4,2,2,INSS,"INSS 515, INSS 725, INSS 780"
 S Afolabi,8,1,0,1,ACCT,ACCT 418
 F Knight,7,1,0,1,ACCT,ACCT 315
 W Edmonds,7,3,1,2,"HURD, MGMT","HURD 806, MGMT 256, MGMT 344"
@@ -287,4 +287,4 @@ Whole university (2026-12-31): 15293 registrations; AFISE share 7.4%. University
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
-Winter 2027: 107 AFISE registrations (latest)
+Winter 2027: 106 AFISE registrations (latest)
