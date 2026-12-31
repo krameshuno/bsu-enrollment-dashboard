@@ -514,8 +514,8 @@ MGMT,MGMT 441,Entrepreneurship & New Enterprises,001,J Treadwell,Tue Thu : 12:30
 MGMT,MGMT 442,Small Business Operations and Management,101,M Bumpus,To Be Announced,TBA,30,30,,Closed,3.0,Online
 MGMT,MGMT 465,Managing the Venture Financing Process,001,R Lowery,Mon Wed Fri : 2:00 PM-2:50 PM,TBA,2,30,,Open,3.0,In person
 MGMT,MGMT 472,Conflict Mangement,001,M Bumpus,To Be Announced,TBA,30,30,,Closed,3.0,Online
-MGMT,MGMT 480,Production And Oper Mgmt,001,I Brown,Mon Wed Fri : 2:00 PM-2:50 PM,TBA,12,30,,Open,3.0,In person
-MGMT,MGMT 480,Production And Oper Mgmt,002,I Brown,Tue Thu : 11:00 AM-12:15 PM,TBA,28,30,,Open,3.0,In person
+MGMT,MGMT 480,Production And Oper Mgmt,001,I Brown,Mon Wed Fri : 2:00 PM-2:50 PM,TBA,13,30,,Open,3.0,In person
+MGMT,MGMT 480,Production And Oper Mgmt,002,I Brown,Tue Thu : 11:00 AM-12:15 PM,TBA,27,30,,Open,3.0,In person
 MGMT,MGMT 480,Production And Oper Mgmt,555,M Staff,To Be Announced,TBA,30,30,,Closed,3.0,In person
 MGMT,MGMT 501,Managing Pub & Priv Org,101,J Hyman,Tue : 5:30 PM-8:00 PM,TBA,1,25,,Open,3.0,Hybrid
 MGMT,MGMT 511,Organ Behavior,101,J Hyman,Wed : 5:30 PM-8:00 PM,TBA,2,25,,Open,3.0,Hybrid
