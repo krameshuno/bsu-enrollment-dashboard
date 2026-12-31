@@ -18,7 +18,7 @@ Spring 2027,ACCT,413,Gvt & Institutional Acct,2142,100,Lecture,Thu : 5:00 PM-7:3
 Spring 2027,ACCT,416,Managerial Accounting,2035,1,Lecture,Mon Wed Fri : 2:00 PM-2:50 PM,3.0,B Mcneal,6.0,25.0,2026-12-30
 Spring 2027,ACCT,417,Accounting Systems,2036,555,Lecture,Mon : 7:30 PM-10:00 PM,3.0,S Akinyele,6.0,25.0,2026-12-30
 Spring 2027,ACCT,418,Auditing,2037,1,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,S Afolabi,8.0,25.0,2026-12-30
-Spring 2027,ACCT,611,Accounting for Decision Making,2038,555,Lecture,Mon : 7:30 PM-10:00 PM,3.0,M Yomi,6.0,25.0,2026-12-30
+Spring 2027,ACCT,611,Accounting for Decision Making,2038,555,Lecture,Mon : 7:30 PM-10:00 PM,3.0,M Yomi,7.0,25.0,2026-12-30
 Spring 2027,ANTH,102,Intro To Anthropology,1514,555,Lecture,To Be Announced,3.0,K Cools,25.0,25.0,2026-12-30
 Spring 2027,ARMI,225,Principles of Risk Management and Insurance,2532,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,W Roberts,0.0,25.0,2026-12-30
 Spring 2027,ART,101,2-D Design Approval Required,1305,1,Studio,Mon Wed : 9:00 AM-10:50 AM,3.0,G Shaw-Clemons,9.0,19.0,2026-12-30
@@ -140,7 +140,7 @@ Spring 2027,CAAS,424,Field and Seminar I,1482,555,Seminar,Wed : 5:00 AM-7:30 AM,
 Spring 2027,CAAS,450,Senior Seminar,1485,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,K Barnett,2.0,25.0,2026-12-30
 Spring 2027,CHEM,105,Intro To College Chemistry,1987,555,Lecture/Lab,Thu : 1:00 PM-1:50 PM; Mon Wed : 10:00 AM-11:15 AM,4.0,A Anderson,13.0,25.0,2026-12-30
 Spring 2027,CHEM,107,General Chemistry I (Lecture/Lab),2080,1,Lecture,Fri : 2:00 PM-4:00 PM; Thu Fri : 10:00 AM-11:15 AM,4.0,E Bonsu,28.0,25.0,2026-12-30
-Spring 2027,CHEM,107,General Chemistry I (Lecture/Lab),2081,2,Lecture,Thu : 10:00 AM-12:00 PM; Tue Thu : 8:30 AM-9:45 AM,4.0,A Abedi,26.0,25.0,2026-12-30
+Spring 2027,CHEM,107,General Chemistry I (Lecture/Lab),2081,2,Lecture,Thu : 10:00 AM-12:00 PM; Tue Thu : 8:30 AM-9:45 AM,4.0,A Abedi,25.0,25.0,2026-12-30
 Spring 2027,CHEM,107,General Chemistry I (Lecture/Lab),2580,3,Lecture,Wed : 10:00 AM-12:30 PM; Tue Wed : 3:30 PM-4:45 PM,4.0,E Bonsu,25.0,25.0,2026-12-30
 Spring 2027,CHEM,107,General Chemistry I (Lecture/Lab),2057,101,Lecture,Thu : 6:00 PM-8:00 PM; Mon Wed : 6:00 PM-7:15 PM,4.0,E Akpan,26.0,25.0,2026-12-30
 Spring 2027,CHEM,107,General Chemistry I (Lecture/Lab),2540,102,Lecture,Tue : 6:00 PM-8:00 PM; Mon Wed : 6:00 PM-7:15 PM,4.0,E Akpan,25.0,25.0,2026-12-30
@@ -673,7 +673,7 @@ Spring 2027,ENGL,102,Argument and Research Approval Required,2316,591,Lecture,Mo
 Spring 2027,ENGL,102,Argument and Research Approval Required,2317,592,Lecture,Mon Tue Wed Thu Fri : 9:30 AM-10:20 AM,3.0,J Regis,0.0,1.0,2026-12-30
 Spring 2027,ENGL,210,Introduction to English Grammar,1759,1,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,L Zoulagh,16.0,25.0,2026-12-30
 Spring 2027,ENGL,211,Literatures of the World,1760,555,Lecture,To Be Announced,3.0,H Sierra,25.0,25.0,2026-12-30
-Spring 2027,ENGL,211,Literatures of the World,1761,556,Lecture,To Be Announced,3.0,H Sierra,24.0,25.0,2026-12-30
+Spring 2027,ENGL,211,Literatures of the World,1761,556,Lecture,To Be Announced,3.0,H Sierra,25.0,25.0,2026-12-30
 Spring 2027,ENGL,256,Introduction to Creative Writing,1763,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,S Johnson,11.0,25.0,2026-12-30
 Spring 2027,ENGL,260,Creative Writing II: Non-Fiction Prose,2092,1,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,M Love,1.0,25.0,2026-12-30
 Spring 2027,ENGL,302,British Literature II,1766,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,D Kaloustian,5.0,25.0,2026-12-30
@@ -954,9 +954,9 @@ Spring 2027,MGMT,544,Org Theory And Behavior,1114,101,Lecture,Tue : 5:00 PM-7:30
 Spring 2027,MGMT,544,Org Theory And Behavior,2576,102,Lecture,Tue : 5:00 PM-10:00 PM,3.0,T Thomas,4.0,25.0,2026-12-30
 Spring 2027,MGMT,571,Human Resource Mgmt,1115,101,Lecture,To Be Announced,3.0,M Bumpus,9.0,25.0,2026-12-30
 Spring 2027,MGMT,584,Management Statistics,1116,101,Lecture,Mon : 5:30 PM-8:00 PM,3.0,T Thomas,10.0,25.0,2026-12-30
-Spring 2027,MGMT,585,Quant Meth/Decsis Making,1117,191,Lecture,Thu : 5:00 PM-10:00 PM,3.0,M Staff,6.0,25.0,2026-12-30
+Spring 2027,MGMT,585,Quant Meth/Decsis Making,1117,191,Lecture,Thu : 5:00 PM-10:00 PM,3.0,M Staff,7.0,25.0,2026-12-30
 Spring 2027,MGMT,640,Bus Strategy Policy,1118,191,Lecture,Fri : 5:00 PM-10:00 PM,3.0,T Thomas,10.0,25.0,2026-12-30
-Spring 2027,MGMT,649,Seminar In Management,1119,192,Seminar,Fri : 5:00 PM-10:00 PM,3.0,A Dicks,7.0,25.0,2026-12-30
+Spring 2027,MGMT,649,Seminar In Management,1119,192,Seminar,Fri : 5:00 PM-10:00 PM,3.0,A Dicks,8.0,25.0,2026-12-30
 Spring 2027,MGMT,652,International Business,1120,192,Lecture,Tue Thu : 5:00 PM-7:30 PM,3.0,K Kapur,7.0,25.0,2026-12-30
 Spring 2027,MGMT,677,Labor Mgmt Relations,1121,101,Lecture,Wed : 5:30 PM-8:00 PM,3.0,T Thomas,5.0,25.0,2026-12-30
 Spring 2027,MGMT,741,Organ Development,2321,1,Lecture,Thu : 5:30 PM-8:00 PM,3.0,K Kapur,3.0,25.0,2026-12-30
@@ -1218,7 +1218,7 @@ Spring 2027,PHSS,450,Special Topics in Public and Population Health,1507,1,Lectu
 Spring 2027,PHSS,490,Internship,1508,1,Field Studies,Thu : 5:00 PM-7:30 PM,4.0,J Akwarandu,5.0,25.0,2026-12-30
 Spring 2027,PHYS,251,Principles Of Physics I,2061,1,Lecture,Thu : 5:00 PM-7:00 PM; Tue : 5:00 PM-7:30 PM,4.0,N Staff,25.0,25.0,2026-12-30
 Spring 2027,PHYS,252,Prin Physics II,2058,101,Lecture,Mon Wed : 2:20 PM-4:20 PM,4.0,D Hailu,21.0,25.0,2026-12-30
-Spring 2027,PHYS,271,General Physics I,2059,1,Lecture,Tue Thu : 9:00 AM-11:10 AM,4.0,D Hailu,16.0,25.0,2026-12-30
+Spring 2027,PHYS,271,General Physics I,2059,1,Lecture,Tue Thu : 9:00 AM-11:10 AM,4.0,D Hailu,17.0,25.0,2026-12-30
 Spring 2027,PHYS,272,General Physics II,2062,1,Lecture,To Be Announced,4.0,N Staff,4.0,25.0,2026-12-30
 Spring 2027,PHYS,353,Physics for Bioinformatics,2060,1,Lecture/Lab,Tue Thu : 11:20 AM-1:30 PM,4.0,D Hailu,4.0,25.0,2026-12-30
 Spring 2027,PPEC,160,"Foundations of Philosophy, Politics, and Economics",1940,555,Lecture,To Be Announced,3.0,W Allen,20.0,25.0,2026-12-30
