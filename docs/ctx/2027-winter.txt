@@ -46,8 +46,8 @@ A Ntembe,19,1,1,0,ECON,ECON 483
 S Sengupta,17,1,1,0,FINA,FINA 320
 L McNeil,17,1,1,0,ECON,ECON 211
 E Faux,15,1,1,0,ECON,ECON 212
+R Lowery,14,1,1,0,MGMT,MGMT 347
 S Srinivasan,13,1,1,0,BUIS,BUIS 360
-R Lowery,13,1,1,0,MGMT,MGMT 347
 E Carter,8,1,1,0,MKTG,MKTG 231
 A Ayodeji-Ogundiran,5,1,0,1,HURD,HURD 700
 
@@ -172,7 +172,7 @@ Whole university (2026-12-30): 737 registrations; AFISE share 14.5%. University 
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
-Spring 2027: 1126 AFISE registrations (latest)
+Spring 2027: 1127 AFISE registrations (latest)
 
 Winter 2027 every section (registrations = enrolled; location is the room; waitlist is students waiting):
 subject,course,title,section,instructor,meetings,location,enrolled,capacity,waitlist,status,units,format
@@ -184,5 +184,5 @@ ECON,ECON 351,Bus/Econ Stat I,555,T Badibanga,To Be Announced,TBA,17,17,,Closed,
 ECON,ECON 483,Quantitative Methods Dm,555,A Ntembe,To Be Announced,TBA,19,17,,Closed,3.0,Online
 FINA,FINA 320,Principles Of Finance,400,S Sengupta,To Be Announced,TBA,17,17,,Closed,3.0,Online
 HURD,HURD 700,Special Topics,191,A Ayodeji-Ogundiran,Wed : 5:00 PM-10:00 PM,TBA,5,25,,Open,3.0,In person
-MGMT,MGMT 347,Management Problems,001,R Lowery,To Be Announced,TBA,13,25,,Open,3.0,Online
+MGMT,MGMT 347,Management Problems,001,R Lowery,To Be Announced,TBA,14,25,,Open,3.0,Online
 MKTG,MKTG 231,Principles Of Marketing,555,E Carter,To Be Announced,TBA,8,25,,Open,3.0,Online

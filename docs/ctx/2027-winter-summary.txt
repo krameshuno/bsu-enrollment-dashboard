@@ -46,8 +46,8 @@ A Ntembe,19,1,1,0,ECON,ECON 483
 S Sengupta,17,1,1,0,FINA,FINA 320
 L McNeil,17,1,1,0,ECON,ECON 211
 E Faux,15,1,1,0,ECON,ECON 212
+R Lowery,14,1,1,0,MGMT,MGMT 347
 S Srinivasan,13,1,1,0,BUIS,BUIS 360
-R Lowery,13,1,1,0,MGMT,MGMT 347
 E Carter,8,1,1,0,MKTG,MKTG 231
 A Ayodeji-Ogundiran,5,1,0,1,HURD,HURD 700
 
@@ -116,4 +116,4 @@ Whole university (2026-12-30): 737 registrations; AFISE share 14.5%. University 
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
-Spring 2027: 1126 AFISE registrations (latest)
+Spring 2027: 1127 AFISE registrations (latest)
