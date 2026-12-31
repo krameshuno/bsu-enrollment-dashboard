@@ -43,16 +43,14 @@ Winter 2027 AFISE Faculty tab: every instructor across AFISE, PHIS and PHIT (pre
 instructor,registrations,sections,online,in_person,subjects,courses
 T Badibanga,26,2,2,0,ECON,"ECON 321, ECON 351"
 A Ntembe,19,1,1,0,ECON,ECON 483
-S Sengupta,17,1,1,0,FINA,FINA 320
 L McNeil,17,1,1,0,ECON,ECON 211
-R Lowery,15,1,1,0,MGMT,MGMT 347
+S Sengupta,17,1,1,0,FINA,FINA 320
 E Faux,15,1,1,0,ECON,ECON 212
+R Lowery,15,1,1,0,MGMT,MGMT 347
 S Srinivasan,13,1,1,0,BUIS,BUIS 360
-E Carter,8,1,1,0,MKTG,MKTG 231
-A Ayodeji-Ogundiran,5,1,0,1,HURD,HURD 700
 
 
-Rooms by number of sections (precomputed): TBA 9, On-Line Course 1
+Rooms by number of sections (precomputed): TBA 7, On-Line Course 1
 
 Students on waitlists across all sections: 0.
 
