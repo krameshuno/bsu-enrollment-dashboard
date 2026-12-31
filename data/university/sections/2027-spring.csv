@@ -70,9 +70,9 @@ Spring 2027,BIOL,203,Oceanus,1970,555,Lecture,To Be Announced,3.0,E Olebara,40,4
 Spring 2027,BIOL,203,Oceanus,1971,556,Lecture,To Be Announced,3.0,E Olebara,40,40,2026-12-31
 Spring 2027,BIOL,203,Oceanus,1972,557,Lecture,To Be Announced,3.0,E Olebara,38,40,2026-12-31
 Spring 2027,BIOL,203,Oceanus,1973,558,Lecture,To Be Announced,3.0,S Sheffield,39,40,2026-12-31
-Spring 2027,BIOL,209,General Genetics,1974,1,Lecture/Lab,Wed : 12:30 PM-2:20 PM; Tue Thu : 11:00 AM-12:15 PM,4.0,T Burks,12,25,2026-12-31
+Spring 2027,BIOL,209,General Genetics,1974,1,Lecture/Lab,Wed : 12:30 PM-2:20 PM; Tue Thu : 11:00 AM-12:15 PM,4.0,T Burks,11,25,2026-12-31
 Spring 2027,BIOL,209,General Genetics,1975,2,Lecture/Lab,Wed : 2:45 PM-4:35 PM; Tue Thu : 12:30 PM-1:45 PM,4.0,T Burks,25,25,2026-12-31
-Spring 2027,BIOL,209,General Genetics,1976,3,Lecture/Lab,Fri : 3:00 PM-4:50 PM; Mon Wed : 3:15 PM-4:30 PM,4.0,C Ferrer,16,25,2026-12-31
+Spring 2027,BIOL,209,General Genetics,1976,3,Lecture/Lab,Fri : 3:00 PM-4:50 PM; Mon Wed : 3:15 PM-4:30 PM,4.0,C Ferrer,17,25,2026-12-31
 Spring 2027,BIOL,210,Introduction to Biotechnology,1977,555,Lecture/Lab,To Be Announced,4.0,R Upadhyay,5,25,2026-12-31
 Spring 2027,BIOL,301,Heredity & Human Affairs,1978,555,Lecture,To Be Announced,3.0,T Burks,18,30,2026-12-31
 Spring 2027,BIOL,303,Molecular Biology,1979,1,Lecture/Lab,Thu : 9:00 AM-11:00 AM; Tue : 9:00 AM-11:30 AM,4.0,G Ude,25,25,2026-12-31
@@ -181,7 +181,7 @@ Spring 2027,COMM,101,Oral Communications,1273,8,Lecture,Mon Wed Fri : 2:00 PM-2:
 Spring 2027,COMM,101,Oral Communications,1274,9,Lecture,Mon Wed Fri : 3:00 PM-3:50 PM,3.0,S Agogbuo,25,25,2026-12-31
 Spring 2027,COMM,101,Oral Communications,1352,10,Lecture,Mon Wed : 12:00 PM-1:20 PM,3.0,C Staff,25,25,2026-12-31
 Spring 2027,COMM,101,Oral Communications,1518,12,Lecture,Tue Thu : 10:00 AM-11:20 AM,3.0,S Briscoe,25,25,2026-12-31
-Spring 2027,COMM,101,Oral Communications,1539,101,Lecture,Mon Tue Thu : 5:00 PM-5:50 PM,3.0,M Ogan,21,25,2026-12-31
+Spring 2027,COMM,101,Oral Communications,1539,101,Lecture,Mon Tue Thu : 5:00 PM-5:50 PM,3.0,M Ogan,22,25,2026-12-31
 Spring 2027,COMM,101,Oral Communications,1540,171,Lecture,Tue Thu : 5:00 PM-7:30 PM,3.0,L Jones,12,25,2026-12-31
 Spring 2027,COMM,101,Oral Communications,1541,181,Lecture,Tue Thu : 5:00 PM-7:30 PM,3.0,L Jones,6,25,2026-12-31
 Spring 2027,COMM,101,Oral Communications,1203,555,Lecture,To Be Announced,3.0,T Dunn-Square,25,25,2026-12-31
@@ -240,7 +240,7 @@ Spring 2027,COSC,113,Computer Science II Approval Required,2320,3,Lecture/Lab,Tu
 Spring 2027,COSC,113,Computer Science II Approval Required,1181,400,Lecture/Lab,To Be Announced,4.0,R Agada,3,25,2026-12-31
 Spring 2027,COSC,173,Artificial Intelligence Concepts and Applications,2327,1,Lecture/Lab,Mon Wed : 11:00 AM-12:15 PM,4.0,To Be Announced,3,25,2026-12-31
 Spring 2027,COSC,173,Artificial Intelligence Concepts and Applications Approval Required,2328,400,Lecture/Lab,To Be Announced,4.0,To Be Announced,1,25,2026-12-31
-Spring 2027,COSC,208,Discrete Structures,1189,1,Lecture,Mon Wed : 12:30 PM-1:45 PM,3.0,A EdouKou,14,25,2026-12-31
+Spring 2027,COSC,208,Discrete Structures,1189,1,Lecture,Mon Wed : 12:30 PM-1:45 PM,3.0,A EdouKou,15,25,2026-12-31
 Spring 2027,COSC,208,Discrete Structures,1190,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,S Olivers,19,25,2026-12-31
 Spring 2027,COSC,208,Discrete Structures Approval Required,2436,400,Lecture,To Be Announced,3.0,A EdouKou,1,25,2026-12-31
 Spring 2027,COSC,209,Gaming II,1194,1,Lecture,Mon Wed : 11:00 AM-12:15 PM,3.0,T Akinlaja,20,25,2026-12-31
@@ -825,7 +825,7 @@ Spring 2027,INSS,400,Introduction to Information Systems,2554,400,Lecture,To Be 
 Spring 2027,INSS,400,Introduction to Information Systems,2162,555,Lecture,To Be Announced,3.0,B Staff,0,25,2026-12-31
 Spring 2027,INSS,515,Principles and Practices of Information Systems Development,2163,191,Lecture,Wed : 5:00 PM-7:30 PM,3.0,D Anyiwo,3,25,2026-12-31
 Spring 2027,INSS,515,Principles and Practices of Information Systems Development,2555,400,Lecture,To Be Announced,3.0,B Staff,3,25,2026-12-31
-Spring 2027,INSS,540,Information Systems Analysis and Design,2165,191,Lecture,Mon : 5:00 PM-7:30 PM,3.0,To Be Announced,1,25,2026-12-31
+Spring 2027,INSS,540,Information Systems Analysis and Design,2165,191,Lecture,Mon : 5:00 PM-7:30 PM,3.0,To Be Announced,2,25,2026-12-31
 Spring 2027,INSS,540,Information Systems Analysis and Design,2164,400,Lecture,To Be Announced,3.0,H Alabsi,18,25,2026-12-31
 Spring 2027,INSS,573,Digital Innovation & Entrepreneurship,2166,191,Lecture,Thu : 5:00 PM-7:30 PM,3.0,A Mangle,9,25,2026-12-31
 Spring 2027,INSS,573,Digital Innovation & Entrepreneurship,2167,400,Lecture,To Be Announced,3.0,A Mangle,12,25,2026-12-31
@@ -834,7 +834,7 @@ Spring 2027,INSS,662,Decision Support & Intel Systs,2556,400,Lecture,To Be Annou
 Spring 2027,INSS,662,Decision Support & Intel Systs,2169,562,Lecture,Wed : 5:00 PM-7:30 PM,3.0,R Obeidat,2,25,2026-12-31
 Spring 2027,INSS,675,Information Systems Project Management,2170,191,Lecture,Tue : 5:00 PM-7:30 PM,3.0,M Sullivan,4,25,2026-12-31
 Spring 2027,INSS,675,Information Systems Project Management,2557,400,Lecture,To Be Announced,3.0,B Staff,1,25,2026-12-31
-Spring 2027,INSS,725,Issues in Information Sys Management,2171,400,Lecture,To Be Announced,3.0,D Anyiwo,5,25,2026-12-31
+Spring 2027,INSS,725,Issues in Information Sys Management,2171,400,Lecture,To Be Announced,3.0,D Anyiwo,6,25,2026-12-31
 Spring 2027,INSS,725,Issues in Information Sys Management,2172,555,Lecture,To Be Announced,3.0,D Anyiwo,1,25,2026-12-31
 Spring 2027,INSS,778,Information Systems Risk Management,2173,400,Lecture,To Be Announced,3.0,A Mangle,0,25,2026-12-31
 Spring 2027,INSS,778,Information Systems Risk Management,2174,555,Lecture,To Be Announced,3.0,A Mangle,1,25,2026-12-31
@@ -1388,10 +1388,10 @@ Spring 2027,SPED,409,Management and Program Planning for Special Education Appro
 Spring 2027,SPED,409,Management and Program Planning for Special Education Approval Required,1668,500,Lecture,Thu : 5:00 PM-7:30 PM,3.0,To Be Announced,6,25,2026-12-31
 Spring 2027,SPED,511,Spec Educ Perspectives,2226,191,Lecture,Mon : 7:30 PM-10:00 PM,3.0,Y Crawford,18,25,2026-12-31
 Spring 2027,SPED,522,Behav Inter & Clsrm Mgmt,2318,191,Lecture,Tue : 7:30 PM-10:00 PM,3.0,T Staff,12,25,2026-12-31
-Spring 2027,SPED,649,Part & Life Styles,2319,191,Lecture,Tue : 5:00 PM-7:30 PM,3.0,C Ricks,17,25,2026-12-31
+Spring 2027,SPED,649,Part & Life Styles,2319,191,Lecture,Tue : 5:00 PM-7:30 PM,3.0,C Ricks,18,25,2026-12-31
 Spring 2027,SPED,715,Practicum In Sped,2223,191,Practicum,Mon : 7:35 PM-10:05 PM,3.0,T Staff,11,25,2026-12-31
 Spring 2027,SPED,715,Practicum In Sped,2224,192,Practicum,Tue : 5:00 PM-7:30 PM,3.0,J Stephanson,19,25,2026-12-31
-Spring 2027,SPED,730,Seminar In Sped,2221,191,Lecture,Wed : 5:00 PM-7:00 PM,3.0,W Mazher,24,25,2026-12-31
+Spring 2027,SPED,730,Seminar In Sped,2221,191,Lecture,Wed : 5:00 PM-7:00 PM,3.0,W Mazher,25,25,2026-12-31
 Spring 2027,SPED,730,Seminar In Sped,2220,192,Lecture,Mon : 5:00 PM-7:30 PM,3.0,W Mazher,11,25,2026-12-31
 Spring 2027,SPED,730,Seminar In Sped,2222,193,Lecture,Mon : 5:00 PM-7:30 PM,3.0,V Wheeler-Davenport,16,25,2026-12-31
 Spring 2027,SPM,101,Introduction to Sport Management,1152,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,E Fulmore,16,20,2026-12-31
