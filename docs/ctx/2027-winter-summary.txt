@@ -45,8 +45,8 @@ T Badibanga,26,2,2,0,ECON,"ECON 321, ECON 351"
 A Ntembe,19,1,1,0,ECON,ECON 483
 L McNeil,17,1,1,0,ECON,ECON 211
 S Sengupta,17,1,1,0,FINA,FINA 320
-R Lowery,15,1,1,0,MGMT,MGMT 347
 E Faux,14,1,1,0,ECON,ECON 212
+R Lowery,14,1,1,0,MGMT,MGMT 347
 S Srinivasan,13,1,1,0,BUIS,BUIS 360
 
 
@@ -112,4 +112,4 @@ Whole university (2026-12-31): 713 registrations; AFISE share 14.9%. University 
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
-Spring 2027: 1138 AFISE registrations (latest)
+Spring 2027: 1137 AFISE registrations (latest)
