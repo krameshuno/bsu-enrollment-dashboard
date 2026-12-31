@@ -70,7 +70,7 @@ AFISE registrations by collection day:
 2026-12-30: 107
 2026-12-31: 106
 
-UNIVERSITY ENROLLMENT (Winter 2027, all-subjects collection 2026-12-31; every subject at Bowie State, AFISE included): 713 registrations, 1220 seats (58% filled), 54 sections, 49 courses, 2215 credit hours, 23 subject areas.
+UNIVERSITY ENROLLMENT (Winter 2027, all-subjects collection 2026-12-31; every subject at Bowie State, AFISE included): 713 registrations, 1228 seats (58% filled), 54 sections, 49 courses, 2215 credit hours, 23 subject areas.
 
 UNIVERSITY ENROLLMENT BY SUBJECT (Winter 2027, 2026-12-31; rank = rank by registrations):
 rank,subject,registrations,seats,fill_pct,sections,courses,credit_hours,reg_share_pct,ch_share_pct
@@ -85,7 +85,7 @@ rank,subject,registrations,seats,fill_pct,sections,courses,credit_hours,reg_shar
 9,EDUC,30.0,60.0,50.0,2,2,90,4.21,4.06
 10,CAAS,20.0,25.0,80.0,1,1,60,2.81,2.71
 11,FINA,17.0,17.0,100.0,1,1,51,2.38,2.3
-12,ART,16.0,17.0,94.0,1,1,48,2.24,2.17
+12,ART,16.0,25.0,64.0,1,1,48,2.24,2.17
 13,MGMT,15.0,25.0,60.0,1,1,45,2.1,2.03
 14,MUSC,15.0,17.0,88.0,1,1,45,2.1,2.03
 15,GEOG,15.0,25.0,60.0,1,1,45,2.1,2.03
