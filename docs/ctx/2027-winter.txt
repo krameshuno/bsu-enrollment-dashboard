@@ -5,49 +5,49 @@ AFISE totals: 106 registrations, 119 seats, 7 sections, 7 courses.
 Open sections 3, closed (full) sections 4, seats still open 13, fill 89.1%, average registrations per section 15.1.
 
 Winter 2027 by subject (precomputed; use these instead of adding up rows):
-subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
-BUIS,13,17,1,0,1,0,0,76.5,4
-ECON,76,85,5,3,5,0,0,89.4,9
-FINA,17,17,1,1,1,0,0,100.0,0
+subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
+BUIS,13,17,1,0,1,0,0,76.5,4
+ECON,76,85,5,3,5,0,0,89.4,9
+FINA,17,17,1,1,1,0,0,100.0,0
 
 
 Sections by format: Online 7. Sections with no instructor assigned (TBA, Staff or blank): 0.
 
 Winter 2027 undergraduate (course numbers below 500) and graduate (500 and above):
-level,registrations,sections
-Undergraduate,106,7
+level,registrations,sections
+Undergraduate,106,7
 
 
 Winter 2027 courses ranked by registrations (precomputed):
-course,title,registrations,seats,sections
-ECON 483,Quantitative Methods Dm,19,17,1
-ECON 351,Bus/Econ Stat I,17,17,1
-ECON 211,Principles of Macroeconomics,17,17,1
-FINA 320,Principles Of Finance,17,17,1
-ECON 212,Prin of Microeconomics,14,17,1
-BUIS 360,Infor Systems For Mgmt,13,17,1
-ECON 321,"Money, Banking and Financial Markets",9,17,1
+course,title,registrations,seats,sections
+ECON 483,Quantitative Methods Dm,19,17,1
+ECON 351,Bus/Econ Stat I,17,17,1
+ECON 211,Principles of Macroeconomics,17,17,1
+FINA 320,Principles Of Finance,17,17,1
+ECON 212,Prin of Microeconomics,14,17,1
+BUIS 360,Infor Systems For Mgmt,13,17,1
+ECON 321,"Money, Banking and Financial Markets",9,17,1
 
 
 Winter 2027 AFISE instructors ranked by registrations (precomputed; TBA sections excluded):
-instructor,registrations,sections,online,courses
-T Badibanga,26,2,2,"ECON 321, ECON 351"
-A Ntembe,19,1,1,ECON 483
-S Sengupta,17,1,1,FINA 320
-L McNeil,17,1,1,ECON 211
-E Faux,14,1,1,ECON 212
-S Srinivasan,13,1,1,BUIS 360
+instructor,registrations,sections,online,courses
+T Badibanga,26,2,2,"ECON 321, ECON 351"
+A Ntembe,19,1,1,ECON 483
+S Sengupta,17,1,1,FINA 320
+L McNeil,17,1,1,ECON 211
+E Faux,14,1,1,ECON 212
+S Srinivasan,13,1,1,BUIS 360
 
 
 Winter 2027 AFISE Faculty tab: every instructor across AFISE, PHIS and PHIT (precomputed; use this for questions about one instructor's total load or all their classes):
-instructor,registrations,sections,online,in_person,subjects,courses
-T Badibanga,26,2,2,0,ECON,"ECON 321, ECON 351"
-A Ntembe,19,1,1,0,ECON,ECON 483
-L McNeil,17,1,1,0,ECON,ECON 211
-S Sengupta,17,1,1,0,FINA,FINA 320
-R Lowery,15,1,1,0,MGMT,MGMT 347
-E Faux,14,1,1,0,ECON,ECON 212
-S Srinivasan,13,1,1,0,BUIS,BUIS 360
+instructor,registrations,sections,online,in_person,subjects,courses
+T Badibanga,26,2,2,0,ECON,"ECON 321, ECON 351"
+A Ntembe,19,1,1,0,ECON,ECON 483
+L McNeil,17,1,1,0,ECON,ECON 211
+S Sengupta,17,1,1,0,FINA,FINA 320
+E Faux,14,1,1,0,ECON,ECON 212
+R Lowery,14,1,1,0,MGMT,MGMT 347
+S Srinivasan,13,1,1,0,BUIS,BUIS 360
 
 
 Rooms by number of sections (precomputed): TBA 7, On-Line Course 1
@@ -71,112 +71,104 @@ AFISE registrations by collection day:
 2026-12-31: 106
 
 AFISE registrations by subject and collection day (last 15 days):
-date,BUIS,ECON,FINA
-2026-12-18,13,81,17
-2026-12-19,13,81,17
-2026-12-20,13,81,17
-2026-12-21,13,82,17
-2026-12-22,14,82,17
-2026-12-23,14,83,17
-2026-12-24,14,83,17
-2026-12-25,14,83,17
-2026-12-26,14,83,17
-2026-12-27,14,83,17
-2026-12-28,14,82,17
-2026-12-29,13,78,17
-2026-12-30,13,77,17
-2026-12-31,13,76,17
+date,BUIS,ECON,FINA
+2026-12-18,13,81,17
+2026-12-19,13,81,17
+2026-12-20,13,81,17
+2026-12-21,13,82,17
+2026-12-22,14,82,17
+2026-12-23,14,83,17
+2026-12-24,14,83,17
+2026-12-25,14,83,17
+2026-12-26,14,83,17
+2026-12-27,14,83,17
+2026-12-28,14,82,17
+2026-12-29,13,78,17
+2026-12-30,13,77,17
+2026-12-31,13,76,17
 
 
-UNIVERSITY ENROLLMENT (Winter 2027, all-subjects collection 2026-12-31; every subject at Bowie State, AFISE included): 724 registrations, 1270 seats (57% filled), 56 sections, 51 courses, 2253 credit hours, 24 subject areas.
+UNIVERSITY ENROLLMENT (Winter 2027, all-subjects collection 2026-12-31; every subject at Bowie State, AFISE included): 703 registrations, 1186 seats (59% filled), 52 sections, 47 courses, 2185 credit hours, 21 subject areas.
 
 UNIVERSITY ENROLLMENT BY SUBJECT (Winter 2027, 2026-12-31; rank = rank by registrations):
-rank,subject,registrations,seats,fill_pct,sections,courses,credit_hours,reg_share_pct,ch_share_pct
-1,MATH,116.0,275.0,42.0,11,11,382,16.02,16.96
-2,HIST,87.0,115.0,76.0,5,3,261,12.02,11.58
-3,BIOL,81.0,100.0,81.0,3,3,285,11.19,12.65
-4,ECON,76.0,85.0,89.0,5,5,228,10.5,10.12
-5,COMM,54.0,100.0,54.0,4,4,162,7.46,7.19
-6,PSYC,40.0,50.0,80.0,2,2,120,5.52,5.33
-7,CRJU,39.0,90.0,43.0,6,3,117,5.39,5.19
-8,PHIL,35.0,50.0,70.0,2,2,105,4.83,4.66
-9,EDUC,35.0,85.0,41.0,3,3,105,4.83,4.66
-10,CAAS,20.0,25.0,80.0,1,1,60,2.76,2.66
-11,FINA,17.0,17.0,100.0,1,1,51,2.35,2.26
-12,ART,16.0,17.0,94.0,1,1,48,2.21,2.13
-13,MUSC,15.0,17.0,88.0,1,1,45,2.07,2.0
-14,MGMT,15.0,25.0,60.0,1,1,45,2.07,2.0
-15,GEOG,15.0,25.0,60.0,1,1,45,2.07,2.0
-16,BUIS,13.0,17.0,76.0,1,1,39,1.8,1.73
-17,SOCI,11.0,25.0,44.0,1,1,33,1.52,1.46
-18,MHCO,11.0,25.0,44.0,1,1,33,1.52,1.46
-19,THEA,8.0,17.0,47.0,1,1,24,1.1,1.07
-20,COUN,8.0,25.0,32.0,1,1,24,1.1,1.07
-21,COSC,5.0,25.0,20.0,1,1,20,0.69,0.89
-22,ORGC,4.0,25.0,16.0,1,1,12,0.55,0.53
-23,HSAM,2.0,25.0,8.0,1,1,6,0.28,0.27
-24,SPSY,1.0,10.0,10.0,1,1,3,0.14,0.13
+rank,subject,registrations,seats,fill_pct,sections,courses,credit_hours,reg_share_pct,ch_share_pct
+1,MATH,115.0,275.0,42.0,11,11,379,16.36,17.35
+2,HIST,88.0,115.0,77.0,5,3,264,12.52,12.08
+3,BIOL,81.0,100.0,81.0,3,3,285,11.52,13.04
+4,ECON,76.0,85.0,89.0,5,5,228,10.81,10.43
+5,COMM,53.0,100.0,53.0,4,4,159,7.54,7.28
+6,PSYC,40.0,50.0,80.0,2,2,120,5.69,5.49
+7,CRJU,38.0,90.0,42.0,6,3,114,5.41,5.22
+8,PHIL,35.0,50.0,70.0,2,2,105,4.98,4.81
+9,EDUC,31.0,60.0,52.0,2,2,93,4.41,4.26
+10,CAAS,20.0,25.0,80.0,1,1,60,2.84,2.75
+11,ART,17.0,25.0,68.0,1,1,51,2.42,2.33
+12,FINA,17.0,17.0,100.0,1,1,51,2.42,2.33
+13,MUSC,15.0,17.0,88.0,1,1,45,2.13,2.06
+14,GEOG,15.0,25.0,60.0,1,1,45,2.13,2.06
+15,MGMT,14.0,25.0,56.0,1,1,42,1.99,1.92
+16,BUIS,13.0,17.0,76.0,1,1,39,1.85,1.78
+17,MHCO,12.0,25.0,48.0,1,1,36,1.71,1.65
+18,SOCI,10.0,25.0,40.0,1,1,30,1.42,1.37
+19,COUN,8.0,25.0,32.0,1,1,24,1.14,1.1
+20,ORGC,4.0,25.0,16.0,1,1,12,0.57,0.55
+21,SPSY,1.0,10.0,10.0,1,1,3,0.14,0.14
 
 
 University rankings (Winter 2027, 2026-12-31):
-Most registrations: MATH 116, HIST 87, BIOL 81, ECON 76, COMM 54, PSYC 40, CRJU 39, PHIL 35, EDUC 35, CAAS 20
-Most credit hours: MATH 382, BIOL 285, HIST 261, ECON 228, COMM 162, PSYC 120, CRJU 117, PHIL 105, EDUC 105, CAAS 60
-Most sections: MATH 11, CRJU 6, ECON 5, HIST 5, COMM 4, BIOL 3, EDUC 3, PSYC 2, PHIL 2, CAAS 1
-Fullest (5+ sections, % of seats filled): ECON 89%, HIST 76%, CRJU 43%, MATH 42%
-Emptiest (5+ sections): MATH 42%, CRJU 43%, HIST 76%, ECON 89%
+Most registrations: MATH 115, HIST 88, BIOL 81, ECON 76, COMM 53, PSYC 40, CRJU 38, PHIL 35, EDUC 31, CAAS 20
+Most credit hours: MATH 379, BIOL 285, HIST 264, ECON 228, COMM 159, PSYC 120, CRJU 114, PHIL 105, EDUC 93, CAAS 60
+Most sections: MATH 11, CRJU 6, HIST 5, ECON 5, COMM 4, BIOL 3, PSYC 2, PHIL 2, EDUC 2, CAAS 1
+Fullest (5+ sections, % of seats filled): ECON 89%, HIST 77%, MATH 42%, CRJU 42%
+Emptiest (5+ sections): MATH 42%, CRJU 42%, HIST 77%, ECON 89%
 
-University change from 2026-12-30 to 2026-12-31: total -2. Biggest gains: . Biggest drops: MATH -1, ECON -1.
+University change from 2026-12-30 to 2026-12-31: total -23. Biggest gains: MHCO +1, HIST +1, ART +1. Biggest drops: EDUC -4, MATH -2, CRJU -1, ECON -1, COMM -1, MGMT -1, SOCI -1.
 
-UNIVERSITY SCHEDULE TAB (Winter 2027, every subject at Bowie State, latest collection): 56 sections in 24 subjects; 8 have set meeting times, the rest are online or to be announced.
+UNIVERSITY SCHEDULE TAB (Winter 2027, every subject at Bowie State, latest collection): 52 sections in 21 subjects; 5 have set meeting times, the rest are online or to be announced.
 
-University sections meeting on each weekday (precomputed; a Mon/Wed class counts on both days): Mon 7, Tue 7, Wed 8, Thu 7, Fri 1. The busiest day is Wed.
+University sections meeting on each weekday (precomputed; a Mon/Wed class counts on both days): Mon 4, Tue 5, Wed 5, Thu 5. The busiest day is Tue.
 
 University sections in session by day and hour (precomputed):
-,9 AM,10 AM,11 AM,12 PM,1 PM,3 PM,4 PM,5 PM,6 PM,7 PM,8 PM,9 PM
-Mon,1,2,2,2,1,1,1,5,4,4,3,2
-Tue,2,3,3,3,2,0,0,4,3,3,3,2
-Wed,2,3,3,3,2,1,1,5,4,4,3,2
-Thu,2,3,3,3,2,0,0,4,3,3,3,2
-Fri,0,0,0,0,0,1,1,1,1,1,0,0
+,9 AM,10 AM,11 AM,12 PM,1 PM,5 PM,6 PM,7 PM,8 PM,9 PM
+Mon,1,1,1,1,0,3,3,3,3,2
+Tue,2,2,2,2,1,3,3,3,3,2
+Wed,2,2,2,2,1,3,3,3,3,2
+Thu,2,2,2,2,1,3,3,3,3,2
 
 
 Sections meeting on each weekday by subject group (AFISE is one group; precomputed):
-,Mon,Tue,Wed,Thu,Fri
-AFISE (all six subjects),1,1,1,1,0
-EDUC,2,2,2,2,0
-COSC,1,0,1,0,1
-COUN,1,1,1,1,0
-MHCO,1,1,1,1,0
-SPSY,0,1,1,1,0
-THEA,1,1,1,1,0
+,Mon,Tue,Wed,Thu
+AFISE (all six subjects),1,1,1,1
+COUN,1,1,1,1
+EDUC,1,1,1,1
+MHCO,1,1,1,1
+SPSY,0,1,1,1
 
 
 Sections in session by subject group and hour, all weekdays together (precomputed):
-,9 AM,10 AM,11 AM,12 PM,1 PM,3 PM,4 PM,5 PM,6 PM,7 PM,8 PM,9 PM
-AFISE (all six subjects),4,4,4,4,0,0,0,0,0,0,0,0
-EDUC,0,0,0,0,0,0,0,8,8,8,8,4
-COSC,0,0,0,0,0,3,3,3,3,3,0,0
-COUN,0,0,0,0,0,0,0,4,0,0,0,0
-MHCO,0,0,0,0,0,0,0,4,4,4,4,4
-SPSY,3,3,3,3,3,0,0,0,0,0,0,0
-THEA,0,4,4,4,4,0,0,0,0,0,0,0
+,9 AM,10 AM,11 AM,12 PM,1 PM,5 PM,6 PM,7 PM,8 PM,9 PM
+AFISE (all six subjects),4,4,4,4,0,0,0,0,0,0
+COUN,0,0,0,0,0,4,4,4,4,4
+EDUC,0,0,0,0,0,4,4,4,4,0
+MHCO,0,0,0,0,0,4,4,4,4,4
+SPSY,3,3,3,3,3,0,0,0,0,0
 
 
-AFISE share of university sections in session, by hour (percent): 9 AM 57.1%, 10 AM 36.4%, 11 AM 36.4%, 12 PM 36.4%, 1 PM 0.0%, 3 PM 0.0%, 4 PM 0.0%, 5 PM 0.0%, 6 PM 0.0%, 7 PM 0.0%, 8 PM 0.0%, 9 PM 0.0%.
+AFISE share of university sections in session, by hour (percent): 9 AM 57.1%, 10 AM 57.1%, 11 AM 57.1%, 12 PM 57.1%, 1 PM 0.0%, 5 PM 0.0%, 6 PM 0.0%, 7 PM 0.0%, 8 PM 0.0%, 9 PM 0.0%.
 
-Whole university (2026-12-31): 724 registrations; AFISE share 14.6%. University credit hours 2253, AFISE 318 (14.1%).
+Whole university (2026-12-31): 703 registrations; AFISE share 15.1%. University credit hours 2185, AFISE 318 (14.6%).
 
 Other semesters on file:
 Fall 2026: 1765 AFISE registrations (final)
-Spring 2027: 1129 AFISE registrations (latest)
+Spring 2027: 1139 AFISE registrations (latest)
 
 Winter 2027 every section (registrations = enrolled; location is the room; waitlist is students waiting):
-subject,course,title,section,instructor,meetings,location,enrolled,capacity,waitlist,status,units,format
-BUIS,BUIS 360,Infor Systems For Mgmt,555,S Srinivasan,To Be Announced,On-Line Course,13,17,,Open,3.0,Online
-ECON,ECON 211,Principles of Macroeconomics,555,L McNeil,To Be Announced,TBA,17,17,,Closed,3.0,Online
-ECON,ECON 212,Prin of Microeconomics,555,E Faux,Mon Tue Wed Thu : 9:00 AM-12:30 PM,TBA,14,17,,Open,3.0,Online
-ECON,ECON 321,"Money, Banking and Financial Markets",555,T Badibanga,To Be Announced,TBA,9,17,,Open,3.0,Online
-ECON,ECON 351,Bus/Econ Stat I,555,T Badibanga,To Be Announced,TBA,17,17,,Closed,3.0,Online
-ECON,ECON 483,Quantitative Methods Dm,555,A Ntembe,To Be Announced,TBA,19,17,,Closed,3.0,Online
-FINA,FINA 320,Principles Of Finance,400,S Sengupta,To Be Announced,TBA,17,17,,Closed,3.0,Online
-MGMT,MGMT 347,Management Problems,001,R Lowery,To Be Announced,TBA,15,25,,Open,3.0,Online
+subject,course,title,section,instructor,meetings,location,enrolled,capacity,waitlist,status,units,format
+BUIS,BUIS 360,Infor Systems For Mgmt,555,S Srinivasan,To Be Announced,On-Line Course,13,17,,Open,3.0,Online
+ECON,ECON 211,Principles of Macroeconomics,555,L McNeil,To Be Announced,TBA,17,17,,Closed,3.0,Online
+ECON,ECON 212,Prin of Microeconomics,555,E Faux,Mon Tue Wed Thu : 9:00 AM-12:30 PM,TBA,14,17,,Open,3.0,Online
+ECON,ECON 321,"Money, Banking and Financial Markets",555,T Badibanga,To Be Announced,TBA,9,17,,Open,3.0,Online
+ECON,ECON 351,Bus/Econ Stat I,555,T Badibanga,To Be Announced,TBA,17,17,,Closed,3.0,Online
+ECON,ECON 483,Quantitative Methods Dm,555,A Ntembe,To Be Announced,TBA,19,17,,Closed,3.0,Online
+FINA,FINA 320,Principles Of Finance,400,S Sengupta,To Be Announced,TBA,17,17,,Closed,3.0,Online
+MGMT,MGMT 347,Management Problems,001,R Lowery,To Be Announced,TBA,14,25,,Open,3.0,Online
