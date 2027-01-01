@@ -113,7 +113,7 @@ Spring 2027,BUAD,398,Internship Approval Required,2426,2,Field Studies,To Be Ann
 Spring 2027,BUIS,260,Computer App In Business,2143,1,Lecture,Mon Wed Fri : 9:00 AM-9:50 AM,3.0,H Haughton,18,25,2026-12-31
 Spring 2027,BUIS,260,Computer App In Business,2144,2,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,H Haughton,25,25,2026-12-31
 Spring 2027,BUIS,260,Computer App In Business,2145,121,Lecture,Mon : 5:00 PM-7:30 PM,3.0,H Haughton,23,25,2026-12-31
-Spring 2027,BUIS,305,Fundamentals of Programming and Application Development for Business,2146,1,Lecture,Tue Thu : 1:00 PM-2:15 PM,3.0,S Srinivasan,6,25,2026-12-31
+Spring 2027,BUIS,305,Fundamentals of Programming and Application Development for Business,2146,1,Lecture,Tue Thu : 1:00 PM-2:15 PM,3.0,S Srinivasan,5,25,2026-12-31
 Spring 2027,BUIS,360,Infor Systems For Mgmt,2147,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,H Haughton,25,25,2026-12-31
 Spring 2027,BUIS,360,Infor Systems For Mgmt,2148,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,H Alabsi,24,25,2026-12-31
 Spring 2027,BUIS,360,Infor Systems For Mgmt,2149,555,Lecture,To Be Announced,3.0,H Alabsi,24,25,2026-12-31
@@ -300,7 +300,7 @@ Spring 2027,COSC,474,Machine Learning Approval Required,2087,400,Lecture,To Be A
 Spring 2027,COSC,476,Natural Language Processing,2471,1,Lecture/Lab,Tue Thu : 11:00 AM-12:15 PM,3.0,S Ji,1,25,2026-12-31
 Spring 2027,COSC,477,Virtual Reality and its Principles,2473,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,J Yan,4,25,2026-12-31
 Spring 2027,COSC,478,Deep Learning for Visual Recognition,2346,101,Lecture/Lab,Thu : 7:35 PM-10:05 PM,3.0,J Kang,3,25,2026-12-31
-Spring 2027,COSC,480,Senior Capstone,2089,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,A Tankeh,6,25,2026-12-31
+Spring 2027,COSC,480,Senior Capstone,2089,101,Lecture,Tue : 5:00 PM-7:30 PM,3.0,A Tankeh,7,25,2026-12-31
 Spring 2027,COSC,480,Senior Capstone Approval Required,2090,400,Lecture,To Be Announced,3.0,A Tankeh,3,25,2026-12-31
 Spring 2027,COSC,489,Ethical Hacking,2334,1,Lecture,Thu : 5:00 PM-7:30 PM,3.0,B Tolbert,8,25,2026-12-31
 Spring 2027,COSC,491,Selected Topics In Cosc,2335,101,Lecture,Wed : 6:00 PM-8:30 PM,3.0,T Ayodele,9,25,2026-12-31
@@ -366,7 +366,7 @@ Spring 2027,COSC,902,Dissertation,2545,100,,To Be Announced,,D Josyula,0,1,2026-
 Spring 2027,COSC,909,Dissertation,2342,1,,To Be Announced,,B Yang,1,1,2026-12-31
 Spring 2027,COUN,502,Principles and Philosophy of Counseling,2246,191,Lecture,Mon : 4:55 PM-7:25 PM,3.0,C Taylor,3,20,2026-12-31
 Spring 2027,COUN,603,Mental Health Counseling for Young Children and Adolescents,2264,191,Lecture,Tue : 4:55 PM-7:25 PM,3.0,N Ham,11,20,2026-12-31
-Spring 2027,COUN,608,Career Counseling & Dev,2296,191,Lecture,Thu : 7:35 PM-10:05 PM,3.0,M Humphrey,19,20,2026-12-31
+Spring 2027,COUN,608,Career Counseling & Dev,2296,191,Lecture,Thu : 7:35 PM-10:05 PM,3.0,M Humphrey,18,20,2026-12-31
 Spring 2027,COUN,608,Career Counseling & Dev,2531,192,Lecture,Thu : 7:35 PM-10:05 PM,3.0,E Humphrey,11,20,2026-12-31
 Spring 2027,COUN,610,"Appraisal, Assessment and Evaluation",2263,192,Lecture,Tue : 4:55 PM-7:25 PM,3.0,D Green,19,20,2026-12-31
 Spring 2027,COUN,633,Multicultural Counseling,2265,191,Lecture,Tue : 4:55 PM-7:25 PM,3.0,J Dees,11,20,2026-12-31
@@ -597,7 +597,7 @@ Spring 2027,EDUC,402,Assessment and Measurement,1622,402,Lecture,Wed : 5:00 PM-7
 Spring 2027,EDUC,501,Learning And Teaching,1684,400,Lecture,Tue : 5:00 PM-7:30 PM,3.0,L Tucker,8,25,2026-12-31
 Spring 2027,EDUC,507,Advanced Human Growth and Development,2301,181,Lecture,Thu : 5:00 PM-10:00 PM,3.0,D Scott,3,20,2026-12-31
 Spring 2027,EDUC,507,Advanced Human Growth and Development,2283,192,Lecture,Wed : 4:55 PM-7:25 PM,3.0,K Holder,13,20,2026-12-31
-Spring 2027,EDUC,507,Advanced Human Growth and Development,1678,243,Lecture,Mon : 4:55 PM-9:55 PM,3.0,F Williams,4,20,2026-12-31
+Spring 2027,EDUC,507,Advanced Human Growth and Development,1678,243,Lecture,Mon : 4:55 PM-9:55 PM,3.0,F Williams,5,20,2026-12-31
 Spring 2027,EDUC,507,Advanced Human Growth and Development,2458,556,Lecture,Mon Wed : 5:00 PM-7:30 PM,3.0,S Afrika,7,20,2026-12-31
 Spring 2027,EDUC,543,Curriculum and Technology,1677,181,Lecture/Lab,Mon Wed : 5:00 PM-7:30 PM,3.0,S Afrika,5,25,2026-12-31
 Spring 2027,EDUC,601,Research Methods and Skills,2459,193,Lecture,Tue : 5:00 PM-7:30 PM,3.0,S Afrika,5,25,2026-12-31
@@ -902,11 +902,11 @@ Spring 2027,MATH,215,Elements Of Calculus,1879,2,Lecture,Tue Thu : 11:00 AM-12:4
 Spring 2027,MATH,215,Elements Of Calculus,1882,181,Lecture,To Be Announced; Tue Thu : -,4.0,C Scott,3,25,2026-12-31
 Spring 2027,MATH,215,Elements Of Calculus,1880,555,Lecture,To Be Announced,4.0,C Scott,11,25,2026-12-31
 Spring 2027,MATH,225,Calculus I,1886,2,Lecture,Mon Wed : 11:00 AM-12:40 PM,4.0,S LaLonde,13,25,2026-12-31
-Spring 2027,MATH,225,Calculus I,2414,181,Lecture,To Be Announced; Mon Wed : -,4.0,E Klimova,4,25,2026-12-31
+Spring 2027,MATH,225,Calculus I,2414,181,Lecture,To Be Announced; Mon Wed : -,4.0,E Klimova,6,25,2026-12-31
 Spring 2027,MATH,225,Calculus I,1887,555,Lecture,To Be Announced,4.0,E Klimova,20,20,2026-12-31
 Spring 2027,MATH,226,Calculus II,1888,1,Lecture,Mon Wed : 9:00 AM-10:40 AM,4.0,S LaLonde,12,25,2026-12-31
-Spring 2027,MATH,226,Calculus II,1889,181,Lecture,To Be Announced,4.0,S LaLonde,18,18,2026-12-31
-Spring 2027,MATH,226,Calculus II,2408,555,Lecture,To Be Announced,4.0,S LaLonde,17,25,2026-12-31
+Spring 2027,MATH,226,Calculus II,1889,181,Lecture,To Be Announced,4.0,S LaLonde,17,18,2026-12-31
+Spring 2027,MATH,226,Calculus II,2408,555,Lecture,To Be Announced,4.0,S LaLonde,16,25,2026-12-31
 Spring 2027,MATH,228,Linear Algebra,1890,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,C Liu,4,25,2026-12-31
 Spring 2027,MATH,228,Linear Algebra,1891,555,Lecture,To Be Announced,3.0,C Liu,25,25,2026-12-31
 Spring 2027,MATH,355,Basics of Quantum Computation,2406,1,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,C Liu,2,25,2026-12-31
@@ -1038,7 +1038,7 @@ Spring 2027,MUSA,426,Applied Voice,1701,101,Studio,To Be Announced,1.0,B Johnson
 Spring 2027,MUSA,454,Applied Trumpet,1572,555,Studio,To Be Announced,1.0,M Simmons,2,15,2026-12-31
 Spring 2027,MUSA,474,Applied Tuba,1571,555,Studio,Mon : 1:00 PM-2:00 PM,1.0,B Bennett,0,12,2026-12-31
 Spring 2027,MUSC,101,Fundamentals of Music,1413,101,Lecture/Lab,Mon Wed : 2:00 PM-3:50 PM,3.0,M Simmons,18,20,2026-12-31
-Spring 2027,MUSC,110,Introduction to Electronic Music,1414,1,Lecture/Lab,Tue Thu : 9:30 AM-11:20 AM,3.0,S Prather,19,17,2026-12-31
+Spring 2027,MUSC,110,Introduction to Electronic Music,1414,1,Lecture/Lab,Tue Thu : 9:30 AM-11:20 AM,3.0,S Prather,18,17,2026-12-31
 Spring 2027,MUSC,146,Music Hist Since 1810,1416,555,Lecture,Thu : 11:00 AM-1:50 PM,3.0,B Felder,8,17,2026-12-31
 Spring 2027,MUSC,156,Intermediate Music Theory,1417,1,Lecture,Tue Thu : 9:00 AM-10:50 AM,3.0,M Simmons,7,17,2026-12-31
 Spring 2027,MUSC,157,Sight Singing,1419,101,Laboratory,Mon Wed : 2:00 PM-3:15 PM,2.0,B Felder,8,35,2026-12-31
