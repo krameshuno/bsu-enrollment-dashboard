@@ -120,7 +120,7 @@ Spring 2027,BUIS,360,Infor Systems For Mgmt,2149,555,Lecture,To Be Announced,3.0
 Spring 2027,BUIS,362,Database For Business,2150,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,S Srinivasan,19,25,2026-12-31
 Spring 2027,BUIS,400,Special Topics in Information Systems,2151,555,Lecture,To Be Announced,3.0,S Srinivasan,26,25,2026-12-31
 Spring 2027,BUIS,462,Decision Science and Analytics,2152,1,Lecture,Wed : 5:00 PM-7:30 PM,3.0,R Obeidat,6,25,2026-12-31
-Spring 2027,BUIS,463,Digital Business Innovation & Entrepreneurship,2153,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,A Mangle,13,25,2026-12-31
+Spring 2027,BUIS,463,Digital Business Innovation & Entrepreneurship,2153,1,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,A Mangle,14,25,2026-12-31
 Spring 2027,BUIS,463,Digital Business Innovation & Entrepreneurship,2155,555,Lecture,To Be Announced,3.0,A Mangle,25,25,2026-12-31
 Spring 2027,BUIS,475,Information Systems Proj Mgmt,2156,121,Lecture,Tue : 5:00 PM-7:30 PM,3.0,M Sullivan,17,25,2026-12-31
 Spring 2027,CAAS,101,Introduction to Child and Adolescent Development,1226,2,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,C McKinzie Bishop,19,25,2026-12-31
@@ -268,7 +268,7 @@ Spring 2027,COSC,332,Software Reverse Engineering,2333,1,Lecture/Lab,Wed : 7:35 
 Spring 2027,COSC,335,Social Engineering,1594,101,Lecture,Tue : 7:35 PM-10:05 PM,3.0,A Nyandoro,9,25,2026-12-31
 Spring 2027,COSC,350,Programming Languages,1595,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,V Shandilya,23,25,2026-12-31
 Spring 2027,COSC,350,Programming Languages Approval Required,1597,400,Lecture,To Be Announced,3.0,V Shandilya,1,25,2026-12-31
-Spring 2027,COSC,369,Software Engineering,1598,101,Lecture,Thu : 7:35 PM-10:05 PM,3.0,A Tankeh,20,25,2026-12-31
+Spring 2027,COSC,369,Software Engineering,1598,101,Lecture,Thu : 7:35 PM-10:05 PM,3.0,A Tankeh,21,25,2026-12-31
 Spring 2027,COSC,369,Software Engineering Approval Required,1600,400,Lecture,To Be Announced,3.0,A Tankeh,3,25,2026-12-31
 Spring 2027,COSC,370,"Computer Ethics, Social & Legal Issues",1824,1,Lecture/Lab,Tue Thu : 11:00 AM-12:15 PM,3.0,W Oblitey,25,25,2026-12-31
 Spring 2027,COSC,370,"Computer Ethics, Social & Legal Issues Approval Required",1825,400,Lecture/Lab,To Be Announced,3.0,W Oblitey,2,25,2026-12-31
@@ -538,7 +538,7 @@ Spring 2027,ECON,321,"Money, Banking and Financial Markets",2366,102,Lecture,Mon
 Spring 2027,ECON,321,"Money, Banking and Financial Markets",2129,555,Lecture,To Be Announced,3.0,A Staff,20,25,2026-12-31
 Spring 2027,ECON,341,International Trade and Finance,2130,1,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,L McNeil,15,25,2026-12-31
 Spring 2027,ECON,351,Bus/Econ Stat I,2131,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,E Faux,11,25,2026-12-31
-Spring 2027,ECON,351,Bus/Econ Stat I,2132,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,T Badibanga,19,25,2026-12-31
+Spring 2027,ECON,351,Bus/Econ Stat I,2132,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,T Badibanga,20,25,2026-12-31
 Spring 2027,ECON,351,Bus/Econ Stat I,2133,100,Lecture,Tue : 5:00 PM-7:30 PM,3.0,L McNeil,13,25,2026-12-31
 Spring 2027,ECON,422,Public Finance and Budgeting,2134,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,L McNeil,7,25,2026-12-31
 Spring 2027,ECON,423,Monetary And Fiscal Policy,2135,100,Lecture,Thu : 5:00 PM-7:30 PM,3.0,A Staff,3,25,2026-12-31
@@ -916,7 +916,6 @@ Spring 2027,MATH,470,Complex Analysis,1924,101,Lecture,Thu : 5:00 PM-7:50 PM,3.0
 Spring 2027,MATH,491,Selected Topics In Math,2455,101,Lecture,Wed : 4:55 PM-7:35 PM,3.0,A EdouKou,4,25,2026-12-31
 Spring 2027,MATH,492,Selected Topics,2405,1,,Tue Thu : 3:30 PM-4:50 PM,,M Etefa,4,25,2026-12-31
 Spring 2027,MATH,550,Applied Complex Analysis,1898,101,Lecture,Thu : 5:00 PM-7:50 PM,3.0,M Mahdavi,1,25,2026-12-31
-Spring 2027,MGMT,101,Introduction to Business,1002,2,Lecture,Mon Wed : 8:00 AM-10:50 AM,3.0,O Oyeleye,30,30,2026-12-31
 Spring 2027,MGMT,101,Introduction to Business,1054,3,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,J Treadwell,30,30,2026-12-31
 Spring 2027,MGMT,101,Introduction to Business,1055,5,Lecture,Tue Thu : 11:00 AM-12:00 PM,3.0,A Dicks,30,30,2026-12-31
 Spring 2027,MGMT,101,Introduction to Business,1057,8,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,G Gurily,30,30,2026-12-31
@@ -932,7 +931,6 @@ Spring 2027,MGMT,256,Professional Development & Ethics,1065,555,Lecture,To Be An
 Spring 2027,MGMT,344,Organizational Behavior,1066,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,I Brown,16,30,2026-12-31
 Spring 2027,MGMT,344,Organizational Behavior,1067,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,M Bumpus,5,30,2026-12-31
 Spring 2027,MGMT,344,Organizational Behavior Approval Required,2424,101,Lecture,To Be Announced,3.0,W Edmonds,1,1,2026-12-31
-Spring 2027,MGMT,344,Organizational Behavior,1068,102,Lecture,Mon Wed : 11:00 AM-11:50 AM,3.0,I Brown,9,30,2026-12-31
 Spring 2027,MGMT,344,Organizational Behavior,1069,555,Lecture,To Be Announced,3.0,R Knight,24,30,2026-12-31
 Spring 2027,MGMT,345,Prin Of Super & Leadshp,1070,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,R Lowery,30,30,2026-12-31
 Spring 2027,MGMT,347,Management Problems,1071,1,Lecture,Mon Wed Fri : 5:00 PM-5:50 PM,3.0,R Lowery,14,30,2026-12-31
