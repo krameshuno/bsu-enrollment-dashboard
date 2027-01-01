@@ -305,13 +305,13 @@ University change from 2026-12-31 to 2027-01-01: total +23. Biggest gains: COSC 
 
 UNIVERSITY SCHEDULE TAB (Spring 2027, every subject at Bowie State, latest collection): 1459 sections in 67 subjects; 1070 have set meeting times, the rest are online or to be announced.
 
-University sections meeting on each weekday (precomputed; a Mon/Wed class counts on both days): Mon 412, Tue 415, Wed 437, Thu 393, Fri 196, Sat 16. The busiest day is Wed.
+University sections meeting on each weekday (precomputed; a Mon/Wed class counts on both days): Mon 412, Tue 415, Wed 438, Thu 393, Fri 196, Sat 16. The busiest day is Wed.
 
 University sections in session by day and hour (precomputed):
 ,8 AM,9 AM,10 AM,11 AM,12 PM,1 PM,2 PM,3 PM,4 PM,5 PM,6 PM,7 PM,8 PM,9 PM
 Mon,18,43,64,81,79,78,53,42,48,93,99,107,46,32
 Tue,21,74,79,108,158,90,21,16,38,107,120,126,47,34
-Wed,16,36,58,78,80,74,58,48,60,118,130,127,46,38
+Wed,16,36,58,78,80,74,58,48,60,119,131,128,47,38
 Thu,16,69,76,102,150,88,19,14,37,98,108,116,46,35
 Fri,9,19,34,44,37,41,28,15,12,16,19,17,4,2
 Sat,1,10,13,14,12,11,4,1,0,0,0,0,0,0
@@ -324,7 +324,7 @@ COSC,34,36,36,35,0,1
 ENGL,33,38,35,38,31,1
 CTEC,32,31,32,32,6,0
 PSYC,18,25,22,19,4,1
-MATH,26,22,24,24,1,0
+MATH,26,22,25,24,1,0
 NURS,13,16,8,5,0,0
 BIOL,20,18,26,20,11,1
 EDAD,6,6,6,9,2,7
@@ -345,7 +345,7 @@ COSC,12,22,18,37,39,21,12,16,8,30,31,55,27,26
 ENGL,11,33,36,43,65,34,11,12,2,10,10,6,0,0
 CTEC,4,8,10,31,43,41,25,0,32,50,50,50,39,32
 PSYC,4,15,13,15,22,17,6,5,28,34,34,37,20,20
-MATH,9,20,16,22,36,14,10,20,13,16,16,16,1,0
+MATH,9,20,16,22,36,14,10,20,13,17,17,17,2,0
 NURS,8,12,10,16,13,12,6,6,4,4,13,11,10,1
 BIOL,3,9,27,24,31,32,28,14,22,18,13,1,0,0
 EDAD,2,7,7,7,4,5,4,2,2,11,28,28,26,10
