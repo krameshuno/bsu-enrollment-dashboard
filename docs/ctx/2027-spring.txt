@@ -134,8 +134,8 @@ E Faux,52,4,0,4,ECON,"ECON 212, ECON 321, ECON 351, ECON 483"
 A Reynolds,51,3,0,3,"MGMT, MKTG","MGMT 541, MKTG 231, MKTG 341"
 S Manyara,51,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 411"
 B Mcneal,50,4,0,4,ACCT,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
+O Oyeleye,45,2,0,2,MGMT,"MGMT 101, MGMT 241"
 R Lowery,45,3,0,3,MGMT,"MGMT 345, MGMT 347, MGMT 465"
-O Oyeleye,44,2,0,2,MGMT,"MGMT 101, MGMT 241"
 J Mulusa,43,2,0,2,ECON,"ECON 211, ECON 212"
 T Assefa,42,3,1,2,FINA,"FINA 320, FINA 323, FINA 424"
 T Thomas,41,7,0,4,"MGMT, PUAD","MGMT 544, MGMT 584, MGMT 640, MGMT 677, PUAD 605, PUAD 710"
@@ -494,7 +494,7 @@ MGMT,MGMT 101,Introduction to Business,008,G Gurily,Mon Wed Fri : 11:00 AM-11:50
 MGMT,MGMT 101,Introduction to Business,009,M Staff,Tue Thu : 12:30 PM-1:45 PM,TBA,14,30,,Open,3.0,Online
 MGMT,MGMT 241,Principles of Management,001,J Treadwell,Tue Thu : 11:00 AM-12:15 PM,TBA,31,30,,Closed,3.0,In person
 MGMT,MGMT 241,Principles of Management,101,C Thomas,Mon Wed Fri : 5:00 PM-5:50 PM,TBA,12,30,,Open,3.0,In person
-MGMT,MGMT 241,Principles of Management,102,O Oyeleye,Mon Wed : 8:00 AM-10:50 AM,TBA,14,30,,Open,3.0,In person
+MGMT,MGMT 241,Principles of Management,102,O Oyeleye,Mon Wed : 8:00 AM-10:50 AM,TBA,15,30,,Open,3.0,In person
 MGMT,MGMT 241,Principles of Management,555,M Staff,To Be Announced,TBA,30,30,,Closed,3.0,Online
 MGMT,MGMT 256,Professional Development & Ethics,001,A Dicks,Tue Thu : 5:00 PM-7:50 PM,TBA,18,30,,Open,3.0,In person
 MGMT,MGMT 256,Professional Development & Ethics,002,D Brown,Mon Wed : 12:00 PM-2:50 PM,TBA,28,30,,Open,3.0,In person
