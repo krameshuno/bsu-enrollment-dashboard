@@ -2619,19 +2619,51 @@ function mapRows(subj) {
     rs: r.enrolled / te * 100, cs: r.ch / tc * 100}));
 }
 
+function regChangeCharts(p, dates, totals, label, opts = {}) {
+  if (!dates || dates.length < 2) {
+    add(p, "p", `${label} registration change appears once at least two days have been collected this semester.`, "cap");
+    return;
+  }
+  const vals = totals.map(v => Math.round(v || 0));
+  const net = vals[vals.length - 1] - vals[0];
+  const dDates = dates.slice(1).map(shortDay);
+  const deltas = vals.slice(1).map((v, i) => v - vals[i]);
+  add(p, "p", `<b>${esc(label)}:</b> ${fmt(vals[0])} (${shortDay(dates[0])}) → ${fmt(vals[vals.length - 1])} (${shortDay(dates[dates.length - 1])}) · net change <b>${signed(net)}</b> across ${dates.length} collected days.`, "cap");
+  if (opts.note) add(p, "p", opts.note, "cap");
+  const [c1, c2] = cols2(p);
+  add(c1, "h3", `${label} registrations over time`);
+  line(box(c1), dates, [{label, color: opts.color || C.blue, values: vals, annotate: "latest"}], {yLabel: "Registrations", height: 260});
+  add(c2, "h3", `Daily change (${label})`);
+  hbar(box(c2), dDates, deltas, {signed: true, colors: deltas.map(d => d >= 0 ? C.blue : C.orange), xLabel: "Change in registrations", rowHeight: Math.max(18, Math.min(26, Math.round(240 / Math.max(dDates.length, 1))))});
+}
+
 // ---------- tabs ----------
 const RENDER = {
   "Overview"(p) {
     const t = T(), secs = afiseSections(t), subj = bySubject(secs, Object.keys(DATA.subjects));
-    let trend = null;
+    const sel = selAfise(), lab = afiseLabel(sel), all6 = sel.length === AFISE_CODES.length;
+    const u = t.uni;
+    let shareTrend = null;
+    if (u) {
+      const pick = (by, whole) => by && sel.every(s => by[s]) ? u.dates.map((_, i) => sum(sel.map(s => by[s][i] || 0))) : whole;
+      const ae = all6 ? u.afise : pick(u.e_by, u.afise), ach = all6 ? u.afise_ch : pick(u.ch_by, u.afise_ch);
+      const sh = u.dates.map((_, i) => u.university[i] ? ae[i] / u.university[i] * 100 : null);
+      const chs = u.uni_ch ? u.dates.map((_, i) => u.uni_ch[i] && ach[i] != null ? ach[i] / u.uni_ch[i] * 100 : null) : null;
+      if (u.dates.length >= 2) shareTrend = q => {
+        line(box(q), u.dates, [{label: "Share of registrations", color: C.gold, values: sh},
+          ...(chs && chs.some(v => v != null) ? [{label: "Share of credit hours", color: C.magenta, values: chs}] : [])],
+          {yLabel: `${lab} share of the university`, fmt: ".1f", suffix: "%", height: 260});
+        const uh = t.uni_hist, capDays = uh ? uh.dates.filter(d => (uh.capped[d] || []).length) : [];
+        if (capDays.length) add(q, "p", `Collections before ${FULL_COUNT_DAY} (${capDays.join(", ")}) read only the first 50 results of some subjects, so a jump on ${FULL_COUNT_DAY} reflects a fuller count.`, "cap");
+      };
+    }
     subTabs(p, "afise-overview", [["Summary", p => { INSIGHT.classList.add("sum"); p.appendChild(INSIGHT); }],
     ["Share of the university", p => {
     add(p, "h2", "AFISE within the whole university");
-    if (!t.uni) { add(p, "p", "University-wide registrations are collected every hour; they will appear here after the first collection for this semester.", "cap");
+    if (!u) { add(p, "p", "University-wide registrations are collected every hour; they will appear here after the first collection for this semester.", "cap");
 }
     else {
-      const u = t.uni, k = u.dates.length - 1, sel = selAfise(), lab = afiseLabel(sel), all6 = sel.length === AFISE_CODES.length;
-      // AFISE totals follow the subject selection: only the selected subjects count as AFISE here
+      const k = u.dates.length - 1;
       const pick = (by, whole) => by && sel.every(s => by[s]) ? u.dates.map((_, i) => sum(sel.map(s => by[s][i] || 0))) : whole;
       const ae = all6 ? u.afise : pick(u.e_by, u.afise), ach = all6 ? u.afise_ch : pick(u.ch_by, u.afise_ch);
       const sh = u.dates.map((_, i) => u.university[i] ? ae[i] / u.university[i] * 100 : null);
@@ -2653,15 +2685,18 @@ const RENDER = {
           .map(([l, v, d, x], i) => `<div class="kpi${i ? " hl" : ""}"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${d && d.h ? d.h : esc(d)}</div>${x || ""}</div>`).join("");
         hbar(box(cb), [lab, "Rest of the university"], [ach[k], u.uni_ch[k] - ach[k]], {colors: [C.gold, "#6f6f6f"], xLabel: "Student credit hours", rowHeight: 34});
       }
-      if (u.dates.length >= 2) trend = q => line(box(q), u.dates, [{label: "Share of registrations", color: C.gold, values: sh},
-        ...(chs && chs.some(v => v != null) ? [{label: "Share of credit hours", color: C.magenta, values: chs}] : [])],
-        {yLabel: `${lab} share of the university`, fmt: ".1f", suffix: "%", height: 260});
       if (!all6) add(p, "p", `Only the selected subjects (${sel.join(", ")}) count as AFISE above; the other AFISE subjects count toward the rest of the university. Choose subjects with the AFISE subject buttons above the tabs.`, "cap");
       add(p, "p", "University registrations count every seat taken in every section in the class search, the same measure as the AFISE numbers. They are collected separately and never added to AFISE totals; PHIS and PHIT count toward the university, not AFISE.", "cap");
     }
     }],
-    ["Share over time", p => { add(p, "h2", "AFISE share of the university over time");
-      if (trend) trend(p); else add(p, "p", "The share over time appears once the university has been collected on two days this semester.", "cap"); }],
+    ["Share over time", p => {
+      add(p, "h2", `${lab} share of the university over time`);
+      if (shareTrend) shareTrend(p);
+      else add(p, "p", u ? `The share over time appears once the university has been collected on two days this semester (currently ${u.dates.length} day: ${u.dates[0]}).` : "The share over time appears once the university has been collected on two days this semester.", "cap");
+      add(p, "h2", `${lab} registration change over time`);
+      const afSer = t.dates.map((_, i) => sum(sel.map(s => (t.subj[s] ? t.subj[s].e[i] : 0) || 0)));
+      regChangeCharts(p, t.dates, afSer, lab, {color: C.gold});
+    }],
     // Every selected AFISE subject in one table; click one for its classes
     ["Program map", p => { subjectMap(p, mapRows(subj), "AFISE", "program"); }],
     ["Subjects at a glance", p => glanceTable(p, t, subj, "Every AFISE subject at a glance")],
@@ -2826,6 +2861,20 @@ const RENDER = {
     subTabs(p, "uni-enrollment", [["Subject map", p => {
     // The whole university in one picture: a tile per subject, sized by its registrations or credit hours
     subjectMap(p, rows, "the university", "subject", ` For every subject's numbers in a sortable table, open <a class="lnk" data-go="Subjects at a glance">Subjects at a glance</a>.`);
+    }],
+    ["Over time", p => {
+      const uh = t.uni_hist;
+      add(p, "h2", "University registration change over time");
+      if (!uh || uh.dates.length < 2) {
+        add(p, "p", uh ? `Registration change appears once the university has been collected on two days this semester (currently ${uh.dates.length} day: ${uh.dates[0]}).` : "Registration change appears once the university has been collected on two days this semester.", "cap");
+        return;
+      }
+      const capDays = uh.dates.filter(d => (uh.capped[d] || []).length);
+      regChangeCharts(p, uh.dates, uh.tot_e, "University", {color: C.blue, note: capDays.length ? `Collections before ${FULL_COUNT_DAY} (${capDays.join(", ")}) read only the first 50 results of some subjects, so a jump on ${FULL_COUNT_DAY} reflects a fuller count.` : ""});
+      if (uh.tot_ch && uh.tot_ch.some(v => v != null)) {
+        add(p, "h3", "University credit hours over time");
+        line(box(p), uh.dates, [{label: "University credit hours", color: C.magenta, values: uh.tot_ch.map(v => Math.round(v || 0)), annotate: "latest"}], {yLabel: "Credit hours", height: 260});
+      }
     }],
     ["Summary", p => {
     add(p, "p", `The whole university: every subject with classes this semester, from the all-subjects collection on ${u.date}. For AFISE on its own, open AFISE Dept. in the sidebar.`, "cap");
@@ -3133,6 +3182,8 @@ const RENDER = {
     add(p, "h2", `What changed across the university from ${pd} to ${nd}`);
     const short = uh.capped[pd] || [];
     if (short.length) add(p, "div", `Heads up: until Dec 25, 2026 the collector read only the first page (50 results) of each subject's search. ${short.join(", ")} grew mostly because they are now counted in full, not because students registered.`, "note");
+    const capDays = uh.dates.filter(d => (uh.capped[d] || []).length);
+    regChangeCharts(p, uh.dates, uh.tot_e, "University", {color: C.blue, note: capDays.length ? `Collections before ${FULL_COUNT_DAY} (${capDays.join(", ")}) read only the first 50 results of some subjects, so a jump on ${FULL_COUNT_DAY} reflects a fuller count.` : ""});
     const subs = Object.keys(uh.e).map(s => ({s, b: uh.e[s][k - 1], e: uh.e[s][k], cb: Math.round((uh.ch[s] || [])[k - 1] || 0), ce: Math.round((uh.ch[s] || [])[k] || 0)}))
       .filter(r => r.b != null || r.e != null).map(r => ({...r, d: (r.e || 0) - (r.b || 0), dc: r.ce - r.cb, note: short.includes(r.s) ? "fuller count" : ""}));
     const dT = uh.tot_e[k] - uh.tot_e[k - 1], dC = Math.round(uh.tot_ch[k] - uh.tot_ch[k - 1]);
@@ -3495,7 +3546,17 @@ Object.assign(RENDER, {
     const t = T(), sel = cobSel(), lab = cobLabel(sel), secs = cobSections(t), subj = bySubject(secs, sel);
     const note = cobNote(t); if (note) add(p, "div", note, "note");
     const u = cobUni(t, sel), k = u ? u.dates.length - 1 : -1;
-    let trend = null;
+    let shareTrend = null;
+    if (k >= 0 && u.dates.length >= 2) {
+      const sh = u.dates.map((_, i) => u.tot_e[i] ? u.e[i] / u.tot_e[i] * 100 : null);
+      const chs = u.tot_ch ? u.dates.map((_, i) => u.tot_ch[i] ? u.ch[i] / u.tot_ch[i] * 100 : null) : null;
+      shareTrend = q => {
+        line(box(q), u.dates, [{label: "Share of registrations", color: C.gold, values: sh}, ...(chs && chs.some(v => v != null) ? [{label: "Share of credit hours", color: C.magenta, values: chs}] : [])],
+          {yLabel: `${lab} share of the university`, fmt: ".1f", suffix: "%", height: 260});
+        const cp = cobCapped(u, sel);
+        if (cp.length) add(q, "p", `Collections before Dec 25, 2026 (${cp.join(", ")}) read only the first 50 results of each subject, so a jump on Dec 25 can be a fuller count rather than new registrations.`, "cap");
+      };
+    }
     subTabs(p, "college-overview", [["Summary", p => { CINSIGHT.classList.add("sum"); p.appendChild(CINSIGHT); }],
     ["Share of the university", p => {
     add(p, "h2", "The College of Business within the whole university");
@@ -3514,17 +3575,19 @@ Object.assign(RENDER, {
           [`${lab} credit hours`, fmt(u.ch[k]), `${sel.length} program${sel.length === 1 ? "" : "s"}`, vv.ac], [`${lab} share of credit hours`, chs[k].toFixed(1) + "%", "of all credit hours at Bowie State", vsC]], true);
         hbar(box(cb), [lab, "Rest of the university"], [u.ch[k], u.tot_ch[k] - u.ch[k]], {colors: [C.gold, "#6f6f6f"], xLabel: "Student credit hours", rowHeight: 34});
       }
-      if (u.dates.length >= 2) trend = q => {
-        line(box(q), u.dates, [{label: "Share of registrations", color: C.gold, values: sh}, ...(chs && chs.some(v => v != null) ? [{label: "Share of credit hours", color: C.magenta, values: chs}] : [])],
-          {yLabel: `${lab} share of the university`, fmt: ".1f", suffix: "%", height: 260});
-        const cp = cobCapped(u, sel);
-        if (cp.length) add(q, "p", `Collections before Dec 25, 2026 (${cp.join(", ")}) read only the first 50 results of each subject, so a jump on Dec 25 can be a fuller count rather than new registrations.`, "cap");
-      };
       add(p, "p", "The share compares the college's programs with every subject at Bowie State on the same all-subjects collection, so both numbers come from one count. The tiles at the top use the newest section counts.", "cap");
     }
     }],
-    ["Share over time", p => { add(p, "h2", "College of Business share of the university over time");
-      if (trend) trend(p); else add(p, "p", "The share over time appears once the university has been collected on two days this semester.", "cap"); }],
+    ["Share over time", p => {
+      add(p, "h2", `${lab} share of the university over time`);
+      if (shareTrend) shareTrend(p);
+      else add(p, "p", k >= 0 ? `The share over time appears once the university has been collected on two days this semester (currently ${u.dates.length} day: ${u.dates[0]}).` : "The share over time appears once the university has been collected on two days this semester.", "cap");
+      add(p, "h2", `${lab} registration change over time`);
+      if (k >= 0) {
+        const cp = cobCapped(u, sel);
+        regChangeCharts(p, u.dates, u.e, lab, {color: C.gold, note: cp.length ? `Collections before Dec 25, 2026 (${cp.join(", ")}) read only the first 50 results of each subject, so a jump on Dec 25 can reflect a fuller count.` : ""});
+      } else add(p, "p", "Registration change appears once the university has been collected on two days this semester.", "cap");
+    }],
     ["Program map", p => {
       if (!subj.length) { add(p, "div", "No program is selected.", "note"); return; } subjectMap(p, mapRows(subj), "the college", "program"); }],
     ["Programs at a glance", p => glanceTable(p, t, subj, "Every College of Business program at a glance",
