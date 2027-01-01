@@ -130,8 +130,8 @@ L McNeil,60,4,0,4,ECON,"ECON 211, ECON 341, ECON 351, ECON 422"
 A Mishra,60,2,1,1,MKTG,"MKTG 231, MKTG 420"
 D Craig,58,2,2,0,"MGMT, MKTG","MGMT 256, MKTG 334"
 A Dicks,56,3,0,3,MGMT,"MGMT 101, MGMT 256, MGMT 649"
+A Reynolds,52,3,0,3,"MGMT, MKTG","MGMT 541, MKTG 231, MKTG 341"
 E Faux,52,4,0,4,ECON,"ECON 212, ECON 321, ECON 351, ECON 483"
-A Reynolds,51,3,0,3,"MGMT, MKTG","MGMT 541, MKTG 231, MKTG 341"
 S Manyara,51,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 411"
 B Mcneal,50,4,0,4,ACCT,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
 O Oyeleye,45,2,0,2,MGMT,"MGMT 101, MGMT 241"
@@ -143,8 +143,8 @@ S Sengupta,37,4,1,2,FINA,"FINA 320, FINA 422, FINA 520"
 T Haque Simu,35,4,0,2,FINA,"FINA 222, FINA 320, FINA 421"
 M Yomi,32,2,1,1,ACCT,"ACCT 211, ACCT 611"
 R Obeidat,32,3,0,1,"BUIS, DANL, INSS","BUIS 462, DANL 280, INSS 662"
+C Oyegoke,30,1,1,0,MGMT,MGMT 371
 G Gurily,30,1,0,1,MGMT,MGMT 101
-C Oyegoke,29,1,1,0,MGMT,MGMT 371
 D Brown,28,1,0,1,MGMT,MGMT 256
 S Paylor,25,1,0,1,ACCT,ACCT 211
 K Lare-Lantone,25,2,0,2,ECON,"ECON 211, ECON 321"
@@ -508,7 +508,7 @@ MGMT,MGMT 344,Organizational Behavior,555,R Knight,To Be Announced,TBA,24,30,,Op
 MGMT,MGMT 345,Prin Of Super & Leadshp,001,R Lowery,Tue Thu : 11:00 AM-12:15 PM,TBA,30,30,,Closed,3.0,In person
 MGMT,MGMT 347,Management Problems,001,R Lowery,Mon Wed Fri : 5:00 PM-5:50 PM,TBA,13,30,,Open,3.0,In person
 MGMT,MGMT 352,International Business,001,K Kapur,Tue Thu : 12:30 PM-1:45 PM,TBA,5,30,,Open,3.0,In person
-MGMT,MGMT 371,Labor Relations & Law,555,C Oyegoke,To Be Announced,TBA,29,30,,Open,3.0,Online
+MGMT,MGMT 371,Labor Relations & Law,555,C Oyegoke,To Be Announced,TBA,30,30,,Closed,3.0,Online
 MGMT,MGMT 440,Business Strategy & Policy,001,R Knight,Tue Thu : 12:30 PM-1:45 PM,TBA,32,32,,Closed,3.0,In person
 MGMT,MGMT 440,Business Strategy & Policy,555,R Knight,To Be Announced,TBA,32,32,,Closed,3.0,Online
 MGMT,MGMT 441,Entrepreneurship & New Enterprises,001,J Treadwell,Tue Thu : 12:30 PM-1:45 PM,TBA,8,30,,Open,3.0,In person
@@ -537,7 +537,7 @@ MKTG,MKTG 231,Principles Of Marketing,103,A Reynolds,Mon Wed Fri : 11:00 AM-11:5
 MKTG,MKTG 334,Salesmanship,555,D Craig,To Be Announced,TBA,28,30,,Open,3.0,Online
 MKTG,MKTG 335,Retailing,555,G Acikdilli,To Be Announced,TBA,22,30,,Open,3.0,Online
 MKTG,MKTG 337,Advertising,101,Y Caldwell,Tue : 5:00 PM-7:30 PM,TBA,11,30,,Open,3.0,In person
-MKTG,MKTG 341,Entertainment Marketing,101,A Reynolds,Mon Wed Fri : 1:00 PM-3:50 PM,TBA,13,30,,Open,3.0,In person
+MKTG,MKTG 341,Entertainment Marketing,101,A Reynolds,Mon Wed Fri : 1:00 PM-3:50 PM,TBA,14,30,,Open,3.0,In person
 MKTG,MKTG 350,Fashion Marketing,101,E Carter,Tue Thu : 10:00 AM-12:50 PM,TBA,5,25,,Open,3.0,In person
 MKTG,MKTG 420,Social Media Marketing,101,A Mishra,To Be Announced,TBA,30,30,,Closed,3.0,Online
 MKTG,MKTG 430,Marketing Research,555,E Carter,To Be Announced,TBA,12,30,,Open,3.0,Online
