@@ -53,7 +53,7 @@ Spring 2027,BIOL,101,Biological Science,1956,400,Lecture/Lab,To Be Announced,4.0
 Spring 2027,BIOL,101,Biological Science,1957,555,Lecture/Lab,To Be Announced,4.0,K Karnati,50,50,2026-12-31
 Spring 2027,BIOL,101,Biological Science,1958,557,Lecture/Lab,To Be Announced,4.0,L Santacruz Kozarinas,50,50,2026-12-31
 Spring 2027,BIOL,102,Introductory Biology,1959,1,Lecture/Lab,Tue : 10:30 AM-12:20 PM; Mon Wed : 10:00 AM-11:15 AM,4.0,N Staff,22,25,2026-12-31
-Spring 2027,BIOL,102,Introductory Biology,1960,2,Lecture/Lab,Thu : 10:00 AM-11:50 AM; Mon Wed : 10:00 AM-11:15 AM,4.0,N Staff,24,25,2026-12-31
+Spring 2027,BIOL,102,Introductory Biology,1960,2,Lecture/Lab,Thu : 10:00 AM-11:50 AM; Mon Wed : 10:00 AM-11:15 AM,4.0,N Staff,25,25,2026-12-31
 Spring 2027,BIOL,102,Introductory Biology Approval Required,1961,3,Lecture/Lab,Fri : 1:00 PM-2:50 PM; Tue Thu : 9:30 AM-10:45 AM,4.0,S Battle,8,25,2026-12-31
 Spring 2027,BIOL,102,Introductory Biology,1962,4,Lecture/Lab,Wed : 1:00 PM-2:50 PM; Tue Thu : 9:30 AM-10:45 AM,4.0,S Battle,25,25,2026-12-31
 Spring 2027,BIOL,102,Introductory Biology Approval Required,1963,5,Lecture/Lab,Tue : 12:00 PM-1:50 PM; Mon Wed : 11:00 AM-12:15 PM,4.0,D Igwe,6,25,2026-12-31
@@ -146,7 +146,7 @@ Spring 2027,CHEM,107,General Chemistry I (Lecture/Lab),2057,101,Lecture,Thu : 6:
 Spring 2027,CHEM,107,General Chemistry I (Lecture/Lab),2540,102,Lecture,Tue : 6:00 PM-8:00 PM; Mon Wed : 6:00 PM-7:15 PM,4.0,E Akpan,25,25,2026-12-31
 Spring 2027,CHEM,107,General Chemistry I (Lecture/Lab),2469,555,Lecture,To Be Announced; Tue Thu : 5:00 PM-6:15 PM,4.0,A Abedi,27,27,2026-12-31
 Spring 2027,CHEM,108,General Chemistry II (Lecture/Lab),2066,1,Lecture,Tue : 9:00 AM-11:00 AM; Tue Thu : 11:00 AM-12:15 PM,4.0,M Moharerrzadeh,17,25,2026-12-31
-Spring 2027,CHEM,108,General Chemistry II (Lecture/Lab),2067,2,Lecture,Thu : 9:00 AM-11:00 AM; Tue Thu : 11:00 AM-12:15 PM,4.0,M Moharerrzadeh,7,25,2026-12-31
+Spring 2027,CHEM,108,General Chemistry II (Lecture/Lab),2067,2,Lecture,Thu : 9:00 AM-11:00 AM; Tue Thu : 11:00 AM-12:15 PM,4.0,M Moharerrzadeh,6,25,2026-12-31
 Spring 2027,CHEM,108,General Chemistry II (Lecture/Lab),2068,101,Lecture,Wed : 5:00 PM-7:30 PM; Mon : 5:00 PM-7:00 PM,4.0,C Harris,24,25,2026-12-31
 Spring 2027,CHEM,201,Organic Chemistry I,2069,1,Lecture,Tue : 8:05 AM-11:00 AM; Mon Wed : 8:05 AM-9:20 AM,4.0,A Anderson,24,25,2026-12-31
 Spring 2027,CHEM,201,Organic Chemistry I,2070,2,Lecture,Thu : 8:05 AM-11:00 AM; Mon Wed : 8:05 AM-9:20 AM,4.0,A Anderson,7,25,2026-12-31
@@ -761,7 +761,7 @@ Spring 2027,HIST,114,African American History to 1865,2002,2,Lecture,Tue Thu : 1
 Spring 2027,HIST,114,African American History to 1865,2003,3,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,S Miller,25,25,2026-12-31
 Spring 2027,HIST,114,African American History to 1865,2004,4,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,F Cole,25,25,2026-12-31
 Spring 2027,HIST,114,African American History to 1865,2005,5,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,F Cole,25,25,2026-12-31
-Spring 2027,HIST,114,African American History to 1865,2006,6,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,F Cole,25,25,2026-12-31
+Spring 2027,HIST,114,African American History to 1865,2006,6,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,F Cole,24,25,2026-12-31
 Spring 2027,HIST,114,African American History to 1865,2007,101,Lecture,Mon : 5:00 PM-7:30 PM,3.0,L Matthews,25,25,2026-12-31
 Spring 2027,HIST,114,African American History to 1865,2008,555,Lecture,To Be Announced,3.0,R Davidson,32,30,2026-12-31
 Spring 2027,HIST,114,African American History to 1865,2009,575,Lecture,Mon Wed : 7:30 PM-9:50 PM,3.0,S Miller,28,30,2026-12-31
@@ -905,7 +905,7 @@ Spring 2027,MATH,225,Calculus I,1886,2,Lecture,Mon Wed : 11:00 AM-12:40 PM,4.0,S
 Spring 2027,MATH,225,Calculus I,2414,181,Lecture,To Be Announced; Mon Wed : -,4.0,E Klimova,6,25,2026-12-31
 Spring 2027,MATH,225,Calculus I,1887,555,Lecture,To Be Announced,4.0,E Klimova,20,20,2026-12-31
 Spring 2027,MATH,226,Calculus II,1888,1,Lecture,Mon Wed : 9:00 AM-10:40 AM,4.0,S LaLonde,12,25,2026-12-31
-Spring 2027,MATH,226,Calculus II,1889,181,Lecture,To Be Announced,4.0,S LaLonde,17,18,2026-12-31
+Spring 2027,MATH,226,Calculus II,1889,181,Lecture,To Be Announced,4.0,S LaLonde,18,18,2026-12-31
 Spring 2027,MATH,226,Calculus II,2408,555,Lecture,To Be Announced,4.0,S LaLonde,16,25,2026-12-31
 Spring 2027,MATH,228,Linear Algebra,1890,1,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,C Liu,4,25,2026-12-31
 Spring 2027,MATH,228,Linear Algebra,1891,555,Lecture,To Be Announced,3.0,C Liu,25,25,2026-12-31
@@ -916,6 +916,7 @@ Spring 2027,MATH,470,Complex Analysis,1924,101,Lecture,Thu : 5:00 PM-7:50 PM,3.0
 Spring 2027,MATH,491,Selected Topics In Math,2455,101,Lecture,Wed : 4:55 PM-7:35 PM,3.0,A EdouKou,4,25,2026-12-31
 Spring 2027,MATH,492,Selected Topics,2405,1,,Tue Thu : 3:30 PM-4:50 PM,,M Etefa,4,25,2026-12-31
 Spring 2027,MATH,550,Applied Complex Analysis,1898,101,Lecture,Thu : 5:00 PM-7:50 PM,3.0,M Mahdavi,1,25,2026-12-31
+Spring 2027,MGMT,101,Introduction to Business,1002,2,Lecture,Mon Wed : 8:00 AM-10:50 AM,3.0,O Oyeleye,30,30,2026-12-31
 Spring 2027,MGMT,101,Introduction to Business,1054,3,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,J Treadwell,30,30,2026-12-31
 Spring 2027,MGMT,101,Introduction to Business,1055,5,Lecture,Tue Thu : 11:00 AM-12:00 PM,3.0,A Dicks,30,30,2026-12-31
 Spring 2027,MGMT,101,Introduction to Business,1057,8,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,G Gurily,30,30,2026-12-31
@@ -931,6 +932,7 @@ Spring 2027,MGMT,256,Professional Development & Ethics,1065,555,Lecture,To Be An
 Spring 2027,MGMT,344,Organizational Behavior,1066,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,I Brown,16,30,2026-12-31
 Spring 2027,MGMT,344,Organizational Behavior,1067,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,M Bumpus,5,30,2026-12-31
 Spring 2027,MGMT,344,Organizational Behavior Approval Required,2424,101,Lecture,To Be Announced,3.0,W Edmonds,1,1,2026-12-31
+Spring 2027,MGMT,344,Organizational Behavior,1068,102,Lecture,Mon Wed : 11:00 AM-11:50 AM,3.0,I Brown,9,30,2026-12-31
 Spring 2027,MGMT,344,Organizational Behavior,1069,555,Lecture,To Be Announced,3.0,R Knight,24,30,2026-12-31
 Spring 2027,MGMT,345,Prin Of Super & Leadshp,1070,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,R Lowery,30,30,2026-12-31
 Spring 2027,MGMT,347,Management Problems,1071,1,Lecture,Mon Wed Fri : 5:00 PM-5:50 PM,3.0,R Lowery,14,30,2026-12-31
@@ -1344,9 +1346,6 @@ Spring 2027,SOCI,412,Meth Of Soc Research,1601,1,Lecture,Tue Thu : 11:00 AM-12:1
 Spring 2027,SOCI,412,Meth Of Soc Research,1602,2,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,A Leslie,9,25,2026-12-31
 Spring 2027,SOCI,413,Data Analysis Seminar,1612,1,Lecture/Lab,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,C McKinzie Bishop,12,25,2026-12-31
 Spring 2027,SOCI,413,Data Analysis Seminar,1613,555,Lecture/Lab,To Be Announced,3.0,S Ndubuisi,25,25,2026-12-31
-Spring 2027,SOWK,200,Intro to the Profession of Social Work,1004,555,Lecture,Tue : 5:00 PM-7:30 PM,3.0,P Gillians,15,25,2026-12-31
-Spring 2027,SOWK,202,Social Welfare Policy II Approval Required,1007,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,M Sermon,16,17,2026-12-31
-Spring 2027,SOWK,202,Social Welfare Policy II Approval Required,1008,100,Lecture,Tue : 5:00 PM-7:30 PM,3.0,T Gregory,15,17,2026-12-31
 Spring 2027,SOWK,300,Human Behavior Approval Required,1010,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,D Gwynn,10,17,2026-12-31
 Spring 2027,SOWK,300,Human Behavior Approval Required,1012,555,Lecture,To Be Announced,3.0,C Stewart,17,30,2026-12-31
 Spring 2027,SOWK,302,Social Work Research Approval Required,1013,100,Lecture,Tue : 5:00 PM-7:30 PM,3.0,E Perkins,3,17,2026-12-31
