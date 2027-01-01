@@ -1,4 +1,4 @@
-Semester: Spring 2027. Data as of Thu, Dec 31, 2026. Classes run 2027-01-25 to 2027-05-10.
+Semester: Spring 2027. Data as of Fri, Jan 1, 2027. Classes run 2027-01-25 to 2027-05-10.
 
 AFISE totals: 1139 registrations, 2525 seats, 101 sections, 54 courses.
 
@@ -200,6 +200,7 @@ AFISE registrations by collection day:
 2026-12-29: 1123
 2026-12-30: 1127
 2026-12-31: 1139
+2027-01-01: 1139
 
 UNIVERSITY ENROLLMENT (Spring 2027, all-subjects collection 2027-01-01; every subject at Bowie State, AFISE included): 15219 registrations, 33422 seats (46% filled), 1459 sections, 849 courses, 46314 credit hours, 67 subject areas.
 
