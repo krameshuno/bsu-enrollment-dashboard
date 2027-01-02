@@ -2,11 +2,11 @@ Semester: Spring 2027. Data as of Sat, Jan 2, 2027. Classes run 2027-01-25 to 20
 
 AFISE totals: 1139 registrations, 2525 seats, 101 sections, 54 courses.
 
-Open sections 84, closed (full) sections 17, seats still open 1386, fill 45.1%, average registrations per section 11.3.
+Open sections 85, closed (full) sections 16, seats still open 1386, fill 45.1%, average registrations per section 11.3.
 
 Spring 2027 by subject (precomputed; use these instead of adding up rows):
 subject,registrations,seats,sections,closed,online,in_person,tba_sections,fill_pct,seats_open
-ACCT,279,500,20,7,2,18,0,55.8,221
+ACCT,279,500,20,6,2,18,0,55.8,221
 BUIS,251,325,13,4,3,9,0,77.2,74
 DANL,32,75,3,0,0,2,2,42.7,43
 ECON,357,700,28,6,5,23,10,51.0,343
@@ -82,24 +82,24 @@ INSS 785,Special Topics,1,50,2
 
 Spring 2027 AFISE instructors ranked by registrations (precomputed; TBA sections excluded):
 instructor,registrations,sections,online,courses
-H Haughton,91,4,0,"BUIS 260, BUIS 360"
+H Haughton,90,4,0,"BUIS 260, BUIS 360"
 E Osei,84,4,0,"ACCT 211, ACCT 212, ACCT 312"
-H Alabsi,66,3,2,"BUIS 360, INSS 540"
+H Alabsi,67,3,2,"BUIS 360, INSS 540"
 T Badibanga,62,4,0,"ECON 211, ECON 321, ECON 351, ECON 483"
 A Mangle,61,7,5,"BUIS 463, INSS 573, INSS 778"
 L McNeil,60,4,0,"ECON 211, ECON 341, ECON 351, ECON 422"
+S Manyara,52,4,0,"ACCT 211, ACCT 212, ACCT 411"
 E Faux,52,4,0,"ECON 212, ECON 321, ECON 351, ECON 483"
 S Srinivasan,51,5,3,"BUIS 305, BUIS 362, BUIS 400, INSS 785"
-S Manyara,51,4,0,"ACCT 211, ACCT 212, ACCT 411"
 B Mcneal,50,4,0,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
-J Mulusa,43,2,0,"ECON 211, ECON 212"
+J Mulusa,44,2,0,"ECON 211, ECON 212"
 T Assefa,42,3,1,"FINA 320, FINA 323, FINA 424"
 S Sengupta,37,4,1,"FINA 320, FINA 422, FINA 520"
 T Haque Simu,35,4,0,"FINA 222, FINA 320, FINA 421"
 M Yomi,32,2,1,"ACCT 211, ACCT 611"
 R Obeidat,32,3,0,"BUIS 462, DANL 280, INSS 662"
 K Lare-Lantone,25,2,0,"ECON 211, ECON 321"
-S Paylor,25,1,0,ACCT 211
+S Paylor,24,1,0,ACCT 211
 M Sullivan,21,2,0,"BUIS 475, INSS 675"
 B Toure,18,1,1,FINA 222
 A Ntembe,11,2,1,"ECON 483, ECON 522"
@@ -115,12 +115,12 @@ R Duyile,3,1,0,FINA 222
 
 Spring 2027 AFISE Faculty tab: every instructor across AFISE, PHIS and PHIT (precomputed; use this for questions about one instructor's total load or all their classes):
 instructor,registrations,sections,online,in_person,subjects,courses
-H Haughton,91,4,0,4,BUIS,"BUIS 260, BUIS 360"
+H Haughton,90,4,0,4,BUIS,"BUIS 260, BUIS 360"
 R Knight,88,3,2,1,MGMT,"MGMT 344, MGMT 440"
 E Osei,84,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 312"
 M Bumpus,74,4,3,1,MGMT,"MGMT 344, MGMT 442, MGMT 472, MGMT 571"
+H Alabsi,72,4,2,2,"BUIS, INSS, PHIS","BUIS 360, INSS 540, PHIS 361"
 A Mangle,72,8,5,3,"BUIS, INSS, PHIS","BUIS 463, INSS 573, INSS 778, PHIS 367"
-H Alabsi,71,4,2,2,"BUIS, INSS, PHIS","BUIS 360, INSS 540, PHIS 361"
 J Treadwell,70,4,1,3,"HURD, MGMT","HURD 774, MGMT 101, MGMT 241, MGMT 441"
 G Acikdilli,67,4,1,2,MKTG,"MKTG 231, MKTG 335, MKTG 431, MKTG 538"
 I Brown,65,4,0,4,MGMT,"MGMT 344, MGMT 480"
@@ -130,13 +130,13 @@ L McNeil,60,4,0,4,ECON,"ECON 211, ECON 341, ECON 351, ECON 422"
 A Mishra,60,2,1,1,MKTG,"MKTG 231, MKTG 420"
 D Craig,58,2,2,0,"MGMT, MKTG","MGMT 256, MKTG 334"
 A Dicks,56,3,0,3,MGMT,"MGMT 101, MGMT 256, MGMT 649"
-A Reynolds,52,3,0,3,"MGMT, MKTG","MGMT 541, MKTG 231, MKTG 341"
+S Manyara,52,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 411"
 E Faux,52,4,0,4,ECON,"ECON 212, ECON 321, ECON 351, ECON 483"
-S Manyara,51,4,0,4,ACCT,"ACCT 211, ACCT 212, ACCT 411"
+A Reynolds,52,3,0,3,"MGMT, MKTG","MGMT 541, MKTG 231, MKTG 341"
 B Mcneal,50,4,0,4,ACCT,"ACCT 212, ACCT 316, ACCT 412, ACCT 416"
 O Oyeleye,45,2,0,2,MGMT,"MGMT 101, MGMT 241"
 R Lowery,45,3,0,3,MGMT,"MGMT 345, MGMT 347, MGMT 465"
-J Mulusa,43,2,0,2,ECON,"ECON 211, ECON 212"
+J Mulusa,44,2,0,2,ECON,"ECON 211, ECON 212"
 T Assefa,42,3,1,2,FINA,"FINA 320, FINA 323, FINA 424"
 T Thomas,41,7,0,4,"MGMT, PUAD","MGMT 544, MGMT 584, MGMT 640, MGMT 677, PUAD 605, PUAD 710"
 S Sengupta,37,4,1,2,FINA,"FINA 320, FINA 422, FINA 520"
@@ -146,17 +146,17 @@ R Obeidat,32,3,0,1,"BUIS, DANL, INSS","BUIS 462, DANL 280, INSS 662"
 C Oyegoke,30,1,1,0,MGMT,MGMT 371
 G Gurily,30,1,0,1,MGMT,MGMT 101
 D Brown,28,1,0,1,MGMT,MGMT 256
-S Paylor,25,1,0,1,ACCT,ACCT 211
 K Lare-Lantone,25,2,0,2,ECON,"ECON 211, ECON 321"
 K Kapur,24,4,0,3,"MGMT, PUAD","MGMT 352, MGMT 652, MGMT 741, PUAD 799"
+S Paylor,24,1,0,1,ACCT,ACCT 211
 M Sullivan,21,2,0,2,"BUIS, INSS","BUIS 475, INSS 675"
 A Zenebe,20,3,1,2,"INSS, PHIS","INSS 788, PHIS 362"
 B Toure,18,1,1,0,FINA,FINA 222
 E Carter,17,2,1,1,MKTG,"MKTG 350, MKTG 430"
 J Steinfeld,12,3,0,0,PUAD,"PUAD 502, PUAD 630, PUAD 704"
-A Ntembe,11,2,1,1,ECON,"ECON 483, ECON 522"
+C Thomas,12,1,0,1,MGMT,MGMT 241
 A Ayodeji-Ogundiran,11,7,2,5,HURD,"HURD 690, HURD 741, HURD 748, HURD 764, HURD 765, HURD 791, HURD 799"
-C Thomas,11,1,0,1,MGMT,MGMT 241
+A Ntembe,11,2,1,1,ECON,"ECON 483, ECON 522"
 Y Caldwell,11,1,0,1,MKTG,MKTG 337
 S Williams,10,1,0,1,ACCT,ACCT 413
 C Beckett,10,2,0,0,PUAD,"PUAD 524, PUAD 601"
