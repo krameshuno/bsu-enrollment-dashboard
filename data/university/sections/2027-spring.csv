@@ -1,8 +1,8 @@
 term,subject,catalog,title,class_nbr,section,component,meetings,units,instructor,enrolled,capacity,date
 Spring 2027,ACCT,211,Princ Of Accounting I,1823,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,E Osei,25,25,2027-01-02
 Spring 2027,ACCT,211,Princ Of Accounting I,1826,2,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,M Yomi,25,25,2027-01-02
-Spring 2027,ACCT,211,Princ Of Accounting I,1827,3,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,S Paylor,25,25,2027-01-02
-Spring 2027,ACCT,211,Princ Of Accounting I,1866,4,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,S Manyara,10,25,2027-01-02
+Spring 2027,ACCT,211,Princ Of Accounting I,1827,3,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,S Paylor,24,25,2027-01-02
+Spring 2027,ACCT,211,Princ Of Accounting I,1866,4,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,S Manyara,11,25,2027-01-02
 Spring 2027,ACCT,211,Princ Of Accounting I,1867,5,Lecture,Tue : 8:00 AM-10:30 AM,3.0,S Manyara,6,25,2027-01-02
 Spring 2027,ACCT,212,Princ Of Accounting II,1868,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,S Manyara,25,25,2027-01-02
 Spring 2027,ACCT,212,Princ Of Accounting II,1877,2,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,E Osei,25,25,2027-01-02
@@ -114,8 +114,8 @@ Spring 2027,BUIS,260,Computer App In Business,2143,1,Lecture,Mon Wed Fri : 9:00 
 Spring 2027,BUIS,260,Computer App In Business,2144,2,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,H Haughton,25,25,2027-01-02
 Spring 2027,BUIS,260,Computer App In Business,2145,121,Lecture,Mon : 5:00 PM-7:30 PM,3.0,H Haughton,23,25,2027-01-02
 Spring 2027,BUIS,305,Fundamentals of Programming and Application Development for Business,2146,1,Lecture,Tue Thu : 1:00 PM-2:15 PM,3.0,S Srinivasan,5,25,2027-01-02
-Spring 2027,BUIS,360,Infor Systems For Mgmt,2147,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,H Haughton,25,25,2027-01-02
-Spring 2027,BUIS,360,Infor Systems For Mgmt,2148,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,H Alabsi,24,25,2027-01-02
+Spring 2027,BUIS,360,Infor Systems For Mgmt,2147,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,H Haughton,24,25,2027-01-02
+Spring 2027,BUIS,360,Infor Systems For Mgmt,2148,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,H Alabsi,25,25,2027-01-02
 Spring 2027,BUIS,360,Infor Systems For Mgmt,2149,555,Lecture,To Be Announced,3.0,H Alabsi,24,25,2027-01-02
 Spring 2027,BUIS,362,Database For Business,2150,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,S Srinivasan,19,25,2027-01-02
 Spring 2027,BUIS,400,Special Topics in Information Systems,2151,555,Lecture,To Be Announced,3.0,S Srinivasan,26,25,2027-01-02
@@ -522,9 +522,9 @@ Spring 2027,ECED,401,Directed Teaching and Seminar in Early Childhood and Specia
 Spring 2027,ECED,401,Directed Teaching and Seminar in Early Childhood and Special Education Approval Required,2445,500,Lecture,Wed : 5:00 PM-7:30 PM,6.0,N Wall,20,25,2027-01-02
 Spring 2027,ECON,211,Principles of Macroeconomics,2116,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,K Lare-Lantone,24,25,2027-01-02
 Spring 2027,ECON,211,Principles of Macroeconomics,2117,2,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,L McNeil,25,25,2027-01-02
-Spring 2027,ECON,211,Principles of Macroeconomics,2118,3,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,J Mulusa,17,25,2027-01-02
+Spring 2027,ECON,211,Principles of Macroeconomics,2118,3,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,J Mulusa,18,25,2027-01-02
 Spring 2027,ECON,211,Principles of Macroeconomics,2119,4,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,T Badibanga,25,25,2027-01-02
-Spring 2027,ECON,211,Principles of Macroeconomics,2120,5,Lecture,Mon Wed Fri : 8:00 AM-8:50 AM,3.0,A Staff,8,25,2027-01-02
+Spring 2027,ECON,211,Principles of Macroeconomics,2120,5,Lecture,Mon Wed Fri : 8:00 AM-8:50 AM,3.0,A Staff,7,25,2027-01-02
 Spring 2027,ECON,211,Principles of Macroeconomics,2536,101,Lecture,Wed : 5:00 PM-7:30 PM,3.0,A Staff,5,25,2027-01-02
 Spring 2027,ECON,212,Prin of Microeconomics,2121,1,Lecture,Tue Thu : 12:30 PM-1:45 PM,3.0,A Staff,26,25,2027-01-02
 Spring 2027,ECON,212,Prin of Microeconomics,2122,2,Lecture,Mon Wed Fri : 10:00 AM-10:50 AM,3.0,J Mulusa,26,25,2027-01-02
@@ -1036,7 +1036,7 @@ Spring 2027,MUSA,426,Applied Voice,1701,101,Studio,To Be Announced,1.0,B Johnson
 Spring 2027,MUSA,454,Applied Trumpet,1572,555,Studio,To Be Announced,1.0,M Simmons,2,15,2027-01-02
 Spring 2027,MUSA,474,Applied Tuba,1571,555,Studio,Mon : 1:00 PM-2:00 PM,1.0,B Bennett,0,12,2027-01-02
 Spring 2027,MUSC,101,Fundamentals of Music,1413,101,Lecture/Lab,Mon Wed : 2:00 PM-3:50 PM,3.0,M Simmons,18,20,2027-01-02
-Spring 2027,MUSC,110,Introduction to Electronic Music,1414,1,Lecture/Lab,Tue Thu : 9:30 AM-11:20 AM,3.0,S Prather,18,17,2027-01-02
+Spring 2027,MUSC,110,Introduction to Electronic Music,1414,1,Lecture/Lab,Tue Thu : 9:30 AM-11:20 AM,3.0,S Prather,17,17,2027-01-02
 Spring 2027,MUSC,146,Music Hist Since 1810,1416,555,Lecture,Thu : 11:00 AM-1:50 PM,3.0,B Felder,8,17,2027-01-02
 Spring 2027,MUSC,156,Intermediate Music Theory,1417,1,Lecture,Tue Thu : 9:00 AM-10:50 AM,3.0,M Simmons,6,17,2027-01-02
 Spring 2027,MUSC,157,Sight Singing,1419,101,Laboratory,Mon Wed : 2:00 PM-3:15 PM,2.0,B Felder,8,35,2027-01-02
