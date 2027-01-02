@@ -147,7 +147,7 @@ Spring 2027,CHEM,107,General Chemistry I (Lecture/Lab),2540,102,Lecture,Tue : 6:
 Spring 2027,CHEM,107,General Chemistry I (Lecture/Lab),2469,555,Lecture,To Be Announced; Tue Thu : 5:00 PM-6:15 PM,4.0,A Abedi,27,27,2027-01-02
 Spring 2027,CHEM,108,General Chemistry II (Lecture/Lab),2066,1,Lecture,Tue : 9:00 AM-11:00 AM; Tue Thu : 11:00 AM-12:15 PM,4.0,M Moharerrzadeh,17,25,2027-01-02
 Spring 2027,CHEM,108,General Chemistry II (Lecture/Lab),2067,2,Lecture,Thu : 9:00 AM-11:00 AM; Tue Thu : 11:00 AM-12:15 PM,4.0,M Moharerrzadeh,7,25,2027-01-02
-Spring 2027,CHEM,108,General Chemistry II (Lecture/Lab),2068,101,Lecture,Wed : 5:00 PM-7:30 PM; Mon : 5:00 PM-7:00 PM,4.0,C Harris,24,25,2027-01-02
+Spring 2027,CHEM,108,General Chemistry II (Lecture/Lab),2068,101,Lecture,Wed : 5:00 PM-7:30 PM; Mon : 5:00 PM-7:00 PM,4.0,C Harris,23,25,2027-01-02
 Spring 2027,CHEM,201,Organic Chemistry I,2069,1,Lecture,Tue : 8:05 AM-11:00 AM; Mon Wed : 8:05 AM-9:20 AM,4.0,A Anderson,24,25,2027-01-02
 Spring 2027,CHEM,201,Organic Chemistry I,2070,2,Lecture,Thu : 8:05 AM-11:00 AM; Mon Wed : 8:05 AM-9:20 AM,4.0,A Anderson,7,25,2027-01-02
 Spring 2027,CHEM,202,Organic Chemistry II,2079,1,Lecture,Thu Fri : 12:00 PM-1:15 PM; Tue : 12:00 PM-2:00 PM,4.0,E Bonsu,27,27,2027-01-02
@@ -916,6 +916,7 @@ Spring 2027,MATH,470,Complex Analysis,1924,101,Lecture,Thu : 5:00 PM-7:50 PM,3.0
 Spring 2027,MATH,491,Selected Topics In Math,2455,101,Lecture,Wed : 4:55 PM-7:35 PM,3.0,A EdouKou,4,25,2027-01-02
 Spring 2027,MATH,492,Selected Topics,2405,1,,Tue Thu : 3:30 PM-4:50 PM,,M Etefa,4,25,2027-01-02
 Spring 2027,MATH,550,Applied Complex Analysis,1898,101,Lecture,Thu : 5:00 PM-7:50 PM,3.0,M Mahdavi,1,25,2027-01-02
+Spring 2027,MGMT,101,Introduction to Business,1002,2,Lecture,Mon Wed : 8:00 AM-10:50 AM,3.0,O Oyeleye,30,30,2027-01-02
 Spring 2027,MGMT,101,Introduction to Business,1054,3,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,J Treadwell,30,30,2027-01-02
 Spring 2027,MGMT,101,Introduction to Business,1055,5,Lecture,Tue Thu : 11:00 AM-12:00 PM,3.0,A Dicks,30,30,2027-01-02
 Spring 2027,MGMT,101,Introduction to Business,1057,8,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,G Gurily,30,30,2027-01-02
@@ -931,6 +932,7 @@ Spring 2027,MGMT,256,Professional Development & Ethics,1065,555,Lecture,To Be An
 Spring 2027,MGMT,344,Organizational Behavior,1066,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,I Brown,16,30,2027-01-02
 Spring 2027,MGMT,344,Organizational Behavior,1067,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,M Bumpus,5,30,2027-01-02
 Spring 2027,MGMT,344,Organizational Behavior Approval Required,2424,101,Lecture,To Be Announced,3.0,W Edmonds,1,1,2027-01-02
+Spring 2027,MGMT,344,Organizational Behavior,1068,102,Lecture,Mon Wed : 11:00 AM-11:50 AM,3.0,I Brown,9,30,2027-01-02
 Spring 2027,MGMT,344,Organizational Behavior,1069,555,Lecture,To Be Announced,3.0,R Knight,24,30,2027-01-02
 Spring 2027,MGMT,345,Prin Of Super & Leadshp,1070,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,R Lowery,30,30,2027-01-02
 Spring 2027,MGMT,347,Management Problems,1071,1,Lecture,Mon Wed Fri : 5:00 PM-5:50 PM,3.0,R Lowery,13,30,2027-01-02
@@ -1122,7 +1124,7 @@ Spring 2027,NURS,386,Psychiatric Mental Health Nursing,2511,6,Clinical,To Be Ann
 Spring 2027,NURS,386,Psychiatric Mental Health Nursing,2512,7,Clinical,To Be Announced,2.0,N Staff,3,6,2027-01-02
 Spring 2027,NURS,386,Psychiatric Mental Health Nursing,2513,8,Clinical,To Be Announced,2.0,N Staff,2,6,2027-01-02
 Spring 2027,NURS,386,Psychiatric Mental Health Nursing,2514,9,Clinical,To Be Announced,2.0,N Staff,2,6,2027-01-02
-Spring 2027,NURS,390,Intro To Nsg Research,1300,555,Lecture,To Be Announced,3.0,C Obizoba,18,20,2027-01-02
+Spring 2027,NURS,390,Intro To Nsg Research,1300,555,Lecture,To Be Announced,3.0,C Obizoba,19,20,2027-01-02
 Spring 2027,NURS,406,Nursing Pract: Comm.,1301,1,Lecture,Thu : 11:00 AM-1:30 PM,3.0,K McCormick,0,35,2027-01-02
 Spring 2027,NURS,409,Clinical Concepts in Community Health,1439,1,Clinical,To Be Announced,2.0,O Linzer,0,6,2027-01-02
 Spring 2027,NURS,409,Clinical Concepts in Community Health,1440,2,Clinical,Tue : 6:30 AM-4:00 PM,2.0,W Mason,0,6,2027-01-02
@@ -1137,7 +1139,7 @@ Spring 2027,NURS,411,Care of Complex Clients Clinical,1447,5,Clinical,To Be Anno
 Spring 2027,NURS,411,Care of Complex Clients Clinical,1448,6,Clinical,To Be Announced,2.0,N Staff,4,6,2027-01-02
 Spring 2027,NURS,411,Care of Complex Clients Clinical,1449,7,Clinical,To Be Announced,2.0,N Staff,0,6,2027-01-02
 Spring 2027,NURS,411,Care of Complex Clients Clinical,1450,8,Clinical,To Be Announced,2.0,J Basava,0,6,2027-01-02
-Spring 2027,NURS,415,Nursing Care of the Child and Family Nursing Care of the Child and Adolescent Client,1303,1,Lecture,Thu : 8:00 AM-10:30 AM,3.0,M Davis,15,30,2027-01-02
+Spring 2027,NURS,415,Nursing Care of the Child and Family Nursing Care of the Child and Adolescent Client,1303,1,Lecture,Thu : 8:00 AM-10:30 AM,3.0,M Davis,16,30,2027-01-02
 Spring 2027,NURS,416,Nursing Care of the Child and Family Clinical,1438,1,Clinical,To Be Announced,2.0,O Balogun,4,6,2027-01-02
 Spring 2027,NURS,416,Nursing Care of the Child and Family Clinical,1437,2,Clinical,To Be Announced,2.0,O Balogun,4,6,2027-01-02
 Spring 2027,NURS,416,Nursing Care of the Child and Family Clinical,1436,3,Clinical,To Be Announced,2.0,S Faison,3,6,2027-01-02
