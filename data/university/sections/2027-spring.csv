@@ -452,7 +452,7 @@ Spring 2027,CTEC,114,Comp Tools & Environ,1202,170,Lecture,Mon Wed : 4:00 PM-6:3
 Spring 2027,CTEC,114,Comp Tools & Environ,2547,171,Lecture,Tue Thu : 4:00 PM-6:30 PM,3.0,E Harris,0,25,2027-01-01
 Spring 2027,CTEC,114,Comp Tools & Environ,1661,180,Lecture,Tue Thu : 4:00 PM-6:30 PM,3.0,E Harris,4,25,2027-01-01
 Spring 2027,CTEC,114,Comp Tools & Environ,2564,181,Lecture,Tue Thu : 5:15 PM-7:45 PM,3.0,C Staff,0,25,2027-01-01
-Spring 2027,CTEC,120,Principles of Secure Coding Using Java Programming,1349,170,Lecture/Lab,To Be Announced; Fri : 5:00 PM-8:15 PM; Mon Wed Thu Fri : 5:00 PM-7:00 PM,4.0,C Staff,10,25,2027-01-01
+Spring 2027,CTEC,120,Principles of Secure Coding Using Java Programming,1349,170,Lecture/Lab,To Be Announced; Fri : 5:00 PM-8:15 PM; Mon Wed Thu Fri : 5:00 PM-7:00 PM,4.0,C Staff,11,25,2027-01-01
 Spring 2027,CTEC,120,Principles of Secure Coding Using Java Programming Approval Required,1662,180,Lecture/Lab,Tue : 5:00 PM-7:15 PM; Mon Wed Thu Fri : 5:00 PM-7:00 PM,4.0,C Staff,5,25,2027-01-01
 Spring 2027,CTEC,125,Intro to Python programming,1277,170,Lecture,Mon Wed : 11:00 AM-1:30 PM,3.0,D Stone,12,25,2027-01-01
 Spring 2027,CTEC,125,Intro to Python programming,1487,180,Lecture,Mon Wed : 11:00 AM-1:30 PM,3.0,D Stone,3,25,2027-01-01
@@ -461,15 +461,15 @@ Spring 2027,CTEC,128,Discrete Structures using Big Data Approval Required,1465,1
 Spring 2027,CTEC,214,Client Operating Systs Approval Required,1365,170,Lecture/Lab,Thu : 7:00 PM-9:05 PM; Tue Thu : 10:00 AM-2:00 PM,4.0,C Staff,2,25,2027-01-01
 Spring 2027,CTEC,214,Client Operating Systs Approval Required,1546,180,Lecture/Lab,Thu : 7:00 PM-9:05 PM; Tue Thu : 12:00 PM-4:00 PM,4.0,C Staff,5,25,2027-01-01
 Spring 2027,CTEC,220,Advanced Secure Coding Using Java Programming,1372,170,Lecture/Lab,To Be Announced; Fri : 11:00 AM-2:30 PM; Mon Wed : 11:00 AM-3:00 PM,4.0,To Be Announced,11,25,2027-01-01
-Spring 2027,CTEC,220,Advanced Secure Coding Using Java Programming Approval Required,1665,180,Lecture/Lab,Fri : 11:00 AM-2:30 PM; Mon Wed : 11:00 AM-3:00 PM,4.0,J Bemley,2,25,2027-01-01
-Spring 2027,CTEC,222,Linux Operating System,1375,555,Lecture,Tue Thu : 7:00 PM-9:30 PM,3.0,C Roberts,15,25,2027-01-01
+Spring 2027,CTEC,220,Advanced Secure Coding Using Java Programming Approval Required,1665,180,Lecture/Lab,Fri : 11:00 AM-2:30 PM; Mon Wed : 11:00 AM-3:00 PM,4.0,J Bemley,3,25,2027-01-01
+Spring 2027,CTEC,222,Linux Operating System,1375,555,Lecture,Tue Thu : 7:00 PM-9:30 PM,3.0,C Roberts,16,25,2027-01-01
 Spring 2027,CTEC,226,Intro To DataBase Development Approval Required,1666,180,Lecture,Tue Thu : 12:00 PM-2:30 PM,3.0,J Bemley,4,25,2027-01-01
 Spring 2027,CTEC,226,Intro To DataBase Development,1380,555,Lecture,Tue Thu : 7:00 PM-9:30 PM,3.0,S Bengesi,4,25,2027-01-01
 Spring 2027,CTEC,230,Application of Data Structures,1382,170,Lecture/Lab,Fri : 11:00 AM-2:30 PM; Mon Wed Fri : 11:00 AM-1:40 PM,4.0,M Hopkins,4,25,2027-01-01
 Spring 2027,CTEC,230,Application of Data Structures Approval Required,1669,180,Lecture/Lab,Fri : 5:00 PM-8:16 PM; Mon Wed Fri : 4:00 PM-6:40 PM,4.0,J Vega,12,25,2027-01-01
 Spring 2027,CTEC,293,Edge Technology,1383,170,Lecture,Mon Wed : 11:00 AM-1:30 PM,3.0,T Oshuntoye,10,25,2027-01-01
 Spring 2027,CTEC,294,PC Architecture,1392,170,Lecture,Mon Wed : 4:00 PM-6:30 PM,3.0,C Dixon,8,25,2027-01-01
-Spring 2027,CTEC,294,PC Architecture Approval Required,1670,180,Lecture,Mon Wed : 4:00 PM-6:30 PM,3.0,C Dixon,1,25,2027-01-01
+Spring 2027,CTEC,294,PC Architecture Approval Required,1670,180,Lecture,Mon Wed : 4:00 PM-6:30 PM,3.0,C Dixon,2,25,2027-01-01
 Spring 2027,CTEC,298,Symbolic Computation using Big Data,1397,170,Lecture,Tue Thu : 12:00 PM-2:30 PM,3.0,C Staff,5,25,2027-01-01
 Spring 2027,CTEC,300,Database Architecture,1399,555,Lecture,Mon Wed : 7:00 PM-9:30 PM,3.0,C Staff,10,25,2027-01-01
 Spring 2027,CTEC,302,Computer Networking,1404,170,Lecture,Tue Thu : 11:00 AM-1:30 PM,3.0,J Vega,5,25,2027-01-01
@@ -517,9 +517,9 @@ Spring 2027,ECED,305,Methods of Teaching Reading in Early Childhood Education Ap
 Spring 2027,ECED,314,Methods of Teaching Mathematics in Early Childhood Education Approval Required,2527,556,Lecture,To Be Announced,3.0,E Garin,0,5,2027-01-01
 Spring 2027,ECED,316,Practicum III - Year Long Internship Phase I Approval Required,2528,556,Practicum,To Be Announced,1.0,E Garin,1,5,2027-01-01
 Spring 2027,ECED,327,"Parent, Family and Community Involvement in Early Childhood and Special Education",2440,192,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,B Smith,2,25,2027-01-01
-Spring 2027,ECED,327,"Parent, Family and Community Involvement in Early Childhood and Special Education",1533,500,Lecture,Mon : 5:00 PM-7:30 PM,3.0,A Charles-Strowbridge,4,25,2027-01-01
+Spring 2027,ECED,327,"Parent, Family and Community Involvement in Early Childhood and Special Education",1533,500,Lecture,Mon : 5:00 PM-7:30 PM,3.0,A Charles-Strowbridge,5,25,2027-01-01
 Spring 2027,ECED,401,Directed Teaching and Seminar in Early Childhood and Special Education Approval Required,1689,192,Lecture,Wed : 2:00 PM-4:30 PM,6.0,L Long,9,25,2027-01-01
-Spring 2027,ECED,401,Directed Teaching and Seminar in Early Childhood and Special Education Approval Required,2445,500,Lecture,Wed : 5:00 PM-7:30 PM,6.0,N Wall,19,25,2027-01-01
+Spring 2027,ECED,401,Directed Teaching and Seminar in Early Childhood and Special Education Approval Required,2445,500,Lecture,Wed : 5:00 PM-7:30 PM,6.0,N Wall,20,25,2027-01-01
 Spring 2027,ECON,211,Principles of Macroeconomics,2116,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,K Lare-Lantone,24,25,2027-01-01
 Spring 2027,ECON,211,Principles of Macroeconomics,2117,2,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,L McNeil,25,25,2027-01-01
 Spring 2027,ECON,211,Principles of Macroeconomics,2118,3,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,J Mulusa,17,25,2027-01-01
@@ -916,6 +916,7 @@ Spring 2027,MATH,470,Complex Analysis,1924,101,Lecture,Thu : 5:00 PM-7:50 PM,3.0
 Spring 2027,MATH,491,Selected Topics In Math,2455,101,Lecture,Wed : 4:55 PM-7:35 PM,3.0,A EdouKou,4,25,2027-01-01
 Spring 2027,MATH,492,Selected Topics,2405,1,,Tue Thu : 3:30 PM-4:50 PM,,M Etefa,4,25,2027-01-01
 Spring 2027,MATH,550,Applied Complex Analysis,1898,101,Lecture,Thu : 5:00 PM-7:50 PM,3.0,M Mahdavi,1,25,2027-01-01
+Spring 2027,MGMT,101,Introduction to Business,1002,2,Lecture,Mon Wed : 8:00 AM-10:50 AM,3.0,O Oyeleye,30,30,2027-01-01
 Spring 2027,MGMT,101,Introduction to Business,1054,3,Lecture,Tue Thu : 9:30 AM-10:45 AM,3.0,J Treadwell,30,30,2027-01-01
 Spring 2027,MGMT,101,Introduction to Business,1055,5,Lecture,Tue Thu : 11:00 AM-12:00 PM,3.0,A Dicks,30,30,2027-01-01
 Spring 2027,MGMT,101,Introduction to Business,1057,8,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,G Gurily,30,30,2027-01-01
@@ -931,6 +932,7 @@ Spring 2027,MGMT,256,Professional Development & Ethics,1065,555,Lecture,To Be An
 Spring 2027,MGMT,344,Organizational Behavior,1066,1,Lecture,Mon Wed Fri : 12:00 PM-12:50 PM,3.0,I Brown,16,30,2027-01-01
 Spring 2027,MGMT,344,Organizational Behavior,1067,2,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,M Bumpus,5,30,2027-01-01
 Spring 2027,MGMT,344,Organizational Behavior Approval Required,2424,101,Lecture,To Be Announced,3.0,W Edmonds,1,1,2027-01-01
+Spring 2027,MGMT,344,Organizational Behavior,1068,102,Lecture,Mon Wed : 11:00 AM-11:50 AM,3.0,I Brown,9,30,2027-01-01
 Spring 2027,MGMT,344,Organizational Behavior,1069,555,Lecture,To Be Announced,3.0,R Knight,24,30,2027-01-01
 Spring 2027,MGMT,345,Prin Of Super & Leadshp,1070,1,Lecture,Tue Thu : 11:00 AM-12:15 PM,3.0,R Lowery,30,30,2027-01-01
 Spring 2027,MGMT,347,Management Problems,1071,1,Lecture,Mon Wed Fri : 5:00 PM-5:50 PM,3.0,R Lowery,13,30,2027-01-01
@@ -1038,14 +1040,14 @@ Spring 2027,MUSA,474,Applied Tuba,1571,555,Studio,Mon : 1:00 PM-2:00 PM,1.0,B Be
 Spring 2027,MUSC,101,Fundamentals of Music,1413,101,Lecture/Lab,Mon Wed : 2:00 PM-3:50 PM,3.0,M Simmons,18,20,2027-01-01
 Spring 2027,MUSC,110,Introduction to Electronic Music,1414,1,Lecture/Lab,Tue Thu : 9:30 AM-11:20 AM,3.0,S Prather,18,17,2027-01-01
 Spring 2027,MUSC,146,Music Hist Since 1810,1416,555,Lecture,Thu : 11:00 AM-1:50 PM,3.0,B Felder,8,17,2027-01-01
-Spring 2027,MUSC,156,Intermediate Music Theory,1417,1,Lecture,Tue Thu : 9:00 AM-10:50 AM,3.0,M Simmons,7,17,2027-01-01
+Spring 2027,MUSC,156,Intermediate Music Theory,1417,1,Lecture,Tue Thu : 9:00 AM-10:50 AM,3.0,M Simmons,6,17,2027-01-01
 Spring 2027,MUSC,157,Sight Singing,1419,101,Laboratory,Mon Wed : 2:00 PM-3:15 PM,2.0,B Felder,8,35,2027-01-01
 Spring 2027,MUSC,211,Keyboard & Computer Sequencing (Lab/Lecture),1421,1,Lecture/Lab,Tue Thu : 12:00 PM-1:50 PM,3.0,S Prather,11,14,2027-01-01
 Spring 2027,MUSC,212,Computer Notations (Lab/Lecture),1422,1,Laboratory,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,W Cannon,7,15,2027-01-01
 Spring 2027,MUSC,256,Contemporary Music Theory (Theory IV),1423,1,Lecture,Tue Thu : 12:00 PM-1:50 PM,3.0,M Simmons,4,17,2027-01-01
 Spring 2027,MUSC,302,Introduction To Music,1425,1,Lecture,Mon Wed Fri : 11:00 AM-11:50 AM,3.0,B Bennett,27,30,2027-01-01
 Spring 2027,MUSC,302,Introduction To Music,1424,101,Lecture,Tue Thu : 1:00 PM-2:15 PM,3.0,B Felder,24,35,2027-01-01
-Spring 2027,MUSC,312,Electronic Composition and Arranging II,1426,101,Lecture/Lab,Mon Wed : 5:00 PM-6:50 PM,3.0,W Smith,5,17,2027-01-01
+Spring 2027,MUSC,312,Electronic Composition and Arranging II,1426,101,Lecture/Lab,Mon Wed : 5:00 PM-6:50 PM,3.0,W Smith,6,17,2027-01-01
 Spring 2027,MUSC,345,Black American Music,1427,555,Lecture,Tue Thu : 3:00 PM-4:50 PM,3.0,B Felder,35,35,2027-01-01
 Spring 2027,MUSC,408,Business of Music,1428,101,Lecture,Tue : 2:00 PM-5:00 PM,3.0,W Smith,13,17,2027-01-01
 Spring 2027,MUSC,409,Black Contemporary Music,2577,101,Studio,Mon Wed : 3:00 PM-4:30 PM,3.0,W Smith,0,17,2027-01-01
@@ -1363,7 +1365,7 @@ Spring 2027,SPAN,101,First Year Spanish I,1783,1,Lecture,Mon Wed Fri : 4:00 PM-4
 Spring 2027,SPAN,101,First Year Spanish I,1784,2,Lecture,Tue Thu : 9:30 AM-10:50 AM,3.0,To Be Announced,13,25,2027-01-01
 Spring 2027,SPAN,101,First Year Spanish I,1785,3,Lecture,Tue Thu : 11:00 AM-12:20 PM,3.0,To Be Announced,5,25,2027-01-01
 Spring 2027,SPAN,101,First Year Spanish I,1786,4,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,To Be Announced,14,25,2027-01-01
-Spring 2027,SPAN,101,First Year Spanish I,1787,575,Lecture,Tue Thu : 7:00 PM-8:20 PM,3.0,M Harris,18,25,2027-01-01
+Spring 2027,SPAN,101,First Year Spanish I,1787,575,Lecture,Tue Thu : 7:00 PM-8:20 PM,3.0,M Harris,19,25,2027-01-01
 Spring 2027,SPAN,101,First Year Spanish I,1788,576,Lecture,Mon Wed : 12:00 PM-1:20 PM,3.0,M Harris,24,25,2027-01-01
 Spring 2027,SPAN,102,First Year Spanish II,1789,1,Lecture,Mon Wed Fri : 3:00 PM-3:50 PM,3.0,K Richardson,11,25,2027-01-01
 Spring 2027,SPAN,102,First Year Spanish II,1790,575,Lecture,Tue Thu : 12:30 PM-1:50 PM,3.0,M Harris,20,25,2027-01-01
@@ -1372,7 +1374,7 @@ Spring 2027,SPAN,201,Second Year Spanish,1792,575,Lecture,Tue Thu : 11:00 AM-12:
 Spring 2027,SPAN,202,Second Year Spanish II,1793,1,Lecture,Mon Wed Fri : 1:00 PM-1:50 PM,3.0,K Richardson,5,25,2027-01-01
 Spring 2027,SPAN,202,Second Year Spanish II,1794,555,Lecture,To Be Announced,3.0,M Harris,7,25,2027-01-01
 Spring 2027,SPED,401,Directed Teaching and Seminar in Special Education Approval Required,2446,192,Lecture,Wed : 2:00 PM-4:30 PM,6.0,L Long,9,25,2027-01-01
-Spring 2027,SPED,401,Directed Teaching and Seminar in Special Education Approval Required,1394,400,Lecture,Wed : 5:00 PM-7:30 PM,6.0,N Wall,18,25,2027-01-01
+Spring 2027,SPED,401,Directed Teaching and Seminar in Special Education Approval Required,1394,400,Lecture,Wed : 5:00 PM-7:30 PM,6.0,N Wall,19,25,2027-01-01
 Spring 2027,SPED,403,Orientation To Special Education,2443,192,Lecture,Tue Thu : 10:00 AM-11:20 AM,3.0,Y Crawford,6,25,2027-01-01
 Spring 2027,SPED,403,Orientation To Special Education Approval Required,2444,500,Lecture,Mon : 5:00 PM-7:30 PM,3.0,To Be Announced,4,25,2027-01-01
 Spring 2027,SPED,406,Observation and Participation with Mild and Moderately Disabled Approval Required,2113,500,Lecture,Wed : 5:00 PM-7:30 PM,2.0,A Charles-Strowbridge,15,25,2027-01-01
