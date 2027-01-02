@@ -46,7 +46,7 @@ A Ntembe,20,1,1,0,ECON,ECON 483
 L McNeil,17,1,1,0,ECON,ECON 211
 S Sengupta,17,1,1,0,FINA,FINA 320
 E Faux,14,1,1,0,ECON,ECON 212
-R Lowery,14,1,1,0,MGMT,MGMT 347
+R Lowery,13,1,1,0,MGMT,MGMT 347
 S Srinivasan,13,1,1,0,BUIS,BUIS 360
 
 
@@ -174,4 +174,4 @@ ECON,ECON 321,"Money, Banking and Financial Markets",555,T Badibanga,To Be Annou
 ECON,ECON 351,Bus/Econ Stat I,555,T Badibanga,To Be Announced,TBA,17,17,,Closed,3.0,Online
 ECON,ECON 483,Quantitative Methods Dm,555,A Ntembe,To Be Announced,TBA,20,17,,Closed,3.0,Online
 FINA,FINA 320,Principles Of Finance,400,S Sengupta,To Be Announced,TBA,17,17,,Closed,3.0,Online
-MGMT,MGMT 347,Management Problems,001,R Lowery,To Be Announced,TBA,14,25,,Open,3.0,Online
+MGMT,MGMT 347,Management Problems,001,R Lowery,To Be Announced,TBA,13,25,,Open,3.0,Online
