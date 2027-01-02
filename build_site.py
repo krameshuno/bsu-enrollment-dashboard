@@ -346,7 +346,7 @@ PAGE = r"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enrollment</title>
-<script>try { var _t = localStorage.getItem("theme"); document.documentElement.dataset.theme = ["liquid","glass","charcoal","random","frost","dark","light"].indexOf(_t) >= 0 ? _t : "random"; } catch (e) { document.documentElement.dataset.theme = "random"; }</script>
+<script>try { var _t = localStorage.getItem("theme"); document.documentElement.dataset.theme = ["liquid","liquid-tinted","glass","charcoal","random","frost","dark","light"].indexOf(_t) >= 0 ? _t : "random"; } catch (e) { document.documentElement.dataset.theme = "random"; }</script>
 <style>
   :root {
     --bg: #070a12;
@@ -478,13 +478,58 @@ PAGE = r"""<!doctype html>
     --faint: #6b7280;
     color-scheme: dark;
   }
+  html[data-theme="liquid-tinted"] {
+    --bg: #070a14;
+    --surface: rgba(16, 20, 34, 0.80);
+    --surface-2: rgba(22, 28, 46, 0.88);
+    --surface-hover: rgba(255, 255, 255, 0.10);
+    --sidebar-bg: rgba(12, 16, 28, 0.86);
+    --topbar-bg: rgba(12, 16, 28, 0.84);
+    --glass-blur: blur(34px) saturate(190%);
+    --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.05), inset 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+    --modal-bg: rgba(14, 18, 32, 0.92);
+    --backdrop-bg: rgba(4, 7, 15, 0.62);
+    --line: rgba(255, 255, 255, 0.16);
+    --line-strong: rgba(255, 255, 255, 0.28);
+    --text: #ffffff;
+    --muted: #cdd7ea;
+    --faint: #9aa8c4;
+    --blue: #38bdf8;
+    --blue-soft: rgba(56, 189, 248, 0.20);
+    --blue-text: #7dd3fc;
+    --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.60), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    color-scheme: dark;
+  }
+  html[data-theme="liquid-tinted"] body {
+    background-color: #070a14;
+    background-image:
+      radial-gradient(ellipse 72% 54% at 10% 6%, rgba(56, 189, 248, 0.20), transparent 58%),
+      radial-gradient(ellipse 68% 52% at 88% 10%, rgba(168, 85, 247, 0.18), transparent 58%),
+      radial-gradient(ellipse 64% 48% at 72% 88%, rgba(250, 204, 21, 0.10), transparent 58%),
+      radial-gradient(ellipse 58% 46% at 18% 84%, rgba(52, 211, 153, 0.12), transparent 56%);
+    background-attachment: fixed;
+  }
+  html[data-theme="liquid-tinted"] .card,
+  html[data-theme="liquid-tinted"] .kpi,
+  html[data-theme="liquid-tinted"] .panel,
+  html[data-theme="liquid-tinted"] .sidebar,
+  html[data-theme="liquid-tinted"] .topbar,
+  html[data-theme="liquid-tinted"] .table-wrap,
+  html[data-theme="liquid-tinted"] .home-hero {
+    backdrop-filter: blur(34px) saturate(190%);
+    -webkit-backdrop-filter: blur(34px) saturate(190%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 12px 32px rgba(0, 0, 0, 0.36);
+    border-color: rgba(255, 255, 255, 0.18);
+  }
   html[data-theme="liquid"] {
     --bg: #070a14;
-    --surface: rgba(20, 26, 42, 0.44);
-    --surface-2: rgba(28, 36, 56, 0.56);
+    --surface: rgba(20, 26, 42, 0.34);
+    --surface-2: rgba(28, 36, 56, 0.44);
     --surface-hover: rgba(255, 255, 255, 0.11);
-    --sidebar-bg: rgba(14, 18, 30, 0.46);
-    --topbar-bg: rgba(14, 18, 30, 0.44);
+    --sidebar-bg: rgba(14, 18, 30, 0.36);
+    --topbar-bg: rgba(14, 18, 30, 0.34);
     --glass-blur: blur(36px) saturate(210%);
     --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 -1px 0 rgba(255, 255, 255, 0.06), inset 0 0 0 0.5px rgba(255, 255, 255, 0.16);
     --modal-bg: rgba(16, 22, 36, 0.72);
@@ -1724,7 +1769,8 @@ PAGE = r"""<!doctype html>
     <div class="sb-theme-top">
       <span class="sb-tl">Theme</span>
       <div class="themesw" role="group" aria-label="Color theme">
-        <button type="button" data-t="liquid" title="macOS Liquid Glass translucent prism theme">◉ Liquid</button>
+        <button type="button" data-t="liquid" title="macOS Tahoe Liquid Glass (Clear)">◉ Clear</button>
+        <button type="button" data-t="liquid-tinted" title="macOS Tahoe Liquid Glass (Tinted — higher opacity for readability)">◑ Tinted</button>
         <button type="button" data-t="glass" title="Translucent obsidian glass theme">✦ Glass</button>
         <button type="button" data-t="charcoal" title="Translucent neutral charcoal glass theme">▪ Charcoal</button>
         <button type="button" data-t="random" title="Crisp dark vibrant frosted theme">◈ Random</button>
@@ -1759,7 +1805,8 @@ PAGE = r"""<!doctype html>
         <span id="topAsk"></span>
         <div class="term-pick"><label for="term">Semester</label><select id="term" aria-label="Select semester"></select></div>
         <select id="themeSelect" class="theme-select" aria-label="Choose theme" title="Choose color theme">
-          <option value="liquid">◉ Liquid Glass</option>
+          <option value="liquid">◉ Liquid Clear</option>
+        <option value="liquid-tinted">◑ Liquid Tinted</option>
           <option value="glass">✦ Glass</option>
           <option value="charcoal">▪ Charcoal</option>
           <option value="random" selected>◈ Random</option>
@@ -4670,7 +4717,7 @@ document.getElementById("menuBtn").onclick = openNav;
 document.getElementById("sbClose").onclick = closeNav;
 document.getElementById("sbBackdrop").onclick = closeNav;
 
-const VALID_THEMES = ["liquid", "glass", "charcoal", "random", "frost", "dark", "light"];
+const VALID_THEMES = ["liquid", "liquid-tinted", "glass", "charcoal", "random", "frost", "dark", "light"];
 const curTheme = () => { const t = document.documentElement.dataset.theme; return VALID_THEMES.includes(t) ? t : "random"; };
 function renderAll() { renderHeader(); renderTabs(); syncTheme(); }
 function syncTheme() {
