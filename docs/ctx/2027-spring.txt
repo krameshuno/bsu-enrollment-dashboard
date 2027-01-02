@@ -1,4 +1,4 @@
-Semester: Spring 2027. Data as of Fri, Jan 1, 2027. Classes run 2027-01-25 to 2027-05-10.
+Semester: Spring 2027. Data as of Sat, Jan 2, 2027. Classes run 2027-01-25 to 2027-05-10.
 
 AFISE totals: 1139 registrations, 2525 seats, 101 sections, 54 courses.
 
@@ -154,9 +154,9 @@ A Zenebe,20,3,1,2,"INSS, PHIS","INSS 788, PHIS 362"
 B Toure,18,1,1,0,FINA,FINA 222
 E Carter,17,2,1,1,MKTG,"MKTG 350, MKTG 430"
 J Steinfeld,12,3,0,0,PUAD,"PUAD 502, PUAD 630, PUAD 704"
-C Thomas,12,1,0,1,MGMT,MGMT 241
-A Ayodeji-Ogundiran,11,7,2,5,HURD,"HURD 690, HURD 741, HURD 748, HURD 764, HURD 765, HURD 791, HURD 799"
 A Ntembe,11,2,1,1,ECON,"ECON 483, ECON 522"
+A Ayodeji-Ogundiran,11,7,2,5,HURD,"HURD 690, HURD 741, HURD 748, HURD 764, HURD 765, HURD 791, HURD 799"
+C Thomas,11,1,0,1,MGMT,MGMT 241
 Y Caldwell,11,1,0,1,MKTG,MKTG 337
 S Williams,10,1,0,1,ACCT,ACCT 413
 C Beckett,10,2,0,0,PUAD,"PUAD 524, PUAD 601"
@@ -201,10 +201,10 @@ AFISE registrations by collection day:
 2026-12-30: 1127
 2026-12-31: 1139
 2027-01-01: 1139
+2027-01-02: 1139
 
 AFISE registrations by subject and collection day (last 15 days):
 date,ACCT,BUIS,DANL,ECON,FINA,INSS
-2026-12-18,269,240,32,325,135,65
 2026-12-19,271,240,32,326,136,65
 2026-12-20,272,240,31,328,135,65
 2026-12-21,273,241,32,336,135,68
@@ -219,6 +219,7 @@ date,ACCT,BUIS,DANL,ECON,FINA,INSS
 2026-12-30,278,250,32,351,143,73
 2026-12-31,279,251,32,357,145,75
 2027-01-01,279,251,32,357,145,75
+2027-01-02,279,251,32,357,145,75
 
 
 UNIVERSITY ENROLLMENT (Spring 2027, all-subjects collection 2027-01-02; every subject at Bowie State, AFISE included): 15257 registrations, 33422 seats (46% filled), 1459 sections, 849 courses, 46443 credit hours, 67 subject areas.
@@ -493,7 +494,7 @@ MGMT,MGMT 101,Introduction to Business,005,A Dicks,Tue Thu : 11:00 AM-12:00 PM,T
 MGMT,MGMT 101,Introduction to Business,008,G Gurily,Mon Wed Fri : 11:00 AM-11:50 AM,TBA,30,30,,Closed,3.0,In person
 MGMT,MGMT 101,Introduction to Business,009,M Staff,Tue Thu : 12:30 PM-1:45 PM,TBA,14,30,,Open,3.0,Online
 MGMT,MGMT 241,Principles of Management,001,J Treadwell,Tue Thu : 11:00 AM-12:15 PM,TBA,31,30,,Closed,3.0,In person
-MGMT,MGMT 241,Principles of Management,101,C Thomas,Mon Wed Fri : 5:00 PM-5:50 PM,TBA,12,30,,Open,3.0,In person
+MGMT,MGMT 241,Principles of Management,101,C Thomas,Mon Wed Fri : 5:00 PM-5:50 PM,TBA,11,30,,Open,3.0,In person
 MGMT,MGMT 241,Principles of Management,102,O Oyeleye,Mon Wed : 8:00 AM-10:50 AM,TBA,15,30,,Open,3.0,In person
 MGMT,MGMT 241,Principles of Management,555,M Staff,To Be Announced,TBA,30,30,,Closed,3.0,Online
 MGMT,MGMT 256,Professional Development & Ethics,001,A Dicks,Tue Thu : 5:00 PM-7:50 PM,TBA,18,30,,Open,3.0,In person
